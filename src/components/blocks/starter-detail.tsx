@@ -2,36 +2,26 @@
 
 import * as React from "react"
 
-import {
-  AsteriskIcon,
-  BarChartIcon,
-  FolderIcon,
-  HomeIcon,
-  InboxIcon,
-  SettingsIcon,
-  TriangleAlertIcon,
-  UsersIcon,
-  type IconComponent,
-} from "@/components/icons"
-import { AppShell, type AppShellAside, type AppShellNavItem } from "@/components/ui/app-shell"
-import { Breadcrumb, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSection } from "@/components/ui/breadcrumb"
+import { TriangleAlertIcon } from "@/components/icons"
+import { Person, school } from "@/components/school"
+import { AppShell, type AppShellAside } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { ErrorState, ErrorStateContent, ErrorStateDescription, ErrorStateHeader, ErrorStateMedia, ErrorStateTitle } from "@/components/ui/error-state"
 import { Inspector, InspectorDate, InspectorItem, InspectorSelect, InspectorText, InspectorValue, type InspectorOption } from "@/components/ui/inspector"
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { Text } from "@/components/ui/text"
 
-// Detail starter: one record with its properties in a docked aside, a bare
-// screen to start an app from, with no domain in it. Rename Project to the
-// app's own record. The top strip holds the trail ("Projects / Website
-// refresh"). The panel's top row holds the page's actions. The content is
-// the record's own work, in sections on thin rules (Cards, which the panel makes sections):
-// a short summary, the tasks to tick, the latest activity, the rows'
-// text on the section's left edge. The aside, one
+// Detail starter: one record with its properties in a docked aside, in the
+// App Shell (List), told with one of a surf school's bookings. Rename Booking
+// to the app's own record. The bar holds the way back ("Bookings, Francisco
+// Almeida") and the page's actions. The content is the record's own work, in
+// sections on thin rules (Cards, which the page makes sections): what it is
+// in a few lines, what is left to do, the latest activity with the face of
+// who did it. The aside, one
 // thin rule beside the content and no second surface, holds the record's
 // properties in an Inspector, each value edited where it sits; it can be
 // closed and brought back from the top row. Below 1024px the aside opens
@@ -44,40 +34,28 @@ import { Text } from "@/components/ui/text"
 
 type StarterDetailState = "demo" | "long" | "empty" | "error"
 
-const longer = " for the northern region, second half of the year, revised"
+const longer = " for everyone in the group, before they get to the beach"
 
 const statuses: InspectorOption[] = [
-  { value: "active", label: "Active" },
-  { value: "paused", label: "Paused" },
-  { value: "done", label: "Done" },
+  { value: "waiting", label: "Waiting" },
+  { value: "confirmed", label: "Confirmed" },
+  { value: "cancelled", label: "Cancelled" },
 ]
 
-const owners: InspectorOption[] = [
-  { value: "ana", label: "Ana Vieira" },
-  { value: "miguel", label: "Miguel Costa" },
-  { value: "luisa", label: "Luísa Brito" },
-]
+const instructors: InspectorOption[] = ["Miguel Costa", "Ana Vieira", "Vasco Reis"].map((name) => ({ value: name, label: name, icon: <Person name={name} size="sm" /> }))
 
 const demoTasks = [
-  { id: "t1", label: "Agree the page list", done: true },
-  { id: "t2", label: "Write the new home page", done: true },
-  { id: "t3", label: "Pick the photos", done: false },
-  { id: "t4", label: "Review with the team", done: false },
-  { id: "t5", label: "Publish", done: false },
+  { id: "t1", label: "Ask Ana to join Miguel", done: true },
+  { id: "t2", label: "Take two more boards to Peniche", done: true },
+  { id: "t3", label: "Tell Francisco that ten is fine", done: false },
+  { id: "t4", label: "Pack ten wetsuits", done: false },
+  { id: "t5", label: "Take €270 at the beach", done: false },
 ]
 
 const demoActivity = [
-  { who: "Ana Vieira", what: "Ticked Write the new home page", when: "Today, 10:42" },
-  { who: "Miguel Costa", what: "Added 3 photos", when: "Yesterday, 16:05" },
-  { who: "Ana Vieira", what: "Moved the due date to 18 Dec", when: "2 Dec, 09:30" },
-]
-
-const sections: { label: string; icon: IconComponent }[] = [
-  { label: "Overview", icon: HomeIcon },
-  { label: "Projects", icon: FolderIcon },
-  { label: "Inbox", icon: InboxIcon },
-  { label: "People", icon: UsersIcon },
-  { label: "Reports", icon: BarChartIcon },
+  { who: "Ana Vieira", what: "Said yes to the 16:00 at Peniche", when: "Today, 09:31" },
+  { who: "Miguel Costa", what: "Put two more boards in the van", when: "Today, 09:04" },
+  { who: "Francisco Almeida", what: "Asked for two more places", when: "Today, 08:12" },
 ]
 
 // The record's properties, each edited where it sits: the starter's aside,
@@ -86,22 +64,22 @@ function StarterDetailInspector() {
   return (
     <Inspector>
       <InspectorItem label="Status">
-        <InspectorSelect options={statuses} defaultValue="active" />
+        <InspectorSelect options={statuses} defaultValue="waiting" />
       </InspectorItem>
-      <InspectorItem label="Owner">
-        <InspectorSelect options={owners} defaultValue="ana" />
+      <InspectorItem label="Instructor">
+        <InspectorSelect options={instructors} defaultValue="Miguel Costa" />
       </InspectorItem>
-      <InspectorItem label="Due">
-        <InspectorDate defaultValue={new Date(2026, 11, 18)} />
+      <InspectorItem label="Day">
+        <InspectorDate defaultValue={new Date(2026, 11, 2)} />
       </InspectorItem>
-      <InspectorItem label="Client">
-        <InspectorText defaultValue="In house" />
+      <InspectorItem label="Beach">
+        <InspectorText defaultValue="Peniche" />
       </InspectorItem>
       <InspectorItem label="ID">
-        <InspectorValue>P-101</InspectorValue>
+        <InspectorValue>MR-2047</InspectorValue>
       </InspectorItem>
-      <InspectorItem label="Created">
-        <InspectorValue>3 Nov 2026</InspectorValue>
+      <InspectorItem label="Booked">
+        <InspectorValue>21 Nov 2026</InspectorValue>
       </InspectorItem>
     </Inspector>
   )
@@ -113,6 +91,9 @@ function StarterDetailActivity({ items = demoActivity }: { items?: typeof demoAc
     <ItemGroup className="-mx-2.5 w-auto">
       {items.map((each) => (
         <Item key={each.what} size="sm">
+          <ItemMedia>
+            <Person name={each.who} />
+          </ItemMedia>
           <ItemContent>
             <ItemTitle>{each.what}</ItemTitle>
             <ItemDescription>
@@ -134,7 +115,7 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
       ? [1, 2, 3].flatMap((round) => demoTasks.map((task) => ({ ...task, id: `${task.id}-${round}`, label: `${task.label}${longer}` })))
       : demoTasks
   const activity = empty ? [] : long ? demoActivity.map((each) => ({ ...each, what: `${each.what}${longer}`, who: `${each.who} de Albuquerque e Vasconcelos` })) : demoActivity
-  const name = long ? `Website refresh${longer}` : "Website refresh"
+  const name = long ? "Francisco Almeida de Albuquerque e Vasconcelos and nine friends" : "Francisco Almeida"
   const [done, setDone] = React.useState<Record<string, boolean>>(() => Object.fromEntries(tasks.map((task) => [task.id, task.done])))
   const ticked = Object.values(done).filter(Boolean).length
   const nothing = (title: string, line: string) => (
@@ -145,28 +126,16 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
       </EmptyHeader>
     </Empty>
   )
-  const nav: AppShellNavItem[] = sections.map(({ label, icon }) => ({ label, icon, active: label === "Projects" }))
 
   return (
     <AppShell
       id="starter-detail"
+      {...school("Bookings")}
       contentAlign="top"
-      brand={{ name: "Workspace", logo: <AsteriskIcon /> }}
-      nav={nav}
-      settings={{ label: "Settings", icon: SettingsIcon }}
-      breadcrumb={
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbSection>
-              <BreadcrumbLink href="#">Projects</BreadcrumbLink>
-            </BreadcrumbSection>
-            <BreadcrumbPage>{name}</BreadcrumbPage>
-          </BreadcrumbList>
-        </Breadcrumb>
-      }
+      trail={[{ label: "Bookings", href: "#" }, { label: name }]}
       header={
         <PageHeader look="toprow">
-          <PageHeaderActions secondary={[{ label: "Share" }]} more={[{ label: "Archive", variant: "destructive" }]} primary={{ label: "Mark done" }} />
+          <PageHeaderActions secondary={[{ label: "Message" }]} more={[{ label: "Cancel booking", variant: "destructive" }]} primary={{ label: "Confirm booking" }} />
         </PageHeader>
       }
       aside={aside === null ? undefined : (aside ?? { title: "Details", closable: true, children: <StarterDetailInspector /> })}
@@ -177,7 +146,7 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
             <ErrorStateMedia>
               <TriangleAlertIcon />
             </ErrorStateMedia>
-            <ErrorStateTitle>The project did not load</ErrorStateTitle>
+            <ErrorStateTitle>The booking did not load</ErrorStateTitle>
             <ErrorStateDescription>Nothing is lost. Check the connection and try again.</ErrorStateDescription>
           </ErrorStateHeader>
           <ErrorStateContent>
@@ -188,17 +157,17 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
       <div className="flex min-w-0 flex-col gap-8">
         <Card>
           <CardHeader>
-            <CardTitle>Summary</CardTitle>
+            <CardTitle>About</CardTitle>
           </CardHeader>
           <CardContent>
             {empty ? (
-              nothing("No summary yet", "A few lines on what this project is for.")
+              nothing("Nothing written yet", "A few lines on who is coming and what they need.")
             ) : (
             <Text variant="reading">
-              A lighter site with fewer pages: a new home page, one page for each service and the contact form moved to the
-              top. Photos come from the shoot in November.
+              A group of friends on the 16:00 at Peniche. They booked for eight and are ten since this morning, so Ana
+              joins Miguel. The two extra places are €45 each, which makes €270 to pay.
               {long &&
-                " The old site keeps running until the new one is checked on a phone, on a tablet and on a wide screen, in both themes, by two people who did not build it. Every page that goes is redirected to the page that takes its place, and the list of those is kept with the project so nothing that was linked from outside stops working."}
+                " Four of them have surfed before and six have not, so they split into two groups in the water and meet again for the last quarter of an hour. Two need a wetsuit in a tall size, one does not swim well and stays with Ana the whole time, and everyone gets a towel and something warm to drink at the hut before they go back to the city."}
             </Text>
             )}
           </CardContent>
@@ -206,13 +175,13 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
 
         <Card>
           <CardHeader>
-            <CardTitle>Tasks</CardTitle>
+            <CardTitle>To do</CardTitle>
             <CardDescription>
               {ticked} of {tasks.length} done
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {empty && nothing("No tasks yet", "Add the first thing to do.")}
+            {empty && nothing("Nothing to do yet", "Add the first thing to do.")}
             <ItemGroup className="-mx-2.5 w-auto">
               {tasks.map((task) => (
                 <Item key={task.id} size="sm">
@@ -238,7 +207,7 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
             <CardTitle>Activity</CardTitle>
           </CardHeader>
           <CardContent>
-            {empty && nothing("Nothing has happened yet", "Changes to this project show here.")}
+            {empty && nothing("Nothing has happened yet", "Changes to this booking show here.")}
             <StarterDetailActivity items={activity} />
           </CardContent>
         </Card>

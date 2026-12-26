@@ -37,6 +37,16 @@ function AiSparkleFilledIcon(props: IconProps) {
   )
 }
 
+function ArchiveIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="12.5" height="3.25" x="1.75" y="2.75" rx="1.25" />
+      <path d="M3 6v5.75a1.75 1.75 0 0 0 1.75 1.75h6.5A1.75 1.75 0 0 0 13 11.75V6" />
+      <path d="M6.5 8.75h3" />
+    </Icon>
+  )
+}
+
 function ArrowDownRightIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -896,6 +906,17 @@ function SearchIcon(props: IconProps) {
   )
 }
 
+function ServiceBellIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.75 11.25a5.25 5.25 0 0 1 10.5 0Z" />
+      <path d="M1.75 13.5h12.5" />
+      <path d="M8 6V4.25" />
+      <path d="M6.75 3.5h2.5" />
+    </Icon>
+  )
+}
+
 function SettingsIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1128,6 +1149,7 @@ export type { IconComponent, IconProps }
 
 export {
   AiSparkleFilledIcon,
+  ArchiveIcon,
   ArrowDownIcon,
   ArrowDownRightIcon,
   ArrowLeftIcon,
@@ -1216,6 +1238,7 @@ export {
   RotateCwIcon,
   SchoolIcon,
   SearchIcon,
+  ServiceBellIcon,
   SettingsIcon,
   SideSheetIcon,
   SliderHorizontalIcon,

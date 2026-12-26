@@ -12,11 +12,13 @@
     "@antonio/number-field",
     "@antonio/period-picker",
     "@antonio/reconciliation",
+    "@antonio/schedule",
     "@antonio/swatch-picker",
-    "@antonio/team-permissions"
+    "@antonio/team-permissions",
+    "@antonio/week"
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.5.0"
+    "release": "6.6.0"
   }
 }

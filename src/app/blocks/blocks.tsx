@@ -7,6 +7,7 @@ import {
   CheckIcon,
   CreditCardIcon,
   FileSearchIcon,
+  InboxIcon,
   type IconComponent,
   LibraryIcon,
   ListViewIcon,
@@ -32,6 +33,8 @@ import {
   TableIcon,
   WordCardIcon,
 } from "@/components/site-icons"
+import { MessagesBlock } from "@/components/blocks/messages"
+import { WeekBlock } from "@/components/blocks/week"
 import { AgentApprovalBlock } from "@/components/blocks/agent-approval"
 import { EmptyStatesBlock } from "@/components/blocks/empty-states"
 import { PricingBlock } from "@/components/blocks/pricing"
@@ -101,7 +104,7 @@ const blocks: Block[] = [
     group: "Starters",
     name: "List starter",
     icon: TableIcon,
-    description: "A bare list page to start an app from.",
+    description: "A list of people to start an app from: search, filters and a row that opens.",
     file: "src/components/blocks/starter-list.tsx",
     Block: StarterListBlock as ComponentType<BlockProps>,
     aside: true,
@@ -111,10 +114,10 @@ const blocks: Block[] = [
       { value: "empty", label: "Empty" },
       { value: "error", label: "Error" },
       { value: "open", label: "Row open" },
-      { value: "new", label: "New project" },
+      { value: "new", label: "New student" },
     ],
     use: [
-      "Parts: The trail in the top strip, one action in the top row, Search and filters on the list's toolbar, the framed Data Table, a row opening the right panel, New project opening the takeover.",
+      "Parts: The trail in the top strip, one action in the top bar, Search and filters on the list's toolbar, the framed Data Table, each person with their face, a row opening the right panel, New student opening the takeover.",
       "The first list in a new app: rename the record and swap the columns, keep the arrangement.",
       "Search is the icon on the list's toolbar; the app's one Search stays in the top strip.",
     ],
@@ -124,7 +127,7 @@ const blocks: Block[] = [
     group: "Starters",
     name: "Detail starter",
     icon: SideSheetIcon,
-    description: "A bare record page to start an app from.",
+    description: "One booking in full, to start a record page from.",
     file: "src/components/blocks/starter-detail.tsx",
     Block: StarterDetailBlock as ComponentType<BlockProps>,
     aside: true,
@@ -136,7 +139,7 @@ const blocks: Block[] = [
     ],
     use: [
       "Parts: The record's work in sections on thin rules, its properties in an Inspector in a docked aside that closes and comes back.",
-      "One record and everything about it: a project, a customer, an order.",
+      "One record and everything about it: a booking, a customer, an order.",
       "Values that can change edit where they sit in the aside; the content keeps the record's own work.",
     ],
   },
@@ -145,7 +148,7 @@ const blocks: Block[] = [
     group: "Starters",
     name: "Settings starter",
     icon: SettingsIcon,
-    description: "A bare settings page to start an app from.",
+    description: "Settings as quiet rows, each value changed where it stands.",
     file: "src/components/blocks/starter-settings.tsx",
     Block: StarterSettingsBlock as ComponentType<BlockProps>,
     aside: true,
@@ -154,9 +157,9 @@ const blocks: Block[] = [
       { value: "sections", label: "Sections" },
     ],
     use: [
-      "Parts: A Focused Column in the panel, its sections one under the other (each a title, a line and its fields), Payouts as a Description List, Save in the top row, Delete last behind an Alert Dialog.",
-      "Every setting on one page while there are a handful of sections; past that, show one at a time from the trail's switcher, as the Sections state does.",
-      "Save sits in the top row, so it stays in reach however far the page scrolls.",
+      "Parts: A Focused Column of rows between hairlines, each a name and its value: Inline Edit for text, Inline Select for a choice, a Switch for on and off. What cannot be undone sits last, behind an Alert Dialog.",
+      "Every setting on one page while there are a handful of sections; past that, one at a time from the pages under Settings, as the Sections state does.",
+      "Each value saves by itself, so there is no Save. Give a row a second line only where its name is not enough.",
     ],
   },
   {
@@ -164,21 +167,20 @@ const blocks: Block[] = [
     group: "Starters",
     name: "Overview starter",
     icon: KpiCardIcon,
-    description: "A bare first page to start an app from.",
+    description: "The page an app opens on: a few figures, who is waiting, and today.",
     file: "src/components/blocks/starter-overview.tsx",
     Block: StarterOverviewBlock as ComponentType<BlockProps>,
     aside: true,
     states: [
       { value: "demo", label: "Demo" },
-      { value: "year", label: "Heatmap" },
       { value: "long", label: "Long" },
       { value: "empty", label: "Empty" },
       { value: "error", label: "Error" },
     ],
     use: [
-      "Parts: Metric tabs, the chosen metric in a section (a bar a day, or a heatmap by week or by hour), the latest records in a framed table, the period in the trail's switcher.",
-      "The page an app opens on: a few numbers, how one moved, what changed last.",
-      "A chosen metric tab is a state, not a card; nothing inside the panel sits in a box.",
+      "Parts: The figures as tabs, the chosen one as a chart titled with what it shows, the people waiting for an answer, and today in a framed table.",
+      "Title the chart with its finding, not its measure, and light only the bars the title is about.",
+      "Someone waiting is answered in their own row, with Undo after it.",
     ],
   },
   {
@@ -422,11 +424,50 @@ const blocks: Block[] = [
     ],
   },
   {
+    slug: "messages",
+    group: "Workflows",
+    name: "Messages",
+    icon: InboxIcon,
+    description: "An inbox sorted by what each message asks, with replies ready to check and send.",
+    file: "src/components/blocks/messages.tsx",
+    Block: MessagesBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "inbox", label: "Reply ready" },
+      { value: "sent", label: "Sent" },
+      { value: "notifications", label: "Notifications" },
+    ],
+    use: [
+      "Parts: An Inbox in the App Shell's list look, the messages in groups and the open one beside them, the tools over it (Archive, Snooze, Star), a Diff Review for a reply the assistant prepared, a Prompt Box where there is none, and the Notification Inbox in the top bar.",
+      "Any place people write in and someone answers: a school, a shop, a support desk.",
+      "Name the groups for what a message asks of the person reading, never for its date or its sender.",
+      "What was archived, snoozed or sent says so where it was, with Undo.",
+    ],
+  },
+  {
+    slug: "week",
+    group: "Workflows",
+    name: "Week",
+    icon: CalendarIcon,
+    description: "A week of lessons where only what changed stands out, one day at a time on a phone.",
+    file: "src/components/blocks/week.tsx",
+    Block: WeekBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "week", label: "Week" },
+      { value: "day", label: "Day" },
+      { value: "open", label: "Lesson open" },
+    ],
+    use: [
+      "Parts: A Schedule that fills the page, Previous, Next and the view in the top bar, and the chosen event in the column beside it.",
+      "Bookings, shifts, rooms: anything that has a day and an hour, and moves.",
+      "Give a state only to what changed since the person last looked; the rest stays plain.",
+    ],
+  },
+  {
     slug: "agent-approval",
     group: "Workflows",
     name: "Agent approval",
     icon: AiSparkleFilledIcon,
-    description: "Assistant proposals ready for review and approval.",
+    description: "What an assistant found and did, with the one decision it leaves to a person.",
     file: "src/components/blocks/agent-approval.tsx",
     Block: AgentApprovalBlock as ComponentType<BlockProps>,
     states: [
@@ -434,9 +475,9 @@ const blocks: Block[] = [
       { value: "decided", label: "Decided" },
     ],
     use: [
-      "Parts: Cards: what it will do, how it got there in a folded trace, each value old beside new, then Approve, or Hold to Confirm when it cannot be undone.",
-      "Any change an assistant prepares that a person signs off: moving lessons, refunds, messages to customers.",
-      "Approve for what can be undone; Hold to Confirm for what cannot, and say so in the card.",
+      "Parts: What it found in a trace, the answer in plain words, then one list: each change old beside new, and last the row that waits, with its answers in it.",
+      "Any work an assistant does that a person signs off: moving lessons, refunds, messages to customers.",
+      "A Button for what can be undone; Hold to Confirm for what cannot, such as money going back.",
     ],
   },
   {

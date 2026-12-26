@@ -2,34 +2,13 @@
 
 import * as React from "react"
 
-import {
-  AsteriskIcon,
-  BarChartIcon,
-  CalendarCheckIcon,
-  CalendarIcon,
-  CircleUserIcon,
-  HomeIcon,
-  MessagesIcon,
-  PlusIcon,
-  SchoolIcon,
-  SearchIcon,
-  SettingsIcon,
-  StarIcon,
-  SurfboardIcon,
-  UsersIcon,
-  WalletIcon,
-  type IconComponent,
-} from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { PlusIcon, SearchIcon } from "@/components/icons"
+import { Person, PersonName, school } from "@/components/school"
+import { AppShell } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
-import { Breadcrumb, BreadcrumbLink, BreadcrumbList, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
-import {
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-} from "@/components/ui/dropdown-menu"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldDescription, FieldGroup } from "@/components/ui/field"
 import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/components/ui/filter-bar"
@@ -109,6 +88,7 @@ const columns = helper.columns([
   helper.accessor("student", {
     header: "Student",
     meta: { kind: "person", emphasis: "strong" },
+    cell: ({ getValue }) => <PersonName name={getValue()} />,
   }),
   helper.accessor("status", {
     header: "Status",
@@ -160,24 +140,6 @@ const views: { value: View; label: string; shows: (booking: Booking) => boolean 
   { value: "cancelled", label: "Cancelled", shows: (booking) => booking.status === "Cancelled" },
 ]
 
-// The Strip sidebar's rows; Settings is pinned at its foot.
-const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
-
-// Each row's icon, for the folded sidebar.
-const stripIcons: Record<string, IconComponent> = {
-  Overview: HomeIcon,
-  Bookings: CalendarCheckIcon,
-  Calendar: CalendarIcon,
-  Schools: SchoolIcon,
-  Instructors: UsersIcon,
-  Students: CircleUserIcon,
-  Lessons: SurfboardIcon,
-  Payouts: WalletIcon,
-  Reviews: StarIcon,
-  Messages: MessagesIcon,
-  Reports: BarChartIcon,
-}
-
 function matches(booking: Booking, filters: Filter[], search: string) {
   const text = search.trim().toLowerCase()
   if (text && !`${booking.student} ${booking.id}`.toLowerCase().includes(text)) return false
@@ -211,8 +173,6 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: "menu" | "dock" 
         : [...current, { field, value }]
     )
 
-  const nav: AppShellNavItem[] = stripNav.map((label) => ({ label, icon: stripIcons[label], count: label === "Bookings" ? "104" : undefined, active: label === "Bookings" }))
-
   const filterChoices = filterFields.map(({ field, options }) => (
     <FilterOptions
       key={field}
@@ -226,40 +186,23 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: "menu" | "dock" 
   return (
     <AppShell
       id="mare-bookings"
+      {...school("Bookings")}
       contentAlign="top"
-      brand={{ name: "Maré", logo: <AsteriskIcon /> }}
-      nav={nav}
-      settings={{ label: "Settings", icon: SettingsIcon }}
       phoneLayout={
         phoneLayout && {
           layout: phoneLayout === "dock" ? "dock" : undefined,
           action: { label: "New booking", icon: PlusIcon, onClick: () => setBooking(true) },
         }
       }
-      breadcrumb={
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbSection>
-              <BreadcrumbLink href="#">Bookings</BreadcrumbLink>
-            </BreadcrumbSection>
-            <BreadcrumbSwitcher label={currentView.label} aria-label={`Bookings view: ${currentView.label}`}>
-              <DropdownMenuRadioGroup
-                value={view}
-                onValueChange={(value) => {
-                  const next = views.find((each) => each.value === value)
-                  if (next) setView(next.value)
-                }}
-              >
-                {views.map((each) => (
-                  <DropdownMenuRadioItem key={each.value} value={each.value} closeOnClick>
-                    {each.label}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </BreadcrumbSwitcher>
-          </BreadcrumbList>
-        </Breadcrumb>
-      }
+      views={{
+        label: "Bookings view",
+        value: view,
+        options: views,
+        onValueChange: (value) => {
+          const next = views.find((each) => each.value === value)
+          if (next) setView(next.value)
+        },
+      }}
       header={
         <PageHeader look="toprow">
           <PageHeaderActions primary={{ label: "New booking", onClick: () => setBooking(true) }} />
@@ -380,6 +323,7 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: "menu" | "dock" 
           </>
         }
         phoneRow={(booking) => ({
+          media: <Person name={booking.student} />,
           title: booking.student,
           description: formatDate(booking.date),
           end: (

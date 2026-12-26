@@ -43,7 +43,7 @@ The composition rules, each with a check that passes or fails, live in one place
 <!-- taste:start (written by scripts/catalogue.mjs from src/app/patterns/taste.ts) -->
 ## Taste
 
-The composition rules keep a screen from carrying too much. These 20 keep it from looking assembled: how type, surfaces and space are set on every screen, how a small site is composed, and what a screen says and does when it is used. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.
+The composition rules keep a screen from carrying too much. These 23 keep it from looking assembled: how type, surfaces and space are set on every screen, how a small site is composed, and what a screen says and does when it is used. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.
 
 ### Type and surface
 
@@ -183,6 +183,24 @@ Check: 0 windows opened from a window, other than an Alert Dialog.
 Tabs, filters, sorting and search that change what a page shows are kept in its address, so a refresh, the back button or a sent link opens the same view. A personal setting, such as playback speed, is not part of the address.
 
 Check: Pick a tab and a filter, then refresh: the same view comes back.
+
+#### 34. Colour never says it alone
+
+Whatever a colour says, something else says too: a word, an icon, an underline or a shape. A red figure carries its sign, a changed word its underline, a chosen bar its value or its name. Printed in grey, the screen still makes sense.
+
+Check: 0 facts that go missing when the screen is seen in grey.
+
+#### 35. Names, titles and errors are read whole
+
+A page title, a section's title, an error and the name of the thing on screen wrap onto a second line; they never end in three dots. Only a preview may be cut: the row of a list that opens to the whole thing.
+
+Check: 0 page titles, section titles or errors cut short, with names two and a half times longer.
+
+#### 36. Large text still fits
+
+Text is sized in rem and grows with the size someone set in their browser. What stands side by side wraps when it no longer fits, and nothing runs off the screen. Every screen is tried with the browser's text at 24px, on a phone under a finger.
+
+Check: At 390px wide with 24px text, the page never scrolls sideways and every button can be reached.
 <!-- taste:end -->
 
 ## 1. António first

@@ -2,28 +2,10 @@
 
 import * as React from "react"
 
-import {
-  AsteriskIcon,
-  BarChartIcon,
-  CalendarCheckIcon,
-  CalendarIcon,
-  ChevronDownIcon,
-  CircleUserIcon,
-  FilterLinesIcon,
-  HomeIcon,
-  MessagesIcon,
-  SchoolIcon,
-  SettingsIcon,
-  StarIcon,
-  SurfboardIcon,
-  TriangleAlertIcon,
-  UsersIcon,
-  WalletIcon,
-  type IconComponent,
-} from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { CalendarIcon, ChevronDownIcon, FilterLinesIcon, TriangleAlertIcon } from "@/components/icons"
+import { school } from "@/components/school"
+import { AppShell } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
-import { Breadcrumb, BreadcrumbLink, BreadcrumbList, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -31,8 +13,6 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
@@ -122,23 +102,6 @@ const tasks: Record<Task, { title: string; action: string; fields: { id: string;
   },
 }
 
-const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
-
-// Each row's icon, for the folded sidebar.
-const stripIcons: Record<string, IconComponent> = {
-  Overview: HomeIcon,
-  Bookings: CalendarCheckIcon,
-  Calendar: CalendarIcon,
-  Schools: SchoolIcon,
-  Instructors: UsersIcon,
-  Students: CircleUserIcon,
-  Lessons: SurfboardIcon,
-  Payouts: WalletIcon,
-  Reviews: StarIcon,
-  Messages: MessagesIcon,
-  Reports: BarChartIcon,
-}
-
 function EmptyStatesBlock({
   state,
   onStateChange,
@@ -158,7 +121,6 @@ function EmptyStatesBlock({
     setTask(next)
     setTaskOpen(true)
   }
-  const currentView = views.find((each) => each.value === view) ?? views[0]
   const timer = React.useRef<number | undefined>(undefined)
 
   React.useEffect(() => () => window.clearTimeout(timer.current), [])
@@ -177,45 +139,22 @@ function EmptyStatesBlock({
     }, 900)
   }
 
-  const nav: AppShellNavItem[] = stripNav.map((label) => ({
-    label,
-    icon: stripIcons[label],
-    count: label === "Bookings" ? "104" : undefined,
-    active: label === "Bookings",
-  }))
   const filtered = current === "no-results"
   const columns = headings.filter((heading) => shown.includes(heading))
 
   return (
     <AppShell
       id="mare-empty"
-      brand={{ name: "Maré", logo: <AsteriskIcon /> }}
-      nav={nav}
-      settings={{ label: "Settings", icon: SettingsIcon }}
-      breadcrumb={
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbSection>
-              <BreadcrumbLink href="#">Bookings</BreadcrumbLink>
-            </BreadcrumbSection>
-            <BreadcrumbSwitcher label={currentView.label} aria-label={`Bookings view: ${currentView.label}`}>
-              <DropdownMenuRadioGroup
-                value={view}
-                onValueChange={(value) => {
-                  const next = views.find((each) => each.value === value)
-                  if (next) setView(next.value)
-                }}
-              >
-                {views.map((each) => (
-                  <DropdownMenuRadioItem key={each.value} value={each.value} closeOnClick>
-                    {each.label}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </BreadcrumbSwitcher>
-          </BreadcrumbList>
-        </Breadcrumb>
-      }
+      {...school("Bookings")}
+      views={{
+        label: "Bookings view",
+        value: view,
+        options: views,
+        onValueChange: (value) => {
+          const next = views.find((each) => each.value === value)
+          if (next) setView(next.value)
+        },
+      }}
       header={
         <PageHeader look="toprow">
           <PageHeaderActions primary={{ label: "New booking", onClick: () => start("booking") }} />
@@ -305,7 +244,7 @@ function EmptyStatesBlock({
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button onClick={() => start("slot")}>Open a lesson slot</Button>
+            <Button variant="outline" onClick={() => start("slot")}>Open a lesson slot</Button>
           </EmptyContent>
         </Empty>
       )}

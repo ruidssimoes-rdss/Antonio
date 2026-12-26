@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "antonio-school",
+  "title": "Example school",
+  "description": "The one frame, menu and signed-in person of the example screens. An app replaces it with its own menu.",
+  "registryDependencies": [
+    "@antonio/antonio-faces",
+    "@antonio/antonio-icons",
+    "@antonio/app-shell",
+    "@antonio/avatar"
+  ],
+  "files": [
+    {
+      "path": "src/components/school.tsx",
+      "content": "import { Face } from \"@/components/faces\"\nimport {\n  AsteriskIcon,\n  BarChartIcon,\n  CalendarCheckIcon,\n  CalendarIcon,\n  FileTextIcon,\n  HomeIcon,\n  LifeRingIcon,\n  MessagesIcon,\n  SchoolIcon,\n  ServiceBellIcon,\n  SettingsIcon,\n  UsersIcon,\n  WalletIcon,\n  type IconComponent,\n} from \"@/components/icons\"\nimport type { AppShellNavItem } from \"@/components/ui/app-shell\"\nimport { Avatar } from \"@/components/ui/avatar\"\n\n// The school every example screen belongs to: one window frame, one menu and\n// one person signed in, so the screens read as one app. A screen spreads\n// school(\"Bookings\") on its App Shell and brings only its own page. An app\n// replaces this file with its own menu.\n\nconst pages: { label: string; icon: IconComponent; group: string; count?: string }[] = [\n  { label: \"Overview\", icon: HomeIcon, group: \"Day\" },\n  { label: \"Bookings\", icon: CalendarCheckIcon, group: \"Day\", count: \"10\" },\n  { label: \"Calendar\", icon: CalendarIcon, group: \"Day\" },\n  { label: \"Messages\", icon: MessagesIcon, group: \"Day\", count: \"3\" },\n  { label: \"Assistant\", icon: ServiceBellIcon, group: \"Day\" },\n  { label: \"Students\", icon: UsersIcon, group: \"People\" },\n  { label: \"Instructors\", icon: LifeRingIcon, group: \"People\" },\n  { label: \"Schools\", icon: SchoolIcon, group: \"People\" },\n  { label: \"Payouts\", icon: WalletIcon, group: \"Money\" },\n  { label: \"Bills\", icon: FileTextIcon, group: \"Money\" },\n  { label: \"Reports\", icon: BarChartIcon, group: \"Money\" },\n]\n\n// A person's face in an Avatar.\nfunction Person({ name, size }: { name: string; size?: \"sm\" | \"lg\" }) {\n  return (\n    <Avatar size={size}>\n      <Face name={name} />\n    </Avatar>\n  )\n}\n\n// A person in a table's cell or a line of text: their face, then their name.\nfunction PersonName({ name }: { name: string }) {\n  return (\n    <span className=\"flex min-w-0 items-center gap-2\">\n      <Person name={name} size=\"sm\" />\n      <span className=\"truncate\">{name}</span>\n    </span>\n  )\n}\n\n// active is the page someone is on. counts changes what waits on a page, and\n// 0 takes the number away. items are the pages inside Settings.\nfunction school(active: string, { counts = {}, items }: { counts?: Record<string, number>; items?: AppShellNavItem[] } = {}) {\n  return {\n    look: \"list\" as const,\n    brand: { name: \"Maré\", logo: <AsteriskIcon /> },\n    list: { icons: true },\n    nav: pages.map(({ count, ...page }): AppShellNavItem => {\n      const own = counts[page.label]\n      return { ...page, count: own === undefined ? count : own ? String(own) : undefined, active: page.label === active }\n    }),\n    settings: { label: \"Settings\", icon: SettingsIcon, active: active === \"Settings\" && !items, items },\n    foot: [{ label: \"António Ferreira\", detail: \"Head of Product\", face: <Person name=\"António Ferreira\" /> }],\n  }\n}\n\nexport { Person, PersonName, pages as schoolPages, school }\n",
+      "type": "registry:component",
+      "target": "@components/school.tsx"
+    }
+  ],
+  "type": "registry:component",
+  "meta": {
+    "release": "6.6.0"
+  }
+}

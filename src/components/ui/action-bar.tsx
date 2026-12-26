@@ -53,7 +53,7 @@ function ActionBar({
         if (event.key === "Escape") onClear()
       }}
       className={cn(
-        "absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-xl border border-popover-border bg-popover p-1.5 pl-3 text-sm text-popover-foreground shadow-paper",
+        "absolute inset-x-3 bottom-3 z-10 mx-auto flex w-fit flex-wrap items-center gap-1.5 rounded-xl border border-popover-border bg-popover p-1.5 pl-3 text-sm text-popover-foreground shadow-paper",
         "invisible opacity-0 transition-[opacity,translate,visibility] duration-overlay ease-even motion-safe:not-data-open:translate-y-1",
         "data-open:visible data-open:opacity-100 data-open:duration-quick data-open:ease-drum",
         summary != null && "pl-1.5",

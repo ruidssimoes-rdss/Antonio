@@ -3,22 +3,6 @@
 import * as React from "react"
 
 import {
-  AsteriskIcon,
-  BarChartIcon,
-  CalendarCheckIcon,
-  CalendarIcon,
-  CircleUserIcon,
-  HomeIcon,
-  MessagesIcon,
-  SchoolIcon,
-  SettingsIcon,
-  StarIcon,
-  SurfboardIcon,
-  UsersIcon,
-  WalletIcon,
-  type IconComponent,
-} from "@/components/icons"
-import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -29,11 +13,10 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
-import { Breadcrumb, BreadcrumbList, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
+import { school } from "@/components/school"
+import { AppShell } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
-import { DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
 import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldSeparator, FieldTitle } from "@/components/ui/field"
 import { InputGroup, InputGroupInput, InputGroupTextarea } from "@/components/ui/input-group"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -75,59 +58,23 @@ const notifications = [
   { key: "weekly", label: "Weekly summary", line: "Bookings and payouts, every Monday at 08:00.", on: false },
 ]
 
-const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
-
-// Each row's icon, for the folded sidebar.
-const stripIcons: Record<string, IconComponent> = {
-  Overview: HomeIcon,
-  Bookings: CalendarCheckIcon,
-  Calendar: CalendarIcon,
-  Schools: SchoolIcon,
-  Instructors: UsersIcon,
-  Students: CircleUserIcon,
-  Lessons: SurfboardIcon,
-  Payouts: WalletIcon,
-  Reviews: StarIcon,
-  Messages: MessagesIcon,
-  Reports: BarChartIcon,
-}
-
 function SettingsBlock() {
   const [section, setSection] = React.useState<SectionId>("profile")
   const current = settingsSections.find((each) => each.id === section) ?? settingsSections[0]
-  const nav: AppShellNavItem[] = stripNav.map((label) => ({ label, icon: stripIcons[label], count: label === "Bookings" ? "104" : undefined }))
 
   return (
     <AppShell
       id="mare-settings"
-      brand={{ name: "Maré", logo: <AsteriskIcon /> }}
-      nav={nav}
-      settings={{ label: "Settings", icon: SettingsIcon, active: true }}
-      breadcrumb={
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbSection>Settings</BreadcrumbSection>
-            <BreadcrumbSwitcher label={current.label} aria-label={`Settings view: ${current.label}`}>
-              <DropdownMenuRadioGroup
-                value={section}
-                onValueChange={(value) => {
-                  const next = settingsSections.find((each) => each.id === value)
-                  if (next) setSection(next.id)
-                }}
-              >
-                {settingsSections.map(({ id, label }) => (
-                  <React.Fragment key={id}>
-                    {id === "danger" && <DropdownMenuSeparator />}
-                    <DropdownMenuRadioItem value={id} variant={id === "danger" ? "destructive" : undefined} closeOnClick>
-                      {label}
-                    </DropdownMenuRadioItem>
-                  </React.Fragment>
-                ))}
-              </DropdownMenuRadioGroup>
-            </BreadcrumbSwitcher>
-          </BreadcrumbList>
-        </Breadcrumb>
-      }
+      {...school("Settings")}
+      views={{
+        label: "Settings page",
+        value: section,
+        options: settingsSections.map(({ id, label }) => ({ value: id, label, variant: id === "danger" ? ("destructive" as const) : undefined })),
+        onValueChange: (value) => {
+          const next = settingsSections.find((each) => each.id === value)
+          if (next) setSection(next.id)
+        },
+      }}
     >
       <section aria-label={current.label} className="mx-auto flex w-full max-w-100 flex-col">
         {section === "profile" && (

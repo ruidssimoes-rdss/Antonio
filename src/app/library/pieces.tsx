@@ -18,6 +18,7 @@ import {
   HistoryIcon,
   type IconComponent,
   InboxIcon,
+  MailIcon,
   InfoIcon,
   LibraryIcon,
   LinkIcon,
@@ -290,6 +291,8 @@ import { TreeViewDemo } from "./demos/tree-view"
 import { TruncateDemo } from "./demos/truncate"
 import { InspectorDemo } from "./demos/inspector"
 import { NotificationInboxDemo } from "./demos/notification-inbox"
+import { InboxDemo } from "./demos/inbox"
+import { ScheduleDemo } from "./demos/schedule"
 import { ProseDemo } from "./demos/prose"
 import { ShortcutSheetDemo } from "./demos/shortcut-sheet"
 import { SwatchPickerDemo } from "./demos/swatch-picker"
@@ -648,10 +651,12 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
   <Lesson />
 </AppShell>`,
     use: [
-      "`look=\"list\"`: names alone down the left (280px), a 57px bar along the top and the page beside them on one background. No icons, fills or cards in the frame. The current page is in ink at 500, counts are in mono, and a new `group` starts 20px under the last. It is the look of this site. Apps on another look change only when they set it.",
+      "`look=\"list\"`: names alone down the left (280px), a 57px bar along the top and the page beside them on one background. No fills or cards in the frame. The current page is in ink at 500, counts are in mono, and a new `group` starts 20px under the last. It is the look of this site. Apps on another look change only when they set it.",
       "List, the bar: where the page is (each step a link; `trail` sets it by hand), then `stripActions`: icon buttons with an `aria-label` and a tooltip, and one filled button last. `stripEnd` ends it.",
       "List, its rows: a row's own `items` open under it while the page is in it, 16px in, two levels at most. `settings` and any plain `foot` row are the last group. A `foot` row with a `menu` or a `detail` is the account, on two lines at the foot, its menu above it.",
       "List, folding: the button beside Search or Cmd+B takes the list away whole, and the button moves to the start of the bar. It stays open until someone folds it.",
+      "List, in an app: `list={{ icons: true }}` puts each page's icon before its name. `views` is a menu after the page's name, for the same page seen another way (Members, Roles). A `foot` row takes a `face`.",
+      "List, the page's title: the last name in the bar is the page's h1. A page that draws its own sets `list={{ heading: false }}`.",
       "List, a record: `panel` is a 360px column with a bar of its own, and the page gives it the room; under 1024px it fills the screen, with Back. `aside` stands the same way and stays.",
       "List under 896px (1024px with `scroll=\"page\"`): the bar is the brand and Menu, which opens the list over the whole screen with Search first and the account at the foot. The page starts with its name, its icon buttons and `phoneLayout.action`.",
       "List, more: `list={{ width: \"wide\" }}` is 380px from a 1280px window; `list.top`, `list.foot` and `list.content` put your own words over, under or in place of the rows. `scroll=\"page\"` scrolls the window instead of the page area, for a site.",
@@ -1178,6 +1183,7 @@ const config = {
   ]}
 />`,
     use: [
+      "Title a chart with what it shows (\"Saturdays bring in a third of the money\") and light only the bars that say it: `highlight` takes one place or several.",
       "ChartHeatmap, the heatmap type: a year by week or a week by hour, one ink at five steps, a tooltip on every square and a summary for screen readers.",
       "ChartMatrix, the matrix type: an amount per week or month as whole squares, the chosen period in ink, losses under a zero line, a card on the column people point at.",
       "ChartStrip, the strip type: a whole split into its parts on one bar, with each part's amount and share under it. For parts of one total; for parts over time, stacked bars.",
@@ -1617,6 +1623,7 @@ const columns = helper.columns([
 // Every word it shows or reads out, through labels.
 <DataTable columns={columns} data={bookings} labels={{ columns: "Colunas", page: "Página {page} de {pages}" }} />`,
     use: [
+      "On a phone each row becomes a list item (`phoneRow`): `title`, `description`, `end`, and `media` for a face or a picture before them.",
       "Records people sort, filter, pick and act on in bulk, more than one page long.",
       "Drag a header edge to resize, double click it to fit, or focus it and use the arrow keys. Drag a header to move its column.",
       "Keep columns, data and getRowId stable, outside the render or in state. Give the table an id to keep its layout between visits.",
@@ -1782,7 +1789,7 @@ import {
     icon: DiffIcon,
     description: "What changed between two texts, inline or side by side, and a single value's change.",
     Demo: DiffDemo,
-    code: `import { Diff, DiffValue } from "@/components/ui/diff"
+    code: `import { Diff, DiffReview, DiffValue } from "@/components/ui/diff"
 
 <Diff
   before="Controls are 32px high with 8px corners."
@@ -1791,10 +1798,22 @@ import {
 
 <Diff before={before} after={after} layout="split" />
 
+// Each change kept or undone where it sits.
+<DiffReview
+  title="Reply to Francisco"
+  by="Written by Assistant"
+  reasons={["Says yes in the first line."]}
+  before={draft}
+  after={shorter}
+  action="Send"
+  onAction={(text) => send(text)}
+/>
+
 <DiffValue from="32px" to="28px" />`,
     use: [
       "Reviewing an edit: a changed description, a setting, a note.",
       "Inline for short text, side by side when the before and after both need reading.",
+      "DiffReview when someone decides on each change, such as a text an assistant rewrote. It reads as the finished text; a click on an underlined change shows the old words, the reason (`reasons`), Undo and Keep.",
       "DiffValue for one field in a history or an audit list.",
     ],
   },
@@ -2550,6 +2569,7 @@ async function save(value: string) {
     use: [
       "Renaming in place, like a page title or a row's name, where a whole form is too much.",
       "Leaving the field saves too. Escape puts the old text back.",
+      "At the end of a settings row, align end, the setting's name at the start.",
       "For several fields at once, use a Form or a Dialog.",
     ],
   },
@@ -3125,6 +3145,88 @@ import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components
     ],
   },
   {
+    slug: "inbox",
+    name: "Inbox",
+    group: "Conversation",
+    icon: MailIcon,
+    description: "Messages in groups down the left, the open one beside them, one at a time on a phone.",
+    Demo: InboxDemo,
+    code: `import { ArchiveIcon, MapPinIcon } from "@/components/icons"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Button } from "@/components/ui/button"
+import { Inbox, InboxGroup, InboxItem, InboxMessage, InboxText } from "@/components/ui/inbox"
+
+<Inbox
+  open={reading}
+  onBack={() => setReading(false)}
+  list={
+    <InboxGroup label="Needs you">
+      <InboxItem
+        media={<Avatar><AvatarFallback>LS</AvatarFallback></Avatar>}
+        from="Leonor Santos"
+        time="09:42"
+        subject="Friday doesn't work for me"
+        preview="Is there anything on Saturday?"
+        unread
+        current={openId === "leonor"}
+        onClick={() => open("leonor")}
+        done={archived && "Archived"}
+        onUndo={() => setArchived(false)}
+      />
+    </InboxGroup>
+  }
+  tools={
+    <Button variant="ghost" size="icon" aria-label="Archive" onClick={() => setArchived(true)}>
+      <ArchiveIcon />
+    </Button>
+  }
+>
+  <InboxMessage
+    subject="Friday doesn't work for me"
+    from="Leonor Santos"
+    time="Today, 09:42"
+    facts={[{ icon: MapPinIcon, label: "Ericeira" }]}
+  >
+    <InboxText>{message.body}</InboxText>
+  </InboxMessage>
+</Inbox>`,
+    use: [
+      "Anywhere people write in and someone answers. In App Shell, with contentAlign fill.",
+      "Name the groups for what a message asks (Needs you, Reply ready), not for its date.",
+      "`tools` is the bar over the open message: icon buttons with an `aria-label` and a tooltip. It stays while the message scrolls.",
+      "What was put away says so in its own row (`done`), with Undo (`onUndo`).",
+      "`media` puts a face before each row: on every row or on none.",
+      "A reply prepared by an assistant goes under the message as a Diff Review; without one, a Prompt Box.",
+    ],
+  },
+  {
+    slug: "schedule",
+    name: "Schedule",
+    group: "Data and Display",
+    icon: CalendarCheckIcon,
+    description: "A week by the hour where only what changed stands out, and one day at a time on a phone.",
+    Demo: ScheduleDemo,
+    code: `import { Schedule } from "@/components/ui/schedule"
+
+<Schedule
+  days={["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"]}
+  events={[
+    { id: "a", date: "2026-12-01", start: "09:00", end: "10:30", title: "Marta Silva", detail: "Beginner, Miguel" },
+    { id: "b", date: "2026-12-03", start: "10:00", end: "11:30", title: "Beginner group", detail: "To Friday 10:00", state: "moved" },
+    { id: "c", date: "2026-12-04", start: "10:00", end: "11:30", title: "Beginner group", detail: "5, Miguel", state: "new" },
+  ]}
+  bands={[{ date: "2026-12-03", start: "10:00", end: "16:00", label: "Wind, 38 km/h" }]}
+  today="2026-12-02"
+  now="09:48"
+  onEventSelect={(event) => open(event.id)}
+/>`,
+    use: [
+      "Bookings, shifts and rooms: things with a day and an hour. To pick a date, use Calendar or Date Picker.",
+      "Give a state (new, waiting, moved) only to what changed; the rest stays plain.",
+      "It fills its parent's height and scrolls inside. Under 576px of its own width it is one day at a time.",
+    ],
+  },
+  {
     slug: "notification-inbox",
     name: "Notification Inbox",
     group: "Feedback",
@@ -3151,11 +3253,14 @@ const notifications: Notification[] = [
   now={now}
   onSelect={(item) => markRead(item.id)}
   onMarkAllRead={markAllRead}
+  // For items with actions: settle it, then set done on the item.
+  onAction={(item, action) => settle(item.id, action)}
   foot={<Link href="/settings/notifications">Notification settings</Link>}
 />`,
     use: [
       "Things that happened while someone was away and still need a look: a moved lesson, a reply, a payout.",
       "For a moment's feedback on what someone just did, use Toast. For a notice about the whole page, Banner.",
+      "Give an item actions when it asks for something small, so it is answered in the row; set done and it folds to one line.",
       "Choosing a row marks it read and should take people to the thing it is about.",
       "NotificationList is the same list without the bell, for an Inbox page or a panel.",
     ],
@@ -3876,6 +3981,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     use: [
       "One choice from about 3 to 10 options.",
       "In a form, put it in a Field with a FieldLabel.",
+      "In a row of settings, look quiet on the trigger: the value opens where it stands, with no box.",
       "For 2 options that switch something on or off, use a Switch.",
     ],
   },

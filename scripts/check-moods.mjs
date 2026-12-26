@@ -36,14 +36,13 @@ const allow = [
   { item: "prose", rule: "follow", slot: "prose", why: "The demo's size=\"book\": a size asked for by name." },
   { item: "section-reader", rule: "follow", slot: "prose", why: "The reader's own text size, which the person sets from the bar." },
   { item: "app-shell", rule: "follow", slot: "app-shell-brand", why: "The app's name in its frame: one size on every page, whatever the page is." },
+  { item: "split-layout", rule: "follow", slot: "app-shell-brand", why: "Its demo stands in App Shell: the app's name, one size on every page." },
   { item: "textarea", rule: "follow", slot: "textarea", why: "A field's text is 16 on a phone, so the phone does not zoom in on focus." },
-  { item: "*", rule: "ink", slot: "kbd", why: "The key hint in Search: a quiet mark beside words that say the same." },
   { item: "today", rule: "ink", slot: "page-strip", why: "The pages around the current one, faded towards the ends of the strip." },
   { item: "chapter", rule: "ink", slot: "course-outline", why: locked },
   { item: "chapter", rule: "ink", slot: "badge", why: locked },
   { item: "exam", rule: "ink", slot: "exam-part", why: locked },
   { item: "right-panels", rule: "ink", slot: "badge", why: "Open: a tinted badge on the chosen row's tint." },
-  { item: "reconciliation", rule: "ink", slot: "badge", why: "Open: a tinted badge on a marked row's tint." },
 ]
 
 const live = JSON.parse(readFileSync(join(root, "src/catalogue/catalogue.json"), "utf8")).items.filter((item) => item.status === "stable" || item.status === "experimental")

@@ -83,6 +83,13 @@ const allow = [
   { file: "src/app/library/miniatures.tsx", text: "duration-1000", rule: "duration", why: "Stock: the caret blink, in the Input OTP miniature." },
   // shadow
   { file: "src/components/ui/sidebar.tsx", text: "shadow-[0_0_0_1px_var(", rule: "arbitrary", why: "Stock: the sidebar's outline variant, a 1px ring in token colours." },
+  // faces
+  { file: "src/components/faces.tsx", text: "fill-[#", rule: "colour", why: "The drawings' own colours: skin, hair and clothes are a picture, not interface." },
+  { file: "src/components/faces.tsx", text: "fill-[#", rule: "arbitrary", why: "The drawings' own colours: skin, hair and clothes are a picture, not interface." },
+  { file: "src/components/faces.tsx", text: "stroke-[#", rule: "colour", why: "The drawings' own colours: skin, hair and clothes are a picture, not interface." },
+  { file: "src/components/faces.tsx", text: "stroke-[#", rule: "arbitrary", why: "The drawings' own colours: skin, hair and clothes are a picture, not interface." },
+  { file: "src/components/faces.tsx", text: "bg-[#", rule: "colour", why: "The drawings' own colours: skin, hair and clothes are a picture, not interface." },
+  { file: "src/components/faces.tsx", text: "bg-[#", rule: "arbitrary", why: "The drawings' own colours: skin, hair and clothes are a picture, not interface." },
   // size
   { file: "src/app/library/pieces.tsx", text: "w-[150px]", rule: "size", why: "Example text: Skeleton's code sample as shown on its page; editing it would change the page." },
   { file: "src/app/library/pieces.tsx", text: "w-[100px]", rule: "size", why: "Example text: Skeleton's code sample as shown on its page; editing it would change the page." },
@@ -224,7 +231,7 @@ const layout = [
   // Tabular figures are not here: a block asks Table, Data Table or
   // Description List for them with numeric.
 ]
-const blockImports = [/^@\/components\/ui\/[a-z0-9-]+$/, /^@\/components\/icons$/, /^react$/, /^recharts$/]
+const blockImports = [/^@\/components\/ui\/[a-z0-9-]+$/, /^@\/components\/(icons|school|faces)$/, /^react$/, /^recharts$/]
 
 // A class's prefixes and its utility: "md:hover:w-48" is md, hover and w-48.
 function splitClass(name) {
@@ -284,7 +291,7 @@ for (const path of files.filter((path) => relative(root, path).startsWith(blocks
   const visit = (node) => {
     if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
       const from = node.moduleSpecifier.text
-      if (!blockImports.some((re) => re.test(from))) report(node, `import "${from}"`, "blocks import from @/components/ui, @/components/icons, react and recharts only")
+      if (!blockImports.some((re) => re.test(from))) report(node, `import "${from}"`, "blocks import from @/components/ui, @/components/icons, @/components/school, react and recharts only")
     }
     if (ts.isJsxAttribute(node) && node.name.getText(source) === "style") report(node, "style={...}", "inline style; the look comes from a piece")
     if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && bareText.includes(node.tagName.getText(source)))

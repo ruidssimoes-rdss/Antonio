@@ -2,29 +2,12 @@
 
 import * as React from "react"
 
-import {
-  AsteriskIcon,
-  BarChartIcon,
-  CalendarCheckIcon,
-  CalendarIcon,
-  CircleUserIcon,
-  HomeIcon,
-  MessagesIcon,
-  SchoolIcon,
-  SettingsIcon,
-  StarIcon,
-  SurfboardIcon,
-  UsersIcon,
-  WalletIcon,
-  type IconComponent,
-} from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { Person, PersonName, school } from "@/components/school"
+import { AppShell } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
-import { Breadcrumb, BreadcrumbLink, BreadcrumbList, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ChartHeatmap } from "@/components/ui/chart"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
-import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
 import { Link } from "@/components/ui/link"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
@@ -118,7 +101,7 @@ const metrics: {
     label: "Bookings",
     figure: "4,120",
     change: { value: "12%", direction: "up" },
-    title: "Bookings over time",
+    title: "Summer weekends bring in the most bookings",
     from: (bookings) => bookings,
     say: (value) => `${value} ${value === 1 ? "booking" : "bookings"}`,
     total: "4,120 bookings in the last year",
@@ -128,7 +111,7 @@ const metrics: {
     label: "Revenue",
     figure: "€218,460",
     change: { value: "9%", direction: "up" },
-    title: "Revenue over time",
+    title: "July and August weekends earn the most",
     from: (bookings) => bookings * 53,
     say: (value) => `€${value.toLocaleString("en-GB")}`,
     total: "€218,460 in the last year",
@@ -138,7 +121,7 @@ const metrics: {
     label: "Cancellations",
     figure: "186",
     change: { value: "3%", direction: "up", good: "down" },
-    title: "Cancellations over time",
+    title: "Cancellations follow the busy weeks",
     from: (bookings, row, column) => Math.round(bookings * 0.045 + ((row + column) % 5 === 0 ? 1 : 0)),
     say: (value) => `${value} ${value === 1 ? "cancellation" : "cancellations"}`,
     total: "186 cancellations in the last year",
@@ -148,7 +131,7 @@ const metrics: {
     label: "Average group",
     figure: "4.6",
     change: { value: "4%", direction: "up" },
-    title: "Average group over time",
+    title: "Groups average between four and five all year",
     from: (bookings, row, column) => (bookings ? Math.round((3.6 + ((row * 7 + column * 3) % 10) / 5) * 10) / 10 : 0),
     say: (value) => `${value.toFixed(1)} students a lesson`,
     total: "4.6 students a lesson on average",
@@ -158,7 +141,7 @@ const metrics: {
     label: "Students",
     figure: "1,384",
     change: { value: "15%", direction: "up" },
-    title: "Students over time",
+    title: "Most students come between June and September",
     from: (bookings) => Math.round(bookings * 0.8),
     say: (value) => `${value} ${value === 1 ? "student" : "students"}`,
     total: "1,384 students in the last year",
@@ -168,7 +151,7 @@ const metrics: {
     label: "Rating",
     figure: "4.8",
     change: { value: "1%", direction: "down" },
-    title: "Rating over time",
+    title: "The rating holds above four in every week",
     from: (bookings, row, column) => (bookings ? Math.round((4.2 + ((row * 5 + column) % 9) / 10) * 10) / 10 : 0),
     say: (value) => `${value.toFixed(1)} average rating`,
     total: "4.8 average from 2,960 reviews",
@@ -201,7 +184,7 @@ const euros = new Intl.NumberFormat("en-GB", { style: "currency", currency: "EUR
 const helper = createDataTableColumns<Booking>()
 
 const columns = helper.columns([
-  helper.accessor("student", { header: "Student", meta: { kind: "person", emphasis: "strong" } }),
+  helper.accessor("student", { header: "Student", meta: { kind: "person", emphasis: "strong" }, cell: ({ getValue }) => <PersonName name={getValue()} /> }),
   helper.accessor("status", {
     header: "Status",
     meta: { kind: "status" },
@@ -225,35 +208,12 @@ const columns = helper.columns([
   }),
 ])
 
-const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
-
-// Each row's icon, for the folded sidebar.
-const stripIcons: Record<string, IconComponent> = {
-  Overview: HomeIcon,
-  Bookings: CalendarCheckIcon,
-  Calendar: CalendarIcon,
-  Schools: SchoolIcon,
-  Instructors: UsersIcon,
-  Students: CircleUserIcon,
-  Lessons: SurfboardIcon,
-  Payouts: WalletIcon,
-  Reviews: StarIcon,
-  Messages: MessagesIcon,
-  Reports: BarChartIcon,
-}
-
 function DashboardHeaderBlock() {
   const [metric, setMetric] = React.useState<Metric>("bookings")
   const [view, setView] = React.useState<View>("year")
   const [page, setPage] = React.useState<Page>("overview")
   const currentPage = pages.find((each) => each.value === page) ?? pages[0]
   const current = metrics.find((each) => each.value === metric) ?? metrics[0]
-  const nav: AppShellNavItem[] = stripNav.map((label) => ({
-    label,
-    icon: stripIcons[label],
-    count: label === "Bookings" ? "104" : undefined,
-    active: label === "Overview",
-  }))
   const source = view === "year" ? yearBookings : hourBookings
   const values = React.useMemo(
     () => source.map((row, rowIndex) => row.map((bookings, column) => current.from(bookings, rowIndex, column))),
@@ -265,34 +225,17 @@ function DashboardHeaderBlock() {
   return (
     <AppShell
       id="mare-overview"
+      {...school("Bookings")}
       contentAlign="top"
-      brand={{ name: "Maré", logo: <AsteriskIcon /> }}
-      nav={nav}
-      settings={{ label: "Settings", icon: SettingsIcon }}
-      breadcrumb={
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbSection>
-              <BreadcrumbLink href="#">Bookings</BreadcrumbLink>
-            </BreadcrumbSection>
-            <BreadcrumbSwitcher label={currentPage.label} aria-label={`Bookings view: ${currentPage.label}`}>
-              <DropdownMenuRadioGroup
-                value={page}
-                onValueChange={(value) => {
-                  const next = pages.find((each) => each.value === value)
-                  if (next) setPage(next.value)
-                }}
-              >
-                {pages.map((each) => (
-                  <DropdownMenuRadioItem key={each.value} value={each.value} closeOnClick>
-                    {each.label}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </BreadcrumbSwitcher>
-          </BreadcrumbList>
-        </Breadcrumb>
-      }
+      views={{
+        label: "Bookings view",
+        value: page,
+        options: pages,
+        onValueChange: (value) => {
+          const next = pages.find((each) => each.value === value)
+          if (next) setPage(next.value)
+        },
+      }}
       header={
         <PageHeader look="toprow">
           <PageHeaderActions primary={{ label: "New booking" }} />
@@ -360,7 +303,8 @@ function DashboardHeaderBlock() {
               toolbar="none"
               pagination={false}
               phoneRow={(booking) => ({
-                title: booking.student,
+                media: <Person name={booking.student} />,
+          title: booking.student,
                 description: booking.date,
                 end: (
                   <Badge look="status" tone={tones[booking.status]}>

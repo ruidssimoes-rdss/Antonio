@@ -485,6 +485,10 @@
   "known": true,
   "examples": [
    {
+    "name": "Area, what happened and what is next",
+    "code": "import { AreaChart, CartesianGrid, XAxis, YAxis } from \"recharts\"\nimport { ChartArea, ChartMarker, ChartPoint, ChartContainer } from \"@/components/ui/chart\"\n\n<div className=\"flex w-3xl max-w-full flex-col gap-6\">\n  <div className=\"flex flex-col gap-1\">\n    <p className=\"text-page-title\">38 bookings this week</p>\n    <p className=\"text-sm text-muted-foreground\">Twice as many as before the school in Ericeira opened.</p>\n  </div>\n  <ChartContainer config={storyConfig} className=\"aspect-auto h-72 w-full\" aria-label=\"Bookings a week: 18 when the school in Ericeira opened in October, 38 now, about 43 expected in January.\">\n    <AreaChart accessibilityLayer data={storyData} margin={{ top: 8, right: 0, left: 0 }}>\n      <CartesianGrid vertical={false} />\n      <XAxis dataKey=\"week\" type=\"number\" domain={[0, 26]} ticks={Object.keys(storyMonths).map(Number)} tickFormatter={(week: number) => storyMonths[week]} tickLine={false} axisLine={false} tickMargin={12} />\n      <YAxis orientation=\"right\" width={32} tickLine={false} axisLine={false} ticks={[0, 20, 40, 60]} domain={[0, 60]} />\n      <ChartArea dataKey=\"range\" look=\"range\" />\n      <ChartArea dataKey=\"before\" look=\"quiet\" />\n      <ChartArea dataKey=\"bookings\" look=\"line\" />\n      <ChartArea dataKey=\"expected\" look=\"forecast\" />\n      <ChartMarker x={13} label=\"Ericeira opens\" detail=\"1 October\" />\n      <ChartPoint x={22} y={38} label=\"38\" />\n    </AreaChart>\n  </ChartContainer>\n</div>"
+   },
+   {
     "name": "Heatmap, a year by week",
     "code": "import { ChartHeatmap } from \"@/components/ui/chart\"\n\n<ChartHeatmap\n  className=\"w-3xl max-w-full\"\n  values={year}\n  columnLabels={yearLabels}\n  rowLabels={[\"Mon\", undefined, \"Wed\", undefined, \"Fri\", undefined, undefined]}\n  squareColumns={52}\n  phoneColumns={13}\n  describe={(row, column, value) => `${bookings(value)} on ${dayName(dayOf(row, column))}`}\n  summary={`Bookings by week across the last 12 months: ${yearTotal.toLocaleString(\"en-GB\")} in all, busiest in summer and at weekends.`}\n  total={`${yearTotal.toLocaleString(\"en-GB\")} bookings in the last year`}\n/>"
    },
@@ -863,6 +867,10 @@
     "code": "import { Diff } from \"@/components/ui/diff\"\n\n<Diff before={before} after={after} layout=\"split\" className=\"w-144 max-w-full\" />"
    },
    {
+    "name": "Review, each change kept or undone",
+    "code": "import { DiffReview } from \"@/components/ui/diff\"\n\n<DiffReview title=\"Reply to Francisco\" by=\"Written by Assistant\" before={draft} after={shorter} reasons={[\"Says yes in the first line.\", \"Asks for the money the way you would.\"]} action=\"Send\" className=\"w-144 max-w-full\" />"
+   },
+   {
     "name": "Value change",
     "code": "import { DiffValue } from \"@/components/ui/diff\"\n\n<div className=\"flex flex-col gap-2 text-sm\">\n  <p className=\"flex items-baseline gap-2\">\n    <span className=\"w-28 text-muted-foreground\">Control height</span>\n    <DiffValue from=\"32px\" to=\"28px\" />\n  </p>\n  <p className=\"flex items-baseline gap-2\">\n    <span className=\"w-28 text-muted-foreground\">Card corners</span>\n    <DiffValue from=\"16px\" to=\"12px\" />\n  </p>\n  <p className=\"flex items-baseline gap-2\">\n    <span className=\"w-28 text-muted-foreground\">Owner</span>\n    <DiffValue from=\"Inês Duarte\" to=\"Tomás Amaro\" />\n  </p>\n</div>"
    }
@@ -1118,6 +1126,15 @@
    }
   ]
  },
+ "inbox": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Sorted by what each asks",
+    "code": "import { ArchiveIcon } from \"@/components/icons\"\nimport { Face } from \"@/components/faces\"\nimport { Avatar } from \"@/components/ui/avatar\"\nimport { Button } from \"@/components/ui/button\"\nimport { Inbox, InboxGroup, InboxItem, InboxMessage, InboxText } from \"@/components/ui/inbox\"\nimport { PromptBox } from \"@/components/ui/prompt-box\"\n\n<div className=\"h-120 w-224 max-w-full overflow-hidden rounded-lg border bg-background\">\n  <Inbox\n    open={reading}\n    onBack={() => setReading(false)}\n    list={[\"Needs you\", \"Just so you know\"].map((group) => (\n      <InboxGroup key={group} label={group}>\n        {mails\n          .filter((mail) => mail.group === group)\n          .map((mail) => (\n            <InboxItem\n              key={mail.id}\n              media={\n                <Avatar>\n                  <Face name={mail.from} />\n                </Avatar>\n              }\n              done={archived.includes(mail.id) && \"Archived\"}\n              onUndo={() => setArchived(archived.filter((id) => id !== mail.id))}\n              from={mail.from}\n              time={mail.time}\n              subject={mail.subject}\n              preview={mail.preview}\n              unread={mail.unread && mail.id !== openId}\n              current={mail.id === openId}\n              onClick={() => {\n                setOpenId(mail.id)\n                setReading(true)\n              }}\n            />\n          ))}\n      </InboxGroup>\n    ))}\n    tools={\n      <Button\n        variant=\"ghost\"\n        size=\"icon\"\n        aria-label=\"Archive\"\n        onClick={() => {\n          setArchived([...archived, open.id])\n          setOpenId(mails.find(({ id }) => id !== open.id && !archived.includes(id))?.id ?? open.id)\n          setReading(false)\n        }}\n      >\n        <ArchiveIcon />\n      </Button>\n    }\n  >\n    <InboxMessage subject={open.subject} from={open.from} time={open.time}>\n      <InboxText>{open.body}</InboxText>\n      <PromptBox placeholder=\"Reply\" aria-label={`Reply to ${open.from}`} onSend={() => {}} />\n    </InboxMessage>\n  </Inbox>\n</div>"
+   }
+  ]
+ },
  "inline-edit": {
   "known": true,
   "examples": [
@@ -1128,6 +1145,10 @@
    {
     "name": "Body size",
     "code": "import { InlineEdit } from \"@/components/ui/inline-edit\"\n\n<div className=\"w-96 px-2\">\n  <InlineEdit aria-label=\"Instructor\" defaultValue=\"Miguel Costa\" onSave={save} />\n</div>"
+   },
+   {
+    "name": "At the end of a row",
+    "code": "import { Field, FieldTitle } from \"@/components/ui/field\"\nimport { InlineEdit } from \"@/components/ui/inline-edit\"\n\n<Field orientation=\"horizontal\" className=\"w-80 items-center\">\n  <FieldTitle>Contact email</FieldTitle>\n  <InlineEdit align=\"end\" aria-label=\"Contact email\" defaultValue=\"ola@mare.example\" className=\"-me-2 w-1/2\" />\n</Field>"
    },
    {
     "name": "Empty",
@@ -1525,6 +1546,10 @@
    {
     "name": "The list alone, in a panel",
     "code": "import { NotificationList } from \"@/components/ui/notification-inbox\"\n\n<div className=\"w-88 max-w-full rounded-xl border border-border p-1.5\">\n  <NotificationList notifications={start.slice(0, 4)} now={now} />\n</div>"
+   },
+   {
+    "name": "Answered in the row",
+    "code": "\n\n<Asks />"
    },
    {
     "name": "Nothing new",
@@ -1958,6 +1983,19 @@
    }
   ]
  },
+ "schedule": {
+  "known": true,
+  "examples": [
+   {
+    "name": "A week",
+    "code": "import { Schedule } from \"@/components/ui/schedule\"\n\n<div className=\"h-120 w-224 max-w-full overflow-hidden rounded-lg border bg-background\">\n  <Schedule days={days} events={events} bands={bands} from={8} to={15} today=\"2026-12-02\" now=\"09:48\" onEventSelect={() => {}} />\n</div>"
+   },
+   {
+    "name": "A day",
+    "code": "import { Schedule } from \"@/components/ui/schedule\"\n\n<div className=\"h-120 w-90 max-w-full overflow-hidden rounded-lg border bg-background\">\n  <Schedule view=\"day\" days={days} day=\"2026-12-04\" events={events} bands={bands} from={8} to={15} today=\"2026-12-02\" now=\"09:48\" />\n</div>"
+   }
+  ]
+ },
  "screen-stage": {
   "known": true,
   "examples": [
@@ -2073,6 +2111,10 @@
    {
     "name": "All",
     "code": "import { MapPinIcon } from \"@/components/icons\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\n\n{/* Kinds */}\n<Select defaultValue=\"Ericeira\">\n  <SelectTrigger aria-label=\"School\" className=\"w-50\">\n    <SelectValue />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>\n<Select>\n  <SelectTrigger aria-label=\"School, none chosen\" className=\"w-50\">\n    <SelectValue placeholder=\"Choose a school\" />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>\n<Select defaultValue=\"Nazaré\">\n  <SelectTrigger aria-label=\"School, with an icon\" className=\"w-50\">\n    <MapPinIcon />\n    <SelectValue />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>\n\n{/* Sizes */}\n<Select defaultValue=\"Ericeira\">\n  <SelectTrigger aria-label=\"School, small\" size=\"sm\" className=\"w-50\">\n    <SelectValue />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>\n<Select defaultValue=\"Ericeira\">\n  <SelectTrigger aria-label=\"School, default size\" className=\"w-50\">\n    <SelectValue />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>\n\n{/* States */}\n<Select>\n  <SelectTrigger aria-label=\"School, needed\" aria-invalid=\"true\" className=\"w-50\">\n    <SelectValue placeholder=\"Choose a school\" />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>\n<Select defaultValue=\"Sagres\" readOnly>\n  <SelectTrigger aria-label=\"School, read only\" className=\"w-50\">\n    <SelectValue />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>\n<Select defaultValue=\"Ericeira\" disabled>\n  <SelectTrigger aria-label=\"School, disabled\" className=\"w-50\">\n    <SelectValue />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>"
+   },
+   {
+    "name": "Quiet, in a row",
+    "code": "import { Field, FieldTitle } from \"@/components/ui/field\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\n\n<Field orientation=\"horizontal\" className=\"w-80 items-center\">\n  <FieldTitle>School</FieldTitle>\n  <Select defaultValue=\"Ericeira\">\n    <SelectTrigger look=\"quiet\" aria-label=\"School\">\n      <SelectValue />\n    </SelectTrigger>\n    <SelectContent align=\"end\">\n      {modes.map((mode) => (\n        <SelectItem key={mode} value={mode}>\n          {mode}\n        </SelectItem>\n      ))}\n    </SelectContent>\n  </Select>\n</Field>"
    },
    {
     "name": "With a label",
@@ -2788,7 +2830,7 @@
   "examples": [
    {
     "name": "Chart card",
-    "code": "import { BarChart, CartesianGrid, XAxis } from \"recharts\"\nimport { Card, CardAction, CardContent, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { ChartBar, ChartContainer, ChartTooltip, ChartTooltipContent } from \"@/components/ui/chart\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\n\n<Card className=\"w-100 max-w-full\">\n  <CardHeader>\n    <CardTitle>Lessons</CardTitle>\n    <CardAction>\n      <SegmentedControl aria-label=\"Period\" defaultValue=\"months\">\n        <SegmentedControlItem value=\"weeks\">Weeks</SegmentedControlItem>\n        <SegmentedControlItem value=\"months\">Months</SegmentedControlItem>\n      </SegmentedControl>\n    </CardAction>\n  </CardHeader>\n  <CardContent>\n    <ChartContainer config={{ lessons: { label: \"Lessons\", color: \"var(--chart-1)\" } }} className=\"h-40 w-full\">\n      <BarChart data={months}>\n        <CartesianGrid vertical={false} />\n        <XAxis dataKey=\"month\" tickLine={false} axisLine={false} />\n        <ChartTooltip content={<ChartTooltipContent />} />\n        <ChartBar dataKey=\"lessons\" />\n      </BarChart>\n    </ChartContainer>\n  </CardContent>\n</Card>"
+    "code": "import { AreaChart, CartesianGrid, XAxis } from \"recharts\"\nimport { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { ChartArea, ChartContainer, ChartMarker, ChartPoint } from \"@/components/ui/chart\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\n\n<Card className=\"w-100 max-w-full\">\n  <CardHeader>\n    <CardTitle>152 lessons in December</CardTitle>\n    <CardDescription>Twice October, when Ericeira opened.</CardDescription>\n    <CardAction>\n      <SegmentedControl aria-label=\"Period\" defaultValue=\"months\">\n        <SegmentedControlItem value=\"weeks\">Weeks</SegmentedControlItem>\n        <SegmentedControlItem value=\"months\">Months</SegmentedControlItem>\n      </SegmentedControl>\n    </CardAction>\n  </CardHeader>\n  <CardContent>\n    <ChartContainer\n      config={{ before: { label: \"Before\" }, lessons: { label: \"Lessons\", color: \"var(--foreground)\" }, expected: { label: \"Expected\", color: \"var(--foreground)\" } }}\n      className=\"h-40 w-full\"\n      aria-label=\"Lessons a month: 74 in October when Ericeira opened, 152 in December, 170 expected in January.\"\n    >\n      <AreaChart data={months} margin={{ top: 8, left: 16, right: 16 }}>\n        <CartesianGrid vertical={false} />\n        <XAxis dataKey=\"month\" tickLine={false} axisLine={false} />\n        <ChartArea dataKey=\"before\" look=\"quiet\" />\n        <ChartArea dataKey=\"lessons\" look=\"line\" />\n        <ChartArea dataKey=\"expected\" look=\"forecast\" />\n        <ChartMarker x=\"Oct\" side=\"start\" label=\"Ericeira opens\" />\n        <ChartPoint x=\"Dec\" y={152} label=\"152\" />\n      </AreaChart>\n    </ChartContainer>\n  </CardContent>\n</Card>"
    }
   ]
  }

@@ -79,6 +79,41 @@
       ]
     },
     {
+      "name": "antonio-faces",
+      "type": "registry:component",
+      "title": "António faces",
+      "description": "The people of the example screens, one drawn face each. An app brings its own pictures.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/faces.tsx",
+          "type": "registry:component",
+          "target": "@components/faces.tsx"
+        }
+      ]
+    },
+    {
+      "name": "antonio-school",
+      "type": "registry:component",
+      "title": "Example school",
+      "description": "The one frame, menu and signed-in person of the example screens. An app replaces it with its own menu.",
+      "registryDependencies": [
+        "@antonio/antonio-faces",
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/avatar"
+      ],
+      "files": [
+        {
+          "path": "src/components/school.tsx",
+          "type": "registry:component",
+          "target": "@components/school.tsx"
+        }
+      ]
+    },
+    {
       "name": "antonio-brand",
       "type": "registry:file",
       "title": "Brand",
@@ -990,6 +1025,10 @@
       "dependencies": [
         "cn@^0.5.2"
       ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button"
+      ],
       "files": [
         {
           "path": "src/components/ui/diff.tsx",
@@ -1360,6 +1399,26 @@
           "path": "src/components/ui/image-compare.tsx",
           "type": "registry:ui",
           "target": "@ui/image-compare.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inbox",
+      "type": "registry:ui",
+      "title": "Inbox",
+      "description": "Messages in groups down the left, the open one beside them, one at a time on a phone.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/inbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/inbox.tsx"
         }
       ]
     },
@@ -2312,6 +2371,22 @@
           "path": "src/components/ui/scene.tsx",
           "type": "registry:ui",
           "target": "@ui/scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "schedule",
+      "type": "registry:ui",
+      "title": "Schedule",
+      "description": "A week by the hour where only what changed stands out, and one day at a time on a phone.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/schedule.tsx",
+          "type": "registry:ui",
+          "target": "@ui/schedule.tsx"
         }
       ]
     },
@@ -3289,23 +3364,21 @@
       "name": "starter-list",
       "type": "registry:block",
       "title": "List starter",
-      "description": "A bare list page to start an app from.",
+      "description": "A list of people to start an app from: search, filters and a row that opens.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/data-table",
         "@antonio/description-list",
-        "@antonio/dropdown-menu",
         "@antonio/empty",
         "@antonio/error-state",
         "@antonio/field",
         "@antonio/filter-bar",
         "@antonio/input-group",
         "@antonio/page-column",
-        "@antonio/page-header",
         "@antonio/search-input"
       ],
       "files": [
@@ -3320,11 +3393,11 @@
       "name": "starter-detail",
       "type": "registry:block",
       "title": "Detail starter",
-      "description": "A bare record page to start an app from.",
+      "description": "One booking in full, to start a record page from.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/card",
         "@antonio/checkbox",
@@ -3347,20 +3420,16 @@
       "name": "starter-settings",
       "type": "registry:block",
       "title": "Settings starter",
-      "description": "A bare settings page to start an app from.",
+      "description": "Settings as quiet rows, each value changed where it stands.",
       "registryDependencies": [
         "@antonio/alert-dialog",
-        "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/card",
-        "@antonio/description-list",
-        "@antonio/dropdown-menu",
         "@antonio/field",
-        "@antonio/input-group",
+        "@antonio/inline-edit",
         "@antonio/page-column",
-        "@antonio/page-header",
         "@antonio/select",
         "@antonio/switch"
       ],
@@ -3376,26 +3445,25 @@
       "name": "starter-overview",
       "type": "registry:block",
       "title": "Overview starter",
-      "description": "A bare first page to start an app from.",
+      "description": "The page an app opens on: a few figures, who is waiting, and today.",
       "dependencies": [
         "recharts@^3.8.0"
       ],
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/card",
         "@antonio/chart",
         "@antonio/data-table",
-        "@antonio/dropdown-menu",
         "@antonio/empty",
         "@antonio/error-state",
+        "@antonio/item",
         "@antonio/link",
-        "@antonio/page-header",
-        "@antonio/segmented-control",
-        "@antonio/stat-card"
+        "@antonio/stat-card",
+        "@antonio/text"
       ],
       "files": [
         {
@@ -3438,9 +3506,9 @@
       "description": "A list page with nothing to show: first run, no results, an error.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/dropdown-menu",
         "@antonio/empty",
@@ -3520,9 +3588,9 @@
       "registryDependencies": [
         "@antonio/alert",
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/attachment",
-        "@antonio/avatar",
         "@antonio/badge",
         "@antonio/breadcrumb",
         "@antonio/bubble",
@@ -3654,14 +3722,12 @@
         "recharts@^3.8.0"
       ],
       "registryDependencies": [
-        "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/card",
         "@antonio/chart",
         "@antonio/data-table",
-        "@antonio/dropdown-menu",
         "@antonio/meter",
         "@antonio/page-header",
         "@antonio/period-picker",
@@ -3683,15 +3749,14 @@
       "description": "Members, their roles and pending invites.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/card",
         "@antonio/confirm-popover",
         "@antonio/data-table",
         "@antonio/description-list",
-        "@antonio/dropdown-menu",
         "@antonio/empty",
         "@antonio/field",
         "@antonio/input-group",
@@ -3716,8 +3781,8 @@
       "description": "First-run setup as a checklist with progress.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/empty",
         "@antonio/page-column",
@@ -3741,9 +3806,9 @@
       "description": "Search and Cmd+K wired to a full command palette.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/command",
         "@antonio/data-table",
         "@antonio/kbd",
@@ -3764,10 +3829,9 @@
       "title": "Reconciliation",
       "description": "A bill checked line by line against its invoice.",
       "registryDependencies": [
-        "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/diff",
         "@antonio/document-viewer",
@@ -3791,8 +3855,8 @@
       "registryDependencies": [
         "@antonio/action-bar",
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/diff",
         "@antonio/field",
@@ -3813,22 +3877,73 @@
       ]
     },
     {
+      "name": "messages",
+      "type": "registry:block",
+      "title": "Messages",
+      "description": "An inbox sorted by what each message asks, with replies ready to check and send.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/antonio-school",
+        "@antonio/app-shell",
+        "@antonio/button",
+        "@antonio/diff",
+        "@antonio/dropdown-menu",
+        "@antonio/inbox",
+        "@antonio/link",
+        "@antonio/notification-inbox",
+        "@antonio/prompt-box",
+        "@antonio/separator",
+        "@antonio/text",
+        "@antonio/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/messages.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/messages.tsx"
+        }
+      ]
+    },
+    {
+      "name": "week",
+      "type": "registry:block",
+      "title": "Week",
+      "description": "A week of lessons where only what changed stands out, one day at a time on a phone.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/antonio-school",
+        "@antonio/app-shell",
+        "@antonio/button",
+        "@antonio/description-list",
+        "@antonio/diff",
+        "@antonio/schedule",
+        "@antonio/segmented-control",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/week.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/week.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-approval",
       "type": "registry:block",
       "title": "Agent approval",
-      "description": "Assistant proposals ready for review and approval.",
+      "description": "What an assistant found and did, with the one decision it leaves to a person.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
-        "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/bubble",
         "@antonio/button",
-        "@antonio/card",
         "@antonio/diff",
         "@antonio/hold-to-confirm",
+        "@antonio/item",
         "@antonio/message",
-        "@antonio/separator",
+        "@antonio/prompt-box",
         "@antonio/text",
         "@antonio/trace"
       ],
@@ -4083,12 +4198,10 @@
       "description": "Archived: use starter-settings.",
       "registryDependencies": [
         "@antonio/alert-dialog",
-        "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/description-list",
-        "@antonio/dropdown-menu",
         "@antonio/field",
         "@antonio/input-group",
         "@antonio/select",
@@ -4109,13 +4222,12 @@
       "description": "Archived: use starter-list.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/data-table",
         "@antonio/description-list",
-        "@antonio/dropdown-menu",
         "@antonio/empty",
         "@antonio/field",
         "@antonio/filter-bar",
@@ -4137,14 +4249,12 @@
       "title": "Dashboard header",
       "description": "Archived: use starter-overview.",
       "registryDependencies": [
-        "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/card",
         "@antonio/chart",
         "@antonio/data-table",
-        "@antonio/dropdown-menu",
         "@antonio/link",
         "@antonio/page-header",
         "@antonio/segmented-control",
@@ -4430,6 +4540,7 @@
         "@antonio/halftone-field",
         "@antonio/hover-card",
         "@antonio/image-compare",
+        "@antonio/inbox",
         "@antonio/inline-edit",
         "@antonio/input",
         "@antonio/input-group",
@@ -4474,6 +4585,7 @@
         "@antonio/resizable",
         "@antonio/rolling-counter",
         "@antonio/scene",
+        "@antonio/schedule",
         "@antonio/screen-stage",
         "@antonio/scroll-area",
         "@antonio/search-input",
@@ -4583,8 +4695,10 @@
         "@antonio/number-field",
         "@antonio/period-picker",
         "@antonio/reconciliation",
+        "@antonio/schedule",
         "@antonio/swatch-picker",
-        "@antonio/team-permissions"
+        "@antonio/team-permissions",
+        "@antonio/week"
       ]
     },
     {

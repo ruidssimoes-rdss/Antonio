@@ -43,6 +43,8 @@ const uiDir = "src/components/ui"
 const uiFiles = readdirSync(join(root, uiDir)).filter((file) => /\.tsx?$/.test(file)).sort()
 const localItems = new Map([
   ["@/components/icons", "antonio-icons"],
+  ["@/components/faces", "antonio-faces"],
+  ["@/components/school", "antonio-school"],
   ["@/hooks/use-mobile", "use-mobile"],
   ["@/lib/utils", "utils"],
 ])
@@ -352,6 +354,22 @@ items.push(
     description: "Every icon the pieces, blocks and code samples use: 16 grid, currentColor, 1.4px lines in one tone.",
     ...needsOf("src/components/icons.tsx", "antonio-icons"),
     files: [{ path: "src/components/icons.tsx", type: "registry:component", target: "@components/icons.tsx" }],
+  },
+  {
+    name: "antonio-faces",
+    type: "registry:component",
+    title: "António faces",
+    description: "The people of the example screens, one drawn face each. An app brings its own pictures.",
+    ...needsOf("src/components/faces.tsx", "antonio-faces"),
+    files: [{ path: "src/components/faces.tsx", type: "registry:component", target: "@components/faces.tsx" }],
+  },
+  {
+    name: "antonio-school",
+    type: "registry:component",
+    title: "Example school",
+    description: "The one frame, menu and signed-in person of the example screens. An app replaces it with its own menu.",
+    ...needsOf("src/components/school.tsx", "antonio-school"),
+    files: [{ path: "src/components/school.tsx", type: "registry:component", target: "@components/school.tsx" }],
   },
   {
     name: "antonio-brand",

@@ -11,6 +11,8 @@ import { miniaturesLearning } from "./miniatures-learning"
 import { Prose } from "@/components/ui/prose"
 import { Inspector, InspectorItem } from "@/components/ui/inspector"
 import { SwatchPicker, swatchSets } from "@/components/ui/swatch-picker"
+import { InboxGroup, InboxItem } from "@/components/ui/inbox"
+import { Schedule } from "@/components/ui/schedule"
 import { NotificationList } from "@/components/ui/notification-inbox"
 import { ShortcutKeys } from "@/components/ui/shortcut-sheet"
 import { StatusDot as StatusDotE } from "@/components/ui/status-dot"
@@ -2916,6 +2918,38 @@ function SwatchPickerMini({ awake }: { awake: boolean }) {
 }
 
 // Drawn open, static: the popover paper with two rows, one unread.
+function InboxMini() {
+  return (
+    <div className="flex w-80 flex-col gap-3 rounded-lg border bg-background p-2">
+      <InboxGroup label="Needs you">
+        <InboxItem from="Leonor Santos" time="09:42" subject="Friday doesn't work" preview="Saturday?" unread />
+        <InboxItem from="Duarte Pereira" time="09:15" subject="Paying for Tuesday" preview="At the beach?" unread />
+      </InboxGroup>
+      <InboxGroup label="Reply ready">
+        <InboxItem from="Francisco Almeida" time="08:12" subject="We are ten now" preview="Not eight." current />
+      </InboxGroup>
+    </div>
+  )
+}
+
+function ScheduleMini() {
+  return (
+    <div className="h-70 w-90 overflow-hidden rounded-lg border bg-background">
+      <Schedule
+        view="day"
+        days={["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"]}
+        day="2026-12-04"
+        from={9}
+        to={13}
+        events={[
+          { id: "a", date: "2026-12-04", start: "09:00", end: "10:00", title: "Marta Silva", detail: "Beginner, Miguel" },
+          { id: "b", date: "2026-12-04", start: "10:15", end: "11:30", title: "Beginner group", detail: "5, Miguel", state: "new" },
+        ]}
+      />
+    </div>
+  )
+}
+
 function NotificationInboxMini() {
   const now = new Date(2026, 11, 5, 9, 40)
   return (
@@ -2985,6 +3019,8 @@ const miniaturesE: Record<string, ComponentType<{ awake: boolean }>> = {
   prose: ProseMini,
   inspector: InspectorMini,
   "swatch-picker": SwatchPickerMini,
+  inbox: InboxMini,
+  schedule: ScheduleMini,
   "notification-inbox": NotificationInboxMini,
   "shortcut-sheet": ShortcutSheetMini,
   tour: TourMini,

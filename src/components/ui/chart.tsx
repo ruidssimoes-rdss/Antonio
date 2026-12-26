@@ -760,8 +760,9 @@ function ChartMatrix({
 
 // Chart bar: a bar series whose corners read a radius token
 // (--radius-xs, 2, on the top corners) instead of a number. highlight picks
-// one bar by its place in the data: it is drawn in Primary and every other
-// bar in the quiet grey (--quiet-foreground), so one day stands out. Put it
+// a bar by its place in the data, or several (an array): they are drawn in
+// Primary and every other bar in a pale quiet grey, so what
+// the chart's title is about stands out. Put it
 // in a BarChart inside ChartContainer, as the library's own Bar. Nothing
 // moves on load.
 const noStore = () => () => {}
@@ -789,12 +790,13 @@ function ChartBar({
   corners = "top",
   ...props
 }: Omit<React.ComponentProps<typeof RechartsPrimitive.Bar>, "radius" | "ref" | "shape"> & {
-  highlight?: number
+  highlight?: number | number[]
   radius?: `--radius-${string}`
   corners?: "top" | "none"
 }) {
   const token = useRadiusToken(radius)
   const corner = corners === "none" ? 0 : token
+  const lit = (index?: number) => (Array.isArray(highlight) ? index !== undefined && highlight.includes(index) : index === highlight)
   return (
     <RechartsPrimitive.Bar
       isAnimationActive={false}
@@ -807,7 +809,7 @@ function ChartBar({
           : (shape: React.ComponentProps<typeof RechartsPrimitive.Rectangle> & { index?: number }) => (
               <RechartsPrimitive.Rectangle
                 {...shape}
-                fill={shape.index === highlight ? "var(--primary)" : "var(--quiet-foreground)"}
+                fill={lit(shape.index) ? "var(--primary)" : "color-mix(in oklab, var(--quiet-foreground) 45%, var(--background))"}
               />
             )
       }
@@ -823,6 +825,19 @@ function ChartBar({
 // on hover is 6 in the series colour with a page coloured edge. Put it in an
 // AreaChart inside ChartContainer, as the library's own Area. Nothing moves
 // on load: pass useChartAnimation's answer to animate a data change.
+// look says what the numbers are: fill (the default); line, the series alone
+// at 2; quiet, what came before the part that matters, in the quiet grey;
+// forecast, not happened yet, dashed; range, how far it may be off, a faint
+// band with no line (its values are [low, high]).
+type AreaLook = "fill" | "line" | "quiet" | "forecast" | "range"
+const areaLooks: Record<AreaLook, (color: string) => { stroke?: string; strokeWidth?: number; strokeDasharray?: string; fill?: string; fillOpacity?: number; activeDot?: false }> = {
+  fill: () => ({}),
+  line: () => ({ strokeWidth: 2, fill: "none" }),
+  quiet: () => ({ stroke: "var(--quiet-foreground)", fill: "none" }),
+  forecast: () => ({ strokeDasharray: "3 4", fill: "none" }),
+  range: (color) => ({ stroke: "none", fill: color, fillOpacity: 0.08, activeDot: false }),
+}
+
 type AreaDot = { cx?: number; cy?: number; index?: number; points?: readonly { y?: number | null }[] }
 
 // A point with nothing on either side is a dot, or nobody would see it.
@@ -834,8 +849,9 @@ function lonePoint({ cx, cy, index = 0, points = [] }: AreaDot, color: string) {
 
 function ChartArea({
   dataKey,
+  look = "fill",
   ...props
-}: Omit<React.ComponentProps<typeof RechartsPrimitive.Area>, "ref"> & { dataKey: string }) {
+}: Omit<React.ComponentProps<typeof RechartsPrimitive.Area>, "ref"> & { dataKey: string; look?: AreaLook }) {
   const color = `var(--color-${dataKey})`
   return (
     <RechartsPrimitive.Area
@@ -847,8 +863,51 @@ function ChartArea({
       fillOpacity={0.12}
       dot={props.connectNulls ? false : (dot: AreaDot) => lonePoint(dot, color)}
       activeDot={{ r: 3, fill: color, stroke: "var(--background)", strokeWidth: 1.5 }}
+      {...areaLooks[look](color)}
       {...props}
       dataKey={dataKey}
+    />
+  )
+}
+
+// Chart marker: something that happened, named where it did: a thin upright
+// line at x with its name in the text colour and a line under it in the
+// muted grey, at the top, on the side with room (side). Chart point: one
+// value called out, a dot with its figure over it.
+function MarkerWords({ viewBox, label, detail, side }: { viewBox?: { x?: number; y?: number }; label: string; detail?: string; side: "start" | "end" }) {
+  const x = (viewBox?.x ?? 0) + (side === "end" ? 8 : -8)
+  return (
+    <text x={x} y={(viewBox?.y ?? 0) + 10} fontSize={12} textAnchor={side === "end" ? "start" : "end"}>
+      <tspan fill="var(--foreground)" fontWeight={500}>
+        {label}
+      </tspan>
+      {detail && (
+        <tspan x={x} dy={16} fill="var(--muted-foreground)">
+          {detail}
+        </tspan>
+      )}
+    </text>
+  )
+}
+
+function ChartMarker({
+  label,
+  detail,
+  side = "end",
+  ...props
+}: Omit<React.ComponentProps<typeof RechartsPrimitive.ReferenceLine>, "ref" | "label"> & { label: string; detail?: string; side?: "start" | "end" }) {
+  return <RechartsPrimitive.ReferenceLine stroke="var(--border)" {...props} label={<MarkerWords label={label} detail={detail} side={side} />} />
+}
+
+function ChartPoint({ label, ...props }: Omit<React.ComponentProps<typeof RechartsPrimitive.ReferenceDot>, "ref" | "label"> & { label?: string }) {
+  return (
+    <RechartsPrimitive.ReferenceDot
+      r={4}
+      fill="var(--foreground)"
+      stroke="var(--background)"
+      strokeWidth={2}
+      {...props}
+      label={label ? { value: label, position: "top", offset: 10, fill: "var(--foreground)", fontSize: 12, fontWeight: 500 } : undefined}
     />
   )
 }
@@ -937,6 +996,8 @@ export {
   ChartContainer,
   ChartBar,
   ChartArea,
+  ChartMarker,
+  ChartPoint,
   ChartStrip,
   ChartTooltip,
   ChartTooltipContent,

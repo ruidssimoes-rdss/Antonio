@@ -235,98 +235,101 @@
    big labels. Two registers share these names: the app register (here)
    and the site register ([data-register="site"], below), which a Site
    Column sets so every piece inside it takes site proportions.
+   Every step is written in rem, a sixteenth of it a pixel, so text and the
+   rows and controls that hold it follow the text size someone sets in their
+   browser; the numbers in these notes are at the usual 16.
    App ladder: meta 12/16, body 13/20 (controls keep 13 on 16 inside their
    28), lead and section head 15/20, page title and heading 20/28, figure
    28/32, display 32/36. */
 @theme {
-  --text-xs: 12px;
-  --text-xs--line-height: 16px;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
   --text-xs--letter-spacing: 0.01em;
-  --text-sm: 13px;
-  --text-sm--line-height: 16px;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1rem;
   /* Body: Text's own size, the body step on one line, 13 on 16; on a site
      the reading step, 15 on 24. Controls stay on text-sm. */
-  --text-body: 13px;
-  --text-body--line-height: 16px;
+  --text-body: 0.8125rem;
+  --text-body--line-height: 1rem;
   /* Copy: the words inside a piece (a card's line, a table's rows). 13 on 16
      in an app; a register with room gives it 15 on 24. */
-  --text-copy: 13px;
-  --text-copy--line-height: 16px;
+  --text-copy: 0.8125rem;
+  --text-copy--line-height: 1rem;
   /* Lead: the line under a headline. Section: a section's head inside a
      page. Both 15 on 20 in the app; 20 on 28 and 24 on 32 on a site. */
-  --text-lead: 15px;
-  --text-lead--line-height: 20px;
+  --text-lead: 0.9375rem;
+  --text-lead--line-height: 1.25rem;
   --text-lead--letter-spacing: -0.01em;
-  --text-section: 15px;
-  --text-section--line-height: 20px;
+  --text-section: 0.9375rem;
+  --text-section--line-height: 1.25rem;
   --text-section--letter-spacing: -0.015em;
   /* Display steps: the one display line on a page (32), and the Foundations "Aa" (40). */
-  --text-display: 32px;
-  --text-display--line-height: 36px;
+  --text-display: 2rem;
+  --text-display--line-height: 2.25rem;
   --text-display--letter-spacing: -0.025em;
-  --text-hero: 56px;
-  --text-hero--line-height: 60px;
+  --text-hero: 3.5rem;
+  --text-hero--line-height: 3.75rem;
   --text-hero--letter-spacing: -0.03em;
-  --text-display-lg: 40px;
+  --text-display-lg: 2.5rem;
   --text-display-lg--line-height: 1;
   /* Heading step: a title under an eyebrow, 20 on 28 (Page Header's title, size "heading"; 24 on 32 on a site). */
-  --text-heading: 20px;
-  --text-heading--line-height: 28px;
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.75rem;
   --text-heading--letter-spacing: -0.015em;
   /* Page title step: Page Header's title, 20 on 28, weight 500 from the
      piece: the visible start of an app page. */
-  --text-page-title: 20px;
-  --text-page-title--line-height: 28px;
+  --text-page-title: 1.25rem;
+  --text-page-title--line-height: 1.75rem;
   --text-page-title--letter-spacing: -0.015em;
   /* Figure step: one large number, Text figure and Stat Card's value, 28 on
      32 at the display weight (32 on 40 on a site). */
-  --text-figure: 28px;
-  --text-figure--line-height: 32px;
+  --text-figure: 1.75rem;
+  --text-figure--line-height: 2rem;
   --text-figure--letter-spacing: -0.02em;
   /* Reading step: the body size on a taller line, for text of two lines or
      more (Text variant reading): 13 on 20, 15 on 24 on a site. */
-  --text-reading: 13px;
-  --text-reading--line-height: 20px;
+  --text-reading: 0.8125rem;
+  --text-reading--line-height: 1.25rem;
   /* Book steps: text read for minutes at a time (lessons, long reads,
      words), in full ink. Body 17 on 28; a lead under a title 20 on 32 (18
      on 28 on phones); a section heading 24 on 32; a page title 44 on 52 (32
      on 40 on phones). */
-  --text-book: 17px;
-  --text-book--line-height: 28px;
-  --text-book-lead: 20px;
-  --text-book-lead--line-height: 32px;
-  --text-book-lead-sm: 18px;
-  --text-book-lead-sm--line-height: 28px;
-  --text-book-section: 24px;
-  --text-book-section--line-height: 32px;
+  --text-book: 1.0625rem;
+  --text-book--line-height: 1.75rem;
+  --text-book-lead: 1.25rem;
+  --text-book-lead--line-height: 2rem;
+  --text-book-lead-sm: 1.125rem;
+  --text-book-lead-sm--line-height: 1.75rem;
+  --text-book-section: 1.5rem;
+  --text-book-section--line-height: 2rem;
   --text-book-section--letter-spacing: -0.01em;
-  --text-book-title: 44px;
-  --text-book-title--line-height: 52px;
+  --text-book-title: 2.75rem;
+  --text-book-title--line-height: 3.25rem;
   --text-book-title--letter-spacing: -0.02em;
-  --text-book-title-sm: 32px;
-  --text-book-title-sm--line-height: 40px;
+  --text-book-title-sm: 2rem;
+  --text-book-title-sm--line-height: 2.5rem;
   --text-book-title-sm--letter-spacing: -0.02em;
-  --text-book-task: 36px;
-  --text-book-task--line-height: 44px;
+  --text-book-task: 2.25rem;
+  --text-book-task--line-height: 2.75rem;
   --text-book-task--letter-spacing: -0.02em;
-  --text-book-task-sm: 28px;
-  --text-book-task-sm--line-height: 36px;
+  --text-book-task-sm: 1.75rem;
+  --text-book-task-sm--line-height: 2.25rem;
   --text-book-task-sm--letter-spacing: -0.02em;
-  --text-book-score: 40px;
-  --text-book-score--line-height: 48px;
+  --text-book-score: 2.5rem;
+  --text-book-score--line-height: 3rem;
   --text-book-score--letter-spacing: -0.02em;
-  --text-touch: 15px;
-  --text-touch--line-height: 24px;
+  --text-touch: 0.9375rem;
+  --text-touch--line-height: 1.5rem;
   /* App Shell look="list": its rows and the bar's trail; the brand's name,
      and a row under a finger. */
-  --text-nav: 14px;
-  --text-nav--line-height: 20px;
-  --text-nav-lead: 16px;
-  --text-nav-lead--line-height: 24px;
+  --text-nav: 0.875rem;
+  --text-nav--line-height: 1.25rem;
+  --text-nav-lead: 1rem;
+  --text-nav-lead--line-height: 1.5rem;
   /* Tag step: the measured numbers and notes on the Foundations pages'
      redlines (the Tag in page-marks.tsx), and nothing else. */
-  --text-tag: 10px;
-  --text-tag--line-height: 14px;
+  --text-tag: 0.625rem;
+  --text-tag--line-height: 0.875rem;
 }
 
 /* Sizes: every fixed size with a job, named here, so a density mode can
@@ -338,25 +341,25 @@
      that slides from row to row. A menu's group label. --size-row-lg is
      the roomier row: Item and Attachment at size sm. Item, Nav item and
      Attachment share these two heights. */
-  --size-row: 28px;
-  --size-row-lg: 32px;
+  --size-row: 1.75rem;
+  --size-row-lg: 2rem;
   /* Controls: a button, a select or a field, and the roomier button (lg).
      Under a finger they and the rows above are 44 (the touch block, further
      down). A control with a height of its own (h-6) keeps it. */
-  --size-control: 28px;
-  --size-control-lg: 32px;
+  --size-control: 1.75rem;
+  --size-control-lg: 2rem;
   /* A button's words under a finger: 15 there, 13 with a mouse. */
-  --size-control-text: 13px;
+  --size-control-text: 0.8125rem;
   /* Data Table pinHead: the most a table's own frame takes before its rows scroll inside it (the window less the top row and controls). */
   --size-table-pinned: calc(100dvh - 9rem);
   /* A wide window (1680px), for container queries: App Shell's compact gutter is 24 below it and 40 from it (@wide/app-shell). */
   --container-wide: 105rem;
   /* Split Layout's cards share the row from a 1000px panel (@split/split-layout). */
   --container-split: 62.5rem;
-  --size-row-label: 26px;
+  --size-row-label: 1.625rem;
   /* Small pills: the header tabs, the Library's view switch, the icon
      lab's buttons and the Slider's value tag. */
-  --size-pill: 22px;
+  --size-pill: 1.375rem;
   /* Thumbs: the long side of the Slider's and Image Compare's thumb. */
   --size-thumb: 22px;
   /* Ruler ticks: the Slider's major tick and the Stepper's plain mark. */
@@ -426,7 +429,7 @@
    white (Night) at a set opacity, so they sit cleanly on any surface. Fill,
    hover, pressed: 6, 9, 12 percent in Day, 7, 11, 13 in Night; a
    transparent control hovers at 5 and 9; selected is one clear step up,
-   10 and 15. One hairline: --border, 8 in Day and 9 in Night, which every
+   7 and 12. One hairline: --border, 8 in Day and 9 in Night, which every
    edge token reads; the strong edge 15 and 17. Surfaces step up from the
    frame, each step at least 0.03 apart in OKLCH lightness so a layer is
    seen, not inferred from a line, and each box carries one signal (a
@@ -609,32 +612,32 @@
    24 on 32, figure 32 on 40, display 36 on 40 (30 on 36 on a phone). One
    jump at the top: display is twice the section head. */
 [data-register="site"] {
-  --text-body: 15px;
-  --text-body--line-height: 24px;
-  --text-reading: 15px;
-  --text-reading--line-height: 24px;
-  --text-lead: 20px;
-  --text-lead--line-height: 28px;
-  --text-section: 24px;
-  --text-section--line-height: 32px;
-  --text-heading: 24px;
-  --text-heading--line-height: 32px;
-  --text-figure: 32px;
-  --text-figure--line-height: 40px;
-  --text-display: 30px;
-  --text-display--line-height: 36px;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.5rem;
+  --text-reading: 0.9375rem;
+  --text-reading--line-height: 1.5rem;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.75rem;
+  --text-section: 1.5rem;
+  --text-section--line-height: 2rem;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 2rem;
+  --text-figure: 2rem;
+  --text-figure--line-height: 2.5rem;
+  --text-display: 1.875rem;
+  --text-display--line-height: 2.25rem;
   --text-display--letter-spacing: -0.02em;
   --text-page-title: var(--text-display);
   --text-page-title--line-height: var(--text-display--line-height);
   --text-page-title--letter-spacing: var(--text-display--letter-spacing);
-  --text-copy: 15px;
-  --text-copy--line-height: 24px;
+  --text-copy: 0.9375rem;
+  --text-copy--line-height: 1.5rem;
   --icon-drop: 4px;
   --title-weight: var(--weight-display);
   --title-wrap: normal;
   --title-gap: 16px;
-  --text-subtitle: 15px;
-  --text-subtitle--line-height: 24px;
+  --text-subtitle: 0.9375rem;
+  --text-subtitle--line-height: 1.5rem;
   --space-tight: 8px;
   --space-near: 16px;
   --space-block: 24px;
@@ -644,8 +647,8 @@
 
 @media (width >= 48rem) {
   [data-register="site"] {
-    --text-display: 36px;
-    --text-display--line-height: 40px;
+    --text-display: 2.25rem;
+    --text-display--line-height: 2.5rem;
     --text-display--letter-spacing: -0.02em;
   }
 }
@@ -656,24 +659,24 @@
    (48 on 52 from 768px): the display stays a third above the head, so the
    page reads as one voice. Sections 160 apart (96 on a phone). */
 [data-register="site"][data-shape="wide"] {
-  --text-section: 28px;
-  --text-section--line-height: 36px;
-  --text-heading: 28px;
-  --text-heading--line-height: 36px;
+  --text-section: 1.75rem;
+  --text-section--line-height: 2.25rem;
+  --text-heading: 1.75rem;
+  --text-heading--line-height: 2.25rem;
   --text-heading--letter-spacing: -0.02em;
-  --text-display: 36px;
-  --text-display--line-height: 40px;
+  --text-display: 2.25rem;
+  --text-display--line-height: 2.5rem;
   --space-section: 96px;
 }
 
 @media (width >= 48rem) {
   [data-register="site"][data-shape="wide"] {
-    --text-section: 36px;
-    --text-section--line-height: 40px;
-    --text-heading: 36px;
-    --text-heading--line-height: 40px;
-    --text-display: 48px;
-    --text-display--line-height: 52px;
+    --text-section: 2.25rem;
+    --text-section--line-height: 2.5rem;
+    --text-heading: 2.25rem;
+    --text-heading--line-height: 2.5rem;
+    --text-display: 3rem;
+    --text-display--line-height: 3.25rem;
     --text-display--letter-spacing: -0.025em;
     --space-section: 160px;
   }
@@ -684,23 +687,23 @@
    section 24 on 32, title 44 on 52 (32 on 40 on a phone). No boxes: a Card
    is a part of the text, held by its title and the space around it. */
 [data-register="reading"] {
-  --text-body: 17px;
-  --text-body--line-height: 28px;
-  --text-reading: 17px;
-  --text-reading--line-height: 28px;
-  --text-copy: 15px;
-  --text-copy--line-height: 24px;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.75rem;
+  --text-reading: 1.0625rem;
+  --text-reading--line-height: 1.75rem;
+  --text-copy: 0.9375rem;
+  --text-copy--line-height: 1.5rem;
   --icon-drop: 4px;
-  --text-lead: 20px;
-  --text-lead--line-height: 32px;
-  --text-section: 24px;
-  --text-section--line-height: 32px;
-  --text-heading: 24px;
-  --text-heading--line-height: 32px;
-  --text-figure: 32px;
-  --text-figure--line-height: 40px;
-  --text-display: 32px;
-  --text-display--line-height: 40px;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 2rem;
+  --text-section: 1.5rem;
+  --text-section--line-height: 2rem;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 2rem;
+  --text-figure: 2rem;
+  --text-figure--line-height: 2.5rem;
+  --text-display: 2rem;
+  --text-display--line-height: 2.5rem;
   --text-display--letter-spacing: -0.02em;
   --text-page-title: var(--text-display);
   --text-page-title--line-height: var(--text-display--line-height);
@@ -708,8 +711,8 @@
   --title-weight: var(--weight-display);
   --title-wrap: normal;
   --title-gap: 16px;
-  --text-subtitle: 20px;
-  --text-subtitle--line-height: 32px;
+  --text-subtitle: 1.25rem;
+  --text-subtitle--line-height: 2rem;
   --space-tight: 8px;
   --space-near: 12px;
   --space-block: 20px;
@@ -721,8 +724,8 @@
    in and steps. An app's type, more air between groups, controls 32 tall
    (44 under a finger, from the touch rules below). No boxes, no rules. */
 [data-register="focused"] {
-  --text-copy: 13px;
-  --text-copy--line-height: 20px;
+  --text-copy: 0.8125rem;
+  --text-copy--line-height: 1.25rem;
   --title-gap: 4px;
   --space-tight: 4px;
   --space-near: 12px;
@@ -733,15 +736,15 @@
 
 @media (width >= 48rem) {
   [data-register="reading"] {
-    --text-display: 44px;
-    --text-display--line-height: 52px;
+    --text-display: 2.75rem;
+    --text-display--line-height: 3.25rem;
   }
 }
 
 @media not (pointer: coarse) {
   [data-register="focused"] {
-    --size-control: 32px;
-    --size-row: 32px;
+    --size-control: 2rem;
+    --size-row: 2rem;
   }
 }
 
@@ -950,19 +953,19 @@
    be touched, so it keeps the sizes it was drawn at. */
 @media (pointer: coarse) {
   :root {
-    --size-row: 44px;
-    --size-row-lg: 44px;
-    --size-control: 44px;
-    --size-control-lg: 44px;
-    --size-control-text: 15px;
+    --size-row: 2.75rem;
+    --size-row-lg: 2.75rem;
+    --size-control: 2.75rem;
+    --size-control-lg: 2.75rem;
+    --size-control-text: 0.9375rem;
   }
 
   [inert] {
-    --size-row: 28px;
-    --size-row-lg: 32px;
-    --size-control: 28px;
-    --size-control-lg: 32px;
-    --size-control-text: 13px;
+    --size-row: 1.75rem;
+    --size-row-lg: 2rem;
+    --size-control: 1.75rem;
+    --size-control-lg: 2rem;
+    --size-control-text: 0.8125rem;
   }
 }
 
@@ -1053,14 +1056,14 @@
   --sidebar-accent-foreground: #202020;
   --sidebar-border: var(--border);
   --sidebar-ring: #202020;
-  --selected: rgb(0 0 0 / 10%);
+  --selected: rgb(0 0 0 / 7%);
   --tooltip: #ffffff;
   --tooltip-foreground: #202020;
   --tooltip-border: var(--border);
   --track: rgb(0 0 0 / 6%);
   --popover-border: transparent;
   --popover-accent: rgb(0 0 0 / 5%);
-  --popover-selected: rgb(0 0 0 / 10%);
+  --popover-selected: rgb(0 0 0 / 7%);
   --paper-shadow: 0 1px 3px rgb(32 32 32 / 8%), 0 12px 32px -8px rgb(32 32 32 / 18%);
   --thumb-shadow: 0 0 0 0.5px rgb(25 25 25 / 10%), 0 1px 2px rgb(25 25 25 / 12%), 0 3px 8px rgb(25 25 25 / 10%);
   --range: #0d0d0d;
@@ -1186,14 +1189,14 @@
   --sidebar-accent-foreground: #efefef;
   --sidebar-border: var(--border);
   --sidebar-ring: #efefef;
-  --selected: rgb(255 255 255 / 15%);
+  --selected: rgb(255 255 255 / 12%);
   --tooltip: #353535;
   --tooltip-foreground: #efefef;
   --tooltip-border: var(--border);
   --track: rgb(255 255 255 / 7%);
   --popover-border: transparent;
   --popover-accent: rgb(255 255 255 / 9%);
-  --popover-selected: rgb(255 255 255 / 15%);
+  --popover-selected: rgb(255 255 255 / 12%);
   --paper-shadow: 0 1px 2px rgb(5 5 5 / 40%), 0 12px 32px -8px rgb(5 5 5 / 70%);
   --thumb-shadow: 0 0 0 0.5px rgb(5 5 5 / 50%), 0 1px 2px rgb(5 5 5 / 50%), 0 3px 8px rgb(5 5 5 / 45%);
   --range: #cccccc;

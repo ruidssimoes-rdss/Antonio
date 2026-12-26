@@ -106,6 +106,7 @@ const alike: Alike[] = [
       { use: "piece/alert", when: "Something about this part of the page. It stays.", signals: ["stays", "on the page", "problem", "warn", "box"] },
       { use: "piece/banner", when: "Something about the whole app or site.", signals: ["whole", "top", "top of the page", "everyone", "site wide"] },
       { use: "piece/notification-inbox", when: "A list of what happened, behind a bell.", signals: ["bell", "list", "unread"] },
+      { use: "piece/inbox", when: "What people wrote, with the open message beside the list.", signals: ["people wrote", "email", "mail", "reply", "read messages"] },
       { use: "piece/note", when: "An aside inside a text.", signals: ["text", "reading", "lesson"] },
     ],
   },
@@ -175,6 +176,7 @@ const alike: Alike[] = [
     members: [
       { use: "piece/date-picker", when: "A day or a range, in a form." },
       { use: "piece/calendar", when: "The month, always in view.", signals: ["month grid", "always", "month view", "calendar"] },
+      { use: "piece/schedule", when: "A week or a day, by the hour.", signals: ["week view", "day view", "hours", "bookings", "schedule", "timetable"] },
       { use: "piece/period-picker", when: "A month, quarter or year for a report.", signals: ["quarter", "report", "year"] },
       { use: "piece/time-picker", when: "A time of day.", signals: ["time", "hour"] },
     ],

@@ -32,23 +32,30 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   )
 }
 
+// look "quiet" is a value that opens to its list where it stands, for a row of
+// settings: no edge and no fill until hovered or focused. "field" (the
+// default) is the box.
 function SelectTrigger({
   className,
   size = "default",
+  look = "field",
   children,
   ...props
 }: SelectPrimitive.Trigger.Props & {
   size?: "sm" | "default"
+  look?: "field" | "quiet"
 }) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
+      data-look={look}
       className={cn(
         "relative flex w-fit items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm max-md:pointer-coarse:data-[size=default]:text-base whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-(--size-control) data-[size=sm]:h-6 touch-target data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         // Read-only: the muted fill and no edge, as Input; focus brings the
         // edge back with its ring.
         "data-readonly:bg-muted dark:data-readonly:bg-muted dark:data-readonly:hover:bg-accent data-readonly:not-focus-visible:border-transparent",
+        look === "quiet" && "not-focus-visible:not-aria-invalid:border-transparent hover:bg-accent data-popup-open:bg-accent dark:bg-transparent dark:hover:bg-accent dark:data-popup-open:bg-accent",
         className
       )}
       {...props}

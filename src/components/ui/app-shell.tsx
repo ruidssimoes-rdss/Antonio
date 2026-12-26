@@ -25,7 +25,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
 import { Kbd } from "@/components/ui/kbd"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components/ui/nav-item"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
 import { ScrollEdge, ScrollProgress } from "@/components/ui/scroll-progress"
@@ -96,8 +96,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // a Sheet, as before.
 // look "list" (added): a quiet list of names down the left, one thin rule, a
 // 57 bar along the top with where you are, and the page beside them on the
-// one background. No icons, fills or cards in the frame: a row is its name
-// and, if it has one, its count; the current page is in ink at 500. The list
+// one background. No fills or cards in the frame: a row is its name
+// (after its icon, with list.icons) and, if it has one, its count; the
+// current page is in ink at 500. The list
 // is 280 wide (list.width "wide": 380 from a 1280 window); groups of rows
 // stand 20 apart; a row's own pages open under it, 16 in, while the page is
 // in it. The account is the last thing in the list, on two lines, its menu
@@ -152,7 +153,8 @@ type AppShellNavItem = {
 // action puts one icon button at the row's end (a theme switch beside the
 // account), its own Tab stop after the row.
 // detail (List) is the second line of the account: a role, a plan, an address.
-type AppShellFootRow = AppShellNavItem & { menu?: React.ReactNode; action?: AppShellAction; initials?: string; detail?: string }
+// face (List) is the account's picture, an Avatar, before its name.
+type AppShellFootRow = AppShellNavItem & { menu?: React.ReactNode; action?: AppShellAction; initials?: string; detail?: string; face?: React.ReactNode }
 
 // List: the list's own options. top scrolls with the rows, over them; foot is
 // pinned under them; content stands in for the rows and the foot, on a page
@@ -162,6 +164,12 @@ type AppShellList = {
   top?: React.ReactNode
   foot?: React.ReactNode
   content?: React.ReactNode
+  // Each row's icon before its name, for an app someone works in all day. A
+  // site's list, or one with rows under rows, stays names alone.
+  icons?: boolean
+  // The page's name in the bar is its h1. false on a site, where each page
+  // draws its own title.
+  heading?: boolean
 }
 
 // The docked aside's widths, from the narrowest; 360 is the default.
@@ -177,6 +185,16 @@ type AppShellAsideStepper = {
   // An end with no handler shows disabled (the first or last row).
   onPrevious?: () => void
   onNext?: () => void
+}
+
+// List: the views of the page (All, Upcoming, Past), one at a time, in a menu
+// after the page's name: in the bar, and beside the title on a phone. label is
+// what it is called ("Bookings view").
+type AppShellViews = {
+  label: string
+  value: string
+  options: { value: string; label: string; variant?: "destructive" }[]
+  onValueChange: (value: string) => void
 }
 
 // Strip's docked panel beside the content.
@@ -255,7 +273,8 @@ type AppShellPhoneLayout = {
   // opens the sidebar as a Sheet. Unset: the menu button at the top.
   layout?: "dock"
   // The page's one action, in the phone's top bar. The Page Header's own
-  // actions then stay off the phone page, so it is not there twice.
+  // actions then stay off the phone page, so it is not there twice. With
+  // contentAlign fill it also brings the page's name and tools there.
   action?: AppShellAction
   // List: false leaves out the page's name and tools at the top of a phone
   // page, for pages that draw their own.
@@ -1232,7 +1251,7 @@ function pathToCurrent(items: AppShellNavItem[]): AppShellNavItem[] {
   return []
 }
 
-function ListRows({ items, level = 0, touch, onPicked }: { items: AppShellNavItem[]; level?: number; touch?: boolean; onPicked?: () => void }) {
+function ListRows({ items, level = 0, touch, icons, onPicked }: { items: AppShellNavItem[]; level?: number; touch?: boolean; icons?: boolean; onPicked?: () => void }) {
   return items.map((item) => (
     <li key={item.href ?? item.label}>
       <ListLink
@@ -1241,13 +1260,20 @@ function ListRows({ items, level = 0, touch, onPicked }: { items: AppShellNavIte
         aria-current={item.active ? "page" : undefined}
         className={cn(appShellListRow, touch ? cn("min-h-11", listLead) : cn("min-h-7", listText), listInset[Math.min(level, 2)])}
       >
-        <span className="truncate">{item.label}</span>
+        {icons && item.icon ? (
+          <span className="flex min-w-0 items-center gap-2.5">
+            <item.icon className={cn("shrink-0", touch ? "size-5" : "size-4")} />
+            <span className="truncate">{item.label}</span>
+          </span>
+        ) : (
+          <span className="truncate">{item.label}</span>
+        )}
         {item.badge}
         {item.count !== undefined && <span className="font-mono text-xs/5 font-normal text-muted-foreground">{item.count}</span>}
       </ListLink>
       {item.items && pathToCurrent([item]).length > 0 && (
         <ul>
-          <ListRows items={item.items} level={level + 1} touch={touch} onPicked={onPicked} />
+          <ListRows items={item.items} level={level + 1} touch={touch} icons={icons} onPicked={onPicked} />
         </ul>
       )}
     </li>
@@ -1269,6 +1295,7 @@ function ListNav({
   last,
   label,
   touch,
+  icons,
   onPicked,
   className,
   children,
@@ -1277,6 +1304,7 @@ function ListNav({
   last: AppShellNavItem[]
   label: string
   touch?: boolean
+  icons?: boolean
   onPicked?: () => void
   className?: string
   children?: React.ReactNode
@@ -1305,7 +1333,7 @@ function ListNav({
       {children}
       {listRuns(nav, last).map((run, index) => (
         <ul key={index} aria-label={run[0].group} className={index ? "mt-5" : undefined}>
-          <ListRows items={run} touch={touch} onPicked={onPicked} />
+          <ListRows items={run} touch={touch} icons={icons} onPicked={onPicked} />
         </ul>
       ))}
     </nav>
@@ -1314,17 +1342,25 @@ function ListNav({
 
 // List: the account at the list's foot, its name in ink over its detail.
 function ListAccount({ row, touch, onPicked }: { row: AppShellFootRow; touch?: boolean; onPicked?: () => void }) {
-  const { label, detail, menu, action } = row
+  const { label, detail, menu, action, face: picture } = row
   const className = cn(
     "flex w-full min-w-0 items-center justify-between gap-3 rounded-md text-left text-xs/4.5 text-muted-foreground transition-colors duration-quick ease-even hover:text-foreground motion-reduce:transition-none",
     touch && "min-h-11",
     listFocus
   )
-  const face = (
+  const words = (
     <span className="min-w-0">
       <span className="block truncate text-foreground">{label}</span>
       {detail && <span className="block truncate">{detail}</span>}
     </span>
+  )
+  const face = picture ? (
+    <span className="flex min-w-0 items-center gap-2.5">
+      {picture}
+      {words}
+    </span>
+  ) : (
+    words
   )
   return (
     <div data-slot="app-shell-account" className="flex items-center gap-1">
@@ -1381,7 +1417,8 @@ function ListBrand({ brand, onPicked }: { brand: AppShellBrand; onPicked?: () =>
 }
 
 // List: where the page is, each step a way to its own page.
-function ListTrail({ steps }: { steps: AppShellNavItem[] }) {
+function ListTrail({ steps, heading }: { steps: AppShellNavItem[]; heading?: boolean }) {
+  const Last = heading ? "h1" : "span"
   return (
     <ol className="flex min-w-0 items-center gap-1">
       {steps.map((step, index) => (
@@ -1392,11 +1429,38 @@ function ListTrail({ steps }: { steps: AppShellNavItem[] }) {
             aria-current={index === steps.length - 1 ? "page" : undefined}
             className={cn("min-w-0 rounded-md p-1 font-medium text-muted-foreground transition-colors duration-quick ease-even hover:text-foreground aria-[current]:text-foreground motion-reduce:transition-none", listText, listFocus)}
           >
-            <span className="block truncate px-1">{step.label}</span>
+            {index === steps.length - 1 ? <Last className="block truncate px-1">{step.label}</Last> : <span className="block truncate px-1">{step.label}</span>}
           </ListLink>
         </li>
       ))}
     </ol>
+  )
+}
+
+// List: the menu of the page's views.
+function ListViews({ views: { label, value, options, onValueChange } }: { views: AppShellViews }) {
+  const current = options.find((each) => each.value === value)?.label
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={<button type="button" />}
+        aria-label={`${label}: ${current}`}
+        data-slot="app-shell-views"
+        className={cn("flex min-w-0 items-center gap-1 rounded-md p-1 font-medium text-muted-foreground transition-colors duration-quick ease-even hover:text-foreground data-popup-open:text-foreground pointer-coarse:min-h-11 motion-reduce:transition-none", listText, listFocus)}
+      >
+        <span className="truncate ps-1">{current}</span>
+        <ChevronDownIcon className="size-4 shrink-0" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-48">
+        <DropdownMenuRadioGroup value={value} onValueChange={onValueChange}>
+          {options.map((each) => (
+            <DropdownMenuRadioItem key={each.value} value={each.value} variant={each.variant} closeOnClick>
+              {each.label}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }
 
@@ -1758,6 +1822,7 @@ function AppShell({
   header,
   contentAlign: contentAlignSet,
   list: listOptions = {},
+  views,
   scroll = "inside",
   trail,
   aside,
@@ -1799,6 +1864,8 @@ function AppShell({
   look?: "strip" | "sidebar" | "list"
   /** Added. List: its width, and what stands over, under or in place of its rows. */
   list?: AppShellList
+  // List: the views of the page, in a menu after its name.
+  views?: AppShellViews
   /** Added. List: "inside" (default) scrolls the page in the shell, which fills its parent; "page" scrolls the window, the list and the bar staying in view. */
   scroll?: "inside" | "page"
   /** Added. List: the steps to the page in the bar, in place of the ones read from the nav; the last is the page. */
@@ -2500,6 +2567,7 @@ function AppShell({
     const steps = trail ?? pathToCurrent([...nav, ...last, ...accounts])
     const phoneHead = phoneLayout?.title !== false
     const wide = listOptions.width === "wide"
+    const heading = listOptions.heading !== false
     const inertNow = takeoverOpen || (panelFull && panelOpen)
     // Its button leaves with the list, so focus goes on to the other one.
     const fold = () => {
@@ -2520,6 +2588,32 @@ function AppShell({
       </div>
     )
     const asideFull = aside && !docked
+    // A phone's page starts with its name and tools. A page that fills its
+    // room draws its own top, so there they come only with a phone action.
+    const phoneTop = phoneHead && mayBeNarrow && (
+      <div data-slot="app-shell-phone-head" className={cn("flex shrink-0 flex-wrap items-center justify-between gap-3", contentAlign === "fill" ? "px-4 pt-4 pb-2" : "mb-6", at.phone)}>
+        <div className="flex min-w-min flex-1 basis-0 items-center gap-2">
+          <h1 className="min-w-min text-balance wrap-break-word text-[length:var(--text-heading)] leading-(--text-heading--line-height) font-medium">{steps.at(-1)?.label}</h1>
+          {views && <ListViews views={views} />}
+        </div>
+        <div
+          className={cn(
+            "flex shrink-0 items-center gap-2 [&_[data-variant]]:min-h-11 [&_[data-variant][aria-label]]:size-11 [&_[data-variant][aria-label]_svg]:size-5",
+            "[&_[data-slot=page-header]]:w-auto [&_[data-slot=page-header]]:[container-type:normal] [&_[data-slot=page-header-toprow]]:gap-x-0",
+            phoneLayout?.action && "[&_[data-slot=app-shell-tools]>[data-variant]:not([aria-label])]:hidden [&_[data-slot=page-header-actions]]:hidden"
+          )}
+        >
+          {header}
+          {tools}
+          {asideFull && asideButton}
+          {phoneLayout?.action && (
+            <Button size="icon" aria-label={phoneLayout.action.label} onClick={phoneLayout.action.onClick}>
+              <phoneLayout.action.icon />
+            </Button>
+          )}
+        </div>
+      </div>
+    )
     return (
       <LabelsContext.Provider value={labels}>
         <RoutingContext.Provider value={routing}>
@@ -2565,7 +2659,7 @@ function AppShell({
               </div>
               {listOptions.content ?? (
                 <>
-                  <ListNav nav={nav} last={last} label={navLabel} className={cn("pr-(--list-end) pb-6 pl-(--list-start)", !listOptions.top && "pt-14")}>
+                  <ListNav nav={nav} last={last} label={navLabel} icons={listOptions.icons} className={cn("pr-(--list-end) pb-6 pl-(--list-start)", !listOptions.top && "pt-14")}>
                     {listOptions.top}
                   </ListNav>
                   {(listOptions.foot || accounts.length > 0) && (
@@ -2599,15 +2693,22 @@ function AppShell({
                       </ListTool>
                     </div>
                   )}
+                  {heading && breadcrumb && <h1 className="sr-only">{steps.at(-1)?.label}</h1>}
                   {breadcrumb ?? (
                     <nav aria-label={labels.breadcrumb} className="min-w-0">
-                      <ListTrail steps={steps} />
+                      <ListTrail steps={steps} heading={heading} />
                     </nav>
+                  )}
+                  {views && (
+                    <>
+                      <ChevronRightIcon className="size-4 shrink-0 text-quiet-foreground" />
+                      <ListViews views={views} />
+                    </>
                   )}
                 </div>
                 {header && !narrow && <div className={cn("min-w-0 flex-1", at.wide)}>{header}</div>}
                 {!(narrow && phoneHead) && (
-                  <div className={cn("flex shrink-0 items-center gap-0.5", at.wide)}>
+                  <div className={cn("flex shrink-0 items-center gap-0.5 empty:hidden", at.wide)}>
                     {tools}
                     {docked && aside?.closable && (
                       <Button ref={asideToggleRef} variant="ghost" size="icon" aria-label={asideShown ? labels.hidePanel : labels.showPanel} aria-expanded={asideShown} onClick={() => setAsideShown(!asideShown)}>
@@ -2622,31 +2723,24 @@ function AppShell({
                 </button>
               </header>
               <Main id={mainId} tabIndex={-1} className={cn("flex w-full min-w-0 flex-1 flex-col outline-none", !pageScroll && "min-h-0")}>
+                {heading && mayBeNarrow && (!phoneHead || (contentAlign === "fill" && !phoneLayout?.action)) && (
+                  <div className={at.phone}>
+                    <h1 className="sr-only">{steps.at(-1)?.label}</h1>
+                  </div>
+                )}
                 <ListPage pageScroll={pageScroll} fill={contentAlign === "fill"} viewportRef={setMainRefs}>
                   {contentAlign === "fill" ? (
-                    children
+                    phoneLayout?.action ? (
+                      <div className="flex min-h-0 w-full flex-1 flex-col">
+                        {phoneTop}
+                        <div className="flex min-h-0 w-full flex-1 flex-col">{children}</div>
+                      </div>
+                    ) : (
+                      children
+                    )
                   ) : (
                     <div data-surface="panel" className={cn("flex w-full flex-1 flex-col px-4 pt-6 pb-16", at.page)}>
-                      {phoneHead && mayBeNarrow && (
-                        <div data-slot="app-shell-phone-head" className={cn("mb-6 flex items-center justify-between gap-3", at.phone)}>
-                          <h1 className="min-w-0 truncate text-[length:var(--text-heading)] leading-(--text-heading--line-height) font-medium">{steps.at(-1)?.label}</h1>
-                          <div
-                            className={cn(
-                              "flex min-w-0 items-center gap-2 [&_[data-variant]]:min-h-11 [&_[data-variant][aria-label]]:size-11 [&_[data-variant][aria-label]_svg]:size-5",
-                              phoneLayout?.action && "[&_[data-slot=app-shell-tools]>[data-variant]:not([aria-label])]:hidden [&_[data-slot=page-header-actions]]:hidden"
-                            )}
-                          >
-                            {header}
-                            {tools}
-                            {asideFull && asideButton}
-                            {phoneLayout?.action && (
-                              <Button size="icon" aria-label={phoneLayout.action.label} onClick={phoneLayout.action.onClick}>
-                                <phoneLayout.action.icon />
-                              </Button>
-                            )}
-                          </div>
-                        </div>
-                      )}
+                      {phoneTop}
                       <div data-slot="app-shell-content" data-align={contentAlign} className={cn("flex w-full min-w-0 flex-col gap-2.5", contentAlign === "center" && "my-auto")}>
                         {children}
                       </div>
@@ -2708,7 +2802,7 @@ function AppShell({
                     {labels.search}
                   </button>
                 </div>
-                <ListNav nav={nav} last={last} label={navLabel} touch onPicked={closeMenu} className={cn("px-4", accounts.length ? "pb-6" : "pb-12")} />
+                <ListNav nav={nav} last={last} label={navLabel} touch icons={listOptions.icons} onPicked={closeMenu} className={cn("px-4", accounts.length ? "pb-6" : "pb-12")} />
                 {accounts.length > 0 && (
                   <div className="shrink-0 border-t border-border px-4 pt-3 pb-[calc(--spacing(3)+env(safe-area-inset-bottom))]">
                     {accounts.map((row) => (
@@ -2941,4 +3035,5 @@ export type {
   AppShellLabels,
   AppShellPhoneLayout,
   AppShellTakeover,
+  AppShellViews,
 }

@@ -156,7 +156,7 @@ function iconsValues() {
   }
 
   // In a line of text: the body line box.
-  const line = Number.parseFloat(type["text-sm--line-height"])
+  const line = Number.parseFloat(type["text-sm--line-height"]) * 16
 
   return {
     names,

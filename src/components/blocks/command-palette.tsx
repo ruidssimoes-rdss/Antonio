@@ -3,27 +3,19 @@
 import * as React from "react"
 
 import {
-  AsteriskIcon,
-  BarChartIcon,
   CalendarCheckIcon,
-  CalendarIcon,
-  CircleUserIcon,
-  HomeIcon,
   MessagesIcon,
   MoonIcon,
   PlusIcon,
   SchoolIcon,
-  SettingsIcon,
-  StarIcon,
-  SurfboardIcon,
   UserIcon,
   UsersIcon,
   WalletIcon,
   type IconComponent,
 } from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { Person, PersonName, school, schoolPages as pages } from "@/components/school"
+import { AppShell } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
-import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSection } from "@/components/ui/breadcrumb"
 import {
   Command,
   CommandDetail,
@@ -109,7 +101,7 @@ const actions: { label: string; icon: IconComponent; keys: string }[] = [
 const helper = createDataTableColumns<Lesson>()
 const columns = helper.columns([
   helper.accessor("time", { header: "Time", meta: { kind: "date", numeric: true } }),
-  helper.accessor("student", { header: "Student", meta: { kind: "person", emphasis: "strong" } }),
+  helper.accessor("student", { header: "Student", meta: { kind: "person", emphasis: "strong" }, cell: ({ getValue }) => <PersonName name={getValue()} /> }),
   helper.accessor("level", {
     header: "Level",
     meta: { kind: "text" },
@@ -118,25 +110,6 @@ const columns = helper.columns([
   helper.accessor("school", { header: "School", meta: { kind: "text" } }),
   helper.accessor("instructor", { header: "Instructor", meta: { kind: "person", emphasis: "muted" } }),
 ])
-
-const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
-
-// Each row's icon, for the folded sidebar.
-const stripIcons: Record<string, IconComponent> = {
-  Overview: HomeIcon,
-  Bookings: CalendarCheckIcon,
-  Calendar: CalendarIcon,
-  Schools: SchoolIcon,
-  Instructors: UsersIcon,
-  Students: CircleUserIcon,
-  Lessons: SurfboardIcon,
-  Payouts: WalletIcon,
-  Reviews: StarIcon,
-  Messages: MessagesIcon,
-  Reports: BarChartIcon,
-}
-
-const pages = stripNav.map((label) => ({ label, icon: stripIcons[label] }))
 
 const startScope: Record<PaletteState, Scope> = { open: "all", scoped: "students", closed: "all" }
 
@@ -171,13 +144,6 @@ function CommandPaletteBlock({
     if (said !== current) onStateChange?.(said)
   }
 
-  const nav: AppShellNavItem[] = stripNav.map((label) => ({
-    label,
-    icon: stripIcons[label],
-    count: label === "Bookings" ? "104" : undefined,
-    active: label === "Bookings",
-  }))
-
   const shows = (group: Scope) => scope === "all" || scope === group
   const empty = query.trim() === ""
   const scopeLabel = scopes.find((each) => each.value === scope)?.label ?? "All"
@@ -185,21 +151,9 @@ function CommandPaletteBlock({
   return (
     <AppShell
       id="mare-palette"
+      {...school("Bookings")}
       contentAlign="top"
-      brand={{ name: "Maré", logo: <AsteriskIcon /> }}
-      nav={nav}
-      settings={{ label: "Settings", icon: SettingsIcon }}
       onSearch={() => setOpenAndSay(true)}
-      breadcrumb={
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbSection>Bookings</BreadcrumbSection>
-            <BreadcrumbItem>
-              <BreadcrumbPage>Today</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      }
       header={
         <PageHeader look="toprow">
           <PageHeaderActions primary={{ label: "New booking" }} />
@@ -213,7 +167,7 @@ function CommandPaletteBlock({
         getRowId={(lesson) => lesson.id}
         toolbar="none"
         pagination={false}
-        phoneRow={(lesson) => ({ title: lesson.student, description: `${lesson.time}, ${lesson.school}`, end: lesson.level })}
+        phoneRow={(lesson) => ({ media: <Person name={lesson.student} />, title: lesson.student, description: `${lesson.time}, ${lesson.school}`, end: lesson.level })}
       />
 
       <CommandDialog open={open} onOpenChange={setOpenAndSay} title="Search Maré" description="Find a booking, a student or a page, or run an action.">

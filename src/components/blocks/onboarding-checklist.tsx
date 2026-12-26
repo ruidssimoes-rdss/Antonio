@@ -2,25 +2,9 @@
 
 import * as React from "react"
 
-import {
-  ArrowRightIcon,
-  AsteriskIcon,
-  BarChartIcon,
-  CalendarCheckIcon,
-  CalendarIcon,
-  CircleUserIcon,
-  HomeIcon,
-  MessagesIcon,
-  SchoolIcon,
-  SettingsIcon,
-  StarIcon,
-  SurfboardIcon,
-  UsersIcon,
-  WalletIcon,
-  type IconComponent,
-} from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
-import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSection } from "@/components/ui/breadcrumb"
+import { ArrowRightIcon } from "@/components/icons"
+import { school } from "@/components/school"
+import { AppShell } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { FocusedColumn } from "@/components/ui/page-column"
@@ -99,23 +83,6 @@ const steps: Step[] = [
 
 const startDone: Record<ChecklistState, number> = { start: 0, halfway: 3, done: steps.length }
 
-const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
-
-// Each row's icon, for the folded sidebar.
-const stripIcons: Record<string, IconComponent> = {
-  Overview: HomeIcon,
-  Bookings: CalendarCheckIcon,
-  Calendar: CalendarIcon,
-  Schools: SchoolIcon,
-  Instructors: UsersIcon,
-  Students: CircleUserIcon,
-  Lessons: SurfboardIcon,
-  Payouts: WalletIcon,
-  Reviews: StarIcon,
-  Messages: MessagesIcon,
-  Reports: BarChartIcon,
-}
-
 function OnboardingChecklistBlock({
   state,
   onStateChange,
@@ -141,11 +108,6 @@ function OnboardingChecklistBlock({
   const ordered = order.map((id) => steps.find((step) => step.id === id)!)
   const next = ordered.find((step) => !done.has(step.id))
   const count = done.size
-  const nav: AppShellNavItem[] = stripNav.map((label) => ({
-    label,
-    icon: stripIcons[label],
-    active: label === "Overview",
-  }))
 
   const complete = (id: string) => {
     const after = new Set(done).add(id)
@@ -159,19 +121,8 @@ function OnboardingChecklistBlock({
   return (
     <AppShell
       id="mare-onboarding"
-      brand={{ name: "Maré", logo: <AsteriskIcon /> }}
-      nav={nav}
-      settings={{ label: "Settings", icon: SettingsIcon }}
-      breadcrumb={
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbSection>Overview</BreadcrumbSection>
-            <BreadcrumbItem>
-              <BreadcrumbPage>Get started</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      }
+      {...school("Overview")}
+      trail={[{ label: "Overview", href: "#" }, { label: "Get started" }]}
       header={
         <PageHeader look="toprow">
           {!hidden && next && <PageHeaderActions secondary={[{ label: "Hide checklist", onClick: () => setHidden(true) }]} />}

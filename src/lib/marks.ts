@@ -233,6 +233,9 @@ const shellList = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-24", release: "6.4.0" }))
 
 // 6.5.0, 25 Dec 2026: a page colour for a brand.
+const schoolDay = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-25", release: "6.6.0" }))
+
 const pageColour = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-25", release: "6.5.0" }))
 
@@ -414,12 +417,16 @@ const marks: Mark[] = [
   ...strain("updated", ["blocks/starter-list", "blocks/starter-overview", "blocks/starter-detail", "blocks/starter-settings"]),
   ...frames("updated", ["library/page-column", "library/command", "blocks/command-palette"]),
   ...moods("updated", ["library/course-frame", "library/intro-card", "library/reader", "library/section-reader", "library/question", "library/exam-part", "library/word-list", "library/course-outline", "library/forms-table", "library/flashcard", "library/answer-field", "library/word-tiles", "library/note", "library/prose", "library/stat-row"]),
-  ...moods("updated", ["blocks/long-read", "blocks/chapter", "blocks/practice", "blocks/exam", "blocks/results", "blocks/word", "blocks/words", "blocks/verb-forms", "blocks/flashcards", "blocks/starter-overview", "blocks/starter-list", "blocks/starter-settings", "blocks/pricing", "blocks/site-nav", "blocks/sign-in", "blocks/questionnaire", "blocks/onboarding-checklist", "blocks/unsaved-changes"]),
+  ...moods("updated", ["blocks/long-read", "blocks/chapter", "blocks/practice", "blocks/exam", "blocks/results", "blocks/word", "blocks/words", "blocks/verb-forms", "blocks/flashcards", "blocks/pricing", "blocks/site-nav", "blocks/sign-in", "blocks/questionnaire", "blocks/onboarding-checklist", "blocks/unsaved-changes"]),
   // 6.3.0: a lone point on an area shows, and Chapter says each thing once.
   ...words("updated", ["library/chart", "blocks/chapter"]),
   // 6.4.0: App Shell gains the list look.
   ...shellList("updated", ["library/app-shell"]),
   // 6.5.0: a page colour, and thumbs and hovers that hold under a brand.
+  // 6.6.0: Inbox, Schedule and the screens on them; reviews, answers in the
+  // row and charts that say their point.
+  ...schoolDay("new", ["library/inbox", "library/schedule", "blocks/messages", "blocks/week"]),
+  ...schoolDay("updated", ["library/diff", "library/notification-inbox", "library/chart", "library/inline-edit", "library/select", "library/app-shell", "library/data-table", "library/item", "library/card", "combinations/chart-card", "blocks/starter-overview", "blocks/starter-list", "blocks/starter-detail", "blocks/agent-approval", "blocks/starter-settings", "blocks/editorial-page"]),
   ...pageColour("updated", ["get-started", "library/button", "library/bubble", "library/chart", "library/switch", "library/slider"]),
 ]
 

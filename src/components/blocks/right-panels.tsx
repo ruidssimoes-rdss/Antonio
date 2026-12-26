@@ -5,14 +5,11 @@ import { BarChart, XAxis } from "recharts"
 
 import {
   ArrowUpRightIcon,
-  AsteriskIcon,
   BarChartIcon,
-  CalendarCheckIcon,
   CalendarIcon,
   CheckIcon,
   ChevronRightIcon,
   CircleCheckIcon,
-  CircleUserIcon,
   CloseIcon,
   CopyIcon,
   CreditCardIcon,
@@ -21,35 +18,27 @@ import {
   EyeIcon,
   FileTextIcon,
   HistoryIcon,
-  HomeIcon,
   InboxIcon,
   InfoIcon,
   LockIcon,
   MailIcon,
   MapPinIcon,
   MessageIcon,
-  MessagesIcon,
   MoreHorizontalIcon,
   PaperclipIcon,
   PencilIcon,
   RefreshCwIcon,
-  SchoolIcon,
-  SettingsIcon,
-  StarIcon,
-  SurfboardIcon,
   TagIcon,
   TerminalIcon,
   TrashIcon,
   TriangleAlertIcon,
   UserIcon,
   UsersIcon,
-  WalletIcon,
-  type IconComponent,
 } from "@/components/icons"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Person, PersonName, school } from "@/components/school"
 import { AppShell, type AppShellAside, type AppShellAsideWidth } from "@/components/ui/app-shell"
 import { Attachment, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle } from "@/components/ui/attachment"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import {
   Breadcrumb,
@@ -179,17 +168,6 @@ function Pair({ term, numeric, children }: { term: string; numeric?: boolean; ch
         {children}
       </DescriptionDetails>
     </DescriptionItem>
-  )
-}
-
-function Person({ initials, name }: { initials: string; name: string }) {
-  return (
-    <>
-      <Avatar size="sm">
-        <AvatarFallback>{initials}</AvatarFallback>
-      </Avatar>
-      {name}
-    </>
   )
 }
 
@@ -539,7 +517,7 @@ function recordDetails(state: PanelState): Panel {
           <Pair term="Lesson">Group, Beginner</Pair>
           <Pair term="Duration">2 hours</Pair>
           <Pair term="Instructor">
-            <Person initials="MC" name="Miguel Costa" />
+            <PersonName name="Miguel Costa" />
           </Pair>
           <Pair term="Beach">Ribeira d&apos;Ilhas</Pair>
           <Pair term="Board">8&apos;0 foam, number 14</Pair>
@@ -716,9 +694,7 @@ function person(state: PanelState): Panel {
         {saved && <SavedLine line="The new phone number is on Marta's profile." />}
         {left && <ReadOnlyNote line="Marta left Maré in October. Her history stays, read only." />}
         <div className="flex items-center gap-3">
-          <Avatar size="lg">
-            <AvatarFallback>MS</AvatarFallback>
-          </Avatar>
+          <Person name="Marta Silva" size="lg" />
           <div className="flex min-w-0 flex-col">
             <Text variant="title">Marta Silva</Text>
             <Text>marta.silva@mail.pt</Text>
@@ -828,14 +804,6 @@ function Entry({
   )
 }
 
-function Face({ initials }: { initials: string }) {
-  return (
-    <Avatar size="sm">
-      <AvatarFallback>{initials}</AvatarFallback>
-    </Avatar>
-  )
-}
-
 // C Activity timeline: what happened to the booking.
 function activity(state: PanelState): Panel {
   // A Select, not a Segmented Control: three segments leave the title no room at 360.
@@ -870,7 +838,7 @@ function activity(state: PanelState): Panel {
     children: (
       <Timeline>
         <TimelineGroup label="Today">
-          <Entry mark={<Face initials="AV" />} time="10:12" dateTime="2026-11-30T10:12" title={<><Text inline variant="strong">Ana Vieira</Text> changed the instructor</>}>
+          <Entry mark={<Person name="Ana Vieira" size="sm" />} time="10:12" dateTime="2026-11-30T10:12" title={<><Text inline variant="strong">Ana Vieira</Text> changed the instructor</>}>
             <Item variant="muted" size="xs">
               <ItemContent>
                 <ItemTitle>
@@ -882,28 +850,28 @@ function activity(state: PanelState): Panel {
             </Item>
           </Entry>
           <Entry mark={<StatusDot tone="success" />} time="09:58" dateTime="2026-11-30T09:58" title={<><Text inline variant="strong">Marta Silva</Text> paid €45.00 by card</>} />
-          <Entry mark={<Face initials="IC" />} time="09:41" dateTime="2026-11-30T09:41" title={<><Text inline variant="strong">Inês Carvalho</Text> checked Marta in at the beach</>} />
+          <Entry mark={<Person name="Inês Carvalho" size="sm" />} time="09:41" dateTime="2026-11-30T09:41" title={<><Text inline variant="strong">Inês Carvalho</Text> checked Marta in at the beach</>} />
         </TimelineGroup>
         <TimelineGroup label="Yesterday">
           {long && (
-            <Entry mark={<Face initials="TA" />} time="18:30" dateTime="2026-11-29T18:30" title={<><Text inline variant="strong">Tomás Amaro</Text> added a note for the instructor</>}>
+            <Entry mark={<Person name="Tomás Amaro" size="sm" />} time="18:30" dateTime="2026-11-29T18:30" title={<><Text inline variant="strong">Tomás Amaro</Text> added a note for the instructor</>}>
               <Text>&ldquo;Nervous in big waves, keep her on the inside.&rdquo;</Text>
             </Entry>
           )}
           <Entry mark={<StatusDot tone="neutral" />} time="18:23" dateTime="2026-11-29T18:23" title="Reminder sent by email to Marta" />
-          <Entry mark={<Face initials="MS" />} time="18:22" dateTime="2026-11-29T18:22" title={<><Text inline variant="strong">Marta Silva</Text> booked Group, Beginner</>}>
+          <Entry mark={<Person name="Marta Silva" size="sm" />} time="18:22" dateTime="2026-11-29T18:22" title={<><Text inline variant="strong">Marta Silva</Text> booked Group, Beginner</>}>
             <Text variant="small">From the website, on a phone</Text>
           </Entry>
           {long && (
-            <Entry mark={<Face initials="MS" />} time="14:02" dateTime="2026-11-29T14:02" title={<>Waiver signed by <Text inline variant="strong">Marta Silva</Text></>}>
+            <Entry mark={<Person name="Marta Silva" size="sm" />} time="14:02" dateTime="2026-11-29T14:02" title={<>Waiver signed by <Text inline variant="strong">Marta Silva</Text></>}>
               <Waiver />
             </Entry>
           )}
         </TimelineGroup>
         {long && (
           <TimelineGroup label="Fri 27 Nov">
-            <Entry mark={<Face initials="MS" />} time="21:10" dateTime="2026-11-27T21:10" title={<><Text inline variant="strong">Marta Silva</Text> created an account</>} />
-            <Entry mark={<Face initials="MS" />} time="20:54" dateTime="2026-11-27T20:54" title={<><Text inline variant="strong">Marta Silva</Text> asked about a beginner lesson</>}>
+            <Entry mark={<Person name="Marta Silva" size="sm" />} time="21:10" dateTime="2026-11-27T21:10" title={<><Text inline variant="strong">Marta Silva</Text> created an account</>} />
+            <Entry mark={<Person name="Marta Silva" size="sm" />} time="20:54" dateTime="2026-11-27T20:54" title={<><Text inline variant="strong">Marta Silva</Text> asked about a beginner lesson</>}>
               <Text variant="small">By message</Text>
             </Entry>
           </TimelineGroup>
@@ -913,13 +881,11 @@ function activity(state: PanelState): Panel {
   }
 }
 
-function Comment({ initials, name, time, children, file }: { initials: string; name: string; time: string; children: React.ReactNode; file?: boolean }) {
+function Comment({ name, time, children, file }: { name: string; time: string; children: React.ReactNode; file?: boolean }) {
   return (
     <Message>
       <MessageAvatar align="top">
-        <Avatar>
-          <AvatarFallback>{initials}</AvatarFallback>
-        </Avatar>
+        <Person name={name} />
       </MessageAvatar>
       <MessageContent>
         <MessageHeader>
@@ -983,26 +949,26 @@ function comments(state: PanelState): Panel {
       <MessageGroup className="gap-6">
         {long && (
           <>
-            <Comment initials="AV" name="Ana Vieira" time="Fri 18:40">
+            <Comment name="Ana Vieira" time="Fri 18:40">
               Second booking from this family this month. Worth offering the five lesson pack.
             </Comment>
-            <Comment initials="TA" name="Tomás Amaro" time="Fri 19:02">
+            <Comment name="Tomás Amaro" time="Fri 19:02">
               Sent her the pack price by email.
             </Comment>
             <Separator label="Resolved by Ana Vieira, Fri 19:10" />
           </>
         )}
-        <Comment initials="IC" name="Inês Carvalho" time="09:12">
+        <Comment name="Inês Carvalho" time="09:12">
           Marta asked for the inside group.{" "}
           <Text inline tone="cobalt">
             @Miguel
           </Text>{" "}
           can she stay near the channel for the first hour?
         </Comment>
-        <Comment initials="MC" name="Miguel Costa" time="09:20">
+        <Comment name="Miguel Costa" time="09:20">
           Yes. She starts in the white water with the beginners, then we see.
         </Comment>
-        <Comment initials="TA" name="Tomás Amaro" time="10:02" file>
+        <Comment name="Tomás Amaro" time="10:02" file>
           Waiver is signed, attached for the file.
         </Comment>
       </MessageGroup>
@@ -1317,16 +1283,10 @@ const slotRecord = `{
 }`
 
 // G Inspector: everything about one calendar slot.
-const slotPerson = (initials: string) => (
-  <Avatar size="sm">
-    <AvatarFallback>{initials}</AvatarFallback>
-  </Avatar>
-)
-
 const slotInstructors: InspectorOption[] = [
-  { value: "ana", label: "Ana Vieira", icon: slotPerson("AV") },
-  { value: "rita", label: "Rita Gomes", icon: slotPerson("RG") },
-  { value: "tiago", label: "Tiago Neves", icon: slotPerson("TN") },
+  { value: "ana", label: "Ana Vieira", icon: <Person name="Ana Vieira" size="sm" /> },
+  { value: "rita", label: "Rita Gomes", icon: <Person name="Rita Gomes" size="sm" /> },
+  { value: "tiago", label: "Tiago Neves", icon: <Person name="Tiago Neves" size="sm" /> },
 ]
 
 function inspector(state: PanelState): Panel {
@@ -1880,14 +1840,14 @@ function analytics(state: PanelState): Panel {
           <Section title="By instructor" end={<Text variant="small">November</Text>}>
             <ItemGroup className="-mx-3">
               {[
-                { initials: "AV", name: "Ana Vieira", amount: "€3,120" },
-                { initials: "MC", name: "Miguel Costa", amount: "€2,960" },
-                { initials: "VR", name: "Vasco Reis", amount: "€2,180" },
-                { initials: "JF", name: "João Freitas", amount: "€1,540" },
+                { name: "Ana Vieira", amount: "€3,120" },
+                { name: "Miguel Costa", amount: "€2,960" },
+                { name: "Vasco Reis", amount: "€2,180" },
+                { name: "João Freitas", amount: "€1,540" },
               ].map((each) => (
                 <Item key={each.name} size="sm">
                   <ItemMedia>
-                    <Face initials={each.initials} />
+                    <Person name={each.name} size="sm" />
                   </ItemMedia>
                   <ItemContent>
                     <ItemTitle>{each.name}</ItemTitle>
@@ -2094,9 +2054,7 @@ function access(state: PanelState): Panel {
         {saved && <SavedLine line="Luísa is Head coach at Sagres." />}
         {locked && <ReadOnlyNote line="Admins are set by the owner. Ask Tomás Amaro to change this." />}
         <div className="flex items-center gap-3">
-          <Avatar size="lg">
-            <AvatarFallback>LB</AvatarFallback>
-          </Avatar>
+          <Person name="Luísa Brito" size="lg" />
           <div className="flex min-w-0 flex-col gap-1">
             <Text variant="title">Luísa Brito</Text>
             <Text variant="quiet">luisa@mare.pt, since March</Text>
@@ -2131,9 +2089,9 @@ function access(state: PanelState): Panel {
           <Section title="Changes">
             <Timeline>
               <ol className="flex flex-col">
-                <Entry mark={<Face initials="AV" />} time="12 Nov" dateTime="2026-11-12" title="Head coach, set by Ana Vieira" />
-                <Entry mark={<Face initials="TA" />} time="3 Mar" dateTime="2026-03-03" title="Instructor, set by Tomás Amaro" />
-                <Entry mark={<Face initials="TA" />} time="3 Mar" dateTime="2026-03-03" title="Invited by Tomás Amaro" />
+                <Entry mark={<Person name="Ana Vieira" size="sm" />} time="12 Nov" dateTime="2026-11-12" title="Head coach, set by Ana Vieira" />
+                <Entry mark={<Person name="Tomás Amaro" size="sm" />} time="3 Mar" dateTime="2026-03-03" title="Instructor, set by Tomás Amaro" />
+                <Entry mark={<Person name="Tomás Amaro" size="sm" />} time="3 Mar" dateTime="2026-03-03" title="Invited by Tomás Amaro" />
               </ol>
             </Timeline>
           </Section>
@@ -2427,28 +2385,6 @@ const bookings: { student: string; status: Status; instructor: string; level: st
   { student: "Afonso Moreira", status: "Confirmed", instructor: "Luísa Brito", level: "Improver", date: "Sat 5 Dec, 11:00", price: "€55.00" },
 ]
 
-// Each row's icon, for the folded sidebar.
-const stripIcons: Record<string, IconComponent> = {
-  Overview: HomeIcon,
-  Bookings: CalendarCheckIcon,
-  Calendar: CalendarIcon,
-  Schools: SchoolIcon,
-  Instructors: UsersIcon,
-  Students: CircleUserIcon,
-  Lessons: SurfboardIcon,
-  Payouts: WalletIcon,
-  Reviews: StarIcon,
-  Messages: MessagesIcon,
-  Reports: BarChartIcon,
-}
-
-const nav = ["Overview", "Bookings", "Calendar", "Students", "Instructors", "Payouts", "Reports"].map((label) => ({
-  label,
-  icon: stripIcons[label],
-  count: label === "Bookings" ? "104" : undefined,
-  active: label === "Bookings",
-}))
-
 const kindItems = panelKinds.map((kind) => ({ value: kind.value, label: `${kind.letter} ${kind.name}` }))
 const stateItems = panelStates.map((state) => ({ value: state.value, label: state.label }))
 
@@ -2542,20 +2478,8 @@ function RightPanelsBlock() {
       <div className="min-h-0 flex-1">
         <AppShell
           id="mare-right-panels"
+          {...school("Bookings")}
           contentAlign="top"
-          brand={{ name: "Maré", logo: <AsteriskIcon /> }}
-          nav={nav}
-          settings={{ label: "Settings", icon: SettingsIcon }}
-          breadcrumb={
-            <Breadcrumb>
-              <BreadcrumbList>
-                {/* A section with no views: its name alone, no "/" after it. */}
-                <BreadcrumbItem className="min-w-0" aria-current="page">
-                  <span className="truncate">Bookings</span>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-          }
           header={
             <PageHeader look="toprow">
               <PageHeaderActions primary={{ label: "New booking", onClick: () => {} }} />
@@ -2586,13 +2510,17 @@ function RightPanelsBlock() {
                   tabIndex={index === row ? 0 : -1}
                   onClick={() => setRow(index)}
                 >
-                  <TableCell emphasis="strong">{booking.student}</TableCell>
+                  <TableCell emphasis="strong">
+                    <PersonName name={booking.student} />
+                  </TableCell>
                   <TableCell>
                     <Badge look="status" tone={tones[booking.status]}>
                       {booking.status}
                     </Badge>
                   </TableCell>
-                  <TableCell emphasis="muted">{booking.instructor}</TableCell>
+                  <TableCell emphasis="muted">
+                    <PersonName name={booking.instructor} />
+                  </TableCell>
                   <TableCell>
                     <Badge variant="secondary">{booking.level}</Badge>
                   </TableCell>
