@@ -2,6 +2,7 @@
 
 import type { ComponentType } from "react"
 
+import { Face } from "@/components/faces"
 import { WavesIcon } from "@/components/icons"
 import { AnswerField } from "@/components/ui/answer-field"
 import { Button } from "@/components/ui/button"
@@ -13,12 +14,16 @@ import { IntroCard } from "@/components/ui/intro-card"
 import { ListenPlayer } from "@/components/ui/listen-player"
 import { Note } from "@/components/ui/note"
 import { Question, QuestionChoice, QuestionList, QuestionPrompt } from "@/components/ui/question"
+import { Prose } from "@/components/ui/prose"
+import { ReadAlong } from "@/components/ui/read-along"
+import { ReadAlongStart } from "@/components/ui/read-along-player"
 import { Scene } from "@/components/ui/scene"
 import { StatRow } from "@/components/ui/stat-row"
 import { Timer } from "@/components/ui/timer"
 import { WordCard } from "@/components/ui/word-card"
 import { WordList } from "@/components/ui/word-list"
 import { WordTiles } from "@/components/ui/word-tiles"
+import { YourTurn } from "@/components/ui/your-turn"
 
 // Miniatures for the Learning and Reading pieces that had only an icon in
 // their well: each is the real piece at rest, in a set width, with the same
@@ -235,6 +240,30 @@ function WordTilesMini() {
   )
 }
 
+function ReadAlongMini() {
+  return (
+    <div className="w-88">
+      <ReadAlong current="mini-tide" word={3}>
+        <Prose>
+          <p><span id="mini-tide">The tide decides when you surf.</span> It rises, and it falls, about every six hours.</p>
+        </Prose>
+      </ReadAlong>
+    </div>
+  )
+}
+
+function ReadAlongPlayerMini() {
+  return <ReadAlongStart teacher={{ id: "marta", name: "Marta", face: <Face name="Marta Silva" /> }} note="5 parts · 6 min" />
+}
+
+function YourTurnMini() {
+  return (
+    <div className="w-96">
+      <YourTurn state="counting" seconds={5} left={3} />
+    </div>
+  )
+}
+
 const miniaturesLearning: Record<string, ComponentType<{ awake: boolean }>> = {
   "answer-field": AnswerFieldMini,
   "course-frame": CourseFrameMini,
@@ -246,6 +275,8 @@ const miniaturesLearning: Record<string, ComponentType<{ awake: boolean }>> = {
   "listen-player": ListenPlayerMini,
   note: NoteMini,
   question: QuestionMini,
+  "read-along": ReadAlongMini,
+  "read-along-player": ReadAlongPlayerMini,
   scene: SceneMini,
   "section-reader": SectionReaderMini,
   "stat-row": StatRowMini,
@@ -253,6 +284,7 @@ const miniaturesLearning: Record<string, ComponentType<{ awake: boolean }>> = {
   "word-card": WordCardMini,
   "word-list": WordListMini,
   "word-tiles": WordTilesMini,
+  "your-turn": YourTurnMini,
 }
 
 export { miniaturesLearning }

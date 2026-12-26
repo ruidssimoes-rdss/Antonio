@@ -19,6 +19,9 @@
     "@antonio/note",
     "@antonio/practice",
     "@antonio/question",
+    "@antonio/read-along",
+    "@antonio/read-along-lesson",
+    "@antonio/read-along-player",
     "@antonio/results",
     "@antonio/scene",
     "@antonio/section-reader",
@@ -29,11 +32,12 @@
     "@antonio/word-card",
     "@antonio/word-list",
     "@antonio/word-tiles",
-    "@antonio/words"
+    "@antonio/words",
+    "@antonio/your-turn"
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.6.0",
+    "release": "6.7.0",
     "changes": [
       {
         "date": "2026-12-12",

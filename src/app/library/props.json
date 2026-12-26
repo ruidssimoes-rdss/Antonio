@@ -7681,6 +7681,361 @@
    "also": ""
   }
  ],
+ "read-along-player": [
+  {
+   "name": "ReadAlongPlayer",
+   "props": [
+    {
+     "name": "status",
+     "type": "ReadAlongStatus",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "position",
+     "type": "number",
+     "required": false,
+     "description": "In seconds.",
+     "default": "0"
+    },
+    {
+     "name": "duration",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "0"
+    },
+    {
+     "name": "parts",
+     "type": "ReadAlongPart[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "part",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "teachers",
+     "type": "ReadAlongTeacher[]",
+     "required": true,
+     "description": "One or two."
+    },
+    {
+     "name": "teacher",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "speed",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "1"
+    },
+    {
+     "name": "transcript",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "away",
+     "type": "\"up\" | \"down\"",
+     "required": false,
+     "description": "The reader has scrolled off: where the voice is from there (Read Along's onAwayChange)."
+    },
+    {
+     "name": "next",
+     "type": "string",
+     "required": false,
+     "description": "The part after this one, offered when this one is over."
+    },
+    {
+     "name": "keys",
+     "type": "boolean",
+     "required": false,
+     "description": "Space, left and right, anywhere on the page.",
+     "default": "true"
+    },
+    {
+     "name": "onPlay",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onPause",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onSeek",
+     "type": "(seconds: number) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onSkip",
+     "type": "(seconds: number) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onPartChange",
+     "type": "(id: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onTeacherChange",
+     "type": "(id: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onSpeedChange",
+     "type": "(speed: number) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onTranscriptChange",
+     "type": "(on: boolean) => void",
+     "required": false,
+     "description": "Left out, there is no transcript button."
+    },
+    {
+     "name": "onListen",
+     "type": "() => void",
+     "required": false,
+     "description": "Opens Read Along Listen."
+    },
+    {
+     "name": "onBack",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onNext",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "ReadAlongLabels",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children, onPlay, onPause)"
+  },
+  {
+   "name": "ReadAlongStart",
+   "props": [
+    {
+     "name": "teacher",
+     "type": "ReadAlongTeacher",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "note",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "How long it is: \"6 min\"."
+    },
+    {
+     "name": "status",
+     "type": "ReadAlongStatus",
+     "required": false,
+     "description": "",
+     "default": "\"ready\""
+    },
+    {
+     "name": "started",
+     "type": "boolean",
+     "required": false,
+     "description": "The bar is on screen, and has the filled play button.",
+     "default": "false"
+    },
+    {
+     "name": "onPlay",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onPause",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "ReadAlongLabels",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"button\"> (without children, onPlay, onPause)"
+  },
+  {
+   "name": "ReadAlongListen",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": true,
+     "description": "Whether it is open, to control it. Pair it with onOpenChange."
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": true,
+     "description": "Called with the new open state."
+    },
+    {
+     "name": "status",
+     "type": "ReadAlongStatus",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "teacher",
+     "type": "ReadAlongTeacher",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The part being read."
+    },
+    {
+     "name": "turn",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Your Turn, while it counts: the orb listens."
+    },
+    {
+     "name": "level",
+     "type": "number",
+     "required": false,
+     "description": "How loud the voice is, 0 to 1."
+    },
+    {
+     "name": "container",
+     "type": "DialogPrimitive.Portal.Props[\"container\"]",
+     "required": false,
+     "description": "Where it mounts: a box with a transform keeps it inside."
+    },
+    {
+     "name": "labels",
+     "type": "ReadAlongLabels",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The same Read-along Player, without onListen and onTranscriptChange."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "read-along": [
+  {
+   "name": "ReadAlong",
+   "props": [
+    {
+     "name": "current",
+     "type": "string",
+     "required": false,
+     "description": "The id of what is being said."
+    },
+    {
+     "name": "word",
+     "type": "number",
+     "required": false,
+     "description": "Which word of it, from 0, for words that are timed one by one."
+    },
+    {
+     "name": "clips",
+     "type": "string[]",
+     "required": false,
+     "description": "The ids that can be played from."
+    },
+    {
+     "name": "onPlayFrom",
+     "type": "(id: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "following",
+     "type": "boolean",
+     "required": false,
+     "description": "Keep what is being said in view.",
+     "default": "false"
+    },
+    {
+     "name": "onFollowingChange",
+     "type": "(following: boolean) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onAwayChange",
+     "type": "(away?: ReadAlongAway) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "hint",
+     "type": "string",
+     "required": false,
+     "description": "What a screen reader says on a clip that can be played.",
+     "default": "\"Press Enter to play from here\""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without onPlay)"
+  },
+  {
+   "name": "ReadAlongTranscript",
+   "props": [
+    {
+     "name": "lines",
+     "type": "ReadAlongLine[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "current",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"ol\"> (without children)"
+  }
+ ],
  "reader": [
   {
    "name": "ReaderFrame",
@@ -10807,7 +11162,7 @@
    "props": [
     {
      "name": "sentences",
-     "type": "{ text: string; translation: React.ReactNode }[]",
+     "type": "{ id?: string; text: string; translation: React.ReactNode }[]",
      "required": true,
      "description": ""
     },
@@ -10934,6 +11289,84 @@
     }
    ],
    "also": ""
+  }
+ ],
+ "your-turn": [
+  {
+   "name": "YourTurn",
+   "props": [
+    {
+     "name": "state",
+     "type": "YourTurnState",
+     "required": false,
+     "description": "",
+     "default": "\"waiting\""
+    },
+    {
+     "name": "seconds",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "left",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "seconds"
+    },
+    {
+     "name": "answer",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "translation",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "lang",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"pt-PT\""
+    },
+    {
+     "name": "size",
+     "type": "\"default\" | \"line\"",
+     "required": false,
+     "description": "Which of the piece's sizes it takes.",
+     "default": "\"default\""
+    },
+    {
+     "name": "onShowAnswer",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onListen",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onAgain",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof yourTurnLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
   }
  ]
 }

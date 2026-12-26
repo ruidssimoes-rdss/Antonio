@@ -103,6 +103,8 @@
     "@antonio/question",
     "@antonio/radio-group",
     "@antonio/rating",
+    "@antonio/read-along",
+    "@antonio/read-along-player",
     "@antonio/reader",
     "@antonio/resizable",
     "@antonio/rolling-counter",
@@ -148,10 +150,11 @@
     "@antonio/truncate",
     "@antonio/word-card",
     "@antonio/word-list",
-    "@antonio/word-tiles"
+    "@antonio/word-tiles",
+    "@antonio/your-turn"
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.6.0"
+    "release": "6.7.0"
   }
 }

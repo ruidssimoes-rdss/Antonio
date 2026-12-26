@@ -140,6 +140,17 @@ function AwardIcon(props: IconProps) {
   )
 }
 
+function BackTenIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4.111 4.111A5.75 5.75 0 1 0 8 2.6" />
+      <path d="m4.33 1.62-.219 2.491L6.6 4.33" />
+      <path d="m5.9 7.1 1-.75v3.9" />
+      <rect width="1.9" height="3.9" x="8.65" y="6.35" rx=".95" />
+    </Icon>
+  )
+}
+
 function BarChartIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -501,6 +512,17 @@ function FolderIcon(props: IconProps) {
   )
 }
 
+function ForwardTenIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M11.889 4.111A5.75 5.75 0 1 1 8 2.6" />
+      <path d="m11.67 1.62.219 2.491L9.4 4.33" />
+      <path d="m5.9 7.1 1-.75v3.9" />
+      <rect width="1.9" height="3.9" x="8.65" y="6.35" rx=".95" />
+    </Icon>
+  )
+}
+
 function GaugeIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -529,6 +551,16 @@ function HashIcon(props: IconProps) {
       <line x1="10.5" x2="9.5" y1="2.5" y2="13.5" />
       <line x1="3" x2="13.25" y1="6" y2="6" />
       <line x1="2.75" x2="13" y1="10" y2="10" />
+    </Icon>
+  )
+}
+
+function HeadphonesIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.5 11.25V8a5.5 5.5 0 0 1 11 0v3.25" />
+      <rect width="3" height="4.75" x="2.5" y="8.75" rx="1.25" />
+      <rect width="3" height="4.75" x="10.5" y="8.75" rx="1.25" />
     </Icon>
   )
 }
@@ -1018,6 +1050,16 @@ function TerminalIcon(props: IconProps) {
   )
 }
 
+function TranscriptIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4.25 2.75h7.5A2.25 2.25 0 0 1 14 5v4.5a2.25 2.25 0 0 1-2.25 2.25h-3.5l-3.5 2.5v-2.5h-.5A2.25 2.25 0 0 1 2 9.5V5a2.25 2.25 0 0 1 2.25-2.25" />
+      <path d="M5 6h6" />
+      <path d="M5 8.75h3.5" />
+    </Icon>
+  )
+}
+
 function TrashIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1160,6 +1202,7 @@ export {
   ArrowUpRightIcon,
   AsteriskIcon,
   AwardIcon,
+  BackTenIcon,
   BarChartIcon,
   BellIcon,
   BoldIcon,
@@ -1197,9 +1240,11 @@ export {
   FilterLinesIcon,
   FolderIcon,
   FolderOpenIcon,
+  ForwardTenIcon,
   GaugeIcon,
   GridViewIcon,
   HashIcon,
+  HeadphonesIcon,
   HistoryIcon,
   HomeIcon,
   InboxIcon,
@@ -1249,6 +1294,7 @@ export {
   SurfboardIcon,
   TagIcon,
   TerminalIcon,
+  TranscriptIcon,
   Trash2Icon,
   TrashIcon,
   TreeViewIcon,

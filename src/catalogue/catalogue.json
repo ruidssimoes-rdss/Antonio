@@ -774,6 +774,10 @@
     {
      "kind": "piece",
      "slug": "app-shell"
+    },
+    {
+     "kind": "piece",
+     "slug": "read-along-player"
     }
    ],
    "usedBy": [
@@ -800,6 +804,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/canvas/frame",
+    "site/library",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -1429,6 +1434,14 @@
     {
      "kind": "piece",
      "slug": "listen-player"
+    },
+    {
+     "kind": "piece",
+     "slug": "read-along-player"
+    },
+    {
+     "kind": "piece",
+     "slug": "your-turn"
     },
     {
      "kind": "piece",
@@ -5997,7 +6010,8 @@
     }
    ],
    "usedBy": [
-    "portfolio/home"
+    "portfolio/home",
+    "site/library"
    ],
    "requiresTokens": [
     "--orb-1",
@@ -6128,6 +6142,10 @@
     {
      "kind": "block",
      "slug": "chapter"
+    },
+    {
+     "kind": "block",
+     "slug": "read-along-lesson"
     },
     {
      "kind": "block",
@@ -6553,6 +6571,10 @@
     },
     {
      "kind": "block",
+     "slug": "read-along-lesson"
+    },
+    {
+     "kind": "block",
      "slug": "lesson"
     }
    ],
@@ -6797,6 +6819,10 @@
      "slug": "period-picker"
     },
     {
+     "kind": "piece",
+     "slug": "read-along-player"
+    },
+    {
      "kind": "block",
      "slug": "unsaved-changes"
     }
@@ -6814,6 +6840,7 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/library",
     "site/patterns/error",
     "site/patterns/first-run",
     "site/patterns/list",
@@ -7042,9 +7069,15 @@
      "slug": "orb"
     }
    ],
-   "usedIn": [],
+   "usedIn": [
+    {
+     "kind": "piece",
+     "slug": "read-along-player"
+    }
+   ],
    "usedBy": [
-    "portfolio/home"
+    "portfolio/home",
+    "site/library"
    ],
    "requiresTokens": [
     "--destructive"
@@ -7087,11 +7120,16 @@
     },
     {
      "kind": "block",
+     "slug": "read-along-lesson"
+    },
+    {
+     "kind": "block",
      "slug": "lesson"
     }
    ],
    "usedBy": [
-    "reading-app/aula/[id]"
+    "reading-app/aula/[id]",
+    "site/library"
    ],
    "requiresTokens": [
     "--muted-foreground",
@@ -7479,6 +7517,7 @@
     "site/blocks/compose",
     "site/canvas",
     "site/canvas/frame",
+    "site/library",
     "site/motion",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -7648,6 +7687,10 @@
     {
      "kind": "piece",
      "slug": "forms-table"
+    },
+    {
+     "kind": "piece",
+     "slug": "read-along-player"
     },
     {
      "kind": "block",
@@ -8016,6 +8059,10 @@
      "slug": "sidebar"
     },
     {
+     "kind": "piece",
+     "slug": "read-along-player"
+    },
+    {
      "kind": "block",
      "slug": "site-nav"
     }
@@ -8047,6 +8094,7 @@
     "reading-app/privacidade",
     "reading-app/termos",
     "site/canvas/frame",
+    "site/library",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -8293,11 +8341,16 @@
    ],
    "usedIn": [
     {
+     "kind": "piece",
+     "slug": "read-along-player"
+    },
+    {
      "kind": "block",
      "slug": "right-panels"
     }
    ],
    "usedBy": [
+    "site/library",
     "site/motion"
    ],
    "requiresTokens": [
@@ -8361,6 +8414,10 @@
     {
      "kind": "piece",
      "slug": "toast"
+    },
+    {
+     "kind": "piece",
+     "slug": "read-along-player"
     },
     {
      "kind": "block",
@@ -9153,6 +9210,10 @@
     },
     {
      "kind": "block",
+     "slug": "read-along-lesson"
+    },
+    {
+     "kind": "block",
      "slug": "words"
     },
     {
@@ -9525,6 +9586,10 @@
     {
      "kind": "piece",
      "slug": "listen-player"
+    },
+    {
+     "kind": "piece",
+     "slug": "read-along-player"
     }
    ],
    "usedBy": [
@@ -9782,6 +9847,10 @@
      "slug": "truncate"
     },
     {
+     "kind": "piece",
+     "slug": "read-along-player"
+    },
+    {
      "kind": "block",
      "slug": "messages"
     }
@@ -9819,6 +9888,7 @@
     "reading-app/termos",
     "site/canvas",
     "site/canvas/frame",
+    "site/library",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -10121,6 +10191,10 @@
     {
      "kind": "block",
      "slug": "chapter"
+    },
+    {
+     "kind": "block",
+     "slug": "read-along-lesson"
     },
     {
      "kind": "block",
@@ -10703,6 +10777,10 @@
    "usedIn": [
     {
      "kind": "block",
+     "slug": "read-along-lesson"
+    },
+    {
+     "kind": "block",
      "slug": "verb-forms"
     },
     {
@@ -10723,7 +10801,7 @@
     "--text-copy",
     "--text-copy--line-height"
    ],
-   "size": 1706,
+   "size": 1725,
    "synonyms": [],
    "intents": [
     "vocabulary list with learning status",
@@ -11033,6 +11111,231 @@
   },
   {
    "kind": "piece",
+   "slug": "read-along-player",
+   "name": "Read-along Player",
+   "line": "The controls of a lesson that is read aloud: a face to start it, a bar at the foot, and a view for just listening.",
+   "short": "Controls for a read lesson",
+   "path": "/library/read-along-player",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/read-along-player.tsx"
+   ],
+   "alternativeTo": [
+    "listen-player"
+   ],
+   "pairsWith": [
+    "read-along",
+    "your-turn",
+    "pulse"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "avatar"
+    },
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "popover"
+    },
+    {
+     "kind": "piece",
+     "slug": "pulse"
+    },
+    {
+     "kind": "piece",
+     "slug": "segmented-control"
+    },
+    {
+     "kind": "piece",
+     "slug": "sheet"
+    },
+    {
+     "kind": "piece",
+     "slug": "slider"
+    },
+    {
+     "kind": "piece",
+     "slug": "spinner"
+    },
+    {
+     "kind": "piece",
+     "slug": "toggle"
+    },
+    {
+     "kind": "piece",
+     "slug": "tooltip"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "read-along-lesson"
+    }
+   ],
+   "usedBy": [
+    "site/library"
+   ],
+   "requiresTokens": [
+    "--text-copy",
+    "--text-heading",
+    "--text-heading--letter-spacing",
+    "--text-heading--line-height",
+    "--text-lead",
+    "--text-section",
+    "--text-touch"
+   ],
+   "size": 7123,
+   "synonyms": [
+    "audio player",
+    "audiobook",
+    "playback bar",
+    "narration",
+    "podcast player"
+   ],
+   "intents": [
+    "control a lesson that is read aloud",
+    "play, skip and change the speed of a long recording",
+    "pick who reads the lesson",
+    "a screen for just listening"
+   ],
+   "notFor": [],
+   "a11y": "A named group; every control is labelled and at least 44 under a finger. Space plays and pauses and left and right skip, unless a field or a control has the focus. Playing, paused and a new part are announced. Listen is a dialog: focus starts on play and Escape goes back.",
+   "since": "6.7.0",
+   "added": {
+    "date": "2026-12-26",
+    "release": "6.7.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "read-along",
+   "name": "Read Along",
+   "line": "Marks what is being said on a page that already exists, plays from where it is pressed, and follows the voice.",
+   "short": "Marks the words being said",
+   "path": "/library/read-along",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/read-along.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [
+    "read-along-player",
+    "prose",
+    "word-list"
+   ],
+   "composedOf": [],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "read-along-lesson"
+    }
+   ],
+   "usedBy": [
+    "site/library"
+   ],
+   "requiresTokens": [
+    "--size-focus",
+    "--text-body",
+    "--text-body--line-height"
+   ],
+   "size": 4813,
+   "synonyms": [
+    "karaoke",
+    "transcript",
+    "follow the voice",
+    "highlight while reading"
+   ],
+   "intents": [
+    "highlight the words being said",
+    "tap a sentence to hear it",
+    "show the transcript of a recording"
+   ],
+   "notFor": [],
+   "a11y": "The mark is not announced; it is a shape behind the words, outlined in forced colours. A clip takes focus and Enter plays from it. Reduced motion jumps instead of scrolling.",
+   "since": "6.7.0",
+   "added": {
+    "date": "2026-12-26",
+    "release": "6.7.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "your-turn",
+   "name": "Your Turn",
+   "line": "The pause where a teacher waits for an answer said out loud.",
+   "short": "A pause to answer out loud",
+   "path": "/library/your-turn",
+   "status": "experimental",
+   "job": "Feedback",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/your-turn.tsx"
+   ],
+   "alternativeTo": [
+    "timer"
+   ],
+   "pairsWith": [
+    "read-along-player"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "read-along-lesson"
+    }
+   ],
+   "usedBy": [
+    "site/library"
+   ],
+   "requiresTokens": [
+    "--background",
+    "--ground-fill",
+    "--text-copy",
+    "--text-lead",
+    "--text-touch"
+   ],
+   "size": 2105,
+   "synonyms": [
+    "countdown",
+    "speaking exercise",
+    "say it out loud",
+    "pause"
+   ],
+   "intents": [
+    "pause for the learner to answer out loud"
+   ],
+   "notFor": [],
+   "a11y": "Your turn is announced when the count starts; the seconds are not. The answer carries its language.",
+   "since": "6.7.0",
+   "added": {
+    "date": "2026-12-26",
+    "release": "6.7.0"
+   }
+  },
+  {
+   "kind": "piece",
    "slug": "word-tiles",
    "name": "Word Tiles",
    "line": "Build a sentence from words in a tray, with a few that do not belong; Check marks it.",
@@ -11160,6 +11463,10 @@
     {
      "kind": "block",
      "slug": "chapter"
+    },
+    {
+     "kind": "block",
+     "slug": "read-along-lesson"
     },
     {
      "kind": "block",
@@ -13817,6 +14124,85 @@
   },
   {
    "kind": "block",
+   "slug": "read-along-lesson",
+   "name": "Read-along lesson",
+   "line": "A lesson to read, to listen to, or both at once.",
+   "short": "A lesson to read and hear",
+   "path": "/blocks/read-along-lesson",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/read-along-lesson.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [
+    "read-along-player",
+    "read-along"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
+    {
+     "kind": "piece",
+     "slug": "note"
+    },
+    {
+     "kind": "piece",
+     "slug": "page-column"
+    },
+    {
+     "kind": "piece",
+     "slug": "prose"
+    },
+    {
+     "kind": "piece",
+     "slug": "read-along"
+    },
+    {
+     "kind": "piece",
+     "slug": "read-along-player"
+    },
+    {
+     "kind": "piece",
+     "slug": "reader"
+    },
+    {
+     "kind": "piece",
+     "slug": "text"
+    },
+    {
+     "kind": "piece",
+     "slug": "word-list"
+    },
+    {
+     "kind": "piece",
+     "slug": "your-turn"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [],
+   "intents": [
+    "a lesson to read, listen to or both",
+    "an audiobook page that follows the voice"
+   ],
+   "notFor": [],
+   "a11y": "One main heading. The lesson reads the same with the voice off; the bar joins the page only once the voice is started.",
+   "since": "6.7.0",
+   "added": {
+    "date": "2026-12-26",
+    "release": "6.7.0"
+   }
+  },
+  {
+   "kind": "block",
    "slug": "lesson",
    "name": "Lesson",
    "line": "",
@@ -15459,6 +15845,40 @@
   }
  ],
  "alike": [
+  {
+   "name": "Players",
+   "words": [
+    "audio player",
+    "recording",
+    "audio"
+   ],
+   "members": [
+    {
+     "use": "piece/listen-player",
+     "when": "One short clip in a row, to play and hear again.",
+     "signals": [
+      "short",
+      "clip",
+      "one sentence",
+      "dictation"
+     ]
+    },
+    {
+     "use": "piece/read-along-player",
+     "when": "A whole lesson read aloud, with parts, a teacher and a speed.",
+     "signals": [
+      "lesson",
+      "audiobook",
+      "read aloud",
+      "chapters",
+      "speed",
+      "long",
+      "skip",
+      "transcript"
+     ]
+    }
+   ]
+  },
   {
    "name": "Bars across the top",
    "words": [

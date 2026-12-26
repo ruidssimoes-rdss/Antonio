@@ -2298,6 +2298,53 @@
       ]
     },
     {
+      "name": "read-along-player",
+      "type": "registry:ui",
+      "title": "Read-along Player",
+      "description": "The controls of a lesson that is read aloud: a face to start it, a bar at the foot, and a view for just listening.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/avatar",
+        "@antonio/button",
+        "@antonio/popover",
+        "@antonio/pulse",
+        "@antonio/segmented-control",
+        "@antonio/sheet",
+        "@antonio/slider",
+        "@antonio/spinner",
+        "@antonio/stage-theme",
+        "@antonio/toggle",
+        "@antonio/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/read-along-player.tsx",
+          "type": "registry:ui",
+          "target": "@ui/read-along-player.tsx"
+        }
+      ]
+    },
+    {
+      "name": "read-along",
+      "type": "registry:ui",
+      "title": "Read Along",
+      "description": "Marks what is being said on a page that already exists, plays from where it is pressed, and follows the voice.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/read-along.tsx",
+          "type": "registry:ui",
+          "target": "@ui/read-along.tsx"
+        }
+      ]
+    },
+    {
       "name": "reader",
       "type": "registry:ui",
       "title": "Reader",
@@ -3361,6 +3408,26 @@
       ]
     },
     {
+      "name": "your-turn",
+      "type": "registry:ui",
+      "title": "Your Turn",
+      "description": "The pause where a teacher waits for an answer said out loud.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/your-turn.tsx",
+          "type": "registry:ui",
+          "target": "@ui/your-turn.tsx"
+        }
+      ]
+    },
+    {
       "name": "starter-list",
       "type": "registry:block",
       "title": "List starter",
@@ -4039,6 +4106,32 @@
       ]
     },
     {
+      "name": "read-along-lesson",
+      "type": "registry:block",
+      "title": "Read-along lesson",
+      "description": "A lesson to read, to listen to, or both at once.",
+      "registryDependencies": [
+        "@antonio/antonio-faces",
+        "@antonio/course-frame",
+        "@antonio/note",
+        "@antonio/page-column",
+        "@antonio/prose",
+        "@antonio/read-along",
+        "@antonio/read-along-player",
+        "@antonio/reader",
+        "@antonio/text",
+        "@antonio/word-list",
+        "@antonio/your-turn"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/read-along-lesson.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/read-along-lesson.tsx"
+        }
+      ]
+    },
+    {
       "name": "practice",
       "type": "registry:block",
       "title": "Practice",
@@ -4581,6 +4674,8 @@
         "@antonio/question",
         "@antonio/radio-group",
         "@antonio/rating",
+        "@antonio/read-along",
+        "@antonio/read-along-player",
         "@antonio/reader",
         "@antonio/resizable",
         "@antonio/rolling-counter",
@@ -4626,7 +4721,8 @@
         "@antonio/truncate",
         "@antonio/word-card",
         "@antonio/word-list",
-        "@antonio/word-tiles"
+        "@antonio/word-tiles",
+        "@antonio/your-turn"
       ]
     },
     {
@@ -4668,6 +4764,9 @@
         "@antonio/note",
         "@antonio/practice",
         "@antonio/question",
+        "@antonio/read-along",
+        "@antonio/read-along-lesson",
+        "@antonio/read-along-player",
         "@antonio/results",
         "@antonio/scene",
         "@antonio/section-reader",
@@ -4678,7 +4777,8 @@
         "@antonio/word-card",
         "@antonio/word-list",
         "@antonio/word-tiles",
-        "@antonio/words"
+        "@antonio/words",
+        "@antonio/your-turn"
       ]
     },
     {
