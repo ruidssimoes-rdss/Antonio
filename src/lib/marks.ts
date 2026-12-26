@@ -236,6 +236,10 @@ const shellList = (kind: MarkKind, pages: string[]): Mark[] =>
 const schoolDay = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-25", release: "6.6.0" }))
 
+// 6.7.0, 26 Dec 2026: a lesson read aloud.
+const readAloud = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-26", release: "6.7.0" }))
+
 const pageColour = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-25", release: "6.5.0" }))
 
@@ -427,6 +431,9 @@ const marks: Mark[] = [
   // row and charts that say their point.
   ...schoolDay("new", ["library/inbox", "library/schedule", "blocks/messages", "blocks/week"]),
   ...schoolDay("updated", ["library/diff", "library/notification-inbox", "library/chart", "library/inline-edit", "library/select", "library/app-shell", "library/data-table", "library/item", "library/card", "combinations/chart-card", "blocks/starter-overview", "blocks/starter-list", "blocks/starter-detail", "blocks/agent-approval", "blocks/starter-settings", "blocks/editorial-page"]),
+  // 6.7.0: a lesson that is read aloud, and rows that can be marked.
+  ...readAloud("new", ["library/read-along-player", "library/read-along", "library/your-turn", "blocks/read-along-lesson"]),
+  ...readAloud("updated", ["library/word-list"]),
   ...pageColour("updated", ["get-started", "library/button", "library/bubble", "library/chart", "library/switch", "library/slider"]),
 ]
 

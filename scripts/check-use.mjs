@@ -51,6 +51,20 @@ const row = (page, name) => page.locator("[data-slot=inbox-list]").getByRole("bu
 const event = (page, name) => page.locator("[data-slot=schedule-event]").filter({ hasText: name, visible: true })
 const day = (page, name) => page.getByRole("group", { name: "Days" }).filter({ visible: true }).getByRole("button", { name })
 
+const bar = (page) => page.locator("[data-slot=read-along-player]").filter({ visible: true })
+const face = (page) => page.locator("[data-slot=read-along-start]")
+const plays = (page, how = "playing") => until(`the voice should be ${how}`, async () => (await bar(page).last().getAttribute("data-status")) === how || (await bar(page).last().getAttribute("data-status")))
+// The words under the mark, by where the mark is.
+const marked = (page, id) => until(`${id} should be marked`, () => page.evaluate((id) => {
+  const mark = document.querySelector("[data-slot=read-along-marks] > *")?.getBoundingClientRect()
+  const el = document.getElementById(id)?.getBoundingClientRect()
+  return !!mark && !!el && mark.bottom > el.top && mark.top < el.bottom
+}, id))
+const place = async (page) => {
+  const [minutes, seconds] = (await bar(page).last().locator("span.tabular-nums, div.tabular-nums > span").first().innerText()).split(":")
+  return Number(minutes) * 60 + Number(seconds)
+}
+
 const oldWords = "Ten is possible in principle, provided that we bring a second instructor"
 const newWords = "Ten is fine. We bring a second instructor"
 
@@ -352,6 +366,151 @@ const journeys = [
       await gone(event(page, "Sofia Nunes"), "This week's lesson")
       await button(page, "Previous week").click()
       await shown(event(page, "Sofia Nunes"), "This week's lesson")
+    },
+  },
+  {
+    screen: "read-along-lesson",
+    does: "a lesson that is only read has no bar and nothing extra to press",
+    run: async (page) => {
+      await gone(bar(page), "The bar")
+      await until("no sentence should take focus", async () => (await page.locator("[data-clip]").count()) === 0)
+      const turn = page.locator("#tide-turn")
+      await button(turn, "Show answer").click()
+      await says(turn, "A maré está a subir.")
+    },
+  },
+  {
+    screen: "read-along-lesson",
+    does: "the face starts the voice, and the page marks what it says",
+    run: async (page) => {
+      await face(page).click()
+      await plays(page)
+      await marked(page, "tide-1")
+      await face(page).click()
+      await plays(page, "paused")
+    },
+  },
+  {
+    screen: "read-along-lesson",
+    state: "reading",
+    does: "a press on a sentence plays from there, in its part",
+    run: async (page) => {
+      await page.locator("#tide-down").click({ position: { x: 20, y: 24 } })
+      await plays(page)
+      await marked(page, "tide-down")
+      await page.locator("#waves-2").click()
+      await marked(page, "waves-2")
+      await says(bar(page), "Part 2")
+    },
+  },
+  {
+    screen: "read-along-lesson",
+    state: "reading",
+    does: "the keyboard plays, pauses, skips and plays from a sentence",
+    on: ["desk"],
+    run: async (page) => {
+      await page.keyboard.press("Space")
+      await plays(page)
+      await page.keyboard.press("Space")
+      await plays(page, "paused")
+      const before = await place(page)
+      await page.keyboard.press("ArrowRight")
+      await until("the voice should be 10 seconds on", async () => (await place(page)) === before + 10 || String(await place(page)))
+      await page.keyboard.press("ArrowLeft")
+      await until("the voice should be back", async () => (await place(page)) === before || String(await place(page)))
+      await page.locator("#tide-note").focus()
+      await page.keyboard.press("Enter")
+      await plays(page)
+      await marked(page, "tide-note")
+    },
+  },
+  {
+    screen: "read-along-lesson",
+    state: "reading",
+    does: "another teacher starts the same sentence again",
+    on: ["desk"],
+    run: async (page) => {
+      await button(bar(page), "Play").click()
+      await plays(page)
+      await button(bar(page), "Teacher, Marta").click()
+      await page.getByRole("radio", { name: "Tomás" }).or(page.getByRole("button", { name: "Tomás" })).first().click()
+      await shown(button(bar(page), "Teacher, Tomás"), "The other name")
+      await plays(page)
+      await marked(page, "tide-up")
+    },
+  },
+  {
+    screen: "read-along-lesson",
+    state: "turn",
+    does: "Your turn counts, and Show answer moves the voice on",
+    run: async (page) => {
+      const turn = page.locator("#tide-turn")
+      await says(turn, "Say it out loud")
+      await button(turn, "Show answer").click()
+      await says(turn, "The tide is rising.")
+    },
+  },
+  {
+    screen: "read-along-lesson",
+    state: "reading",
+    does: "scrolling away leaves the page alone, and Back to the voice returns",
+    on: ["desk"],
+    run: async (page) => {
+      await button(bar(page), "Play").click()
+      await plays(page)
+      await page.mouse.move(700, 400)
+      for (let turns = 0; turns < 4; turns++) {
+        await page.mouse.wheel(0, 400)
+        await page.waitForTimeout(50)
+      }
+      const back = button(page, "Back to the voice")
+      await shown(back, "The way back")
+      await back.click()
+      await gone(back, "The way back")
+      await until("the voice should be in view", () => page.evaluate(() => {
+        const top = document.querySelector("[data-slot=read-along-marks] > *")?.getBoundingClientRect().top
+        return top > 0 && top < innerHeight / 2
+      }))
+    },
+  },
+  {
+    screen: "read-along-lesson",
+    state: "reading",
+    does: "Transcript shows the exact words, and the page comes back",
+    run: async (page) => {
+      await button(bar(page), "Transcript").click()
+      await says(main(page), "Olá, I'm Marta.")
+      await marked(page, "tide-up")
+      await button(bar(page), "Transcript").click()
+      await shown(page.locator("#tide-note"), "The lesson")
+    },
+  },
+  {
+    screen: "read-along-lesson",
+    state: "reading",
+    does: "Just listen clears the screen, plays, and closes where it was",
+    run: async (page) => {
+      await button(bar(page), "Just listen").click()
+      const view = page.getByRole("dialog")
+      await shown(view.locator("[data-slot=pulse]"), "The orb")
+      await button(view, "Play").click()
+      await plays(page)
+      await button(view, "Forward 10 seconds").click()
+      await view.press("Escape")
+      await gone(view, "The orb")
+      await plays(page)
+      await marked(page, "tide-ask")
+    },
+  },
+  {
+    screen: "read-along-lesson",
+    state: "reading",
+    does: "a part with no voice says so",
+    run: async (page) => {
+      await bar(page).getByRole("button", { name: /^Part 1/ }).filter({ visible: true }).click()
+      await page.getByRole("button", { name: /Rips and currents/ }).click()
+      await says(bar(page), "No voice for this part yet")
+      await until("Play should be off", () => button(bar(page), "Play").isDisabled())
     },
   },
   {

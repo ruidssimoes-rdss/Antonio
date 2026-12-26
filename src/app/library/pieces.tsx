@@ -15,13 +15,13 @@ import {
   FileTextIcon,
   FilterLinesIcon,
   GaugeIcon,
+  HeadphonesIcon,
   HistoryIcon,
-  type IconComponent,
   InboxIcon,
-  MailIcon,
   InfoIcon,
   LibraryIcon,
   LinkIcon,
+  MailIcon,
   MenuSquareIcon,
   MessageIcon,
   MessageQuestionIcon,
@@ -39,10 +39,12 @@ import {
   StarIcon,
   SunIcon,
   TagIcon,
+  TranscriptIcon,
   TreeViewIcon,
   TriangleAlertIcon,
   VolumeIcon,
   WavesIcon,
+  type IconComponent,
 } from "@/components/icons"
 import {
   AccordionOpenIcon,
@@ -258,6 +260,9 @@ import {
   AnswerFieldDemo,
   FlashcardDemo,
   ListenPlayerDemo,
+  ReadAlongDemo,
+  ReadAlongPlayerDemo,
+  YourTurnDemo,
   WordTilesDemo,
   FormsTableDemo,
   IntroCardDemo,
@@ -2834,6 +2839,92 @@ const items: LightboxItem[] = [
     use: [
       "Give it src and it plays the file itself. With text to speech, leave src out, call onPlay and pass playing, value and duration.",
       "Put an Answer Field under it for listen and write.",
+    ],
+  },
+  {
+    slug: "read-along-player",
+    name: "Read-along Player",
+    group: "Data and Display",
+    icon: HeadphonesIcon,
+    description: "The controls of a lesson that is read aloud: a face to start it, a bar at the foot, and a view for just listening.",
+    Demo: ReadAlongPlayerDemo,
+    code: `import { Face } from "@/components/faces"
+import { ReadAlongPlayer, ReadAlongStart } from "@/components/ui/read-along-player"
+
+<ReadAlongStart
+  teacher={{ id: "marta", name: "Marta", face: <Face name="Marta Silva" /> }}
+  note="5 parts · 6 min"
+  onPlay={play}
+/>
+<ReadAlongPlayer
+  status={status}
+  position={position}
+  duration={92}
+  parts={parts}
+  part="waves"
+  teachers={teachers}
+  teacher="marta"
+  onPlay={play}
+  onPause={pause}
+  onSeek={seek}
+  onSkip={skip}
+/>`,
+    use: [
+      "The app owns the audio. Pass status, position and duration, and answer onPlay, onPause, onSeek and onSkip.",
+      "Show the bar once the voice has been started, and leave 240 free under the page for it.",
+      "ReadAlongListen takes the same bar as its children. Pass Your Turn as turn while it counts, and the orb listens.",
+      "A part without a recording has audio false; pass status none while it is open.",
+      "For one short clip, use Listen Player.",
+    ],
+  },
+  {
+    slug: "read-along",
+    name: "Read Along",
+    group: "Data and Display",
+    icon: TranscriptIcon,
+    description: "Marks what is being said on a page that already exists, plays from where it is pressed, and follows the voice.",
+    Demo: ReadAlongDemo,
+    code: `import { Prose } from "@/components/ui/prose"
+import { ReadAlong } from "@/components/ui/read-along"
+
+<ReadAlong current="tide-1" clips={["tide-1", "tide-2"]} onPlayFrom={playFrom} following>
+  <Prose>
+    <p>
+      <span id="tide-1">The tide decides when you surf.</span>{" "}
+      <span id="tide-2">It rises, and it falls.</span>
+    </p>
+  </Prose>
+</ReadAlong>`,
+    use: [
+      "Give each clip's words an id: a sentence in a span, a paragraph, a Word List or Sentence List row, a Note. An id that is not on the page marks nothing.",
+      "Pass word (from 0) only where words are timed one by one.",
+      "Pass onPlayFrom once the voice has been started, so a page that is only read stays quiet.",
+      "Hand onAwayChange to Read-along Player's away: it shows Back to the voice.",
+      "ReadAlongTranscript goes inside it, with the same ids, for the exact words as lines.",
+    ],
+  },
+  {
+    slug: "your-turn",
+    name: "Your Turn",
+    group: "Data and Display",
+    icon: MessageIcon,
+    description: "The pause where a teacher waits for an answer said out loud.",
+    Demo: YourTurnDemo,
+    code: `import { YourTurn } from "@/components/ui/your-turn"
+
+<YourTurn
+  state="counting"
+  seconds={5}
+  left={3}
+  answer="A maré está a subir."
+  translation="The tide is rising."
+  onShowAnswer={showAnswer}
+/>`,
+    use: [
+      "Set seconds for each exercise, from 4 to 10. The app keeps the time and passes left.",
+      "Size line is the same pause as one line of a transcript.",
+      "A soft sound at the start is the app's to play.",
+      "For the time left on a test, use Timer.",
     ],
   },
   {

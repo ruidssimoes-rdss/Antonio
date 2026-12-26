@@ -1911,6 +1911,36 @@
    }
   ]
  },
+ "read-along": {
+  "known": true,
+  "examples": [
+   {
+    "name": "On the page: press a sentence",
+    "code": "import { Note } from \"@/components/ui/note\"\nimport { Prose } from \"@/components/ui/prose\"\nimport { ReadAlong } from \"@/components/ui/read-along\"\nimport { SentenceList } from \"@/components/ui/word-list\"\n\n<Brand className=\"max-w-140\">\n  <ReadAlong\n    current={id}\n    word={words ? step.word : undefined}\n    clips={tideClips.map((clip) => clip.id)}\n    onPlayFrom={(from) => {\n      setStep({ clip: tideClips.findIndex((clip) => clip.id === from), word: 0 })\n      setPlaying(true)\n    }}\n  >\n    <div className=\"flex flex-col gap-6\">\n      <Prose>\n        <p>\n          <span id=\"demo-tide\">The tide decides when you surf, more than the wind and more than the size of the waves.</span> It only does two things.\n        </p>\n      </Prose>\n      <SentenceList\n        sentences={[\n          { id: \"demo-rises\", text: \"A maré está a subir.\", translation: \"The tide is rising.\" },\n          { id: \"demo-falls\", text: \"A maré está a descer.\", translation: \"The tide is falling.\" },\n        ]}\n      />\n      <Note id=\"demo-note\" kind=\"info\" title=\"Good to know\">It turns about every six hours.</Note>\n    </div>\n  </ReadAlong>\n</Brand>"
+   },
+   {
+    "name": "As a transcript",
+    "code": "import { ReadAlong, ReadAlongTranscript } from \"@/components/ui/read-along\"\nimport { YourTurn } from \"@/components/ui/your-turn\"\n\n<Brand className=\"max-w-140\">\n  <ReadAlong current=\"demo-line-2\" word={2}>\n    <ReadAlongTranscript\n      current=\"demo-line-2\"\n      lines={[\n        { id: \"demo-line-1\", content: <>In Portuguese it is <span lang=\"pt-PT\">a maré</span>, and it only does two things.</> },\n        { id: \"demo-line-2\", content: <span lang=\"pt-PT\">A maré está a subir.</span> },\n        { id: \"demo-line-3\", content: \"Now you. How do you say that the tide is rising?\" },\n        { id: \"demo-line-4\", turn: true, content: <YourTurn size=\"line\" seconds={5} /> },\n      ]}\n    />\n  </ReadAlong>\n</Brand>"
+   }
+  ]
+ },
+ "read-along-player": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Press the face, and the bar comes in",
+    "code": "import { ReadAlongListen, ReadAlongPlayer, ReadAlongStart } from \"@/components/ui/read-along-player\"\n\n<Brand className=\"flex h-60 max-w-224 flex-col overflow-hidden rounded-lg border bg-background\">\n  <div className=\"flex flex-1 items-center px-6\">\n    <ReadAlongStart teacher={who} note=\"5 parts · 6 min\" status={status === \"none\" ? \"ready\" : status} started={status !== \"ready\"} onPlay={play} onPause={pause} />\n  </div>\n  {status !== \"ready\" && <ReadAlongPlayer {...bar} className=\"static\" transcript={transcript} onTranscriptChange={setTranscript} onListen={() => setListening(true)} />}\n  <ReadAlongListen open={listening} onOpenChange={setListening} status={status} teacher={who} title={lessonParts[at].title}>\n    <ReadAlongPlayer {...bar} />\n  </ReadAlongListen>\n</Brand>"
+   },
+   {
+    "name": "Loading, no voice yet, failed, one teacher",
+    "code": "import { ReadAlongPlayer } from \"@/components/ui/read-along-player\"\n\n<Brand className=\"flex max-w-224 flex-col gap-4 *:rounded-lg *:border\">\n  <ReadAlongPlayer {...still} status=\"loading\" part=\"waves\" duration={92} onTranscriptChange={() => {}} />\n  <ReadAlongPlayer {...still} status=\"none\" part=\"rips\" onTranscriptChange={() => {}} />\n  <ReadAlongPlayer {...still} status=\"failed\" part=\"waves\" onTranscriptChange={() => {}} />\n  <ReadAlongPlayer {...still} status=\"paused\" part=\"peak\" position={48} duration={128} teachers={lessonTeachers.slice(0, 1)} onTranscriptChange={() => {}} />\n</Brand>"
+   },
+   {
+    "name": "On a phone",
+    "code": "import { ReadAlongPlayer } from \"@/components/ui/read-along-player\"\n\n<Brand className=\"max-w-98 overflow-hidden rounded-lg border\">\n  <ReadAlongPlayer {...still} className=\"static border-t-0\" status=\"paused\" part=\"waves\" position={34} duration={92} onTranscriptChange={() => {}} onListen={() => {}} />\n</Brand>"
+   }
+  ]
+ },
  "reader": {
   "known": true,
   "examples": [
@@ -2759,6 +2789,23 @@
    {
     "name": "Build the sentence",
     "code": "import { WordTiles } from \"@/components/ui/word-tiles\"\n\n<Brand>\n  <WordTiles tiles={[\"O\", \"Natal\", \"é\", \"em\", \"dezembro\"]} distractors={[\"no\", \"está\"]} lang=\"pt-PT\" why=\"Months take em: em dezembro.\" />\n</Brand>"
+   }
+  ]
+ },
+ "your-turn": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Try it",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { YourTurn } from \"@/components/ui/your-turn\"\n\n<Brand className=\"flex max-w-120 flex-col items-start gap-4\">\n  <YourTurn className=\"w-full\" state={state} seconds={5} left={left} {...words} onShowAnswer={() => setState(\"answer\")} onListen={() => {}} onAgain={start} />\n  <Button variant=\"outline\" onClick={start}>Start the pause</Button>\n</Brand>"
+   },
+   {
+    "name": "Waiting, counting, answered",
+    "code": "import { YourTurn } from \"@/components/ui/your-turn\"\n\n<Brand className=\"flex max-w-120 flex-col gap-4\">\n  <YourTurn seconds={5} {...words} />\n  <YourTurn state=\"counting\" seconds={5} left={3} {...words} />\n  <YourTurn state=\"answer\" seconds={5} {...words} onListen={() => {}} onAgain={() => {}} />\n</Brand>"
+   },
+   {
+    "name": "As a line of a transcript",
+    "code": "import { YourTurn } from \"@/components/ui/your-turn\"\n\n<Brand className=\"flex max-w-120 flex-wrap gap-4\">\n  <YourTurn size=\"line\" seconds={5} />\n  <YourTurn size=\"line\" state=\"counting\" seconds={5} left={3} />\n  <YourTurn size=\"line\" state=\"answer\" seconds={5} />\n</Brand>"
    }
   ]
  },

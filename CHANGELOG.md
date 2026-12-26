@@ -2,6 +2,21 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.7.0
+
+26 December 2026
+
+### New
+
+- **Read-along Player**: the controls of a lesson that is read aloud. A teacher's face to press, a bar at the foot with play, skip, speed, parts and teacher, and a view for just listening, where Pulse speaks. At `390px` the bar is `133px` tall. Space plays and pauses, left and right skip.
+- **Read Along**: marks the sentence being said on a page that already exists, and the word where words are timed. A press on a sentence plays from there, the page follows the voice, and the transcript shows the exact words.
+- **Your Turn**: the pause where a teacher waits for an answer said out loud, with a ring that empties.
+- **Read-along lesson**: a screen built from them, with a short recording in two voices.
+
+### Updated
+
+- **Word List, Sentence List**: a row takes an `id`.
+
 ## 6.6.0
 
 26 December 2026

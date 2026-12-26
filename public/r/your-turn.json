@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "your-turn",
+  "title": "Your Turn",
+  "description": "The pause where a teacher waits for an answer said out loud.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/button"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/your-turn.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { CheckIcon, RotateCwIcon, VolumeIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\n\n// Your Turn: the pause where a teacher waits for an answer said out loud.\n// The ring starts full and empties, the seconds left inside it. Three states\n// of one height, so nothing jumps: waiting (an edge), counting (solid ink)\n// and answer (a quiet fill, the words to compare with).\n// The app keeps the time and passes what is left. \"Your turn\" is said to a\n// screen reader when the count starts; the seconds are not.\n// size \"line\" is the same thing as one line of a transcript.\n\ntype YourTurnState = \"waiting\" | \"counting\" | \"answer\"\n\nconst yourTurnLabels = {\n  title: \"Your turn\",\n  wait: \"{n} seconds\",\n  say: \"Say it out loud\",\n  show: \"Show answer\",\n  listen: \"Listen to the answer\",\n  again: \"Try again\",\n}\n\nfunction Ring({ left, of, small, on }: { left: number; of: number; small?: boolean; on: boolean }) {\n  const r = small ? 10.5 : 20.5\n  const box = small ? 24 : 44\n  const part = Math.max(0, Math.min(1, left / of))\n  return (\n    <span className={cn(\"relative flex shrink-0 items-center justify-center\", small ? \"size-6\" : \"size-11\")} aria-hidden=\"true\">\n      <svg viewBox={`0 0 ${box} ${box}`} fill=\"none\" className=\"absolute inset-0 size-full -rotate-90\">\n        <circle cx={box / 2} cy={box / 2} r={r} stroke=\"currentColor\" strokeWidth={small ? 2 : 3} opacity={0.22} />\n        {on && (\n          <circle cx={box / 2} cy={box / 2} r={r} stroke=\"currentColor\" strokeWidth={small ? 2 : 3} strokeLinecap=\"round\" pathLength={100} strokeDasharray={`${part * 100} 100`} className=\"transition-[stroke-dasharray] duration-quick ease-linear motion-reduce:transition-none\" />\n        )}\n      </svg>\n      <span className={cn(\"font-medium tabular-nums\", small ? \"text-xs\" : \"text-[length:var(--text-lead)] leading-6\")}>{Math.ceil(left)}</span>\n    </span>\n  )\n}\n\nfunction YourTurn({\n  state = \"waiting\",\n  seconds,\n  left = seconds,\n  answer,\n  translation,\n  lang = \"pt-PT\",\n  size = \"default\",\n  onShowAnswer,\n  onListen,\n  onAgain,\n  labels: labelsProp,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  state?: YourTurnState\n  seconds: number\n  left?: number\n  answer?: React.ReactNode\n  translation?: React.ReactNode\n  lang?: string\n  size?: \"default\" | \"line\"\n  onShowAnswer?: () => void\n  onListen?: () => void\n  onAgain?: () => void\n  labels?: Partial<typeof yourTurnLabels>\n}) {\n  const root = React.useRef<HTMLDivElement>(null)\n  const labels = { ...yourTurnLabels, ...labelsProp }\n  const counting = state === \"counting\"\n  const said = <span role=\"status\" className=\"sr-only\">{counting ? `${labels.title}. ${labels.say}` : \"\"}</span>\n  if (size === \"line\")\n    return (\n      <div\n        data-slot=\"your-turn\"\n        data-state={state}\n        className={cn(\"inline-flex h-11 items-center gap-2.5 rounded-full ps-2.5 pe-4 text-[length:var(--text-copy)] font-medium\", counting ? \"bg-primary text-primary-foreground\" : \"ring-1 ring-border ring-inset\", state === \"answer\" && \"text-muted-foreground\", className)}\n        {...props}\n      >\n        {state === \"answer\" ? <CheckIcon className=\"m-1 size-4\" /> : <Ring small left={left} of={seconds} on={counting} />}\n        {labels.title}\n        {said}\n      </div>\n    )\n  return (\n    <div\n      ref={root}\n      tabIndex={-1}\n      data-slot=\"your-turn\"\n      data-state={state}\n      className={cn(\n        \"flex min-h-19 items-center gap-3 rounded-xl p-4 outline-none\",\n        state === \"waiting\" && \"ring-1 ring-border ring-inset\",\n        counting && \"bg-primary text-primary-foreground\",\n        state === \"answer\" && \"bg-(--ground-fill,var(--background)) ring-1 ring-border ring-inset\",\n        className\n      )}\n      {...props}\n    >\n      {said}\n      {state === \"answer\" ? (\n        <>\n          {onListen && <Button variant=\"secondary\" size=\"icon-xl\" className=\"shrink-0 rounded-full\" aria-label={labels.listen} onClick={onListen}>\n            <VolumeIcon className=\"size-5\" />\n          </Button>}\n          <div className=\"flex min-w-0 flex-1 flex-col\">\n            <span lang={lang} className=\"text-[length:var(--text-lead)] leading-6 font-medium\">{answer}</span>\n            <span className=\"text-[length:var(--text-copy)] leading-5 text-muted-foreground\">{translation}</span>\n          </div>\n          {onAgain && <Button variant=\"ghost\" size=\"icon-xl\" className=\"shrink-0\" aria-label={labels.again} onClick={onAgain}>\n            <RotateCwIcon className=\"size-5\" />\n          </Button>}\n        </>\n      ) : (\n        <>\n          <Ring left={left} of={seconds} on={counting} />\n          <div className=\"flex min-w-0 flex-1 flex-col\">\n            <span className=\"text-[length:var(--text-lead)] leading-6 font-medium\">{labels.title}</span>\n            <span className={cn(\"text-[length:var(--text-copy)] leading-5\", counting ? \"opacity-75\" : \"text-muted-foreground\")}>{counting ? labels.say : labels.wait.replace(\"{n}\", String(seconds))}</span>\n          </div>\n          <Button variant={counting ? \"ghost\" : \"outline\"} className={cn(\"h-11 shrink-0 px-3 text-[length:var(--text-touch)]\", counting && \"text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground\")} onClick={() => {\n              onShowAnswer?.()\n              // The button goes away with the question: focus stays here.\n              root.current?.focus()\n            }}>\n            {labels.show}\n          </Button>\n        </>\n      )}\n    </div>\n  )\n}\n\nexport { YourTurn, yourTurnLabels, type YourTurnState }\n",
+      "type": "registry:ui",
+      "target": "@ui/your-turn.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.7.0",
+    "changes": [
+      {
+        "date": "2026-12-26",
+        "version": "6.7.0",
+        "kind": "New",
+        "text": "the pause where a teacher waits for an answer said out loud, with a ring that empties."
+      }
+    ]
+  }
+}

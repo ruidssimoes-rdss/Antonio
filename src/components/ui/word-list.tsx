@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button"
 // Pass link for the app's own link component.
 
 type WordListStatus = "new" | "learning" | "known"
-type WordListItem = { term: string; meaning: React.ReactNode; kind?: string; status?: WordListStatus; href?: string }
+type WordListItem = { id?: string; term: string; meaning: React.ReactNode; kind?: string; status?: WordListStatus; href?: string }
 
 const statusTone = { new: "neutral", learning: "info", known: "success" } as const
 const wordListLabels = { new: "New", learning: "Learning", known: "Known", listen: "Listen to {term}" }
@@ -44,7 +44,7 @@ function WordList({
   return (
     <ul data-slot="word-list" className={cn("flex flex-col border-b", className)} {...props}>
       {words.map((word) => (
-        <li key={word.term} className={cn("flex min-h-14 items-center gap-4 border-t py-2.5", word.href && "relative transition-colors duration-quick hover:bg-muted motion-reduce:transition-none")}>
+        <li key={word.term} id={word.id} className={cn("flex min-h-14 items-center gap-4 border-t py-2.5", word.href && "relative transition-colors duration-quick hover:bg-muted motion-reduce:transition-none")}>
           <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
             <div className="flex items-baseline gap-2 sm:w-48 sm:shrink-0">
               {word.href ? (
@@ -84,7 +84,7 @@ function SentenceList({
   className,
   ...props
 }: Omit<React.ComponentProps<"ul">, "children"> & {
-  sentences: { text: string; translation: React.ReactNode }[]
+  sentences: { id?: string; text: string; translation: React.ReactNode }[]
   onListen?: (text: string) => void
   lang?: string
   listenLabel?: string
@@ -92,7 +92,7 @@ function SentenceList({
   return (
     <ul data-slot="sentence-list" className={cn("flex flex-col border-b", className)} {...props}>
       {sentences.map((s) => (
-        <li key={s.text} className="flex items-center gap-4 border-t py-3">
+        <li key={s.text} id={s.id} className="flex items-center gap-4 border-t py-3">
           <div className="flex flex-1 flex-col gap-0.5">
             <span lang={lang} className="text-[length:var(--text-body)] leading-(--text-body--line-height) text-foreground">{s.text}</span>
             <span className="text-sm text-muted-foreground">{s.translation}</span>

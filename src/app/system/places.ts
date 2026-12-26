@@ -14,7 +14,7 @@ type Place = { href: string; name: string; section: "catalogue" | "foundations" 
 const screens: [string, string][] = [
   ["App", "starter-overview starter-list starter-detail starter-settings right-panels command-palette messages week reconciliation agent-approval"],
   ["Account", "sign-in onboarding-checklist questionnaire team-permissions billing-usage unsaved-changes empty-states"],
-  ["Course", "today chapter practice exam results flashcards words word verb-forms long-read"],
+  ["Course", "today chapter practice exam results flashcards words word verb-forms long-read read-along-lesson"],
   ["Marketing", "editorial-page site-nav pricing"],
 ]
 

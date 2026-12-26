@@ -1,6 +1,7 @@
 import type { ComponentType } from "react"
 
 import {
+  HeadphonesIcon,
   AiSparkleFilledIcon,
   BookOpenIcon,
   CalendarIcon,
@@ -55,6 +56,7 @@ import { StarterOverviewBlock } from "@/components/blocks/starter-overview"
 import { LongReadBlock } from "@/components/blocks/long-read"
 import { TodayBlock } from "@/components/blocks/today"
 import { ChapterBlock } from "@/components/blocks/chapter"
+import { ReadAlongLessonBlock } from "@/components/blocks/read-along-lesson"
 import { PracticeBlock } from "@/components/blocks/practice"
 import { ExamBlock } from "@/components/blocks/exam"
 import { ResultsBlock } from "@/components/blocks/results"
@@ -539,6 +541,27 @@ const blocks: Block[] = [
       "Parts: Course Frame with the level's chapters in a rail from 1024, an Intro Card in its page look with the chapter's progress and two actions, the lessons as a Course Outline, a Note on what opens the check, what comes next from Reader.",
       "The Home state is where a learner lands: the brand in the top row, the level's progress, its chapters, Word Cards due for review.",
       "Any part of a course with steps in it: a level, a chapter, a module, a unit."
+    ],
+  },
+  {
+    slug: "read-along-lesson",
+    group: "App",
+    name: "Read-along lesson",
+    icon: HeadphonesIcon,
+    description: "A lesson to read, to listen to, or both at once.",
+    file: "src/components/blocks/read-along-lesson.tsx",
+    Block: ReadAlongLessonBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "start", label: "Start" },
+      { value: "reading", label: "Read along" },
+      { value: "turn", label: "Your turn" },
+      { value: "transcript", label: "Transcript" },
+      { value: "listening", label: "Just listen" }
+    ],
+    use: [
+      "Parts: Course Frame, Read-along Start with the teacher's face, Read Along around the lesson, Your Turn in each exercise, Read-along Player at the foot and Read-along Listen with the orb.",
+      "useVoice is the part an app replaces: one audio element, and a list that says when each clip starts and ends in each teacher's recording.",
+      "The recordings are short samples with made up timings. Put your own in public and change the list."
     ],
   },
   {

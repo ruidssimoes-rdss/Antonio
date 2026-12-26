@@ -14,6 +14,14 @@ type Alike = { name: string; words: string[]; members: Member[] }
 
 const alike: Alike[] = [
   {
+    name: "Players",
+    words: ["audio player", "recording", "audio"],
+    members: [
+      { use: "piece/listen-player", when: "One short clip in a row, to play and hear again.", signals: ["short", "clip", "one sentence", "dictation"] },
+      { use: "piece/read-along-player", when: "A whole lesson read aloud, with parts, a teacher and a speed.", signals: ["lesson", "audiobook", "read aloud", "chapters", "speed", "long", "skip", "transcript"] },
+    ],
+  },
+  {
     name: "Bars across the top",
     words: ["nav bar", "top bar", "top nav", "header bar", "app header", "header", "nav at the top", "bar at the top", "bar across the top", "links across the top", "links at the top", "nav"],
     members: [

@@ -226,6 +226,9 @@ const intents: Record<string, Intents> = {
   "piece/answer-field": { intents: ["type an answer and check it", "translate a sentence and mark it"] },
   "piece/listen-player": { intents: ["play a short audio clip to listen and write"] },
   "piece/word-tiles": { intents: ["build a sentence from word tiles"] },
+  "piece/read-along-player": { intents: ["control a lesson that is read aloud", "play, skip and change the speed of a long recording", "pick who reads the lesson", "a screen for just listening"] },
+  "piece/read-along": { intents: ["highlight the words being said", "tap a sentence to hear it", "show the transcript of a recording"] },
+  "piece/your-turn": { intents: ["pause for the learner to answer out loud"] },
   "piece/timer": { intents: ["show the time left on a timed test"] },
   "piece/note": {
     intents: ["good to know note in a lesson", "watch out note beside the text", "tinted callout in a read"],
@@ -263,6 +266,7 @@ const intents: Record<string, Intents> = {
   "block/reconciliation": { intents: ["check a bill against its invoice line by line"] },
   "block/long-read": { intents: ["lesson page to read in sections", "a long read cut into pages"] },
   "block/chapter": { intents: ["course home page for a learner", "chapter page with its lessons"] },
+  "block/read-along-lesson": { intents: ["a lesson to read, listen to or both", "an audiobook page that follows the voice"] },
   "block/practice": { intents: ["practice questions after a lesson"] },
   "block/exam": { intents: ["timed exam with parts and hand in"] },
   "block/results": { intents: ["results after a quiz or exam with the score"] },

@@ -4274,6 +4274,78 @@
       "value"
     ]
   },
+  "read-along-player.tsx": {
+    "readAlongLabels": null,
+    "ReadAlongListen": [
+      "children",
+      "className",
+      "container",
+      "labels",
+      "level",
+      "onOpenChange",
+      "open",
+      "status",
+      "teacher",
+      "title",
+      "turn"
+    ],
+    "ReadAlongPart": null,
+    "ReadAlongPlayer": [
+      "away",
+      "duration",
+      "keys",
+      "labels",
+      "next",
+      "onBack",
+      "onListen",
+      "onNext",
+      "onPartChange",
+      "onPause",
+      "onPlay",
+      "onSeek",
+      "onSkip",
+      "onSpeedChange",
+      "onTeacherChange",
+      "onTranscriptChange",
+      "part",
+      "parts",
+      "position",
+      "speed",
+      "status",
+      "teacher",
+      "teachers",
+      "transcript"
+    ],
+    "ReadAlongStart": [
+      "labels",
+      "note",
+      "onPause",
+      "onPlay",
+      "started",
+      "status",
+      "teacher"
+    ],
+    "ReadAlongStatus": null,
+    "ReadAlongTeacher": null
+  },
+  "read-along.tsx": {
+    "ReadAlong": [
+      "clips",
+      "current",
+      "following",
+      "hint",
+      "onAwayChange",
+      "onFollowingChange",
+      "onPlayFrom",
+      "word"
+    ],
+    "ReadAlongAway": null,
+    "ReadAlongLine": null,
+    "ReadAlongTranscript": [
+      "current",
+      "lines"
+    ]
+  },
   "reader.tsx": {
     "ReaderFrame": [
       "view"
@@ -5529,5 +5601,22 @@
       "value",
       "why"
     ]
+  },
+  "your-turn.tsx": {
+    "YourTurn": [
+      "answer",
+      "labels",
+      "lang",
+      "left",
+      "onAgain",
+      "onListen",
+      "onShowAnswer",
+      "seconds",
+      "size",
+      "state",
+      "translation"
+    ],
+    "yourTurnLabels": null,
+    "YourTurnState": null
   }
 }

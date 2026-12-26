@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "cn"
 
 import { ChapterBlock } from "@/components/blocks/chapter"
+import { Face } from "@/components/faces"
 import { ArrowRightIcon, CircleHelpIcon, TypeIcon, WavesIcon } from "@/components/icons"
 import { AnswerField, AnswerScene } from "@/components/ui/answer-field"
 import { Button } from "@/components/ui/button"
@@ -16,6 +17,8 @@ import { IntroCard, IntroCardFloat } from "@/components/ui/intro-card"
 import { ListenPlayer } from "@/components/ui/listen-player"
 import { Note } from "@/components/ui/note"
 import { Prose } from "@/components/ui/prose"
+import { ReadAlong, ReadAlongTranscript } from "@/components/ui/read-along"
+import { ReadAlongListen, ReadAlongPlayer, ReadAlongStart, type ReadAlongStatus } from "@/components/ui/read-along-player"
 import { Question, QuestionChoice, QuestionFeedback, QuestionGap, QuestionList, QuestionPrompt } from "@/components/ui/question"
 import { Scene } from "@/components/ui/scene"
 import { SectionReader } from "@/components/ui/section-reader"
@@ -25,6 +28,7 @@ import { Timer } from "@/components/ui/timer"
 import { WordCard } from "@/components/ui/word-card"
 import { SentenceList, WordList } from "@/components/ui/word-list"
 import { WordTiles } from "@/components/ui/word-tiles"
+import { YourTurn, type YourTurnState } from "@/components/ui/your-turn"
 
 import { useDemoTheme } from "./demo-theme"
 import { Row } from "./row"
@@ -403,6 +407,216 @@ function ListenPlayerDemo() {
   )
 }
 
+const lessonParts = [
+  { id: "tide", title: "The tide", duration: 74 },
+  { id: "waves", title: "The waves", duration: 92 },
+  { id: "peak", title: "Where the peak breaks", duration: 128 },
+  { id: "ask", title: "Ask before you go in", duration: 65 },
+  { id: "rips", title: "Rips and currents", audio: false },
+]
+const lessonTeachers = [
+  { id: "marta", name: "Marta", face: <Face name="Marta Silva" /> },
+  { id: "tomas", name: "Tomás", face: <Face name="Tomás Amaro" /> },
+]
+
+function ReadAlongPlayerDemo() {
+  const [status, setStatus] = React.useState<ReadAlongStatus>("ready")
+  const [position, setPosition] = React.useState(0)
+  const [part, setPart] = React.useState("tide")
+  const [teacher, setTeacher] = React.useState("marta")
+  const [speed, setSpeed] = React.useState(1)
+  const [transcript, setTranscript] = React.useState(false)
+  const [listening, setListening] = React.useState(false)
+  const at = lessonParts.findIndex(({ id }) => id === part)
+  const duration = lessonParts[at].duration ?? 0
+  const who = lessonTeachers.find(({ id }) => id === teacher)!
+  // Stands in for a recording: a clock.
+  React.useEffect(() => {
+    if (status !== "playing") return
+    const tick = setInterval(() => {
+      setPosition((now) => {
+        if (now + 0.25 * speed >= duration) setStatus("finished")
+        return Math.min(now + 0.25 * speed, duration)
+      })
+    }, 250)
+    return () => clearInterval(tick)
+  }, [status, speed, duration])
+  const open = (id: string) => {
+    setPart(id)
+    setPosition(0)
+    setStatus(lessonParts.find((p) => p.id === id)?.audio === false ? "none" : "playing")
+  }
+  const play = () => {
+    if (status === "finished") setPosition(0)
+    setStatus("playing")
+  }
+  const pause = () => setStatus("paused")
+  const bar = {
+    status,
+    position,
+    duration,
+    parts: lessonParts,
+    part,
+    teachers: lessonTeachers,
+    teacher,
+    speed,
+    keys: false,
+    onPlay: play,
+    onPause: pause,
+    onSeek: setPosition,
+    onSkip: (seconds: number) => setPosition(Math.min(Math.max(position + seconds, 0), duration)),
+    onPartChange: open,
+    onTeacherChange: setTeacher,
+    onSpeedChange: setSpeed,
+  }
+  const still = { parts: lessonParts, teachers: lessonTeachers, teacher: "marta", keys: false, className: "static" }
+  return (
+    <>
+      <Row label="A Press the face, and the bar comes in">
+        <Brand className="flex h-60 max-w-224 flex-col overflow-hidden rounded-lg border bg-background">
+          <div className="flex flex-1 items-center px-6">
+            <ReadAlongStart teacher={who} note="5 parts · 6 min" status={status === "none" ? "ready" : status} started={status !== "ready"} onPlay={play} onPause={pause} />
+          </div>
+          {status !== "ready" && <ReadAlongPlayer {...bar} className="static" transcript={transcript} onTranscriptChange={setTranscript} onListen={() => setListening(true)} />}
+          <ReadAlongListen open={listening} onOpenChange={setListening} status={status} teacher={who} title={lessonParts[at].title}>
+            <ReadAlongPlayer {...bar} />
+          </ReadAlongListen>
+        </Brand>
+      </Row>
+      <Row label="B Loading, no voice yet, failed, one teacher">
+        <Brand className="flex max-w-224 flex-col gap-4 *:rounded-lg *:border">
+          <ReadAlongPlayer {...still} status="loading" part="waves" duration={92} onTranscriptChange={() => {}} />
+          <ReadAlongPlayer {...still} status="none" part="rips" onTranscriptChange={() => {}} />
+          <ReadAlongPlayer {...still} status="failed" part="waves" onTranscriptChange={() => {}} />
+          <ReadAlongPlayer {...still} status="paused" part="peak" position={48} duration={128} teachers={lessonTeachers.slice(0, 1)} onTranscriptChange={() => {}} />
+        </Brand>
+      </Row>
+      <Row label="C On a phone">
+        <Brand className="max-w-98 overflow-hidden rounded-lg border">
+          <ReadAlongPlayer {...still} className="static border-t-0" status="paused" part="waves" position={34} duration={92} onTranscriptChange={() => {}} onListen={() => {}} />
+        </Brand>
+      </Row>
+    </>
+  )
+}
+
+const tideClips = [
+  { id: "demo-tide", words: 0 },
+  { id: "demo-rises", words: 5 },
+  { id: "demo-falls", words: 5 },
+  { id: "demo-note", words: 0 },
+]
+
+function ReadAlongDemo() {
+  const [step, setStep] = React.useState({ clip: 1, word: 2 })
+  const [playing, setPlaying] = React.useState(false)
+  React.useEffect(() => {
+    if (!playing) return
+    const { words } = tideClips[step.clip]
+    const wait = setTimeout(
+      () => {
+        if (step.word + 1 < words) return setStep({ ...step, word: step.word + 1 })
+        if (step.clip + 1 < tideClips.length) return setStep({ clip: step.clip + 1, word: 0 })
+        setPlaying(false)
+      },
+      words ? 360 : 2400
+    )
+    return () => clearTimeout(wait)
+  }, [playing, step])
+  const { id, words } = tideClips[step.clip]
+  return (
+    <>
+      <Row label="A On the page: press a sentence">
+        <Brand className="max-w-140">
+          <ReadAlong
+            current={id}
+            word={words ? step.word : undefined}
+            clips={tideClips.map((clip) => clip.id)}
+            onPlayFrom={(from) => {
+              setStep({ clip: tideClips.findIndex((clip) => clip.id === from), word: 0 })
+              setPlaying(true)
+            }}
+          >
+            <div className="flex flex-col gap-6">
+              <Prose>
+                <p>
+                  <span id="demo-tide">The tide decides when you surf, more than the wind and more than the size of the waves.</span> It only does two things.
+                </p>
+              </Prose>
+              <SentenceList
+                sentences={[
+                  { id: "demo-rises", text: "A maré está a subir.", translation: "The tide is rising." },
+                  { id: "demo-falls", text: "A maré está a descer.", translation: "The tide is falling." },
+                ]}
+              />
+              <Note id="demo-note" kind="info" title="Good to know">It turns about every six hours.</Note>
+            </div>
+          </ReadAlong>
+        </Brand>
+      </Row>
+      <Row label="B As a transcript">
+        <Brand className="max-w-140">
+          <ReadAlong current="demo-line-2" word={2}>
+            <ReadAlongTranscript
+              current="demo-line-2"
+              lines={[
+                { id: "demo-line-1", content: <>In Portuguese it is <span lang="pt-PT">a maré</span>, and it only does two things.</> },
+                { id: "demo-line-2", content: <span lang="pt-PT">A maré está a subir.</span> },
+                { id: "demo-line-3", content: "Now you. How do you say that the tide is rising?" },
+                { id: "demo-line-4", turn: true, content: <YourTurn size="line" seconds={5} /> },
+              ]}
+            />
+          </ReadAlong>
+        </Brand>
+      </Row>
+    </>
+  )
+}
+
+function YourTurnDemo() {
+  const [state, setState] = React.useState<YourTurnState>("waiting")
+  const [left, setLeft] = React.useState(5)
+  React.useEffect(() => {
+    if (state !== "counting") return
+    const tick = setInterval(() => {
+      setLeft((now) => {
+        if (now <= 0.1) setState("answer")
+        return Math.max(now - 0.1, 0)
+      })
+    }, 100)
+    return () => clearInterval(tick)
+  }, [state])
+  const start = () => {
+    setLeft(5)
+    setState("counting")
+  }
+  const words = { answer: "A maré está a subir.", translation: "The tide is rising." }
+  return (
+    <>
+      <Row label="A Try it">
+        <Brand className="flex max-w-120 flex-col items-start gap-4">
+          <YourTurn className="w-full" state={state} seconds={5} left={left} {...words} onShowAnswer={() => setState("answer")} onListen={() => {}} onAgain={start} />
+          <Button variant="outline" onClick={start}>Start the pause</Button>
+        </Brand>
+      </Row>
+      <Row label="B Waiting, counting, answered">
+        <Brand className="flex max-w-120 flex-col gap-4">
+          <YourTurn seconds={5} {...words} />
+          <YourTurn state="counting" seconds={5} left={3} {...words} />
+          <YourTurn state="answer" seconds={5} {...words} onListen={() => {}} onAgain={() => {}} />
+        </Brand>
+      </Row>
+      <Row label="C As a line of a transcript">
+        <Brand className="flex max-w-120 flex-wrap gap-4">
+          <YourTurn size="line" seconds={5} />
+          <YourTurn size="line" state="counting" seconds={5} left={3} />
+          <YourTurn size="line" state="answer" seconds={5} />
+        </Brand>
+      </Row>
+    </>
+  )
+}
+
 function WordTilesDemo() {
   return (
     <Row label="Build the sentence">
@@ -441,6 +655,8 @@ export {
   ListenPlayerDemo,
   NoteDemo,
   QuestionDemo,
+  ReadAlongDemo,
+  ReadAlongPlayerDemo,
   SceneDemo,
   SectionReaderDemo,
   StatRowDemo,
@@ -448,4 +664,5 @@ export {
   WordCardDemo,
   WordListDemo,
   WordTilesDemo,
+  YourTurnDemo,
 }
