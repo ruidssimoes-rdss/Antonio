@@ -2864,6 +2864,8 @@ import { ReadAlongPlayer, ReadAlongStart } from "@/components/ui/read-along-play
   status={status}
   position={position}
   duration={92}
+  sentences={sentences}
+  turns={turns}
   parts={parts}
   part="waves"
   teachers={teachers}
@@ -2875,6 +2877,7 @@ import { ReadAlongPlayer, ReadAlongStart } from "@/components/ui/read-along-play
 />`,
     use: [
       "The app owns the audio. Pass status, position and duration, and answer onPlay, onPause, onSeek and onSkip.",
+      "Pass sentences and turns, each { at, to } in seconds, and the track is a line for each sentence and a dot for each pause to answer in.",
       "Show the bar once the voice has been started, and leave 240 free under the page for it.",
       "ReadAlongListen takes the same bar as its children. Pass Your Turn as turn while it counts, and the Narrator waits. Pass level from voiceLevels, and it moves with the real voice.",
       "A part without a recording has audio false; pass status none while it is open.",

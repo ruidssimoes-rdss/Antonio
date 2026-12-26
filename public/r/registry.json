@@ -2333,7 +2333,6 @@
         "@antonio/popover",
         "@antonio/segmented-control",
         "@antonio/sheet",
-        "@antonio/slider",
         "@antonio/spinner",
         "@antonio/stage-theme",
         "@antonio/toggle",

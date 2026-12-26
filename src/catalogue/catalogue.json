@@ -7514,7 +7514,6 @@
     "site/blocks/compose",
     "site/canvas",
     "site/canvas/frame",
-    "site/library",
     "site/motion",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -8338,16 +8337,11 @@
    ],
    "usedIn": [
     {
-     "kind": "piece",
-     "slug": "read-along-player"
-    },
-    {
      "kind": "block",
      "slug": "right-panels"
     }
    ],
    "usedBy": [
-    "site/library",
     "site/motion"
    ],
    "requiresTokens": [
@@ -11208,10 +11202,6 @@
     },
     {
      "kind": "piece",
-     "slug": "slider"
-    },
-    {
-     "kind": "piece",
      "slug": "spinner"
     },
     {
@@ -11241,7 +11231,7 @@
     "--text-section",
     "--text-touch"
    ],
-   "size": 7128,
+   "size": 7977,
    "synonyms": [
     "audio player",
     "audiobook",
@@ -11257,11 +11247,7 @@
    ],
    "notFor": [],
    "a11y": "A named group; every control is labelled and at least 44 under a finger. Space plays and pauses and left and right skip, unless a field or a control has the focus. Playing, paused and a new part are announced. Listen is a dialog: focus starts on play and Escape goes back.",
-   "since": "6.7.0",
-   "added": {
-    "date": "2026-12-26",
-    "release": "6.7.0"
-   }
+   "since": "6.7.0"
   },
   {
    "kind": "piece",
@@ -14322,11 +14308,7 @@
    ],
    "notFor": [],
    "a11y": "One main heading. The lesson reads the same with the voice off; the bar joins the page only once the voice is started.",
-   "since": "6.7.0",
-   "added": {
-    "date": "2026-12-26",
-    "release": "6.7.0"
-   }
+   "since": "6.7.0"
   },
   {
    "kind": "block",

@@ -308,6 +308,8 @@ function Lesson({ state }: { state: string }) {
     teachers,
     teacher,
     speed: voice.speed,
+    sentences: recording?.cues.filter(({ turn }) => !turn),
+    turns: recording?.cues.filter(({ turn }) => turn),
     next: next && next.id in recordings ? next.title : undefined,
     onPlay: resume,
     onPause: voice.pause,

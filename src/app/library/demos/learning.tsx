@@ -414,6 +414,12 @@ const lessonParts = [
   { id: "ask", title: "Ask before you go in", duration: 65 },
   { id: "rips", title: "Rips and currents", audio: false },
 ]
+// Where each sentence is said, as shares of a part, and the pause near its end.
+const said = [0, 0.09, 0.18, 0.37, 0.44, 0.52, 0.66, 0.92]
+const track = (duration = 0) => ({
+  sentences: said.map((at, i) => ({ at: at * duration, to: (said[i + 1] ?? 1) * duration })),
+  turns: [{ at: 0.78 * duration, to: 0.92 * duration }],
+})
 const lessonTeachers = [
   { id: "marta", name: "Marta", face: <Face name="Marta Silva" /> },
   { id: "tomas", name: "Tomás", face: <Face name="Tomás Amaro" /> },
@@ -460,6 +466,7 @@ function ReadAlongPlayerDemo() {
     teachers: lessonTeachers,
     teacher,
     speed,
+    ...track(duration),
     keys: false,
     onPlay: play,
     onPause: pause,
@@ -469,13 +476,14 @@ function ReadAlongPlayerDemo() {
     onTeacherChange: setTeacher,
     onSpeedChange: setSpeed,
   }
-  const still = { parts: lessonParts, teachers: lessonTeachers, teacher: "marta", keys: false, className: "static" }
+  const still = { parts: lessonParts, teachers: lessonTeachers, teacher: "marta", keys: false, className: "static bg-none p-0 sm:p-0" }
   return (
     <>
       <Row label="A Press the face, and the bar comes in">
         <Brand className="flex h-60 max-w-224 flex-col overflow-hidden rounded-lg border bg-background">
           <div className="flex flex-1 items-center px-6">
             <ReadAlongStart teacher={who} note="5 parts · 6 min" status={status === "none" ? "ready" : status} started={status !== "ready"} onPlay={play} onPause={pause} />
+            {status !== "ready" && <Text>The tide decides when you surf. It turns about every six hours.</Text>}
           </div>
           {status !== "ready" && <ReadAlongPlayer {...bar} className="static" transcript={transcript} onTranscriptChange={setTranscript} onListen={() => setListening(true)} />}
           <ReadAlongListen open={listening} onOpenChange={setListening} status={status} teacher={who} title={lessonParts[at].title}>
@@ -484,16 +492,16 @@ function ReadAlongPlayerDemo() {
         </Brand>
       </Row>
       <Row label="B Loading, no voice yet, failed, one teacher">
-        <Brand className="flex max-w-224 flex-col gap-4 *:rounded-lg *:border">
+        <Brand className="flex max-w-224 flex-col gap-4">
           <ReadAlongPlayer {...still} status="loading" part="waves" duration={92} onTranscriptChange={() => {}} />
           <ReadAlongPlayer {...still} status="none" part="rips" onTranscriptChange={() => {}} />
           <ReadAlongPlayer {...still} status="failed" part="waves" onTranscriptChange={() => {}} />
-          <ReadAlongPlayer {...still} status="paused" part="peak" position={48} duration={128} teachers={lessonTeachers.slice(0, 1)} onTranscriptChange={() => {}} />
+          <ReadAlongPlayer {...still} {...track(128)} status="paused" part="peak" position={48} duration={128} teachers={lessonTeachers.slice(0, 1)} onTranscriptChange={() => {}} />
         </Brand>
       </Row>
       <Row label="C On a phone">
         <Brand className="max-w-98 overflow-hidden rounded-lg border">
-          <ReadAlongPlayer {...still} className="static border-t-0" status="paused" part="waves" position={34} duration={92} onTranscriptChange={() => {}} onListen={() => {}} />
+          <ReadAlongPlayer {...still} {...track(92)} className="static" status="paused" part="waves" position={34} duration={92} onTranscriptChange={() => {}} onListen={() => {}} />
         </Brand>
       </Row>
     </>

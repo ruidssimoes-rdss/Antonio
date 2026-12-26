@@ -4323,11 +4323,13 @@
       "part",
       "parts",
       "position",
+      "sentences",
       "speed",
       "status",
       "teacher",
       "teachers",
-      "transcript"
+      "transcript",
+      "turns"
     ],
     "ReadAlongStart": [
       "labels",
@@ -4339,6 +4341,7 @@
       "teacher"
     ],
     "ReadAlongStatus": null,
+    "ReadAlongStretch": null,
     "ReadAlongTeacher": null
   },
   "read-along.tsx": {

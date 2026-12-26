@@ -396,7 +396,8 @@ const journeys = [
       await face(page).click()
       await plays(page)
       await marked(page, "tide-1")
-      await face(page).click()
+      await gone(face(page), "The face over the lesson")
+      await button(bar(page), "Pause").click()
       await plays(page, "paused")
     },
   },
@@ -445,9 +446,9 @@ const journeys = [
       await slowly(page)
       await button(bar(page), "Play").click()
       await plays(page)
-      await button(bar(page), "Teacher, Marta").click()
+      await bar(page).getByRole("button", { name: "Part 1, Marta" }).filter({ visible: true }).click()
       await page.getByRole("radio", { name: "Tomás" }).or(page.getByRole("button", { name: "Tomás" })).first().click()
-      await shown(button(bar(page), "Teacher, Tomás"), "The other name")
+      await shown(bar(page).getByRole("button", { name: "Part 1, Tomás" }).filter({ visible: true }), "The other name")
       await plays(page)
       await marked(page, "tide-up")
     },
