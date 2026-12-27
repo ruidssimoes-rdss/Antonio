@@ -5,21 +5,21 @@ import { cn } from "cn"
 
 import { ChapterBlock } from "@/components/blocks/chapter"
 import { Face } from "@/components/faces"
-import { ArrowRightIcon, CircleHelpIcon, TypeIcon, WavesIcon } from "@/components/icons"
+import { ArrowRightIcon, CircleHelpIcon, TypeIcon } from "@/components/icons"
 import { AnswerField, AnswerScene } from "@/components/ui/answer-field"
 import { Button } from "@/components/ui/button"
-import { CardContent } from "@/components/ui/card"
-import { CourseOutline } from "@/components/ui/course-outline"
+import { CourseOutline, type CourseOutlineItem } from "@/components/ui/course-outline"
 import { ExamPart } from "@/components/ui/exam-part"
 import { Flashcard } from "@/components/ui/flashcard"
 import { FormsTable } from "@/components/ui/forms-table"
-import { IntroCard, IntroCardFloat } from "@/components/ui/intro-card"
+import { IntroCard, IntroCardScore } from "@/components/ui/intro-card"
 import { ListenPlayer } from "@/components/ui/listen-player"
 import { Note } from "@/components/ui/note"
 import { Prose } from "@/components/ui/prose"
 import { ReadAlong, ReadAlongTranscript } from "@/components/ui/read-along"
 import { ReadAlongListen, ReadAlongPlayer, ReadAlongStart, type ReadAlongStatus } from "@/components/ui/read-along-player"
 import { Question, QuestionChoice, QuestionFeedback, QuestionGap, QuestionList, QuestionPrompt } from "@/components/ui/question"
+import { ReadingColumn } from "@/components/ui/page-column"
 import { Scene } from "@/components/ui/scene"
 import { SectionReader } from "@/components/ui/section-reader"
 import { StatRow } from "@/components/ui/stat-row"
@@ -67,67 +67,69 @@ const lessonFigures = [
   { value: "8", label: "questions" },
 ]
 
+const waves = "Where waves break, when they come, and which water to stay out of."
+
+const surf = <img src="/media/surf.jpg" alt="" />
+
 function IntroCardDemo() {
   return (
     <>
-      <Row label="A Page: figures on the picture, key points">
-        <Brand className="max-w-170">
+      <Row label="A Picture, two tones and one way on">
+        <Brand className="max-w-170"><ReadingColumn bare>
           <IntroCard
             titleAs="h2"
-            eyebrow="Lesson 3.3 · Chapter 3"
-            title="Where the peak breaks"
+            eyebrow="Chapter 3"
+            back={{ label: "Back to Level 1" }}
+            title="Reading the waves,"
+            subtitle="ler o mar."
+            subtitleLang="pt-PT"
+            media={surf}
+            actions={<Button>Continue part 3</Button>}
+            facts={["Waves", "56 min", "18 words"]}
+          />
+        </ReadingColumn></Brand>
+      </Row>
+      <Row label="B No picture yet: a Scene in the brand">
+        <Brand className="max-w-170"><ReadingColumn bare>
+          <IntroCard
+            titleAs="h2"
+            eyebrow="Lesson 3.3"
+            title="Where the peak breaks,"
+            subtitle="and how to be there first."
             description="Find the spot where each wave breaks first, so you catch it instead of being caught by it."
-            aside={
-              <IntroCardFloat>
-                <CardContent><StatRow items={lessonFigures} /></CardContent>
-              </IntroCardFloat>
-            }
-            points={[
-              { title: "Read the water", text: "Spot the peak from the beach before you paddle out." },
-              { title: "Pick your place", text: "Line up two marks on land and sit just wide of them." },
-            ]}
           />
-        </Brand>
+        </ReadingColumn></Brand>
       </Row>
-      <Row label="B Page: actions">
-        <Brand className="max-w-170">
-          <IntroCard
-            titleAs="h2"
-            eyebrow="Chapter 3 of 6"
-            title="Reading the waves"
-            description="Where waves break, when they come, and which water to stay out of."
-            actions={<><Button>Continue lesson 3.3</Button><Button variant="outline">Practise</Button></>}
-          />
-        </Brand>
-      </Row>
-      <Row label="C Page without a picture: points and actions">
-        <Brand className="max-w-170">
+      <Row label="C Words alone, with key points">
+        <Brand className="max-w-170"><ReadingColumn bare>
           <IntroCard
             titleAs="h2"
             media={false}
             eyebrow="Lesson 2.1 · Chapter 2"
-            title="At the beach"
+            title="At the beach,"
+            subtitle="na praia."
+            subtitleLang="pt-PT"
             description="Ask the time, say where you are going and read the tide."
+            actions={<Button>Start the lesson</Button>}
             points={[
               { title: "Que horas são?", lang: "pt-PT", text: "Ask the time and answer it." },
               { title: "Vou à praia", lang: "pt-PT", text: "Say where you are going." },
             ]}
-            actions={<Button>Start the lesson</Button>}
           />
-        </Brand>
+        </ReadingColumn></Brand>
       </Row>
-      <Row label="D Card: the earlier look">
-        <Brand className="max-w-200">
+      <Row label="D A score">
+        <Brand className="max-w-170"><ReadingColumn bare>
           <IntroCard
-            look="card"
             titleAs="h2"
-            icon={<WavesIcon />}
-            eyebrow="Chapter 3 of 6"
-            title="Reading the waves"
-            description="Where waves break, when they come, and which water to stay out of."
-            actions={<Button>Continue lesson 3.3</Button>}
+            eyebrow="Practice · Lesson 3.3"
+            title="Good session,"
+            subtitle="six of eight right."
+            description="Two to look at again before the chapter check."
+            aside={<IntroCardScore label="Your score" score="6 of 8" value={75} items={[{ value: "4 min", label: "taken" }, { value: "3", label: "words learnt" }]} />}
+            actions={<Button>Practise the 2 again</Button>}
           />
-        </Brand>
+        </ReadingColumn></Brand>
       </Row>
     </>
   )
@@ -149,13 +151,13 @@ function NoteDemo() {
 function SceneDemo() {
   return (
     <>
-      <Row label="A Wide, as a cover">
-        <Brand className="max-w-170"><Scene seed="Where the peak breaks" className="aspect-[2/1] rounded-2xl" /></Brand>
-      </Row>
-      <Row label="B Each seed draws its own">
-        <Brand className="grid max-w-170 grid-cols-3 gap-3">
-          {["Safety first", "Your board", "Reading the waves"].map((seed) => <Scene key={seed} seed={seed} className="aspect-square rounded-xl" />)}
+      <Row label="A Each seed draws its own">
+        <Brand className="grid max-w-170 grid-cols-3 gap-6">
+          {["Safety first", "Your board", "Reading the waves"].map((seed) => <Scene key={seed} seed={seed} className="aspect-[3/4] rounded-lg" />)}
         </Brand>
+      </Row>
+      <Row label="B Pale, for a wide picture">
+        <Brand className="max-w-170"><Scene look="pale" seed="Where the peak breaks" className="aspect-[2/1] rounded-xl" /></Brand>
       </Row>
     </>
   )
@@ -342,8 +344,16 @@ function FormsTableDemo() {
   )
 }
 
+const routeParts: CourseOutlineItem[] = [
+  { id: "1", number: "1", title: "What a wave is", meta: "O que é uma onda", metaLang: "pt-PT", end: "10 min", status: "done" },
+  { id: "2", number: "2", title: "Sets and lulls", meta: "Séries e calmarias", metaLang: "pt-PT", end: "12 min", status: "done" },
+  { id: "3", number: "3", title: "Where the peak breaks", meta: "Onde rebenta o pico", metaLang: "pt-PT", end: "12 min", status: "current" },
+  { id: "4", number: "4", title: "Rips and currents", meta: "Agueiros e correntes", metaLang: "pt-PT", end: "10 min", status: "next" },
+]
+
 function CourseOutlineDemo() {
   return (
+    <>
     <Row label="A A chapter's lessons">
       <Brand>
         <CourseOutline
@@ -355,6 +365,17 @@ function CourseOutlineDemo() {
         />
       </Brand>
     </Row>
+    <Row label="B A chapter's parts as a route">
+      <Brand>
+        <CourseOutline look="route" items={routeParts} />
+      </Brand>
+    </Row>
+    <Row label="C The route folded to where you are">
+      <Brand>
+        <CourseOutline look="route" items={routeParts} fold={{ title: "Where the peak breaks", note: "Part 3 of 4" }} />
+      </Brand>
+    </Row>
+    </>
   )
 }
 
@@ -397,13 +418,22 @@ function AnswerFieldDemo() {
 
 function ListenPlayerDemo() {
   const [playing, setPlaying] = React.useState(false)
+  const [longer, setLonger] = React.useState(false)
+  const [place, setPlace] = React.useState(36)
   return (
+    <>
+    <Row label="A longer listen, as a wave">
+      <Brand>
+        <ListenPlayer look="wave" duration={88} value={place} playing={longer} onPlay={() => setLonger(true)} onPause={() => setLonger(false)} onSeek={setPlace} />
+      </Brand>
+    </Row>
     <Row label="Listen, slower, again">
       <Brand className="flex flex-col gap-4">
         <ListenPlayer duration={3} value={playing ? 35 : 0} playing={playing} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
         <AnswerField answer="A maré está a subir." lang="pt-PT" />
       </Brand>
     </Row>
+    </>
   )
 }
 

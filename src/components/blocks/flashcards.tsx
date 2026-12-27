@@ -11,7 +11,7 @@ import { Text } from "@/components/ui/text"
 
 // Flashcards: a review of the words due, one card at a time, with no
 // toolbar. A head with End, a Progress line and the count; the Flashcard
-// (the word on a paper card floating on its picture); a line of advice;
+// (the word alone on its card); a line of advice;
 // then the answers in reach of a thumb, 48 tall across the column: Show
 // meaning, then, once the meaning shows, Again, Hard and Got it. The
 // sidebar state shows it in Course Frame's sidebar.

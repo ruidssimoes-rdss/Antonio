@@ -42,7 +42,6 @@ const allow = [
   { item: "invoices", rule: "step", slot: "textarea", why: "A field's text is 16 on a phone, as Textarea." },
   { item: "today", rule: "ink", slot: "page-strip", why: "The pages around the current one, faded towards the ends of the strip." },
   { item: "chapter", rule: "ink", slot: "course-outline", why: locked },
-  { item: "chapter", rule: "ink", slot: "badge", why: locked },
   { item: "exam", rule: "ink", slot: "exam-part", why: locked },
   { item: "right-panels", rule: "ink", slot: "badge", why: "Open: a tinted badge on the chosen row's tint." },
 ]

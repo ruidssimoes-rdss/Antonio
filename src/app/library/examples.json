@@ -735,6 +735,14 @@
    {
     "name": "A chapter's lessons",
     "code": "import { Button } from \"@/components/ui/button\"\nimport { CourseOutline } from \"@/components/ui/course-outline\"\n\n<Brand>\n  <CourseOutline\n    items={[\n      { id: \"3.1\", number: \"3.1\", title: \"What a wave is\", meta: \"10 min\", status: \"done\" },\n      { id: \"3.2\", number: \"3.2\", title: \"Where the peak breaks\", status: \"current\", progress: 40, end: <Button size=\"sm\">Continue</Button> },\n      { id: \"3.3\", number: \"3.3\", title: \"Rips and currents\", meta: \"10 min\", status: \"next\" },\n    ]}\n  />\n</Brand>"
+   },
+   {
+    "name": "A chapter's parts as a route",
+    "code": "import { CourseOutline } from \"@/components/ui/course-outline\"\n\n<Brand>\n  <CourseOutline look=\"route\" items={routeParts} />\n</Brand>"
+   },
+   {
+    "name": "The route folded to where you are",
+    "code": "import { CourseOutline } from \"@/components/ui/course-outline\"\n\n<Brand>\n  <CourseOutline look=\"route\" items={routeParts} fold={{ title: \"Where the peak breaks\", note: \"Part 3 of 4\" }} />\n</Brand>"
    }
   ]
  },
@@ -1260,20 +1268,20 @@
   "known": true,
   "examples": [
    {
-    "name": "Page: figures on the picture, key points",
-    "code": "import { CardContent } from \"@/components/ui/card\"\nimport { IntroCard, IntroCardFloat } from \"@/components/ui/intro-card\"\nimport { StatRow } from \"@/components/ui/stat-row\"\n\n<Brand className=\"max-w-170\">\n  <IntroCard\n    titleAs=\"h2\"\n    eyebrow=\"Lesson 3.3 · Chapter 3\"\n    title=\"Where the peak breaks\"\n    description=\"Find the spot where each wave breaks first, so you catch it instead of being caught by it.\"\n    aside={\n      <IntroCardFloat>\n        <CardContent><StatRow items={lessonFigures} /></CardContent>\n      </IntroCardFloat>\n    }\n    points={[\n      { title: \"Read the water\", text: \"Spot the peak from the beach before you paddle out.\" },\n      { title: \"Pick your place\", text: \"Line up two marks on land and sit just wide of them.\" },\n    ]}\n  />\n</Brand>"
+    "name": "Picture, two tones and one way on",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { IntroCard } from \"@/components/ui/intro-card\"\nimport { ReadingColumn } from \"@/components/ui/page-column\"\n\n<Brand className=\"max-w-170\"><ReadingColumn bare>\n  <IntroCard\n    titleAs=\"h2\"\n    eyebrow=\"Chapter 3\"\n    back={{ label: \"Back to Level 1\" }}\n    title=\"Reading the waves,\"\n    subtitle=\"ler o mar.\"\n    subtitleLang=\"pt-PT\"\n    media={surf}\n    actions={<Button>Continue part 3</Button>}\n    facts={[\"Waves\", \"56 min\", \"18 words\"]}\n  />\n</ReadingColumn></Brand>"
    },
    {
-    "name": "Page: actions",
-    "code": "import { Button } from \"@/components/ui/button\"\nimport { IntroCard } from \"@/components/ui/intro-card\"\n\n<Brand className=\"max-w-170\">\n  <IntroCard\n    titleAs=\"h2\"\n    eyebrow=\"Chapter 3 of 6\"\n    title=\"Reading the waves\"\n    description=\"Where waves break, when they come, and which water to stay out of.\"\n    actions={<><Button>Continue lesson 3.3</Button><Button variant=\"outline\">Practise</Button></>}\n  />\n</Brand>"
+    "name": "No picture yet: a Scene in the brand",
+    "code": "import { IntroCard } from \"@/components/ui/intro-card\"\nimport { ReadingColumn } from \"@/components/ui/page-column\"\n\n<Brand className=\"max-w-170\"><ReadingColumn bare>\n  <IntroCard\n    titleAs=\"h2\"\n    eyebrow=\"Lesson 3.3\"\n    title=\"Where the peak breaks,\"\n    subtitle=\"and how to be there first.\"\n    description=\"Find the spot where each wave breaks first, so you catch it instead of being caught by it.\"\n  />\n</ReadingColumn></Brand>"
    },
    {
-    "name": "Page without a picture: points and actions",
-    "code": "import { Button } from \"@/components/ui/button\"\nimport { IntroCard } from \"@/components/ui/intro-card\"\n\n<Brand className=\"max-w-170\">\n  <IntroCard\n    titleAs=\"h2\"\n    media={false}\n    eyebrow=\"Lesson 2.1 · Chapter 2\"\n    title=\"At the beach\"\n    description=\"Ask the time, say where you are going and read the tide.\"\n    points={[\n      { title: \"Que horas são?\", lang: \"pt-PT\", text: \"Ask the time and answer it.\" },\n      { title: \"Vou à praia\", lang: \"pt-PT\", text: \"Say where you are going.\" },\n    ]}\n    actions={<Button>Start the lesson</Button>}\n  />\n</Brand>"
+    "name": "Words alone, with key points",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { IntroCard } from \"@/components/ui/intro-card\"\nimport { ReadingColumn } from \"@/components/ui/page-column\"\n\n<Brand className=\"max-w-170\"><ReadingColumn bare>\n  <IntroCard\n    titleAs=\"h2\"\n    media={false}\n    eyebrow=\"Lesson 2.1 · Chapter 2\"\n    title=\"At the beach,\"\n    subtitle=\"na praia.\"\n    subtitleLang=\"pt-PT\"\n    description=\"Ask the time, say where you are going and read the tide.\"\n    actions={<Button>Start the lesson</Button>}\n    points={[\n      { title: \"Que horas são?\", lang: \"pt-PT\", text: \"Ask the time and answer it.\" },\n      { title: \"Vou à praia\", lang: \"pt-PT\", text: \"Say where you are going.\" },\n    ]}\n  />\n</ReadingColumn></Brand>"
    },
    {
-    "name": "Card: the earlier look",
-    "code": "import { WavesIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { IntroCard } from \"@/components/ui/intro-card\"\n\n<Brand className=\"max-w-200\">\n  <IntroCard\n    look=\"card\"\n    titleAs=\"h2\"\n    icon={<WavesIcon />}\n    eyebrow=\"Chapter 3 of 6\"\n    title=\"Reading the waves\"\n    description=\"Where waves break, when they come, and which water to stay out of.\"\n    actions={<Button>Continue lesson 3.3</Button>}\n  />\n</Brand>"
+    "name": "A score",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { IntroCard, IntroCardScore } from \"@/components/ui/intro-card\"\nimport { ReadingColumn } from \"@/components/ui/page-column\"\n\n<Brand className=\"max-w-170\"><ReadingColumn bare>\n  <IntroCard\n    titleAs=\"h2\"\n    eyebrow=\"Practice · Lesson 3.3\"\n    title=\"Good session,\"\n    subtitle=\"six of eight right.\"\n    description=\"Two to look at again before the chapter check.\"\n    aside={<IntroCardScore label=\"Your score\" score=\"6 of 8\" value={75} items={[{ value: \"4 min\", label: \"taken\" }, { value: \"3\", label: \"words learnt\" }]} />}\n    actions={<Button>Practise the 2 again</Button>}\n  />\n</ReadingColumn></Brand>"
    }
   ]
  },
@@ -1427,6 +1435,10 @@
  "listen-player": {
   "known": true,
   "examples": [
+   {
+    "name": "A longer listen, as a wave",
+    "code": "import { ListenPlayer } from \"@/components/ui/listen-player\"\n\n<Brand>\n  <ListenPlayer look=\"wave\" duration={88} value={place} playing={longer} onPlay={() => setLonger(true)} onPause={() => setLonger(false)} onSeek={setPlace} />\n</Brand>"
+   },
    {
     "name": "Listen, slower, again",
     "code": "import { AnswerField } from \"@/components/ui/answer-field\"\nimport { ListenPlayer } from \"@/components/ui/listen-player\"\n\n<Brand className=\"flex flex-col gap-4\">\n  <ListenPlayer duration={3} value={playing ? 35 : 0} playing={playing} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />\n  <AnswerField answer=\"A maré está a subir.\" lang=\"pt-PT\" />\n</Brand>"
@@ -1687,19 +1699,6 @@
    }
   ]
  },
- "page-grid": {
-  "known": true,
-  "examples": [
-   {
-    "name": "All pages, three folded",
-    "code": "import { PageGrid } from \"@/components/ui/page-grid\"\n\n<div className=\"flex h-140 w-224 max-w-full flex-col rounded-lg border bg-[color-mix(in_oklab,var(--muted)_60%,var(--background))] p-4 dark:bg-background\">\n  <PageGrid\n    pages={handbook}\n    page={page}\n    spread\n    onPageChange={setPage}\n    renderThumb={(pageId) => <HandbookThumb page={handbook.find((each) => each.id === pageId)!} />}\n  />\n</div>"
-   },
-   {
-    "name": "Covers, Level 1's twelve units",
-    "code": "import { PageGrid } from \"@/components/ui/page-grid\"\n\n<div className=\"brand-sample flex w-224 max-w-full flex-col rounded-lg border border-(--raised-edge) bg-card p-6\">\n  <PageGrid\n    look=\"cover\"\n    pages={covers}\n    page={unit}\n    onPageChange={setUnit}\n    renderThumb={(id) => <DotCover at={covers.findIndex((each) => each.id === id)} current={id === unit} />}\n    renderMeta={(id) => {\n      const each = covers.find((one) => one.id === id)!\n      return `${each.id} · ${each.pages} pages`\n    }}\n    renderStatus={(id) => {\n      const each = covers.find((one) => one.id === id)!\n      if (each.done) return \"Passed\"\n      if (id === unit) return `Now · page ${each.read ?? 1}`\n      return \"Not started\"\n    }}\n    labels={{ grid: \"Level 1 units\", thumb: \"Unit {title}\" }}\n  />\n</div>"
-   }
-  ]
- },
  "page-header": {
   "known": true,
   "examples": [
@@ -1743,19 +1742,6 @@
    {
     "name": "A picture, no buttons",
     "code": "import { PageStrip } from \"@/components/ui/page-strip\"\n\n<PageStrip pages={lesson} page=\"l5\" />"
-   }
-  ]
- },
- "paged-reader": {
-  "known": true,
-  "examples": [
-   {
-    "name": "Instructor handbook, 20 pages",
-    "code": "\n\n<ReadingBox>\n  <ReadingApp />\n</ReadingBox>"
-   },
-   {
-    "name": "Continuous",
-    "code": "\n\n<ReadingBox>\n  <ReadingApp id=\"mare-handbook-continuous\" startView=\"continuous\" />\n</ReadingBox>"
    }
   ]
  },
@@ -2009,16 +1995,12 @@
   "known": true,
   "examples": [
    {
-    "name": "A chapter as one flow, cut into pages",
-    "code": "\n\n<ReaderBox>\n  <ReaderApp />\n</ReaderBox>"
+    "name": "A section with its table",
+    "code": "import { cn } from \"cn\"\nimport { ReadingColumn } from \"@/components/ui/page-column\"\nimport { ReaderSection, ReaderTable } from \"@/components/ui/reader\"\n\n<ReadingColumn bare className={cn(\"brand-sample text-foreground\", themeClass)}>\n  <ReaderSection title={popUp.title} body={popUp.body.slice(0, 2)}>\n    {popUp.table && <ReaderTable rows={popUp.table} />}\n  </ReaderSection>\n</ReadingColumn>"
    },
    {
-    "name": "Search and contents",
-    "code": "\n\n<ReaderBox>\n  <ReaderApp startSearch />\n</ReaderBox>"
-   },
-   {
-    "name": "Focus",
-    "code": "\n\n<ReaderBox>\n  <ReaderApp startFocus />\n</ReaderBox>"
+    "name": "What comes next",
+    "code": "import { cn } from \"cn\"\nimport { Button } from \"@/components/ui/button\"\nimport { ReadingColumn } from \"@/components/ui/page-column\"\nimport { ReaderNext } from \"@/components/ui/reader\"\n\n<ReadingColumn bare className={cn(\"brand-sample text-foreground\", themeClass)}>\n  <ReaderNext\n    actions={<><Button>Practise this chapter</Button><Button variant=\"outline\">Listen again</Button></>}\n    title=\"Next in this handbook\"\n    items={[\n      { title: \"Safety in the water\", meta: \"Chapter 3 · 12 min\" },\n      { title: \"Rips and currents\", meta: \"Chapter 3 · 8 min\" },\n    ]}\n  />\n</ReadingColumn>"
    }
   ]
  },
@@ -2068,12 +2050,12 @@
   "known": true,
   "examples": [
    {
-    "name": "Wide, as a cover",
-    "code": "import { Scene } from \"@/components/ui/scene\"\n\n<Brand className=\"max-w-170\"><Scene seed=\"Where the peak breaks\" className=\"aspect-[2/1] rounded-2xl\" /></Brand>"
+    "name": "Each seed draws its own",
+    "code": "import { Scene } from \"@/components/ui/scene\"\n\n<Brand className=\"grid max-w-170 grid-cols-3 gap-6\">\n  {[\"Safety first\", \"Your board\", \"Reading the waves\"].map((seed) => <Scene key={seed} seed={seed} className=\"aspect-[3/4] rounded-lg\" />)}\n</Brand>"
    },
    {
-    "name": "Each seed draws its own",
-    "code": "import { Scene } from \"@/components/ui/scene\"\n\n<Brand className=\"grid max-w-170 grid-cols-3 gap-3\">\n  {[\"Safety first\", \"Your board\", \"Reading the waves\"].map((seed) => <Scene key={seed} seed={seed} className=\"aspect-square rounded-xl\" />)}\n</Brand>"
+    "name": "Pale, for a wide picture",
+    "code": "import { Scene } from \"@/components/ui/scene\"\n\n<Brand className=\"max-w-170\"><Scene look=\"pale\" seed=\"Where the peak breaks\" className=\"aspect-[2/1] rounded-xl\" /></Brand>"
    }
   ]
  },

@@ -84,7 +84,7 @@ function ExamPart({
         <h2 className="text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing) font-medium text-foreground">{title}</h2>
       </div>
       {passage && (
-        <div data-slot="exam-part-passage" className="rounded-xl border border-popover-border bg-popover p-5 shadow-paper">
+        <div data-slot="exam-part-passage" className="rounded-xl border p-5">
           <p className="text-[length:var(--text-body)] leading-(--text-body--line-height) font-medium text-foreground">{passage.title}</p>
           {passage.description && <p className="mt-1 text-sm text-muted-foreground">{passage.description}</p>}
           <div lang={passage.lang} className="mt-4 flex flex-col gap-3 text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-foreground">

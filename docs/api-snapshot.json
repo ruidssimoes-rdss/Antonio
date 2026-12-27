@@ -2247,6 +2247,11 @@
     "CornerFoldMark": []
   },
   "course-frame.tsx": {
+    "CourseColumns": [
+      "children",
+      "className",
+      "start"
+    ],
     "CourseFrame": [
       "back",
       "bar",
@@ -2254,6 +2259,9 @@
       "brand",
       "children",
       "className",
+      "dock",
+      "dockLabel",
+      "opener",
       "rail",
       "sidebar",
       "tools",
@@ -2278,8 +2286,10 @@
   "course-outline.tsx": {
     "CourseOutline": [
       "doneLabel",
+      "fold",
       "items",
-      "lockedLabel"
+      "lockedLabel",
+      "look"
     ],
     "CourseOutlineItem": null
   },
@@ -3269,9 +3279,11 @@
       "actions",
       "after",
       "aside",
+      "back",
       "breakout",
       "description",
       "eyebrow",
+      "facts",
       "icon",
       "look",
       "media",
@@ -3281,9 +3293,15 @@
       "seed",
       "selected",
       "size",
+      "subtitle",
+      "subtitleLang",
       "title",
       "titleAs",
       "titleLang"
+    ],
+    "IntroCardFacts": [
+      "className",
+      "facts"
     ],
     "IntroCardFloat": [
       "look",
@@ -3291,6 +3309,11 @@
       "onSelect",
       "selected",
       "size"
+    ],
+    "IntroCardPicture": [
+      "media",
+      "size",
+      "top"
     ],
     "IntroCardPoint": null,
     "IntroCardScore": [
@@ -3424,9 +3447,12 @@
       "className",
       "duration",
       "labels",
+      "look",
       "onPause",
       "onPlay",
+      "onSeek",
       "onSlowerChange",
+      "peaks",
       "playing",
       "slowRate",
       "slower",
@@ -4452,8 +4478,10 @@
       "actions",
       "className",
       "items",
+      "look",
       "title"
     ],
+    "ReaderNextItem": null,
     "ReaderOpener": [
       "className",
       "line",
@@ -4475,6 +4503,12 @@
       "body",
       "title"
     ],
+    "ReaderStory": [
+      "className",
+      "lang",
+      "lines"
+    ],
+    "ReaderStoryLine": null,
     "ReaderTable": [
       "className",
       "rows"
@@ -4534,6 +4568,7 @@
   },
   "scene.tsx": {
     "Scene": [
+      "look",
       "seed"
     ]
   },
