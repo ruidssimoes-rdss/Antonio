@@ -645,6 +645,53 @@ const journeys = [
     },
   },
   {
+    screen: "chapter-test",
+    state: "half",
+    does: "a missing accent costs half a point",
+    run: async (page) => {
+      await shown(page.getByText("8.5 of 11,").filter({ visible: true }).first(), "The score")
+      await shown(page.getByText("Almost. Mind the accent:"), "The almost")
+    },
+  },
+  {
+    screen: "chapter-test",
+    state: "practice",
+    does: "each answer is marked as it is sent, and read out",
+    run: async (page) => {
+      const asked = (n) => page.getByRole("group", { name: `Question ${n} of 6` })
+      const pad = page.locator("[data-slot=chat-pad]")
+      const field = page.getByRole("textbox", { name: "Your message" })
+      await button(asked(3), "praia").click()
+      await says(asked(3).getByRole("status"), "Nós takes vamos")
+      await shown(asked(3).getByRole("link", { name: "Read §3" }), "The link to the lesson")
+      await focused(button(pad, "Next"), "Next")
+      await button(pad, "Next").press("Enter")
+      for (const word of ["O", "mar", "está", "calmo", "hoje"]) await button(pad, word).click()
+      await button(pad, "Send").click()
+      await says(asked(4).getByRole("status"), "Right")
+      await says(pad, "5 of 6")
+      await button(pad, "Saímos").click()
+      await says(pad, "6 of 6")
+      await field.fill("onde esta a prancha")
+      await field.press("Enter")
+      await says(asked(6).getByRole("status"), "Almost. Mind the accent:")
+      await button(pad, "See the result").click()
+      await shown(page.getByText("4 of 6,").filter({ visible: true }).first(), "The score")
+    },
+  },
+  {
+    screen: "chapter-test",
+    state: "cover",
+    does: "the way on and the facts are in view without scrolling",
+    run: async (page) => {
+      const height = await page.evaluate(() => window.innerHeight)
+      const box = await page.getByText("Pass at 8").boundingBox()
+      if (!box || box.y + box.height > height) throw new Error("the facts should be in the window")
+      await button(page, "Start").click()
+      await shown(page.getByRole("group", { name: "Question 1 of 12" }), "The first question")
+    },
+  },
+  {
     screen: "starter-settings",
     does: "Enter saves a value, Escape puts the old one back",
     run: async (page) => {

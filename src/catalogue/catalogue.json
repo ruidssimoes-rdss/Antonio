@@ -10224,7 +10224,7 @@
     "--size-control",
     "--size-control-text"
    ],
-   "size": 2882,
+   "size": 3225,
    "synonyms": [],
    "intents": [
     "row of tool buttons",
@@ -10695,7 +10695,7 @@
     "--text-section--line-height",
     "--title-weight"
    ],
-   "size": 4069,
+   "size": 4156,
    "synonyms": [],
    "intents": [
     "frame for course screens with or without a sidebar"
@@ -10829,7 +10829,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 4504,
+   "size": 4862,
    "synonyms": [],
    "intents": [
     "open a lesson or chapter on its picture",
@@ -11528,7 +11528,7 @@
     "--text-copy",
     "--text-copy--line-height"
    ],
-   "size": 2444,
+   "size": 2853,
    "synonyms": [],
    "intents": [
     "type an answer and check it",
@@ -11594,14 +11594,14 @@
    "requiresTokens": [
     "--secondary"
    ],
-   "size": 2785,
+   "size": 3471,
    "synonyms": [],
    "intents": [
     "play a short audio clip to listen and write",
     "audio bar with a waveform"
    ],
    "notFor": [],
-   "a11y": "Play names itself Play or Pause, the slower take is a toggle with aria-pressed and the Progress line is labelled. The waveform is a range that the arrow keys move and that says its time.",
+   "a11y": "Play names itself Play or Pause, the slower take is a toggle with aria-pressed and the Progress line is labelled. The waveform is a range that the arrow keys move and that says its time. A file that did not load is announced, and the button becomes Try again.",
    "since": "3.21.0",
    "added": {
     "date": "2026-12-12",
@@ -11949,7 +11949,7 @@
     "--text-copy",
     "--text-copy--line-height"
    ],
-   "size": 1860,
+   "size": 1968,
    "synonyms": [],
    "intents": [
     "build a sentence from word tiles"
@@ -12035,7 +12035,7 @@
     "--text-page-title--letter-spacing",
     "--text-page-title--line-height"
    ],
-   "size": 6594,
+   "size": 7873,
    "synonyms": [
     "quiz",
     "chat quiz",
@@ -12049,7 +12049,7 @@
     "turn a list of questions into a conversation"
    ],
    "notFor": [],
-   "a11y": "One main heading. Each question is a named group that takes the focus when it arrives, so it is read out; with a mouse the field takes it. Marks say right, almost or wrong in words. Enter sends. Reduced motion fades new messages in place and scrolls at once.",
+   "a11y": "One main heading. Each question is a named group that takes the focus when it arrives, so it is read out; with a mouse the field takes it. Marks say right, almost or wrong in words; one that comes while you answer is announced, and the focus moves to Next. Enter sends. Reduced motion fades new messages in place and scrolls at once.",
    "since": "6.12.0",
    "added": {
     "date": "2026-12-27",
@@ -12117,7 +12117,7 @@
     "--text-lead",
     "--text-lead--line-height"
    ],
-   "size": 5717,
+   "size": 6966,
    "synonyms": [
     "quick replies",
     "message with choices",
@@ -12133,7 +12133,7 @@
     "true or false inside a message"
    ],
    "notFor": [],
-   "a11y": "Choices are buttons with aria-pressed and their language set; pictures are named by their label. The sentence being written is announced as it changes. An answer is a button that says it can be changed.",
+   "a11y": "Choices are buttons with aria-pressed and their language set; pictures are named by their label. The sentence being written is announced as it changes. An answer is a button that says it can be changed. A mark is announced when it appears.",
    "since": "6.12.0",
    "added": {
     "date": "2026-12-27",
