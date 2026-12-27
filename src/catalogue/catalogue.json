@@ -1237,6 +1237,7 @@
     }
    ],
    "usedBy": [
+    "site/canvas/frame",
     "site/library",
     "site/patterns/review-agent-work"
    ],
@@ -1962,6 +1963,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/blocks/compose",
+    "site/canvas/frame",
     "site/library",
     "site/patterns/list",
     "site/patterns/overview",
@@ -3969,6 +3971,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/blocks/compose",
+    "site/canvas/frame",
     "site/library"
    ],
    "requiresTokens": [
@@ -7377,6 +7380,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/blocks/compose",
+    "site/canvas/frame",
     "site/library"
    ],
    "requiresTokens": [],
@@ -10137,6 +10141,7 @@
     "reading-app/home",
     "site/blocks/compose",
     "site/canvas",
+    "site/canvas/frame",
     "site/foundations",
     "site/library",
     "site/tinker"
@@ -10878,6 +10883,7 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/canvas/frame",
     "site/library"
    ],
    "requiresTokens": [
@@ -10968,6 +10974,7 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/canvas/frame",
     "site/library"
    ],
    "requiresTokens": [
@@ -11062,6 +11069,7 @@
     }
    ],
    "usedBy": [
+    "site/canvas/frame",
     "site/library"
    ],
    "requiresTokens": [
@@ -11597,6 +11605,7 @@
     }
    ],
    "usedBy": [
+    "site/canvas/frame",
     "site/library"
    ],
    "requiresTokens": [
@@ -11666,6 +11675,7 @@
     }
    ],
    "usedBy": [
+    "site/canvas/frame",
     "site/library"
    ],
    "requiresTokens": [
@@ -14031,6 +14041,7 @@
     }
    ],
    "usedBy": [
+    "site/canvas/frame",
     "site/library"
    ],
    "requiresTokens": [
@@ -14047,7 +14058,7 @@
     "--text-page-title--letter-spacing",
     "--text-page-title--line-height"
    ],
-   "size": 8489,
+   "size": 8685,
    "synonyms": [
     "quiz",
     "chat quiz",
@@ -14119,6 +14130,7 @@
     }
    ],
    "usedBy": [
+    "site/canvas/frame",
     "site/library"
    ],
    "requiresTokens": [
@@ -14324,6 +14336,7 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/canvas/frame",
     "site/library"
    ],
    "requiresTokens": [

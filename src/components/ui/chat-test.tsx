@@ -263,13 +263,16 @@ function ChatTest({
   // page up to show the field and shrinks innerHeight to match. So what is
   // covered is told from 100dvh, which stays as it was. The chat gets as
   // tall as what is left, and where it fills the window it stays at the top
-  // of what can be seen. In a longer page it only gets shorter.
+  // of what can be seen. In a longer page it only gets shorter. On a phone
+  // held sideways only the field is left over the keyboard.
   React.useEffect(() => {
     const view = window.visualViewport
     if (!view) return
     let covered = 0
     let shift = 0
     let fills = false
+    let frame = 0
+    let until = 0
     const fit = () => {
       const chat = root.current
       if (!chat) return
@@ -295,13 +298,25 @@ function ChatTest({
       // Only when the height changes: scrolling back to read is left alone.
       if (changed) show(false)
     }
-    view.addEventListener("resize", fit)
-    view.addEventListener("scroll", fit)
-    window.addEventListener("scroll", fit, { passive: true })
+    // Safari can move the view once more after its last event, so it is
+    // followed for a moment longer.
+    const settle = () => {
+      fit()
+      frame = performance.now() < until ? requestAnimationFrame(settle) : 0
+    }
+    const follow = () => {
+      until = performance.now() + 600
+      if (frame) fit()
+      else settle()
+    }
+    view.addEventListener("resize", follow)
+    view.addEventListener("scroll", follow)
+    window.addEventListener("scroll", follow, { passive: true })
     return () => {
-      view.removeEventListener("resize", fit)
-      view.removeEventListener("scroll", fit)
-      window.removeEventListener("scroll", fit)
+      cancelAnimationFrame(frame)
+      view.removeEventListener("resize", follow)
+      view.removeEventListener("scroll", follow)
+      window.removeEventListener("scroll", follow)
     }
   }, [show])
 
@@ -330,7 +345,7 @@ function ChatTest({
             {cover(handedIn ? score : <>{title}{subtitle && <span lang={subtitleLang} className="block text-on-scrim/62">{subtitle}</span>}</>, "sticky top-6 my-6 [&_img]:object-(--chat-focus,center) h-[calc(100cqh-(--spacing(12)))]")}
           </div>
           <div className="flex min-w-0 flex-col">
-            <header className="sticky top-0 z-10 flex flex-col gap-3 bg-background pt-2.5 pb-3 @4xl:pt-6">
+            <header className="sticky top-0 z-10 flex flex-col gap-3 bg-background pt-2.5 pb-3 @4xl:pt-6 [@container(height<12rem)]:static">
               <h1 className="sr-only">{title}</h1>
               <div className="flex items-center gap-3">
                 {onClose && <Button variant="secondary" size="icon-xl" className="rounded-full" aria-label={labels.close} onClick={onClose}><CloseIcon /></Button>}
@@ -482,7 +497,7 @@ function Pad({ item, value, onAnswer, letters, lang, labels, each, onSend, onBac
             className="field-sizing-content max-h-40 w-full resize-none rounded-2xl bg-secondary px-4 py-2.5 text-[length:var(--text-body)] leading-(--text-body--line-height) text-foreground outline-none placeholder:text-muted-foreground"
           />
           {letters && (
-            <div role="group" aria-label={labels.letters} className="-mx-3 flex gap-1.5 overflow-x-auto px-3 [scrollbar-width:none]">
+            <div role="group" aria-label={labels.letters} className="-mx-3 flex [@container(height<12rem)]:hidden gap-1.5 overflow-x-auto px-3 [scrollbar-width:none]">
               {[...letters].map((letter) => (
                 <Button key={letter} variant="secondary" lang={lang} onPointerDown={(event) => event.preventDefault()} onClick={() => type(letter)} className={cn(key, "min-w-10 flex-1 px-0")}>{letter}</Button>
               ))}
@@ -490,7 +505,7 @@ function Pad({ item, value, onAnswer, letters, lang, labels, each, onSend, onBac
           )}
         </>
       )}
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2 [@container(height<12rem)]:hidden">
         <Button variant="secondary" size="icon-xl" className="rounded-full" aria-label={labels.back} disabled={!onBack} onClick={onBack}><ChevronUpIcon /></Button>
         <span className="text-sm text-muted-foreground tabular-nums">{item.kind === "note" ? fill(labels.words, words.trim() ? words.trim().split(/\s+/).length : 0) : fill(labels.count, n, of)}</span>
         <Button variant={sent ? "default" : "secondary"} className={big} onClick={onSend}>{sent ? labels.send : labels.skip}</Button>

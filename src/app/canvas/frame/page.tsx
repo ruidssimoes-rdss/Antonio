@@ -36,7 +36,7 @@ function Numbers({ which }: { which: string }) {
         // The last states it went through, so one screenshot tells the order.
         const now = `win ${window.innerHeight} seen ${n(view.height)} moved ${n(view.offsetTop)} page ${n(window.scrollY)} chat ${n(chat.getBoundingClientRect().height)} top ${top}`
         if (!log.at(-1)?.endsWith(now)) log.push(`${((performance.now() - start) / 1000).toFixed(1)}s ${now}`)
-        if (log.length > 6) log.shift()
+        if (log.length > 7) log.shift()
         box.current.style.font = "9px/12px ui-monospace, monospace"
         box.current.textContent = [
           which.toUpperCase(),
@@ -46,9 +46,9 @@ function Numbers({ which }: { which: string }) {
           `keyboard ${n(window.innerHeight - view.height)} (most ${most.keyboard})`,
           `top bar ${top === 0 ? "IN PLACE" : `OFF BY ${top}`}`,
           ...log,
-        ].join("\n")
+        ].filter((_, line) => view.height >= 200 || line === 0 || line === 5).join("\n")
         // Kept inside what can be seen, whatever the page does.
-        box.current.style.top = `${view.offsetTop + 130}px`
+        box.current.style.top = `${view.offsetTop + (view.height < 200 ? 2 : 130)}px`
       }
       frame = requestAnimationFrame(read)
     }
@@ -59,7 +59,7 @@ function Numbers({ which }: { which: string }) {
 }
 
 export default function KeyboardPage() {
-  const [which, setWhich] = React.useState("before")
+  const [which, setWhich] = React.useState("after")
   const Test = which === "before" ? Before : ChatTest
   const test = (
     <Test
