@@ -1715,6 +1715,9 @@ async function checkApp(paths, { json, all }) {
           if (piece && apart.test(piece)) return
           // App Shell's takeover covers the page it opens over.
           if (ts.isJsxAttribute(node) && node.name.getText(source) === "takeover") return
+          // Its phone footer is the page's main button on a phone, where the
+          // one at the top leaves.
+          if (ts.isJsxAttribute(node) && node.name.getText(source) === "phoneLayout") return
           if (tagOf(node) && /(?:^|[\s:])hidden(?:\s|$)/.test(stringAttribute(node, "className") ?? "")) return
           if (piece === "Button" && (!attribute(node, "variant") || stringAttribute(node, "variant") === "default")) found.push(node)
           if (piece === "PageHeaderActions" && attribute(node, "primary")) found.push(node)

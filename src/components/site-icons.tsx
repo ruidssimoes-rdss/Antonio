@@ -443,6 +443,15 @@ function DateFieldIcon(props: IconProps) {
   )
 }
 
+function DayLineIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M1.75 5.5c2.75 0 3.5 6 6.25 6 1.25 0 2.1-1.1 2.85-2.4" />
+      <circle cx="12" cy="6.5" r="2.25" />
+    </Icon>
+  )
+}
+
 function DensityStripIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2179,6 +2188,7 @@ export {
   CropRatioIcon,
   CurvedWallIcon,
   DateFieldIcon,
+  DayLineIcon,
   DensityStripIcon,
   DiffIcon,
   DiscountCodeIcon,

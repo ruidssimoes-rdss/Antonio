@@ -52,13 +52,13 @@ function Inbox({
       <nav
         data-slot="inbox-list"
         aria-label={labels.back}
-        className="flex min-h-0 w-full shrink-0 flex-col gap-6 overflow-y-auto p-3 group-data-open/inbox:hidden @xl/inbox:w-64 @2xl/inbox:w-70 @3xl/inbox:w-80 @xl/inbox:border-e @xl/inbox:group-data-open/inbox:flex @5xl/inbox:w-90"
+        className="flex min-h-0 w-full shrink-0 flex-col gap-5 overflow-y-auto px-2 pt-1 pb-3 @xl/inbox:gap-6 @xl/inbox:p-3 group-data-open/inbox:hidden @xl/inbox:w-64 @2xl/inbox:w-70 @3xl/inbox:w-80 @xl/inbox:border-e @xl/inbox:group-data-open/inbox:flex @5xl/inbox:w-90"
       >
         {list}
       </nav>
       <div data-slot="inbox-message" className="hidden min-h-0 min-w-0 flex-1 flex-col overflow-y-auto group-data-open/inbox:flex @xl/inbox:flex">
         {tools ? (
-          <div data-slot="inbox-tools" className="sticky top-0 z-10 flex min-h-12 shrink-0 items-center gap-0.5 border-b bg-background px-3 @xl/inbox:px-4.5">
+          <div data-slot="inbox-tools" className="sticky top-0 z-10 flex min-h-12 shrink-0 items-center gap-0.5 border-b bg-background px-2 @xl/inbox:px-4.5">
             {onBack && (
               <Button variant="ghost" size="icon" className="@xl/inbox:hidden" aria-label={labels.back} onClick={onBack}>
                 <ChevronLeftIcon />
@@ -195,7 +195,7 @@ function InboxMessage({
   facts?: { icon: IconComponent; label: React.ReactNode }[]
 }) {
   return (
-    <article data-slot="inbox-open" className={cn("mx-auto flex w-full max-w-152 flex-col gap-8 px-6 pt-6 pb-12 @xl/inbox:pt-8", className)} {...props}>
+    <article data-slot="inbox-open" className={cn("mx-auto flex w-full max-w-152 flex-col gap-6 px-5 pt-5 pb-12 @xl/inbox:gap-8 @xl/inbox:px-6 @xl/inbox:pt-8", className)} {...props}>
       <header className="flex flex-col gap-1">
         <h2 className="text-page-title text-balance">{subject}</h2>
         {detail && <p className="text-sm text-muted-foreground">{detail}</p>}

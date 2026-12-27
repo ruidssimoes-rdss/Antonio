@@ -2,13 +2,56 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
-## 6.14.1
+## 6.15.2
+
+28 December 2026
+
+### Fixed
+
+- **Chat Test**: laid over a longer page in a full window dialog, it stays in view when a touch keyboard opens, and the page behind keeps its place.
+
+## 6.15.1
 
 27 December 2026
 
 ### Fixed
 
-- **Chat Test**: with a touch keyboard open, the top bar stays in view and the answer pad sits just over the keyboard.
+- **Chat Test**: with a touch keyboard open, the top bar stays in view and the answer pad sits just over the keyboard. On a phone held sideways, the answer box stays in view.
+
+## 6.15.0
+
+27 December 2026
+
+### New
+
+- **App Shell, the sheet over the sky**: on a phone a page is a sheet on a picture of your own (`stage`), a Day one and a Night one, to pull up or let down with one large figure over it. Without a picture it is a plain sky, `--sky`. `stage.keep` leaves the picture over the page an app opens on, on a tablet too. A desktop has no picture.
+- **App Shell Figure**: one large value on the sky, a line under it, and room for a drawing.
+- **Day Line**: a day as one line that rises and falls, with people on it at their hour.
+- **Item Count**: how long until a row, or how many, in the place of its picture.
+
+### Updated
+
+- **App Shell**: made for phones and tablets, in the list look with `list={{ icons: true }}` and an icon on every row. A bar of icons at the foot holds the first four pages, Menu and the page's action as a round button. A tablet has one page the width of the screen. From `1280px` it is the list, the bar and the page as before. `phoneLayout={{ layout: "menu" }}` keeps the button at the top.
+- **App Shell**: a record on a phone and a tablet has Back at the top and its main button at the foot, in the bar's place (`phoneLayout.footer`). `panel` takes `foot`, `control` and `showTitle`. A takeover rises from the foot of a phone.
+- **App Shell**: Back comes on its own on a phone wherever the step before leads somewhere. `phoneLayout={{ back: false }}` leaves it out.
+- **App Shell**: rows in the list are `44px` tall under a finger, `28px` with a mouse as before.
+- **Theme**: text steps up under a finger, `14px` for `13px`, with headings and figures a step below their desktop size on a phone's sky. Tables on a tablet stay at `13px`, with `8px` at the sides of a cell.
+- **Table**: `folds` for more columns than a phone has room for. Under `576px` of its own width, heads and cells with `fold` leave and `TableFold` shows what they held inside another cell.
+- **Reconciliation**: each line folds in two where there is no room for five columns, so the amount always shows. Approve is at the foot of a phone.
+- **Overview, List and Detail starters, Messages, Week, Invoices**: on a phone each stands on the sky with its own figure. The Overview starter opens on the day; its report is the state `figures`. The Detail starter is one column, its details behind a button.
+- **Avatar** `size="xl"`, **Button** `size="face"`, **Checkbox** `look="round"`, **Description List** `layout="icons"` and **Toggle Group** `size="touch"`, for records and sheets.
+- **Overview, Detail, List, Messages, Week and Invoices**: the plus and the main buttons do their job, with Undo in the toast: book someone, write to them, move a lesson, add a student, mark a booking paid. Each screen has one main button.
+- **App Shell**: the aside rises from the foot of a phone, as a takeover does.
+- **Diff Review**: its foot stays in view while a long draft scrolls.
+- **Data Table**: Columns leaves on a phone when `phoneRow` is set, where there are none.
+- **Stat Card**: a long label in a row of tabs wraps.
+- **Toast**: stands over the bar, or over the main button in its place.
+- **Icons**: Ticket.
+- **Installer**: `antonio-ui check` no longer counts App Shell's phone footer as a second filled button. Version `0.13.3`.
+
+### Fixed
+
+- **Command, Combobox, Tags Input, Filter Bar, Inline Edit**: their fields are `16px` on a phone, so it does not zoom in when one is tapped.
 
 ## 6.14.0
 

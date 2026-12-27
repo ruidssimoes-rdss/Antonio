@@ -200,7 +200,7 @@ function Schedule({
   )
 
   return (
-    <div data-slot="schedule" data-view={view} className={cn("group/schedule @container/schedule flex h-full min-h-0 w-full min-w-0 flex-col overflow-y-auto", className)} {...props}>
+    <div data-slot="schedule" data-view={view} className={cn("group/schedule @container/schedule isolate flex h-full min-h-0 w-full min-w-0 flex-col overflow-y-auto", className)} {...props}>
       <div data-slot="schedule-week" className="hidden min-w-0 flex-col pb-4 group-data-[view=week]/schedule:@xl/schedule:flex">
         <div aria-hidden="true" className="sticky top-0 z-20 flex h-11 shrink-0 items-center border-b bg-background ps-14 pe-4 text-sm">
           {days.map((date) => (

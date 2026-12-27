@@ -8,17 +8,23 @@ import { ChevronRightIcon } from "@/components/icons"
 // bordered draws the table in a 12px frame with a 1px ring, as Data Table
 // does, and insets the first column 16px from the frame. Header rows never
 // take the row hover.
+// folds is for a table with more columns than a phone has room for: under
+// 576px of its own width the heads and cells with fold leave, and what is in a
+// TableFold inside another cell takes their place, so a row stands in two
+// lines and nothing runs off the side.
 function Table({
   className,
   bordered = false,
+  folds = false,
   ...props
-}: React.ComponentProps<"table"> & { bordered?: boolean }) {
+}: React.ComponentProps<"table"> & { bordered?: boolean; folds?: boolean }) {
   return (
     <div
       data-slot="table-container"
       data-bordered={bordered || undefined}
       className={cn(
         "relative w-full overflow-x-auto",
+        folds && "@container/table",
         bordered && "mx-(--frame-bleed,0px) w-auto rounded-(--frame-radius,var(--radius-xl)) ring-1 ring-(--frame-edge,var(--border))"
       )}
     >
@@ -138,12 +144,20 @@ function TableGroupRow({
   )
 }
 
-function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+const folded = "@max-xl/table:hidden"
+
+// What a folded row shows in place of the cells that left (added).
+function TableFold({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="table-fold" className={cn("@xl/table:hidden", className)} {...props} />
+}
+
+function TableHead({ className, fold = false, ...props }: React.ComponentProps<"th"> & { fold?: boolean }) {
   return (
     <th
       data-slot="table-head"
       className={cn(
         "h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0",
+        fold && folded,
         className
       )}
       {...props}
@@ -189,8 +203,9 @@ function TableCell({
   className,
   emphasis,
   numeric = false,
+  fold = false,
   ...props
-}: React.ComponentProps<"td"> & { emphasis?: keyof typeof cellEmphasis; numeric?: boolean }) {
+}: React.ComponentProps<"td"> & { emphasis?: keyof typeof cellEmphasis; numeric?: boolean; fold?: boolean }) {
   return (
     <td
       data-slot="table-cell"
@@ -198,6 +213,7 @@ function TableCell({
         "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&_[data-slot=badge]]:-my-0.5 [&_[data-slot=badge]]:align-top",
         emphasis && cellEmphasis[emphasis],
         numeric && "tabular-nums",
+        fold && folded,
         className
       )}
       {...props}
@@ -222,6 +238,7 @@ export {
   Table,
   TableHeader,
   TableBody,
+  TableFold,
   TableFooter,
   TableHead,
   TableRow,

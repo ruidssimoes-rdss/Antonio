@@ -180,6 +180,7 @@ const intents: Record<string, Intents> = {
   "piece/tree-view": { intents: ["show nested folders and files", "folders with arrows that open", "list of folders on the side"] },
   "piece/diff": { intents: ["show what changed between two texts", "red and green lines of what changed"] },
   "piece/activity-calendar": { intents: ["show daily activity as a heat map", "streak calendar", "squares showing which days were active", "contribution graph", "which days someone was active"] },
+  "piece/day-line": { intents: ["show a day as a curve with people on it", "draw the tide with the hour it is"] },
   "piece/density-strip": { intents: ["show where rows fall in time and narrow them"] },
 
   // Content

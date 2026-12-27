@@ -4,35 +4,42 @@ import * as React from "react"
 import { BarChart, XAxis } from "recharts"
 
 import { BarChartIcon, CalendarIcon, PlusIcon, TriangleAlertIcon } from "@/components/icons"
-import { Person, PersonName, school } from "@/components/school"
+import { BookingActions, BookingFigure, BookingRecord, DayFigure, Person, PersonName, SeaLine, bookingNeeds, school, useSchoolSheets, type Booking } from "@/components/school"
 import { AppShell, type AppShellAside } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
+import { Bubble, BubbleContent, BubbleGroup } from "@/components/ui/bubble"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ChartBar, ChartContainer, type ChartConfig } from "@/components/ui/chart"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { ErrorState, ErrorStateContent, ErrorStateDescription, ErrorStateHeader, ErrorStateMedia, ErrorStateTitle } from "@/components/ui/error-state"
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
+import { Item, ItemActions, ItemContent, ItemCount, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { Link } from "@/components/ui/link"
 import { StatCard, StatCardTabs } from "@/components/ui/stat-card"
 import { Text } from "@/components/ui/text"
+import { Toaster, toast } from "@/components/ui/toast"
 
 // Overview starter: the first page of an app, in the App Shell (List), told
-// with a surf school's day. It answers three questions in order: how is it
-// going (four figures), what is worth knowing about it (one chart), what is
-// there to do now (who waits for an answer, and today's lessons). A figure is
-// a tab: choosing it changes the chart. The chart's title is what the chart
-// shows, in a sentence, and only the days that sentence is about are drawn in
-// ink; the rest are grey. What was measured is the quiet line under it. An
-// answer is given where the question stands, and its row says what became of
-// it, with Undo. Swap the figures and the rows for the app's own.
+// with a surf school's day. It keeps the picture over the page on a tablet too
+// (stage.keep), as the one page that does. On it stands the one thing
+// that decides the day, large (the sea), and a line of the day with everyone
+// who comes on it. The page says what is next and how long until it, then
+// who waits for an answer, then the days after. A row, or a face on the
+// line, opens the booking in a column beside the page. On an upright tablet it
+// takes the whole screen, and on a phone the page's place, where the picture
+// shows that booking's hour. A desktop has no picture: the sea is one line at
+// the top of the page. A status is there only when it asks for something. Swap the figure and the rows for the app's
+// own.
 //
-// state shows the page under strain, to check before it ships: "long" (names
-// and labels two and a half times as long, figures in the millions), "empty"
-// (a new school with nothing in it) and "error" (the numbers did not load).
+// state "open" has a booking open, "new" the New booking sheet, and "figures"
+// is the same job for an app led by numbers: four figures, one chart that
+// says what it shows, who waits, and a table. The others show the page under
+// strain, to check before it ships: "long" (names and labels two and a half
+// times as long, figures in the millions), "empty" (a new school with
+// nothing in it) and "error" (the page did not load).
 
-type StarterOverviewState = "demo" | "long" | "empty" | "error"
+type StarterOverviewState = "demo" | "open" | "new" | "figures" | "long" | "empty" | "error"
 
 type Metric = "lessons" | "taken" | "students" | "cancelled"
 
@@ -143,7 +150,7 @@ const waiting = [
 
 const longer = " de Albuquerque e Vasconcelos"
 
-function Screen({ state, aside }: { state: StarterOverviewState; aside?: AppShellAside | null }) {
+function Figures({ state, aside }: { state: StarterOverviewState; aside?: AppShellAside | null }) {
   const [metric, setMetric] = React.useState<Metric>("taken")
   const [answered, setAnswered] = React.useState<string[]>([])
   const current = metrics.find((each) => each.value === metric) ?? metrics[0]
@@ -157,7 +164,7 @@ function Screen({ state, aside }: { state: StarterOverviewState; aside?: AppShel
   return (
     <AppShell
       id="starter-overview"
-      {...school("Overview", { counts: empty ? { Bookings: 0, Messages: 0 } : { Messages: left } })}
+      {...school("Reports", { counts: empty ? { Bookings: 0, Messages: 0 } : { Messages: left } })}
       aside={aside ?? undefined}
       contentAlign="top"
       stripActions={<Button>New booking</Button>}
@@ -312,11 +319,202 @@ function Screen({ state, aside }: { state: StarterOverviewState; aside?: AppShel
   )
 }
 
+// The home page's own: this week's bookings, from Wednesday 2 December, 09:47.
+const now = "09:47"
+const todo = (...labels: string[]) => labels.map((label, index) => ({ id: `t${index}`, label: label.replace(/^x /, ""), done: label.startsWith("x ") }))
+const week: Booking[] = [
+  { id: "sofia", day: "Today", start: "09:00", end: "10:15", who: "Sofia Nunes", what: "Private", teacher: "Miguel Costa", beach: "Baleal", price: 60, paid: true, confirmed: true, note: "Birthday present from her sister. Second lesson, wants to stand up on her own.", todo: todo("x Board 7'6 set aside", "Send her the photos") },
+  { id: "matilde", day: "Today", start: "11:30", end: "13:00", who: "Matilde Teixeira", what: "Improver", teacher: "Ana Vieira", beach: "Baleal", price: 45, paid: true, confirmed: true, note: "Working on her left turn. Prefers small waves.", todo: todo("x Wetsuit S", "Film two waves") },
+  { id: "francisco", day: "Today", start: "16:00", end: "18:00", who: "Francisco Almeida", what: "Group of 10", teacher: "Miguel Costa", beach: "Peniche", price: 270, note: "A group of friends. They booked for eight and are ten since this morning, so Ana joins Miguel.", todo: todo("x Ask Ana to join Miguel", "x Take two more boards", "Tell Francisco that ten is fine", "Pack ten wetsuits") },
+  { id: "beatriz", day: "Tomorrow", start: "10:00", end: "11:30", who: "Beatriz Carvalho", what: "Beginner", teacher: "Ana Vieira", beach: "Baleal", price: 45, paid: true, confirmed: true, note: "First time in the sea.", todo: todo("Wetsuit M") },
+  { id: "joana", day: "Tomorrow", start: "14:00", end: "15:30", who: "Joana Reis", what: "Private", teacher: "Miguel Costa", beach: "Baleal", price: 60, note: "Asked for the same teacher as last time.", todo: todo("x Check Miguel is free") },
+  { id: "henrique", day: "Friday", start: "09:30", end: "11:00", who: "Henrique Gomes", what: "Private", teacher: "Ana Vieira", beach: "Peniche", price: 60, paid: true, confirmed: true, note: "Back after a shoulder injury. Take it slowly.", todo: todo("Long board") },
+  { id: "marta", day: "Saturday", start: "09:00", end: "10:30", who: "Marta Silva", what: "Beginner, 2 people", teacher: "Ana Vieira", beach: "Baleal", price: 90, paid: true, confirmed: true, note: "Coming with a friend who is 1.86, so one tall wetsuit.", todo: todo("Wetsuit XL") },
+  { id: "duarte", day: "Saturday", start: "14:00", end: "16:00", who: "Duarte Pereira", what: "Improver, 2 people", teacher: "Miguel Costa", beach: "Peniche", price: 90, confirmed: true, note: "The card was refused twice. He may pay at the beach.", todo: todo("Bring the card reader") },
+]
+const wrote: Record<string, { mine?: boolean; text: string }[]> = {
+  francisco: [{ mine: true, text: "See you at 16:00 in Peniche. Bring a towel, we bring the rest." }, { text: "We are ten now, not eight. Two more want to come. Is that a problem?" }],
+  marta: [{ text: "I am bringing a friend who is 1.86. Do you have a wetsuit?" }],
+  duarte: [{ text: "My card was refused again. Can I pay at the beach?" }],
+}
+
+const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3))
+
+// "now", or the hours left, to the nearest whole one.
+function until(booking: Booking) {
+  const left = minutes(booking.start) - minutes(now)
+  if (left <= 0) return { value: "now", current: true }
+  const hours = Math.max(1, Math.round(left / 60))
+  return { value: hours, unit: hours === 1 ? "hour" : "hours" }
+}
+
+function said(title: string, undo: () => void) {
+  const id = toast.add({ title, actionProps: { children: "Undo", onClick: () => (undo(), toast.close(id)) } })
+}
+
+const order = ["Today", "Tomorrow", "Friday", "Saturday"]
+function Home({ state, aside }: { state: StarterOverviewState; aside?: AppShellAside | null }) {
+  const long = state === "long"
+  const [bookings, setBookings] = React.useState(() => (state === "empty" ? [] : long ? week.map((each) => ({ ...each, who: `${each.who}${longer}`, teacher: `${each.teacher}${longer}` })) : week))
+  const [openId, setOpenId] = React.useState<string | null>(state === "open" ? "francisco" : null)
+  const open = bookings.find(({ id }) => id === openId)
+  const today = bookings.filter(({ day }) => day === "Today")
+  const later = [...new Set(bookings.map(({ day }) => day))].filter((day) => day !== "Today")
+  const change = (id: string, part: Partial<Booking>) => setBookings((all) => all.map((each) => (each.id === id ? { ...each, ...part } : each)))
+  const settle = (booking: Booking, part: Partial<Booking>, words: string) => {
+    change(booking.id, part)
+    said(words, () => change(booking.id, booking))
+  }
+  const sheets = useSchoolSheets({
+    start: state === "new" ? "book" : undefined,
+    onBook: ({ who, what, day, start, end }) => {
+      const id = `new-${bookings.length}`
+      setBookings((all) => [...all, { id, who, what, day, start, end, teacher: "Miguel Costa", beach: "Baleal", price: what === "Private" ? 60 : 45, confirmed: true, note: "", todo: todo("Set a board aside") }].sort((a, b) => order.indexOf(a.day) - order.indexOf(b.day) || minutes(a.start) - minutes(b.start)))
+      said(`${who.split(" ")[0]} is booked for ${day === "Tomorrow" ? "tomorrow" : day}`, () => setBookings((all) => all.filter((each) => each.id !== id)))
+      // The new row comes into view, clear of the message at the foot.
+      window.setTimeout(() => document.getElementById(`booking-${id}`)?.scrollIntoView({ block: "center" }), 50)
+    },
+    onSend: (who) => toast.add({ title: `Sent to ${who.split(" ")[0]}` }),
+  })
+  const first = open?.who.split(" ")[0]
+
+  return (
+    <>
+      <AppShell
+        id="starter-overview"
+        {...school("Overview", { counts: state === "empty" ? { Bookings: 0, Messages: 0 } : undefined })}
+        stage={{ ...school("Overview").stage, keep: true, children: state === "error" ? undefined : (
+            <>
+              {/* An open booking takes the picture on a phone. On a tablet it stands beside the page, or covers it. */}
+              {open && (
+                <div className="w-full @2xl/app-shell:hidden">
+                  <BookingFigure booking={open} now={open.day === "Today" ? now : undefined} />
+                </div>
+              )}
+              <div className={open ? "hidden w-full @2xl/app-shell:block" : "w-full"}>
+                <DayFigure bookings={today} now={now} onOpen={setOpenId} />
+              </div>
+            </>
+          ) }}
+        trail={[{ label: "Today" }]}
+        aside={aside ?? undefined}
+        stripActions={<Button onClick={() => sheets.book()}>New booking</Button>}
+        phoneLayout={{ action: { label: "New booking", icon: PlusIcon, onClick: () => sheets.book() } }}
+        takeover={sheets.takeover}
+        panel={
+          open && {
+            open: true,
+            onOpenChange: (next) => !next && setOpenId(null),
+            title: open.who,
+            showTitle: false,
+            foot: (
+              <BookingActions
+                booking={open}
+                now={now}
+                onConfirm={() => settle(open, { confirmed: true }, `${first} is confirmed`)}
+                onPaid={() => settle(open, { paid: true }, `€${open.price} from ${first}`)}
+                onWrite={() => sheets.write(open.who)}
+              />
+            ),
+            children: (
+              <BookingRecord booking={open} onTick={(id, done) => change(open.id, { todo: open.todo.map((each) => (each.id === id ? { ...each, done } : each)) })}>
+                {wrote[open.id] && (
+                  <div className="flex flex-col gap-3">
+                    <Text variant="muted">Messages</Text>
+                    <BubbleGroup>
+                      {wrote[open.id].map(({ mine, text }) => (
+                        <Bubble key={text} variant={mine ? "default" : "muted"} align={mine ? "end" : "start"}>
+                          <BubbleContent>{text}</BubbleContent>
+                        </Bubble>
+                      ))}
+                    </BubbleGroup>
+                  </div>
+                )}
+              </BookingRecord>
+            ),
+          }
+        }
+      >
+        {state === "error" ? (
+          <ErrorState>
+            <ErrorStateHeader>
+              <ErrorStateMedia>
+                <TriangleAlertIcon />
+              </ErrorStateMedia>
+              <ErrorStateTitle>Today did not load</ErrorStateTitle>
+              <ErrorStateDescription>Nothing is lost. Check the connection and try again.</ErrorStateDescription>
+            </ErrorStateHeader>
+            <ErrorStateContent>
+              <Button variant="outline">Try again</Button>
+            </ErrorStateContent>
+          </ErrorState>
+        ) : bookings.length === 0 ? (
+          <Empty className="py-10">
+            <EmptyHeader>
+              <EmptyMedia>
+                <CalendarIcon />
+              </EmptyMedia>
+              <EmptyTitle>No lessons today</EmptyTitle>
+              <EmptyDescription>New booking starts the first one.</EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+        ) : (
+          <div className="flex min-w-0 flex-col gap-5">
+            <SeaLine className="@max-7xl/app-shell:hidden" />
+            <ItemGroup aria-label="Today" className="-mx-2.5 w-auto gap-0">
+              {today.map((booking) => (
+                <Item key={booking.id} id={`booking-${booking.id}`} size="sm" className="flex-nowrap" aria-current={booking.id === openId || undefined} render={<button type="button" onClick={() => setOpenId(booking.id)} />}>
+                  <ItemCount {...until(booking)} />
+                  <ItemContent className="gap-0">
+                    <ItemDescription>
+                      {booking.start} to {booking.end}, {booking.beach}
+                    </ItemDescription>
+                    <ItemTitle>{booking.who}</ItemTitle>
+                    <ItemDescription>
+                      {booking.what}, with {booking.teacher.split(" ")[0]}
+                    </ItemDescription>
+                  </ItemContent>
+                  <Person name={long ? booking.who.replace(longer, "") : booking.who} size="lg" />
+                </Item>
+              ))}
+            </ItemGroup>
+            {later.map((day) => (
+              <section key={day} aria-label={day} className="flex min-w-0 flex-col gap-1">
+                <Text variant="muted">{day}</Text>
+                <ItemGroup className="-mx-2.5 w-auto gap-0">
+                  {bookings
+                    .filter((booking) => booking.day === day)
+                    .map((booking) => (
+                      <Item key={booking.id} id={`booking-${booking.id}`} size="sm" className="flex-nowrap" aria-current={booking.id === openId || undefined} render={<button type="button" onClick={() => setOpenId(booking.id)} />}>
+                        <Person name={long ? booking.who.replace(longer, "") : booking.who} size="lg" />
+                        <ItemContent className="gap-0">
+                          <ItemTitle>{booking.who}</ItemTitle>
+                          <ItemDescription>
+                            {booking.what}, {booking.beach}
+                          </ItemDescription>
+                        </ItemContent>
+                        <div className="flex shrink-0 flex-col items-end">
+                          <Text>{booking.start}</Text>
+                          {bookingNeeds(booking) && <Text tone={booking.confirmed ? "muted" : "warning"}>{bookingNeeds(booking)}</Text>}
+                        </div>
+                      </Item>
+                    ))}
+                </ItemGroup>
+              </section>
+            ))}
+          </div>
+        )}
+      </AppShell>
+      <Toaster />
+    </>
+  )
+}
+
 // A change of state starts the screen again, so each state opens as itself.
 // aside puts a docked aside beside the page (an App Shell aside); the
 // starter has none of its own.
 function StarterOverviewBlock({ state = "demo", aside }: { state?: StarterOverviewState; aside?: AppShellAside | null }) {
-  return <Screen key={state} state={state} aside={aside} />
+  return state === "figures" ? <Figures key={state} state={state} aside={aside} /> : <Home key={state} state={state} aside={aside} />
 }
 
 export { StarterOverviewBlock }

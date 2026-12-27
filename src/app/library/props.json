@@ -621,6 +621,30 @@
    "also": ""
   },
   {
+   "name": "AppShellFigure",
+   "props": [
+    {
+     "name": "value",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "detail",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The content."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  },
+  {
    "name": "AppShell",
    "props": [
     {
@@ -729,6 +753,12 @@
      "type": "AppShellPhoneLayout",
      "required": false,
      "description": "The phone layout (below 768px): the menu button unless set, or the dock."
+    },
+    {
+     "name": "stage",
+     "type": "AppShellStage",
+     "required": false,
+     "description": "Added."
     },
     {
      "name": "foldBelow",
@@ -1053,7 +1083,7 @@
    "props": [
     {
      "name": "size",
-     "type": "\"default\" | \"sm\" | \"lg\"",
+     "type": "\"default\" | \"sm\" | \"lg\" | \"xl\"",
      "required": false,
      "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
@@ -1441,7 +1471,7 @@
     },
     {
      "name": "size",
-     "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"xl\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | \"icon-xl\"",
+     "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"xl\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | \"icon-xl\" | \"face\"",
      "required": false,
      "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
@@ -2355,7 +2385,14 @@
  "checkbox": [
   {
    "name": "Checkbox",
-   "props": [],
+   "props": [
+    {
+     "name": "look",
+     "type": "\"round\"",
+     "required": false,
+     "description": ""
+    }
+   ],
    "also": "CheckboxPrimitive.Root.Props"
   },
   {
@@ -3826,6 +3863,53 @@
    "also": ""
   }
  ],
+ "day-line": [
+  {
+   "name": "DayLine",
+   "props": [
+    {
+     "name": "points",
+     "type": "DayLinePoint[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "marks",
+     "type": "DayLineMark[]",
+     "required": false,
+     "description": "",
+     "default": "[]"
+    },
+    {
+     "name": "from",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"07:00\""
+    },
+    {
+     "name": "to",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"19:00\""
+    },
+    {
+     "name": "now",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "What the line is: \"Tide at Baleal, low at 13:32\"."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
  "day-planner": [
   {
    "name": "DayPlanner",
@@ -3948,7 +4032,7 @@
    "props": [
     {
      "name": "layout",
-     "type": "\"vertical\" | \"columns\" | \"half\"",
+     "type": "\"vertical\" | \"columns\" | \"half\" | \"icons\"",
      "required": false,
      "description": "",
      "default": "\"vertical\""
@@ -6743,6 +6827,30 @@
     }
    ],
    "also": "<div>"
+  },
+  {
+   "name": "ItemCount",
+   "props": [
+    {
+     "name": "value",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "unit",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "current",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
   },
   {
    "name": "ItemContent",
@@ -13122,6 +13230,13 @@
      "required": false,
      "description": "",
      "default": "false"
+    },
+    {
+     "name": "folds",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
     }
    ],
    "also": "<table>"
@@ -13196,8 +13311,21 @@
    "also": "ComponentProps<\"tr\"> (without children)"
   },
   {
-   "name": "TableHead",
+   "name": "TableFold",
    "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "TableHead",
+   "props": [
+    {
+     "name": "fold",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
    "also": "<th>"
   },
   {
@@ -13224,6 +13352,13 @@
     },
     {
      "name": "numeric",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "fold",
      "type": "boolean",
      "required": false,
      "description": "",
@@ -13763,7 +13898,7 @@
     },
     {
      "name": "size",
-     "type": "\"default\" | \"sm\" | \"lg\"",
+     "type": "\"default\" | \"sm\" | \"touch\" | \"lg\"",
      "required": false,
      "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""

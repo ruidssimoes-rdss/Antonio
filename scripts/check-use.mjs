@@ -1,5 +1,6 @@
 // The click-through check: uses the screens the way a person does and looks
-// at what happens, at 1440 and on a 390 phone. The other checks hold how a
+// at what happens, at 1440, on a 390 phone and, where it says so, on a tablet
+// held upright (820) and on its side (1180). The other checks hold how a
 // screen looks; this one holds what it does. CI runs it on every push and
 // pull request. Run it against a server that is up:
 //
@@ -17,7 +18,7 @@ const port = args.find((arg) => /^\d+$/.test(arg)) ?? "3000"
 const only = args.filter((arg) => !/^\d+$/.test(arg))
 const base = `http://localhost:${port}`
 
-const sizes = { desk: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } }
+const sizes = { desk: { width: 1440, height: 900 }, phone: { width: 390, height: 844 }, upright: { width: 820, height: 1180 }, side: { width: 1180, height: 820 } }
 
 // What a journey can ask of the page. Each waits, then says what it saw.
 async function until(what, test) {
@@ -80,7 +81,156 @@ const newWords = "Ten is fine. We bring a second instructor"
 
 // { screen, state, does, on, run }: on is where it runs, desk and phone
 // unless it says.
+const bottomBar = (page) => page.locator("[data-slot=app-shell-dock]")
+const grip = (page) => page.getByRole("button", { name: /^(Pull the page up|Let the page down)$/ }).filter({ visible: true })
+const sheetTop = (page) => page.locator("[data-slot=app-shell-content]").first().evaluate((el) => el.getBoundingClientRect().top)
+const inView = (page, place, what) => until(`${what} should be in view`, () => place.first().evaluate((el) => {
+  const box = el.getBoundingClientRect()
+  return box.width > 0 && box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight && (el.disabled || el.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)))
+}))
+
 const journeys = [
+  {
+    screen: "starter-list",
+    does: "the bar is there with each page named, and Menu opens the rest",
+    on: ["phone", "upright", "side"],
+    run: async (page) => {
+      for (const name of [/^Overview/, /^Bookings/, /^Calendar/, /^Messages/]) await inView(page, button(bottomBar(page), name), `${name} in the bar`)
+      await until("the bar's buttons should be wide enough for a finger", () => bottomBar(page).getByRole("button").evaluateAll((all) => all.every((el) => el.offsetWidth >= 44 && el.offsetHeight >= 44)))
+      await button(bottomBar(page), "Menu").click()
+      await shown(page.getByRole("dialog").getByRole("button", { name: "Payouts" }), "Payouts in the menu")
+    },
+  },
+  {
+    screen: "starter-detail",
+    does: "a record has Back at the top and its main button at the foot, in the bar's place",
+    on: ["phone", "upright", "side"],
+    run: async (page) => {
+      await inView(page, page.getByRole("link", { name: "Back, Bookings" }).filter({ visible: true }), "Back")
+      await inView(page, button(page, "Confirm booking"), "Confirm booking")
+      await until("there should be one Confirm booking", async () => (await button(page, "Confirm booking").count()) === 1)
+      await until("the bar should be gone", async () => (await bottomBar(page).filter({ visible: true }).count()) === 0)
+    },
+  },
+  {
+    screen: "starter-list",
+    does: "a desktop has the whole list with its names, and no bar at the foot",
+    on: ["desk"],
+    run: async (page) => {
+      await inView(page, page.locator("[data-slot=app-shell-sidebar]").getByRole("button", { name: "Payouts" }), "Payouts in the list")
+      await until("the bar should not be there", async () => (await bottomBar(page).filter({ visible: true }).count()) === 0)
+    },
+  },
+  {
+    screen: "starter-overview",
+    does: "New booking puts the person on the day, and Undo takes them off",
+    on: ["phone", "desk"],
+    run: async (page) => {
+      const row = page.getByText("Rita Gomes", { exact: true }).filter({ visible: true })
+      await button(page, "New booking").click()
+      await button(page, /^Book Rita/).click()
+      await shown(row, "Rita's row")
+      await button(page, "Undo").click()
+      await until("Rita should be gone", async () => (await row.count()) === 0)
+    },
+  },
+  {
+    screen: "week",
+    does: "a lesson still to come moves to a free hour, and Undo moves it back",
+    on: ["phone", "desk"],
+    run: async (page) => {
+      await button(page, /Matilde Teixeira/).click()
+      await button(page, "Change the time").click()
+      await button(page, "14:00").click()
+      await button(page, "Move to 14:00").click()
+      await shown(page.getByText("Matilde Teixeira is at 14:00").filter({ visible: true }), "where it went")
+      await button(page, "Undo").click()
+      await until("the note should be gone", async () => (await page.getByText("Matilde Teixeira is at 14:00").filter({ visible: true }).count()) === 0)
+    },
+  },
+  {
+    screen: "starter-detail",
+    does: "Details opens beside the record and closes again",
+    on: ["desk", "side"],
+    run: async (page) => {
+      const details = page.getByText("MR-2047", { exact: true }).filter({ visible: true })
+      await until("Details should wait", async () => (await details.count()) === 0)
+      await button(page, /^(Open Details|Show panel)$/).click()
+      await shown(details, "Details")
+      await button(page, "Close Details").click()
+      await until("Details should be gone", async () => (await details.count()) === 0)
+      await focused(button(page, /^(Open Details|Show panel)$/), "its button")
+    },
+  },
+  {
+    screen: "starter-overview",
+    does: "a tap on the grip pulls the sheet over the sky, and the next one lets it down",
+    on: ["phone"],
+    run: async (page) => {
+      const start = await sheetTop(page)
+      await grip(page).click()
+      await until("the sheet should stand higher", async () => (await sheetTop(page)) < start - 100)
+      await grip(page).click()
+      await until("the sheet should be back", async () => Math.abs((await sheetTop(page)) - start) < 2)
+    },
+  },
+  {
+    screen: "starter-overview",
+    does: "the sheet follows a drag, down as well as up, and the arrow keys move it",
+    on: ["phone"],
+    run: async (page) => {
+      const start = await sheetTop(page)
+      const box = await grip(page).boundingBox()
+      const x = box.x + box.width / 2
+      const y = box.y + box.height / 2
+      await page.mouse.move(x, y)
+      await page.mouse.down()
+      await page.mouse.move(x, y + 60, { steps: 4 })
+      await until("the sheet should follow", async () => (await sheetTop(page)) > start + 40)
+      await page.mouse.move(x, y + 240, { steps: 6 })
+      await page.mouse.up()
+      await until("the sheet should rest low", async () => (await sheetTop(page)) > start + 100)
+      await grip(page).press("ArrowUp")
+      await until("the sheet should be back", async () => Math.abs((await sheetTop(page)) - start) < 2)
+    },
+  },
+  {
+    screen: "starter-overview",
+    does: "a booking opens over the list, or beside it with room, and Close returns",
+    on: ["desk", "phone", "upright", "side"],
+    run: async (page) => {
+      await page.getByRole("button", { name: /Beatriz Carvalho/ }).filter({ visible: true }).first().click()
+      const close = button(page, /^(Close|Back from) Beatriz Carvalho$/)
+      await shown(close, "The way back")
+      await close.click()
+      await until("the booking should be gone", async () => (await close.count()) === 0)
+      await shown(page.getByRole("button", { name: /Beatriz Carvalho/ }).filter({ visible: true }), "The list")
+    },
+  },
+  {
+    screen: "starter-overview",
+    does: "the end of a phone page scrolls clear of the bar",
+    on: ["phone"],
+    run: async (page) => {
+      await until("the last thing on the page should end over the bar", () => page.evaluate(() => {
+        const all = [...document.querySelectorAll("main *")].filter((el) => el.scrollHeight > el.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(el).overflowY))
+        all.forEach((el) => (el.scrollTop = el.scrollHeight))
+        const content = document.querySelector("[data-slot=app-shell-content] > :last-child").getBoundingClientRect()
+        const bar = document.querySelector("[data-slot=app-shell-dock]").getBoundingClientRect()
+        return content.bottom <= bar.top || `${Math.round(content.bottom)} under ${Math.round(bar.top)}`
+      }))
+    },
+  },
+  {
+    screen: "reconciliation",
+    does: "the amount of every line is on screen",
+    on: ["phone", "upright", "side"],
+    run: async (page) => {
+      await inView(page, page.getByText("€1,260.00", { exact: true }).filter({ visible: true }), "The first amount")
+      await inView(page, main(page).getByText("€3,319.77", { exact: true }).filter({ visible: true }), "The invoice total")
+      await inView(page, button(page, "Approve bill"), "Approve bill")
+    },
+  },
   {
     screen: "messages",
     does: "opening a message shows it",
@@ -679,6 +829,50 @@ const journeys = [
       await shown(page.getByText("4 of 6,").filter({ visible: true }).first(), "The score")
     },
   },
+  // A made-up touch keyboard: the visible part of the window gets shorter and
+  // moves down, as Safari does it. A real one needs a device.
+  ...[
+    { where: "as the page itself", behind: 0 },
+    { where: "laid over a longer page", behind: 6000, fixed: true },
+    { where: "inside a longer page", behind: 6000, inside: true },
+  ].map(({ where, behind, fixed, inside }) => ({
+    screen: "chapter-test",
+    state: "practice",
+    does: `${where}, it makes room for a touch keyboard`,
+    run: async (page) => {
+      await page.evaluate(({ behind, fixed }) => {
+        const chat = document.querySelector("[data-slot=chat-test]")
+        if (fixed) Object.assign(chat.parentElement.style, { position: "fixed", inset: "0", zIndex: "50" })
+        if (behind) {
+          document.body.append(Object.assign(document.createElement("div"), { style: `height:${behind}px` }))
+          window.scrollTo({ top: fixed ? 2400 : 40, behavior: "instant" })
+        }
+        const whole = window.innerHeight
+        const now = { covered: 0, moved: 0 }
+        Object.defineProperties(window.visualViewport, { height: { get: () => whole - now.covered }, offsetTop: { get: () => now.moved } })
+        window.keyboard = (covered, moved) => {
+          Object.assign(now, { covered, moved })
+          for (const name of ["resize", "scroll"]) window.visualViewport.dispatchEvent(new Event(name))
+        }
+      }, { behind, fixed })
+      const read = () => page.evaluate(() => {
+        const view = window.visualViewport
+        const at = (slot) => document.querySelector(slot).getBoundingClientRect()
+        return { top: Math.round(at("[data-slot=chat-test]").top - view.offsetTop), gap: Math.round(view.height + view.offsetTop - at("[data-slot=chat-pad]").bottom), page: Math.round(window.scrollY) }
+      })
+      const start = await read()
+      const tall = await page.evaluate(() => Math.round(window.innerHeight * 0.4))
+      for (const [covered, moved] of [[tall, 0], [tall, Math.round(tall * 0.7)], [0, 0]]) {
+        await page.evaluate(([covered, moved]) => window.keyboard(covered, moved), [covered, moved])
+        const open = `with ${covered} covered and the view moved ${moved}`
+        // Inside a longer page it keeps its place there: only its height changes.
+        const want = inside ? start.top - moved : 0
+        await until(`${open} the top should be at ${want}`, async () => Math.abs((await read()).top - want) <= 1)
+        if (!inside) await until(`${open} the pad should stand on the keyboard`, async () => Math.abs((await read()).gap - start.gap) <= 1)
+        await until(`${open} the page should not move`, async () => (await read()).page === start.page)
+      }
+    },
+  })),
   {
     screen: "chapter-test",
     state: "cover",
@@ -812,7 +1006,8 @@ const journeys = [
   },
 ]
 
-// The screens measured for fit on a phone, at 390, 360 and 320 wide.
+// The screens measured for fit, on a phone at 390, 360 and 320 wide and on a
+// tablet at 820 and 1180.
 const phoneScreens = ["messages", "agent-approval&state=waiting", "week", "starter-overview", "starter-list", "starter-detail", "starter-settings", "today", "reconciliation", "billing-usage", "team-permissions", "unsaved-changes", "empty-states", "onboarding-checklist", "invoices", "invoices&state=write", "invoices&state=send", "invoices&state=one", "invoices&state=payment", "invoice-page"].map((each) => {
   const [screen, state] = each.split("&")
   return `/blocks/${screen}/preview?theme=light${state ? `&${state}` : ""}`
@@ -840,7 +1035,7 @@ let next = 0
 async function worker() {
   while (next < jobs.length) {
     const { screen, state, path, does, size, run } = jobs[next++]
-    const context = await browser.newContext({ viewport: sizes[size], hasTouch: size === "phone", isMobile: size === "phone" })
+    const context = await browser.newContext({ viewport: sizes[size], hasTouch: size !== "desk", isMobile: size !== "desk" })
     const page = await context.newPage()
     page.setDefaultTimeout(5000)
     const thrown = []
@@ -857,12 +1052,12 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: 6 }, worker))
 
-// Nothing on a phone may run off its side: the page never scrolls sideways,
+// Nothing on a phone or a tablet may run off its side: the page never scrolls sideways,
 // and no button, field or link that shows is cut by the edge of the window,
 // unless it stands in something that scrolls that way. Then once more with the
 // browser's text at 24px.
 const fits = only.length ? [...new Set(jobs.map(({ screen, path, state }) => path ?? `/blocks/${screen}/preview?theme=light${state ? `&state=${state}` : ""}`))] : phoneScreens
-const wide = [[390], [360], [320], [390, 24]]
+const wide = [[390], [360], [320], [390, 24], [820], [1180]]
 let fitted = 0
 const looks = fits.flatMap((path) => wide.map(([width, text]) => ({ path, width, text })))
 async function measure() {
@@ -902,4 +1097,4 @@ if (failed.length) {
   console.error(`check:use: ${failed.length} of ${jobs.length + looks.length} fail (${time})\n  ${failed.join("\n  ")}`)
   process.exit(1)
 }
-console.log(`check:use: ${jobs.length} journeys and ${looks.length} phone widths, all as expected (${time})`)
+console.log(`check:use: ${jobs.length} journeys and ${looks.length} widths, all as expected (${time})`)

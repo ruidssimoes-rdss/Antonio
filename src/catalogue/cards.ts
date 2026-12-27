@@ -114,6 +114,7 @@ const cards: Card[] = [
   { kind: "piece", slug: "corner-fold", short: "A dog-ear that marks a page", job: "Content", pack: "reading", layer: "composed", status: "stable" },
   { kind: "piece", slug: "data-table", short: "A table that sorts and pages", job: "Data", pack: "base", layer: "composed", status: "stable", alternativeTo: ["table"], pairsWith: ["filter-bar", "search-input", "action-bar"], synonyms: ["grid", "datagrid", "spreadsheet", "sortable table"] },
   { kind: "piece", slug: "date-picker", short: "A field that picks a date", job: "Forms", pack: "base", layer: "core", status: "stable", pairsWith: ["calendar"], synonyms: ["date range", "calendar field"] },
+  { kind: "piece", slug: "day-line", short: "A day as one line", job: "Data", pack: "business", layer: "composed", status: "experimental", pairsWith: ["app-shell", "avatar"], synonyms: ["tide", "timeline", "curve"] },
   { kind: "piece", slug: "density-strip", short: "Where rows fall in time", job: "Data", pack: "business", layer: "composed", status: "experimental" },
   { kind: "piece", slug: "description-list", short: "Labels and values", job: "Data", pack: "base", layer: "composed", status: "stable", synonyms: ["key value", "details", "properties"] },
   { kind: "piece", slug: "dialog", short: "A window for a short task", job: "Overlays", pack: "base", layer: "core", status: "stable", alternativeTo: ["sheet", "alert-dialog"], pairsWith: ["button", "field"], synonyms: ["modal", "window"] },
@@ -346,7 +347,7 @@ const cards: Card[] = [
   { kind: "pattern", slug: "review-agent-work", status: "stable" },
   // Foundations.
   { kind: "foundation", slug: "colour", status: "stable", synonyms: ["color", "colors", "colours", "palette", "greys"] },
-  { kind: "foundation", slug: "day-and-night", status: "stable", synonyms: ["dark mode", "light mode", "theme", "themes"] },
+  { kind: "foundation", slug: "day-and-night", status: "stable", synonyms: ["dark mode", "light mode", "theme", "themes", "day", "night"] },
   { kind: "foundation", slug: "icons", status: "stable", synonyms: ["icon", "iconography"] },
   { kind: "foundation", slug: "selection", status: "stable", aliases: ["foundations/marks"] },
   { kind: "foundation", slug: "faces", status: "stable", synonyms: ["font", "fonts", "typeface", "weight", "bold", "heavy"] },

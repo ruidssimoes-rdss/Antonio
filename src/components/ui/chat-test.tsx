@@ -263,14 +263,16 @@ function ChatTest({
   // page up to show the field and shrinks innerHeight to match. So what is
   // covered is told from 100dvh, which stays as it was. The chat gets as
   // tall as what is left, and where it fills the window it stays at the top
-  // of what can be seen. In a longer page it only gets shorter. On a phone
-  // held sideways only the field is left over the keyboard.
+  // of what can be seen: as the page itself, or laid over one, which keeps
+  // its place. In a longer page it only gets shorter. On a phone held
+  // sideways only the field is left over the keyboard.
   React.useEffect(() => {
     const view = window.visualViewport
     if (!view) return
     let covered = 0
     let shift = 0
     let fills = false
+    let over = false
     let frame = 0
     let until = 0
     const fit = () => {
@@ -280,15 +282,19 @@ function ChatTest({
       // Zoomed in by pinching, the view is smaller for another reason.
       const now = view.scale > 1.01 ? 0 : Math.max(0, Math.round(whole - view.height))
       if (now && !covered) {
-        // Safari's own bars can leave a page a little longer than the window.
         const box = chat.getBoundingClientRect()
-        fills = Math.abs(box.top + window.scrollY) < 2 && Math.abs(box.height - whole) < 2 && document.documentElement.scrollHeight - whole < 120
+        over = false
+        for (let part: HTMLElement | null = chat; part && !over; part = part.parentElement) over = getComputedStyle(part).position === "fixed"
+        // Over a page, how long it is and where it stands say nothing. As the
+        // page, Safari's own bars can leave it a little longer than the window.
+        const alone = over || document.documentElement.scrollHeight - whole < 120
+        fills = alone && Math.abs(box.top + (over ? 0 : window.scrollY)) < 2 && Math.abs(box.height - whole) < 2
       }
       const changed = now !== covered
       covered = now
       if (changed) chat.style.setProperty("--chat-keyboard", `${covered}px`)
       if (fills) {
-        if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" })
+        if (!over && window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" })
         // Never further than the keyboard is tall, so nothing is left behind once it closes.
         const top = Math.min(view.offsetTop, covered)
         shift = covered ? Math.round(top - (chat.getBoundingClientRect().top - shift)) : 0
@@ -413,7 +419,7 @@ function ChatTest({
               })}
             </div>
 
-            <div ref={pad} className="sticky bottom-0 z-10 -mx-1.5 mt-auto pb-2 @4xl:pb-6">
+            <div ref={pad} className="sticky bottom-0 z-10 -mx-1.5 mt-auto pb-2 @4xl:pb-6 [@container(height<12rem)]:bg-background">
               <div data-slot="chat-pad" className={cn("flex flex-col gap-3 rounded-4xl bg-popover shadow-paper", handedIn || done || (item && (inChat(item) || item.kind === "match")) ? "p-2" : "p-3")}>
                 {handedIn ? (
                   <div className="flex flex-wrap items-center justify-between gap-2">

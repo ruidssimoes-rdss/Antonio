@@ -13,6 +13,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFold,
   TableFooter,
   TableHead,
   TableHeader,
@@ -292,6 +293,7 @@ function ReconciliationBlock() {
           ),
           foot,
         }}
+        phoneLayout={{ footer: <Button className="w-full" disabled={approved || queried || left !== 0} onClick={() => setApproved(true)}>{approved ? "Approved" : queried ? "On hold" : "Approve bill"}</Button> }}
         asideSheetOpen={sheetOpen}
         onAsideSheetOpenChange={setSheetOpen}
       >
@@ -299,14 +301,16 @@ function ReconciliationBlock() {
           <Text>
             Atlântico Pranchas, 3 Nov 2026. Checked against delivery note DN-0412: {differing.length} of {lines.length} lines differ.
           </Text>
-          <Table bordered>
+          {/* Folded, how many and the price go under the item, and what differs
+              goes under the amount. */}
+          <Table bordered folds>
             <TableHeader>
               <TableRow>
                 <TableHead>Item</TableHead>
-                <TableHead className="text-right">Qty</TableHead>
-                <TableHead className="text-right">Price</TableHead>
+                <TableHead fold className="text-right">Qty</TableHead>
+                <TableHead fold className="text-right">Price</TableHead>
                 <TableHead className="text-right">Amount</TableHead>
-                <TableHead>Check</TableHead>
+                <TableHead fold>Check</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -315,6 +319,13 @@ function ReconciliationBlock() {
                 const resolution = state(line)
                 const ours = line.received
                 const selected = line.id === picked
+                const qty = ours && ours.qty !== line.invoiced.qty ? <DiffValue from={ours.qty} to={line.invoiced.qty} /> : line.invoiced.qty
+                const price = ours && ours.price !== line.invoiced.price ? <DiffValue from={money(ours.price)} to={money(line.invoiced.price)} /> : money(line.invoiced.price)
+                const found = why && (
+                  <Badge look="status" tone={tags[resolution].tone}>
+                    {resolution === "open" ? why : tags[resolution].label}
+                  </Badge>
+                )
                 return (
                   <TableRow
                     key={line.id}
@@ -330,26 +341,26 @@ function ReconciliationBlock() {
                       }
                     }}
                   >
-                    <TableCell emphasis="strong">{line.item}</TableCell>
-                    <TableCell numeric className="text-right">
-                      {ours && ours.qty !== line.invoiced.qty ? <DiffValue from={ours.qty} to={line.invoiced.qty} /> : line.invoiced.qty}
+                    <TableCell emphasis="strong">
+                      {line.item}
+                      <TableFold>
+                        <Text variant="quiet">
+                          {qty} at {price}
+                        </Text>
+                      </TableFold>
                     </TableCell>
-                    <TableCell numeric className="text-right">
-                      {ours && ours.price !== line.invoiced.price ? (
-                        <DiffValue from={money(ours.price)} to={money(line.invoiced.price)} />
-                      ) : (
-                        money(line.invoiced.price)
-                      )}
+                    <TableCell numeric fold className="text-right">
+                      {qty}
+                    </TableCell>
+                    <TableCell numeric fold className="text-right">
+                      {price}
                     </TableCell>
                     <TableCell numeric className="text-right">
                       {money(amount(line.invoiced))}
+                      {found && <TableFold className="mt-1">{found}</TableFold>}
                     </TableCell>
-                    <TableCell>
-                      {why ? (
-                        <Badge look="status" tone={tags[resolution].tone}>
-                          {resolution === "open" ? why : tags[resolution].label}
-                        </Badge>
-                      ) : (
+                    <TableCell fold>
+                      {found ?? (
                         <Badge look="status" tone="success">
                           Matches
                         </Badge>
@@ -361,18 +372,20 @@ function ReconciliationBlock() {
             </TableBody>
             <TableFooter>
               <TableTotalRow kind="subtotal">
-                <TableCell colSpan={3}>Net, as checked</TableCell>
+                <TableCell>Net, as checked</TableCell>
+                <TableCell colSpan={2} fold />
                 <TableCell numeric className="text-right">
                   {money(checkedNet)}
                 </TableCell>
-                <TableCell />
+                <TableCell fold />
               </TableTotalRow>
               <TableTotalRow kind="subtotal">
-                <TableCell colSpan={3}>VAT 23%</TableCell>
+                <TableCell>VAT 23%</TableCell>
+                <TableCell colSpan={2} fold />
                 <TableCell numeric className="text-right">
                   {money(checkedNet * vatRate)}
                 </TableCell>
-                <TableCell />
+                <TableCell fold />
               </TableTotalRow>
               <TableTotalRow
                 kind="subtotal"
@@ -388,18 +401,20 @@ function ReconciliationBlock() {
                   }
                 }}
               >
-                <TableCell colSpan={3}>Invoice total</TableCell>
+                <TableCell>Invoice total</TableCell>
+                <TableCell colSpan={2} fold />
                 <TableCell numeric className="text-right">
                   {money(invoiceTotal)}
                 </TableCell>
-                <TableCell />
+                <TableCell fold />
               </TableTotalRow>
               <TableTotalRow kind={left === 0 ? "total" : "attention"}>
-                <TableCell colSpan={3}>{left === 0 ? "Fully explained" : "Left to explain"}</TableCell>
+                <TableCell>{left === 0 ? "Fully explained" : "Left to explain"}</TableCell>
+                <TableCell colSpan={2} fold />
                 <TableCell numeric className="text-right">
                   {money(left)}
                 </TableCell>
-                <TableCell />
+                <TableCell fold />
               </TableTotalRow>
             </TableFooter>
           </Table>

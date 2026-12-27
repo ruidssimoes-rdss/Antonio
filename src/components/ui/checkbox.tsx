@@ -8,12 +8,17 @@ import { CheckIcon, MinusIcon } from "@/components/icons"
 const checkboxLook =
   "peer group/checkbox relative flex size-4 shrink-0 items-center justify-center rounded-sm border border-mark-edge transition-colors outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-mark-edge after:absolute after:-inset-x-3 after:-inset-y-2 pointer-coarse:after:-inset-y-3 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:data-checked:border-destructive dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-indeterminate:border-primary data-indeterminate:bg-primary data-indeterminate:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary"
 
-function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
+// look "round" (added): a circle, 22 across, for a list of things to do on a
+// sheet or in a hand.
+const round = "size-5.5 rounded-full"
+
+function Checkbox({ className, look, ...props }: CheckboxPrimitive.Root.Props & { look?: "round" }) {
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
         checkboxLook,
+        look === "round" && round,
         className
       )}
       {...props}

@@ -147,7 +147,7 @@ function InlineEdit({
           className={cn(
             "w-full min-w-0 rounded-lg border border-field-focus bg-transparent ring-3 ring-halo outline-none placeholder:text-muted-foreground aria-invalid:border-destructive aria-invalid:ring-destructive/20 read-only:text-muted-foreground dark:bg-input/30 dark:aria-invalid:ring-destructive/40",
             box[size],
-            size === "title" && "font-medium",
+            size === "title" ? "font-medium" : "max-md:pointer-coarse:text-base",
             align === "end" && "text-end",
             saving && "pr-8"
           )}

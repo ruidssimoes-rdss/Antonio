@@ -12,7 +12,7 @@
 //   box     no box inside a box
 //   follow  text of 16px and up changes size with the mood; one that keeps
 //           its size on an app, a reading and a site page has a look of its own
-// Ready screens, every state, at 1440, 1024 and 390:
+// Ready screens, every state, at 1440, 1024, 820 and 390:
 //   scroll, box, and
 //   mood    the screen says which mood it is in (App Shell: an app)
 //   step    text of 16px and up is one of its mood's steps
@@ -36,7 +36,7 @@ const allow = [
   { item: "prose", rule: "follow", slot: "prose", why: "The demo's size=\"book\": a size asked for by name." },
   { item: "section-reader", rule: "follow", slot: "prose", why: "The reader's own text size, which the person sets from the bar." },
   { item: "app-shell", rule: "follow", slot: "app-shell-brand", why: "The app's name in its frame: one size on every page, whatever the page is." },
-  { item: "split-layout", rule: "follow", slot: "app-shell-brand", why: "Its demo stands in App Shell: the app's name, one size on every page." },
+  { item: "app-shell", rule: "follow", slot: "app-shell-figure", why: "The one figure on the sky: App Shell is an app's frame, never a page of a site." },
   { item: "textarea", rule: "follow", slot: "textarea", why: "A field's text is 16 on a phone, so the phone does not zoom in on focus." },
   { item: "invoice-lines", rule: "follow", slot: "invoice-lines", why: "A line's description is a field: 16 on a phone, as Textarea." },
   { item: "invoices", rule: "step", slot: "textarea", why: "A field's text is 16 on a phone, as Textarea." },
@@ -113,7 +113,7 @@ function look({ moods, screen }) {
     return out
   }
   if (!body.querySelector("[data-register], [data-slot=app-shell]")) out.push({ rule: "mood", mood: "none", slot: "page", say: "no mood named" })
-  const names = ["body", "copy", "lead", "section", "heading", "figure", "display", "display-lg", "hero", "page-title", "subtitle", "reading"]
+  const names = ["body", "copy", "lead", "section", "heading", "figure", "display", "display-lg", "stage", "hero", "page-title", "subtitle", "reading"]
   const probe = document.createElement("i")
   const stepsOf = new Map()
   texts.forEach((el) => {
@@ -133,7 +133,7 @@ function look({ moods, screen }) {
 const moods = [[null, null], ["register", "reading"], ["register", "focused"], ["register", "site"], ["surface", "panel"], ["surface", "overlay"]]
 const jobs = []
 // Each page is loaded once per width and turned to Night in place.
-for (const { slug, state } of screens) for (const width of [1440, 1024, 390]) jobs.push({ slug, state, width, path: `/blocks/${slug}/preview?theme=light${state ? `&state=${state}` : ""}`, moods: [[null, null]], screen: true })
+for (const { slug, state } of screens) for (const width of [1440, 1024, 820, 390]) jobs.push({ slug, state, width, path: `/blocks/${slug}/preview?theme=light${state ? `&state=${state}` : ""}`, moods: [[null, null]], screen: true })
 for (const slug of pieces) for (const width of [1440, 390]) jobs.push({ slug, width, path: `/library/${slug}/preview?theme=light`, moods, screen: false })
 const queue = only.length ? jobs.filter((job) => only.includes(job.slug)) : jobs
 const total = queue.length
