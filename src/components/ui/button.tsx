@@ -51,6 +51,8 @@ const buttonVariants = cva(
           "relative size-6 touch-target rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "relative size-8 touch-target in-data-[slot=button-group]:h-(--size-control-lg)",
         "icon-xl": "size-11",
+        // Round, 44 across, for a face that opens something.
+        face: "size-11 rounded-full",
       },
     },
     // An icon button with a fill or an edge stands beside the others, so under

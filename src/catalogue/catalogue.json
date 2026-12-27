@@ -609,12 +609,15 @@
     "site/system"
    ],
    "requiresTokens": [
+    "--background",
     "--gutter-fluid",
     "--panel-edge",
     "--panel-shadow",
     "--radius-lg",
     "--sheet",
     "--size-aside",
+    "--size-float",
+    "--size-float-wide",
     "--size-focus",
     "--size-list",
     "--size-list-end",
@@ -622,6 +625,9 @@
     "--size-list-start",
     "--size-list-start-wide",
     "--size-list-wide",
+    "--size-sheet",
+    "--size-sheet-low",
+    "--size-sheet-tall",
     "--text-heading",
     "--text-heading--line-height",
     "--text-nav",
@@ -629,7 +635,7 @@
     "--text-nav-lead",
     "--text-nav-lead--line-height"
    ],
-   "size": 36419,
+   "size": 40561,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -782,6 +788,18 @@
     {
      "kind": "piece",
      "slug": "read-along-player"
+    },
+    {
+     "kind": "piece",
+     "slug": "chat-test"
+    },
+    {
+     "kind": "piece",
+     "slug": "chat-question"
+    },
+    {
+     "kind": "block",
+     "slug": "starter-list"
     }
    ],
    "usedBy": [
@@ -824,7 +842,7 @@
     "site/tinker"
    ],
    "requiresTokens": [],
-   "size": 897,
+   "size": 906,
    "synonyms": [
     "profile picture",
     "initials"
@@ -964,6 +982,7 @@
     "site/patterns/no-results",
     "site/patterns/overview",
     "site/patterns/record",
+    "site/shell",
     "site/tinker"
    ],
    "requiresTokens": [],
@@ -1207,6 +1226,18 @@
    "composedOf": [],
    "usedIn": [
     {
+     "kind": "piece",
+     "slug": "chat-test"
+    },
+    {
+     "kind": "piece",
+     "slug": "chat-question"
+    },
+    {
+     "kind": "block",
+     "slug": "starter-overview"
+    },
+    {
      "kind": "block",
      "slug": "right-panels"
     },
@@ -1216,6 +1247,8 @@
     }
    ],
    "usedBy": [
+    "site/library",
+    "site/patterns/overview",
     "site/patterns/review-agent-work"
    ],
    "requiresTokens": [],
@@ -1460,6 +1493,10 @@
      "slug": "word-tiles"
     },
     {
+     "kind": "piece",
+     "slug": "chat-test"
+    },
+    {
      "kind": "block",
      "slug": "starter-list"
     },
@@ -1585,6 +1622,10 @@
     },
     {
      "kind": "block",
+     "slug": "chapter-test"
+    },
+    {
+     "kind": "block",
      "slug": "exam"
     },
     {
@@ -1670,7 +1711,7 @@
     "--text-touch",
     "--text-touch--line-height"
    ],
-   "size": 3117,
+   "size": 3156,
    "synonyms": [],
    "intents": [
     "start an action",
@@ -1826,10 +1867,6 @@
     {
      "kind": "piece",
      "slug": "word-card"
-    },
-    {
-     "kind": "block",
-     "slug": "starter-detail"
     },
     {
      "kind": "block",
@@ -2021,6 +2058,10 @@
     },
     {
      "kind": "block",
+     "slug": "invoices"
+    },
+    {
+     "kind": "block",
      "slug": "billing-usage"
     }
    ],
@@ -2036,6 +2077,7 @@
     "--background",
     "--border",
     "--chart-height",
+    "--chart-quiet",
     "--chart-shape",
     "--color-border",
     "--foreground",
@@ -2046,7 +2088,7 @@
     "--swatch-1",
     "--swatch-5"
    ],
-   "size": 11739,
+   "size": 11748,
    "synonyms": [
     "graph",
     "plot"
@@ -2087,10 +2129,6 @@
     },
     {
      "kind": "block",
-     "slug": "starter-detail"
-    },
-    {
-     "kind": "block",
      "slug": "right-panels"
     }
    ],
@@ -2108,10 +2146,11 @@
     "site/patterns/list",
     "site/patterns/overview",
     "site/patterns/record",
+    "site/shell",
     "site/tinker"
    ],
    "requiresTokens": [],
-   "size": 1065,
+   "size": 1162,
    "synonyms": [
     "tick",
     "check"
@@ -2954,6 +2993,49 @@
   },
   {
    "kind": "piece",
+   "slug": "day-line",
+   "name": "Day Line",
+   "line": "A day as one line that rises and falls, with who or what is on it at their hour.",
+   "short": "A day as one line",
+   "path": "/library/day-line",
+   "status": "experimental",
+   "job": "Data",
+   "tags": [],
+   "pack": "business",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/day-line.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [
+    "app-shell",
+    "avatar"
+   ],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [
+    "site/shell"
+   ],
+   "requiresTokens": [],
+   "size": 1728,
+   "synonyms": [
+    "tide",
+    "timeline",
+    "curve"
+   ],
+   "intents": [
+    "show a day as a curve with people on it",
+    "draw the tide with the hour it is"
+   ],
+   "notFor": [],
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.13.0"
+   }
+  },
+  {
+   "kind": "piece",
    "slug": "density-strip",
    "name": "Density Strip",
    "line": "A slim strip of bars showing where rows fall in time, with a window you drag to narrow them.",
@@ -3040,10 +3122,11 @@
     "reading-app/biblioteca/conjugacoes/[verb]",
     "reading-app/exames/[id]",
     "site/patterns/list",
-    "site/patterns/record"
+    "site/patterns/record",
+    "site/shell"
    ],
    "requiresTokens": [],
-   "size": 823,
+   "size": 923,
    "synonyms": [
     "key value",
     "details",
@@ -3380,10 +3463,6 @@
     },
     {
      "kind": "block",
-     "slug": "starter-detail"
-    },
-    {
-     "kind": "block",
      "slug": "starter-overview"
     },
     {
@@ -3596,6 +3675,10 @@
     },
     {
      "kind": "block",
+     "slug": "starter-overview"
+    },
+    {
+     "kind": "block",
      "slug": "sign-in"
     },
     {
@@ -3645,6 +3728,7 @@
     "site/patterns/first-run",
     "site/patterns/list",
     "site/patterns/no-results",
+    "site/patterns/overview",
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
@@ -3960,6 +4044,10 @@
     {
      "kind": "block",
      "slug": "editorial-page"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter-test"
     }
    ],
    "usedBy": [
@@ -5123,13 +5211,17 @@
     "site/patterns/overview",
     "site/patterns/record",
     "site/patterns/review-agent-work",
+    "site/shell",
     "site/tinker"
    ],
    "requiresTokens": [
     "--size-row",
-    "--size-row-lg"
+    "--size-row-lg",
+    "--text-figure",
+    "--text-figure--letter-spacing",
+    "--text-figure--line-height"
    ],
-   "size": 1694,
+   "size": 2000,
    "synonyms": [],
    "intents": [
     "show a row with icon title and actions",
@@ -6475,10 +6567,6 @@
     },
     {
      "kind": "block",
-     "slug": "starter-list"
-    },
-    {
-     "kind": "block",
      "slug": "starter-settings"
     },
     {
@@ -6521,7 +6609,6 @@
    "usedBy": [
     "reading-app/aula/[id]",
     "site/library",
-    "site/patterns/list",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
     "site/tinker"
@@ -9600,10 +9687,6 @@
     },
     {
      "kind": "block",
-     "slug": "week"
-    },
-    {
-     "kind": "block",
      "slug": "agent-approval"
     },
     {
@@ -9920,6 +10003,10 @@
    "usedIn": [
     {
      "kind": "block",
+     "slug": "starter-overview"
+    },
+    {
+     "kind": "block",
      "slug": "invoices"
     }
    ],
@@ -9939,7 +10026,8 @@
     "finance-app/settings/bank-rules",
     "finance-app/settings/product-dictionary",
     "finance-app/transactions",
-    "finance-app/transactions/[month]"
+    "finance-app/transactions/[month]",
+    "site/patterns/overview"
    ],
    "requiresTokens": [
     "--duration-leave",
@@ -9949,7 +10037,7 @@
     "--ease-drum",
     "--ease-even"
    ],
-   "size": 3530,
+   "size": 3550,
    "synonyms": [
     "snackbar",
     "notification",
@@ -10033,12 +10121,13 @@
     "site/canvas",
     "site/foundations",
     "site/library",
+    "site/patterns/overview",
     "site/tinker"
    ],
    "requiresTokens": [
     "--radius-md"
    ],
-   "size": 844,
+   "size": 899,
    "synonyms": [],
    "intents": [
     "a button that stays pressed",
@@ -10079,6 +10168,10 @@
     },
     {
      "kind": "block",
+     "slug": "starter-overview"
+    },
+    {
+     "kind": "block",
      "slug": "right-panels"
     },
     {
@@ -10111,6 +10204,7 @@
     "site/blocks/compose",
     "site/canvas",
     "site/library",
+    "site/patterns/overview",
     "site/tinker"
    ],
    "requiresTokens": [
@@ -10621,6 +10715,10 @@
     },
     {
      "kind": "block",
+     "slug": "chapter-test"
+    },
+    {
+     "kind": "block",
      "slug": "exam"
     },
     {
@@ -10725,6 +10823,10 @@
      "slug": "reader"
     },
     {
+     "kind": "piece",
+     "slug": "chat-test"
+    },
+    {
      "kind": "block",
      "slug": "long-read"
     },
@@ -10739,6 +10841,10 @@
     {
      "kind": "block",
      "slug": "lesson"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter-test"
     },
     {
      "kind": "block",
@@ -10825,10 +10931,6 @@
     {
      "kind": "piece",
      "slug": "intro-card"
-    },
-    {
-     "kind": "block",
-     "slug": "invoices"
     },
     {
      "kind": "block",
@@ -10927,6 +11029,10 @@
      "slug": "word-tiles"
     },
     {
+     "kind": "piece",
+     "slug": "chat-test"
+    },
+    {
      "kind": "block",
      "slug": "practice"
     },
@@ -10951,7 +11057,7 @@
     "--text-lead",
     "--text-lead--line-height"
    ],
-   "size": 4478,
+   "size": 4514,
    "synonyms": [],
    "intents": [
     "quiz questions on one scrolling page",
@@ -11466,6 +11572,10 @@
      "slug": "word-tiles"
     },
     {
+     "kind": "piece",
+     "slug": "chat-question"
+    },
+    {
      "kind": "block",
      "slug": "practice"
     }
@@ -11527,6 +11637,10 @@
    ],
    "usedIn": [
     {
+     "kind": "piece",
+     "slug": "chat-question"
+    },
+    {
      "kind": "block",
      "slug": "chapter"
     },
@@ -11541,7 +11655,7 @@
    "requiresTokens": [
     "--secondary"
    ],
-   "size": 2542,
+   "size": 2785,
    "synonyms": [],
    "intents": [
     "play a short audio clip to listen and write",
@@ -11911,6 +12025,184 @@
   },
   {
    "kind": "piece",
+   "slug": "chat-test",
+   "name": "Chat Test",
+   "line": "A test as one conversation: someone writes, each answer becomes the learner's own message, and the score comes in the same chat.",
+   "short": "A test as a conversation",
+   "path": "/library/chat-test",
+   "status": "experimental",
+   "job": "Forms",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/chat-test.tsx"
+   ],
+   "alternativeTo": [
+    "question"
+   ],
+   "pairsWith": [
+    "chat-question",
+    "intro-card",
+    "timer"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "avatar"
+    },
+    {
+     "kind": "piece",
+     "slug": "bubble"
+    },
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "chat-question"
+    },
+    {
+     "kind": "piece",
+     "slug": "intro-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "question"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "chapter-test"
+    }
+   ],
+   "usedBy": [
+    "site/library"
+   ],
+   "requiresTokens": [
+    "--text-body",
+    "--text-body--line-height",
+    "--text-copy",
+    "--text-copy--line-height",
+    "--text-lead",
+    "--text-lead--line-height",
+    "--text-opener",
+    "--text-opener--letter-spacing",
+    "--text-opener--line-height",
+    "--text-page-title",
+    "--text-page-title--letter-spacing",
+    "--text-page-title--line-height"
+   ],
+   "size": 6594,
+   "synonyms": [
+    "quiz",
+    "chat quiz",
+    "conversational form",
+    "conversation test",
+    "chatbot quiz"
+   ],
+   "intents": [
+    "a quiz that feels like texting someone",
+    "test someone in a chat, with the score at the end",
+    "turn a list of questions into a conversation"
+   ],
+   "notFor": [],
+   "a11y": "One main heading. Each question is a named group that takes the focus when it arrives, so it is read out; with a mouse the field takes it. Marks say right, almost or wrong in words. Enter sends. Reduced motion fades new messages in place and scrolls at once.",
+   "since": "6.12.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.12.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "chat-question",
+   "name": "Chat Question",
+   "line": "One question asked as a message, in ten kinds, with the answer as the learner's own message.",
+   "short": "A question as a message",
+   "path": "/library/chat-question",
+   "status": "experimental",
+   "job": "Forms",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/chat-question.tsx"
+   ],
+   "alternativeTo": [
+    "question"
+   ],
+   "pairsWith": [
+    "chat-test"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "answer-field"
+    },
+    {
+     "kind": "piece",
+     "slug": "avatar"
+    },
+    {
+     "kind": "piece",
+     "slug": "bubble"
+    },
+    {
+     "kind": "piece",
+     "slug": "listen-player"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "piece",
+     "slug": "chat-test"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter-test"
+    }
+   ],
+   "usedBy": [
+    "site/library"
+   ],
+   "requiresTokens": [
+    "--text-body",
+    "--text-body--line-height",
+    "--text-copy",
+    "--text-copy--line-height",
+    "--text-lead",
+    "--text-lead--line-height"
+   ],
+   "size": 5717,
+   "synonyms": [
+    "quick replies",
+    "message with choices",
+    "picture choice",
+    "true or false",
+    "match the words",
+    "find the mistake"
+   ],
+   "intents": [
+    "quick replies to pick from under a message",
+    "find the wrong word in a sentence",
+    "match words to their meanings",
+    "true or false inside a message"
+   ],
+   "notFor": [],
+   "a11y": "Choices are buttons with aria-pressed and their language set; pictures are named by their label. The sentence being written is announced as it changes. An answer is a button that says it can be changed.",
+   "since": "6.12.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.12.0"
+   }
+  },
+  {
+   "kind": "piece",
    "slug": "timer",
    "name": "Timer",
    "line": "The time left on a test, a pill for a sticky row: counting down, paused, the last minutes and time up.",
@@ -12132,6 +12424,10 @@
     },
     {
      "kind": "piece",
+     "slug": "avatar"
+    },
+    {
+     "kind": "piece",
      "slug": "badge"
     },
     {
@@ -12165,10 +12461,6 @@
     {
      "kind": "piece",
      "slug": "input-group"
-    },
-    {
-     "kind": "piece",
-     "slug": "page-column"
     },
     {
      "kind": "piece",
@@ -12219,18 +12511,6 @@
     {
      "kind": "piece",
      "slug": "button"
-    },
-    {
-     "kind": "piece",
-     "slug": "card"
-    },
-    {
-     "kind": "piece",
-     "slug": "checkbox"
-    },
-    {
-     "kind": "piece",
-     "slug": "empty"
     },
     {
      "kind": "piece",
@@ -12345,7 +12625,7 @@
    "kind": "block",
    "slug": "starter-overview",
    "name": "Overview starter",
-   "line": "The page an app opens on: a few figures, who is waiting, and today.",
+   "line": "The page an app opens on: the one figure of the day on a picture, and what comes next.",
    "short": "Figures, who waits, today",
    "path": "/blocks/starter-overview",
    "status": "stable",
@@ -12367,6 +12647,10 @@
     {
      "kind": "piece",
      "slug": "badge"
+    },
+    {
+     "kind": "piece",
+     "slug": "bubble"
     },
     {
      "kind": "piece",
@@ -12394,6 +12678,10 @@
     },
     {
      "kind": "piece",
+     "slug": "field"
+    },
+    {
+     "kind": "piece",
      "slug": "item"
     },
     {
@@ -12407,6 +12695,14 @@
     {
      "kind": "piece",
      "slug": "text"
+    },
+    {
+     "kind": "piece",
+     "slug": "toast"
+    },
+    {
+     "kind": "piece",
+     "slug": "toggle-group"
     }
    ],
    "usedIn": [],
@@ -13676,6 +13972,10 @@
     },
     {
      "kind": "piece",
+     "slug": "chart"
+    },
+    {
+     "kind": "piece",
      "slug": "combobox"
     },
     {
@@ -13729,10 +14029,6 @@
     {
      "kind": "piece",
      "slug": "select"
-    },
-    {
-     "kind": "piece",
-     "slug": "stat-row"
     },
     {
      "kind": "piece",
@@ -14400,10 +14696,6 @@
     {
      "kind": "piece",
      "slug": "segmented-control"
-    },
-    {
-     "kind": "piece",
-     "slug": "text"
     }
    ],
    "usedIn": [],
@@ -14985,6 +15277,68 @@
    "added": {
     "date": "2026-12-12",
     "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "block",
+   "slug": "chapter-test",
+   "name": "Chapter test",
+   "line": "The end of a chapter as a conversation, from its picture to the score.",
+   "short": "A test you chat through",
+   "path": "/blocks/chapter-test",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/chapter-test.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [
+    "chat-test",
+    "chapter"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "chat-question"
+    },
+    {
+     "kind": "piece",
+     "slug": "chat-test"
+    },
+    {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
+    {
+     "kind": "piece",
+     "slug": "intro-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "theme-toggle"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [],
+   "intents": [
+    "test at the end of a chapter as a conversation"
+   ],
+   "notFor": [],
+   "a11y": "Every state has one main heading. Focus follows the conversation from question to question, to Hand in and to the score.",
+   "since": "6.12.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.12.0"
    }
   },
   {
@@ -15593,7 +15947,9 @@
     "dark mode",
     "light mode",
     "theme",
-    "themes"
+    "themes",
+    "day",
+    "night"
    ]
   },
   {

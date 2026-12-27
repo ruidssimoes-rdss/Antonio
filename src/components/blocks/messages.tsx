@@ -20,7 +20,7 @@ import {
   type IconComponent,
 } from "@/components/icons"
 import { Person, school } from "@/components/school"
-import { AppShell } from "@/components/ui/app-shell"
+import { AppShell, AppShellFigure } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
 import { DiffReview } from "@/components/ui/diff"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
@@ -271,13 +271,36 @@ function Screen({ state }: { state: MessagesState }) {
     <AppShell
       id="mare-messages"
       {...school("Messages", { counts: { Messages: needs } })}
+      stage={{
+        ...school("Messages").stage,
+        page: "wide",
+        children: (
+          <AppShellFigure value={needs || "Nobody"} detail={needs ? "Waiting for you" : "is waiting for you"}>
+            <div className="flex justify-center gap-3">
+              {order
+                .filter((mail) => kindOf(mail) === "needs")
+                .map((mail) => (
+                  <Button
+                    key={mail.id}
+                    variant="ghost"
+                    size="face"
+                    aria-label={`Open ${mail.from}`}
+                    onClick={() => {
+                      show(mail.id)
+                      setReading(true)
+                    }}
+                  >
+                    <Person name={mail.from} size="lg" />
+                  </Button>
+                ))}
+            </div>
+          </AppShellFigure>
+        ),
+      }}
       contentAlign="fill"
       stripActions={
         <>
           <Bell open={state === "notifications"} />
-          <Button variant="outline" className="@max-2xl/app-shell:hidden">
-            New message
-          </Button>
         </>
       }
       phoneLayout={{ action: { label: "New message", icon: PlusIcon, onClick: () => {} }, title: !reading }}

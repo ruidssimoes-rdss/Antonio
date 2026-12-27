@@ -12,6 +12,7 @@ import {
   type IconComponent,
   LibraryIcon,
   ListViewIcon,
+  MessagesIcon,
   PencilIcon,
   ReceiptIcon,
   SettingsIcon,
@@ -62,6 +63,7 @@ import { TodayBlock } from "@/components/blocks/today"
 import { ChapterBlock } from "@/components/blocks/chapter"
 import { ReadAlongLessonBlock } from "@/components/blocks/read-along-lesson"
 import { PracticeBlock } from "@/components/blocks/practice"
+import { ChapterTestBlock } from "@/components/blocks/chapter-test"
 import { ExamBlock } from "@/components/blocks/exam"
 import { ResultsBlock } from "@/components/blocks/results"
 import { VerbFormsBlock } from "@/components/blocks/verb-forms"
@@ -123,7 +125,7 @@ const blocks: Block[] = [
       { value: "new", label: "New student" },
     ],
     use: [
-      "Parts: The trail in the top strip, one action in the top bar, Search and filters on the list's toolbar, the framed Data Table, each person with their face, a row opening the right panel, New student opening the takeover.",
+      "Parts: How many there are and their faces on the sky, one round button in the bar, Search and filters on the list's toolbar, the framed Data Table, each person with their face, a row opening the right panel, New student opening the takeover.",
       "The first list in a new app: rename the record and swap the columns, keep the arrangement.",
       "Search is the icon on the list's toolbar; the app's one Search stays in the top strip.",
     ],
@@ -144,7 +146,7 @@ const blocks: Block[] = [
       { value: "error", label: "Error" },
     ],
     use: [
-      "Parts: The record's work in sections on thin rules, its properties in an Inspector in a docked aside that closes and comes back.",
+      "Parts: The hour on the sky, the record on a sheet with its facts as icons and what is left to do, its main button at the foot, and its properties in an Inspector on a second sheet that closes and comes back.",
       "One record and everything about it: a booking, a customer, an order.",
       "Values that can change edit where they sit in the aside; the content keeps the record's own work.",
     ],
@@ -173,18 +175,23 @@ const blocks: Block[] = [
     group: "Starters",
     name: "Overview starter",
     icon: KpiCardIcon,
-    description: "The page an app opens on: a few figures, who is waiting, and today.",
+    description: "The page an app opens on: the one figure of the day on a picture, and what comes next.",
     file: "src/components/blocks/starter-overview.tsx",
     Block: StarterOverviewBlock as ComponentType<BlockProps>,
     aside: true,
     states: [
       { value: "demo", label: "Demo" },
+      { value: "open", label: "Booking open" },
+      { value: "new", label: "New booking" },
+      { value: "figures", label: "Figures" },
       { value: "long", label: "Long" },
       { value: "empty", label: "Empty" },
       { value: "error", label: "Error" },
     ],
     use: [
-      "Parts: The figures as tabs, the chosen one as a chart titled with what it shows, the people waiting for an answer, and today in a framed table.",
+      "Parts: One figure on the sky with the day drawn under it, today counted down in hours, the days after it, and a booking that opens beside the list.",
+      "Put your own picture behind it, a Day one and a Night one. Without one it is the theme's plain sky.",
+      "The Figures state is the same app's report: figures as tabs, the chosen one as a chart, who is waiting, and today in a table.",
       "Title the chart with its finding, not its measure, and light only the bars the title is about.",
       "Someone waiting is answered in their own row, with Undo after it.",
     ],
@@ -631,6 +638,30 @@ const blocks: Block[] = [
       "Parts: Course Frame, a Course Heading at task size, a Question List with one dash per question in its sticky row: answered questions folded with a disc, the open one with Question Choice rows and its tinted feedback, the ones to come dimmed. No toolbar.",
       "The Language state shows a language course's kinds: write it (Answer Field), reply to a line (Answer Scene and Answer Field), listen and write (Listen Player) and build the sentence (Word Tiles).",
       "Practice after a lesson, a quiz, a check for understanding."
+    ],
+  },
+  {
+    slug: "chapter-test",
+    brand: true,
+    group: "App",
+    name: "Chapter test",
+    icon: MessagesIcon,
+    description: "The end of a chapter as a conversation, from its picture to the score.",
+    file: "src/components/blocks/chapter-test.tsx",
+    Block: ChapterTestBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "start", label: "Start" },
+      { value: "choices", label: "Something to read" },
+      { value: "words", label: "Build a sentence" },
+      { value: "match", label: "Match" },
+      { value: "hand-in", label: "Hand in" },
+      { value: "result", label: "Result" }
+    ],
+    use: [
+      "Parts: Course Frame with an Intro Card that opens it, then Chat Test with twelve questions of ten kinds, a Chat Ticket as a tide table and Theme Toggle at the end of the top row.",
+      "Every state can be played from where it opens to the result.",
+      "The voice message has no recording here: its bar runs for 3 seconds. Pass `src` to play a file.",
+      "A test at the end of a chapter, where nothing is marked until it is handed in. For a timed test in parts with a text to read, use Exam."
     ],
   },
   {

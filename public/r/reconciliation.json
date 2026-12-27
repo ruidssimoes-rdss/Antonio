@@ -24,11 +24,11 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "6.12.0",
+    "release": "6.13.0",
     "changes": [
       {
         "date": "2026-12-27",
-        "version": "6.12.0",
+        "version": "6.13.0",
         "kind": "Updated",
         "text": "each line folds in two where there is no room for five columns, so the amount always shows. Approve is at the foot of a phone."
       }

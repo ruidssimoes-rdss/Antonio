@@ -200,6 +200,25 @@ function CarouselIcon(props: IconProps) {
   )
 }
 
+function ChatQuestionIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4.25 2.25h7.5a2 2 0 0 1 2 2v5.5a2 2 0 0 1-2 2H7l-3.25 2.5V11.7a2 2 0 0 1-1.5-1.95v-5.5a2 2 0 0 1 2-2" />
+      <path d="M5.25 5.5h5.5m-5.5 3h3" />
+    </Icon>
+  )
+}
+
+function ChatTestIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3.75 1.75h4.5a2 2 0 0 1 2 2v1.5a2 2 0 0 1-2 2h-6.5v-3.5a2 2 0 0 1 2-2" />
+      <path d="M7.75 9.25h4.5a2 2 0 0 1 2 2v3.5h-6.5a2 2 0 0 1-2-2v-1.5a2 2 0 0 1 2-2" />
+      <path d="M8.5 11.9 9.6 13l2-2.1" />
+    </Icon>
+  )
+}
+
 function CheckboxCheckedIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -362,6 +381,15 @@ function DateFieldIcon(props: IconProps) {
       <path d="M8 9.5H3.75a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8.5a2 2 0 0 1 2 2v1.5" />
       <line x1="4" x2="8.5" y1="6.25" y2="6.25" />
       <rect width="5" height="5" x="9.25" y="8.75" rx="1.25" />
+    </Icon>
+  )
+}
+
+function DayLineIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M1.75 5.5c2.75 0 3.5 6 6.25 6 1.25 0 2.1-1.1 2.85-2.4" />
+      <circle cx="12" cy="6.5" r="2.25" />
     </Icon>
   )
 }
@@ -1770,6 +1798,8 @@ export {
   CalendarRangeIcon,
   CardIcon,
   CarouselIcon,
+  ChatQuestionIcon,
+  ChatTestIcon,
   CheckboxCheckedIcon,
   CheckboxGroupIcon,
   CodeIcon,
@@ -1787,6 +1817,7 @@ export {
   CourseOutlineIcon,
   CropRatioIcon,
   DateFieldIcon,
+  DayLineIcon,
   DensityStripIcon,
   DiffIcon,
   DrawerIcon,

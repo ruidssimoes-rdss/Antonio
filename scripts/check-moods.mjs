@@ -36,7 +36,7 @@ const allow = [
   { item: "prose", rule: "follow", slot: "prose", why: "The demo's size=\"book\": a size asked for by name." },
   { item: "section-reader", rule: "follow", slot: "prose", why: "The reader's own text size, which the person sets from the bar." },
   { item: "app-shell", rule: "follow", slot: "app-shell-brand", why: "The app's name in its frame: one size on every page, whatever the page is." },
-  { item: "split-layout", rule: "follow", slot: "app-shell-brand", why: "Its demo stands in App Shell: the app's name, one size on every page." },
+  { item: "app-shell", rule: "follow", slot: "app-shell-figure", why: "The one figure on the sky: App Shell is an app's frame, never a page of a site." },
   { item: "textarea", rule: "follow", slot: "textarea", why: "A field's text is 16 on a phone, so the phone does not zoom in on focus." },
   { item: "invoice-lines", rule: "follow", slot: "invoice-lines", why: "A line's description is a field: 16 on a phone, as Textarea." },
   { item: "invoices", rule: "step", slot: "textarea", why: "A field's text is 16 on a phone, as Textarea." },
@@ -110,7 +110,7 @@ function look({ moods, screen }) {
     return out
   }
   if (!body.querySelector("[data-register], [data-slot=app-shell]")) out.push({ rule: "mood", mood: "none", slot: "page", say: "no mood named" })
-  const names = ["body", "copy", "lead", "section", "heading", "figure", "display", "display-lg", "hero", "page-title", "subtitle", "reading"]
+  const names = ["body", "copy", "lead", "section", "heading", "figure", "display", "display-lg", "stage", "hero", "page-title", "subtitle", "reading"]
   const probe = document.createElement("i")
   const stepsOf = new Map()
   texts.forEach((el) => {

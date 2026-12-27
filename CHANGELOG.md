@@ -2,28 +2,52 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
-## 6.12.0
+## 6.13.0
 
 27 December 2026
 
+### New
+
+- **App Shell, the sheet over the sky**: `stage` puts a page on a picture of your own, a Day one and a Night one. On a phone the page is a sheet to pull up or let down with one large figure over it, on a tablet and a desktop it stands on the picture. Without a picture it is a plain sky, `--sky`.
+- **App Shell Figure**: one large value on the sky, a line under it, and room for a drawing.
+- **Day Line**: a day as one line that rises and falls, with people on it at their hour.
+- **Item Count**: how long until a row, or how many, in the place of its picture.
+
 ### Updated
 
-- **App Shell**: made for phones and tablets, in the list look with `list={{ icons: true }}` and an icon on every row. On a phone a floating bar of icons at the foot holds the first four pages and Menu, on every page, and the page's name takes the top. From `672px` the list is a rail `80px` wide: Menu, then the first six pages, each icon over its name. The whole list comes back at `896px` with a mouse and at `1024px` under a finger. `phoneLayout={{ layout: "menu" }}` keeps the button at the top.
+- **App Shell**: made for phones and tablets, in the list look with `list={{ icons: true }}` and an icon on every row. One bar of icons at the foot of the sheet holds the first four pages, Menu and the page's action as a round button. With `stage` it is the same on a desktop, with a tooltip on each icon; without it the whole list comes back at `1024px`. `phoneLayout={{ layout: "menu" }}` keeps the button at the top.
+- **App Shell**: a record has Back at the top and its main button at the foot, in the bar's place (`phoneLayout.footer`). `panel` stands on the sky as a second sheet and takes `foot`, `control` and `showTitle`. A takeover rises from the foot of a phone.
 - **App Shell**: Back comes on its own on a phone wherever the step before leads somewhere. `phoneLayout={{ back: false }}` leaves it out.
 - **App Shell**: rows in the list are `44px` tall under a finger, `28px` with a mouse as before.
 - **Theme**: text steps up under a finger, `15px` for `13px` on a phone and `14px` on a tablet. Tables on a tablet stay at `13px`, with `8px` at the sides of a cell.
 - **Table**: `folds` for more columns than a phone has room for. Under `576px` of its own width, heads and cells with `fold` leave and `TableFold` shows what they held inside another cell.
 - **Reconciliation**: each line folds in two where there is no room for five columns, so the amount always shows. Approve is at the foot of a phone.
-- **Detail starter**: Confirm is at the foot of a phone, and the other actions stay in the menu at the top.
+- **Overview, List and Detail starters, Messages, Week, Invoices**: on the sheet over the sky, each with its own figure. The Overview starter opens on the day; its report is the state `figures`.
+- **Avatar** `size="xl"`, **Button** `size="face"`, **Checkbox** `look="round"`, **Description List** `layout="icons"` and **Toggle Group** `size="touch"`, for records and sheets.
 - **Data Table**: Columns leaves on a phone when `phoneRow` is set, where there are none.
 - **Stat Card**: a long label in a row of tabs wraps.
-- **Toast**: stands over a phone's bar, and over the main button above it.
+- **Toast**: stands over the bar, or over the main button in its place.
 - **Icons**: Ticket.
-- **Installer**: `antonio-ui check` no longer counts App Shell's phone footer as a second filled button. Version `0.13.2`.
+- **Installer**: `antonio-ui check` no longer counts App Shell's phone footer as a second filled button. Version `0.13.3`.
 
 ### Fixed
 
 - **Command, Combobox, Tags Input, Filter Bar, Inline Edit**: their fields are `16px` on a phone, so it does not zoom in when one is tapped.
+
+## 6.12.0
+
+27 December 2026
+
+### New
+
+- **Chat Test**: a test as one conversation. Someone writes, each answer becomes a message of the learner's own that can be pressed and changed, and nothing is marked until it is handed in. The score and what to look at again come in the same chat. `progress` picks a test up where it was left.
+- **Chat Question**: one question as a message, in ten kinds: choose one (as rows, as replies to send or as true or false), pictures, find the mistake, match, fill the gap, build a sentence, a voice message, write, and a longer message that is not scored. Chat Ticket is a small timetable or ticket to read inside one.
+- **Chapter test**: the screen, from the chapter's picture to the score, playable from six places.
+
+### Updated
+
+- **Listen Player**: `playsLeft` for a test, where a recording can be heard a set number of times.
+- **Question**: Question Marks takes `answered`, for a test that is not marked yet.
 
 ## 6.11.0
 

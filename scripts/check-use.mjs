@@ -82,8 +82,8 @@ const newWords = "Ten is fine. We bring a second instructor"
 // { screen, state, does, on, run }: on is where it runs, desk and phone
 // unless it says.
 const bottomBar = (page) => page.locator("[data-slot=app-shell-dock]")
-const rail = (page) => page.locator("[data-slot=app-shell-rail]").filter({ visible: true })
-const sideList = (page) => page.locator("[data-slot=app-shell-sidebar]").filter({ visible: true })
+const grip = (page) => page.getByRole("button", { name: /^(Pull the page up|Let the page down)$/ }).filter({ visible: true })
+const sheetTop = (page) => page.locator("[data-slot=app-shell-content]").first().evaluate((el) => el.getBoundingClientRect().top)
 const inView = (page, place, what) => until(`${what} should be in view`, () => place.first().evaluate((el) => {
   const box = el.getBoundingClientRect()
   return box.width > 0 && box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight && (el.disabled || el.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)))
@@ -92,24 +92,82 @@ const inView = (page, place, what) => until(`${what} should be in view`, () => p
 const journeys = [
   {
     screen: "starter-list",
-    does: "a phone's bar is there with each page named, and Menu opens the rest",
-    on: ["phone"],
+    does: "the bar is there with each page named, and Menu opens the rest",
+    on: ["desk", "phone", "upright", "side"],
     run: async (page) => {
       for (const name of [/^Overview/, /^Bookings/, /^Calendar/, /^Messages/]) await inView(page, button(bottomBar(page), name), `${name} in the bar`)
-      await until("the bar's rows should be wide enough for a finger", () => bottomBar(page).getByRole("button").evaluateAll((all) => all.every((el) => el.offsetWidth >= 44 && el.offsetHeight >= 44)))
+      await until("the bar's buttons should be wide enough for a finger", () => bottomBar(page).getByRole("button").evaluateAll((all) => all.every((el) => el.offsetWidth >= 44 && el.offsetHeight >= 44)))
       await button(bottomBar(page), "Menu").click()
       await shown(page.getByRole("dialog").getByRole("button", { name: "Payouts" }), "Payouts in the menu")
     },
   },
   {
     screen: "starter-detail",
-    does: "a record keeps the bar, with Back at the top and its main button at the foot",
-    on: ["phone"],
+    does: "a record has Back at the top and its main button at the foot, in the bar's place",
+    on: ["desk", "phone", "upright", "side"],
     run: async (page) => {
-      await inView(page, page.getByRole("link", { name: "Back, Bookings" }), "Back")
+      await inView(page, page.getByRole("link", { name: "Back, Bookings" }).filter({ visible: true }), "Back")
       await inView(page, button(page, "Confirm booking"), "Confirm booking")
       await until("there should be one Confirm booking", async () => (await button(page, "Confirm booking").count()) === 1)
-      await until("Bookings should be lit in the bar", async () => (await bottomBar(page).locator("[aria-current=page]").getAttribute("aria-label")) === "Bookings, 10")
+      await until("the bar should be gone", async () => (await bottomBar(page).filter({ visible: true }).count()) === 0)
+    },
+  },
+  {
+    screen: "starter-detail",
+    does: "Details closes and opens again beside the record",
+    on: ["desk", "side"],
+    run: async (page) => {
+      const details = page.getByText("MR-2047", { exact: true }).filter({ visible: true })
+      await shown(details, "Details")
+      await button(page, "Close Details").click()
+      await until("Details should be gone", async () => (await details.count()) === 0)
+      await button(page, "Open Details").click()
+      await shown(details, "Details")
+    },
+  },
+  {
+    screen: "starter-overview",
+    does: "a tap on the grip pulls the sheet over the sky, and the next one lets it down",
+    on: ["phone"],
+    run: async (page) => {
+      const start = await sheetTop(page)
+      await grip(page).click()
+      await until("the sheet should stand higher", async () => (await sheetTop(page)) < start - 100)
+      await grip(page).click()
+      await until("the sheet should be back", async () => Math.abs((await sheetTop(page)) - start) < 2)
+    },
+  },
+  {
+    screen: "starter-overview",
+    does: "the sheet follows a drag, down as well as up, and the arrow keys move it",
+    on: ["phone"],
+    run: async (page) => {
+      const start = await sheetTop(page)
+      const box = await grip(page).boundingBox()
+      const x = box.x + box.width / 2
+      const y = box.y + box.height / 2
+      await page.mouse.move(x, y)
+      await page.mouse.down()
+      await page.mouse.move(x, y + 60, { steps: 4 })
+      await until("the sheet should follow", async () => (await sheetTop(page)) > start + 40)
+      await page.mouse.move(x, y + 240, { steps: 6 })
+      await page.mouse.up()
+      await until("the sheet should rest low", async () => (await sheetTop(page)) > start + 100)
+      await grip(page).press("ArrowUp")
+      await until("the sheet should be back", async () => Math.abs((await sheetTop(page)) - start) < 2)
+    },
+  },
+  {
+    screen: "starter-overview",
+    does: "a booking opens over the list, or beside it with room, and Close returns",
+    on: ["desk", "phone", "upright", "side"],
+    run: async (page) => {
+      await page.getByRole("button", { name: /Beatriz Carvalho/ }).filter({ visible: true }).first().click()
+      const close = button(page, /^(Close|Back from) Beatriz Carvalho$/)
+      await shown(close, "The way back")
+      await close.click()
+      await until("the booking should be gone", async () => (await close.count()) === 0)
+      await shown(page.getByRole("button", { name: /Beatriz Carvalho/ }).filter({ visible: true }), "The list")
     },
   },
   {
@@ -117,15 +175,13 @@ const journeys = [
     does: "the end of a phone page scrolls clear of the bar",
     on: ["phone"],
     run: async (page) => {
-      const last = page.locator("[data-slot=app-shell-content] > *").last()
       await until("the last thing on the page should end over the bar", () => page.evaluate(() => {
         const all = [...document.querySelectorAll("main *")].filter((el) => el.scrollHeight > el.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(el).overflowY))
         all.forEach((el) => (el.scrollTop = el.scrollHeight))
-        const content = document.querySelector("[data-slot=app-shell-content]").getBoundingClientRect()
-        const bar = document.querySelector("nav[data-slot=app-shell-dock]").getBoundingClientRect()
+        const content = document.querySelector("[data-slot=app-shell-content] > :last-child").getBoundingClientRect()
+        const bar = document.querySelector("[data-slot=app-shell-dock]").getBoundingClientRect()
         return content.bottom <= bar.top || `${Math.round(content.bottom)} under ${Math.round(bar.top)}`
       }))
-      await shown(last, "The end of the page")
     },
   },
   {
@@ -136,28 +192,6 @@ const journeys = [
       await inView(page, page.getByText("€1,260.00", { exact: true }).filter({ visible: true }), "The first amount")
       await inView(page, main(page).getByText("€3,319.77", { exact: true }).filter({ visible: true }), "The invoice total")
       await inView(page, button(page, "Approve bill"), "Approve bill")
-    },
-  },
-  {
-    screen: "starter-list",
-    does: "an upright tablet has the main pages down its side, and Menu opens the rest",
-    on: ["upright"],
-    run: async (page) => {
-      await inView(page, button(rail(page), "Students"), "Students in the rail")
-      await until("the whole list should wait", async () => (await sideList(page).count()) === 0)
-      await button(rail(page), "Menu").click()
-      await shown(page.getByRole("dialog").getByRole("button", { name: "Payouts" }), "Payouts in the menu")
-    },
-  },
-  {
-    screen: "starter-detail",
-    does: "on its side a tablet gives the list's room to the panel, and back",
-    on: ["side"],
-    run: async (page) => {
-      await shown(rail(page), "The rail")
-      await button(page, "Hide panel").click()
-      await shown(sideList(page), "The whole list")
-      await until("the rail should be gone", async () => (await rail(page).count()) === 0)
     },
   },
   {
@@ -639,6 +673,88 @@ const journeys = [
       await page.getByRole("button", { name: /Rips and currents/ }).click()
       await says(bar(page), "No voice for this part yet")
       await until("Play should be off", () => button(bar(page), "Play").isDisabled())
+    },
+  },
+  {
+    screen: "chapter-test",
+    does: "a whole test, from Start to the score",
+    run: async (page) => {
+      const asked = (n) => page.getByRole("group", { name: `Question ${n} of 12` })
+      const field = page.getByRole("textbox", { name: "Your message" })
+      const seen = (n) => until(`question ${n} should stand over the pad`, () => page.evaluate((n) => {
+        const box = document.querySelector(`[aria-label="Question ${n} of 12"]`)?.getBoundingClientRect()
+        const top = document.querySelector("[data-slot=chat-test] header").getBoundingClientRect().bottom
+        const pad = document.querySelector("[data-slot=chat-pad]").getBoundingClientRect().top
+        return !!box && box.top >= top - 1 && box.bottom <= pad + 1
+      }, n))
+      await button(page, "Start").click()
+      await seen(1)
+      await button(asked(1), "No mar.").click()
+      await seen(2)
+      await button(asked(2), "Acordo às sete.").click()
+      await seen(3)
+      await button(asked(3), "Às oito e um quarto.").click()
+      await seen(4)
+      await button(asked(4), "Play the message").click()
+      await says(asked(4), "1 left")
+      await field.fill("a mare está a subir")
+      await field.press("Enter")
+      await seen(5)
+      await button(asked(5), "vai").click()
+      await seen(6)
+      for (const word of ["O", "mar", "está", "calmo", "hoje"]) await button(page, word).click()
+      await button(page, "Send").click()
+      await seen(7)
+      await button(page, "Saímos").click()
+      await seen(8)
+      await button(asked(8), "Clouds at night").click()
+      await seen(9)
+      await button(asked(9), "Verdadeiro").click()
+      await seen(10)
+      for (const word of ["the tide", "the wave", "the sand", "the board"]) await button(asked(10), word).click()
+      await button(page, "Send").click()
+      await seen(11)
+      await button(page, "Skip").click()
+      await seen(12)
+      await field.fill("Vou à praia com o Miguel")
+      await says(page.locator("[data-slot=chat-pad]"), "6 words")
+      await button(page, "Send").click()
+      await says(page.locator("[data-slot=chat-pad]"), "11 of 12 answered")
+      await lacks(main(page).or(page.locator("[data-slot=chat-test]")).last(), "It should be")
+      await button(page, "Question 11 of 12").click()
+      await field.fill("Onde está a prancha")
+      await button(page, "Send").click()
+      await says(page.locator("[data-slot=chat-pad]"), "All answered")
+      await button(page, "Hand in").click()
+      await shown(page.getByText("10 of 11,").filter({ visible: true }).first(), "The score")
+    },
+  },
+  {
+    screen: "chapter-test",
+    state: "hand-in",
+    does: "an answer can be changed before it is handed in",
+    run: async (page) => {
+      await button(page, "Às três menos vinte.").click()
+      await button(page, "Às duas e vinte.").click()
+      await says(page.locator("[data-slot=chat-pad]"), "11 of 12 answered")
+      await button(page, "Hand in").click()
+      await shown(page.getByText("9 of 11,").filter({ visible: true }).first(), "The score")
+    },
+  },
+  {
+    screen: "chapter-test",
+    state: "words",
+    does: "the keyboard goes from one question to the next",
+    on: ["desk"],
+    run: async (page) => {
+      const asked = (n) => page.getByRole("group", { name: `Question ${n} of 12` })
+      await button(page, "O").press("Enter")
+      await button(page, "Send").press("Enter")
+      await focused(asked(7), "question 7")
+      await button(page, "Saímos").press("Enter")
+      await focused(asked(8), "question 8")
+      await button(asked(8), "Clouds at night").press("Enter")
+      await focused(asked(9), "question 9")
     },
   },
   {

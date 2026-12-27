@@ -809,7 +809,7 @@ function ChartBar({
           : (shape: React.ComponentProps<typeof RechartsPrimitive.Rectangle> & { index?: number }) => (
               <RechartsPrimitive.Rectangle
                 {...shape}
-                fill={lit(shape.index) ? "var(--primary)" : "color-mix(in oklab, var(--quiet-foreground) 45%, var(--background))"}
+                fill={lit(shape.index) ? "var(--primary)" : "var(--chart-quiet, color-mix(in oklab, var(--quiet-foreground) 45%, var(--background)))"}
               />
             )
       }

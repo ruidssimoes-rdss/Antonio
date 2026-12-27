@@ -130,6 +130,10 @@
   "known": true,
   "examples": [
    {
+    "name": "On your own picture",
+    "code": "import { AsteriskIcon, CalendarIcon, MessagesIcon, HomeIcon, PlusIcon, TicketIcon, UsersIcon } from \"@/components/icons\"\nimport { Person, schoolSky } from \"@/components/school\"\nimport { AppShell, AppShellFigure } from \"@/components/ui/app-shell\"\nimport { DayLine } from \"@/components/ui/day-line\"\nimport { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from \"@/components/ui/item\"\nimport { Text } from \"@/components/ui/text\"\n\n<div className=\"h-160 w-256 max-w-full overflow-hidden rounded-lg border\">\n  <AppShell\n    id=\"mare-stage-demo\"\n    look=\"list\"\n    list={{ icons: true }}\n    mainAs=\"section\"\n    brand={{ name: \"Maré\", logo: <AsteriskIcon /> }}\n    nav={[\n      { label: \"Today\", icon: HomeIcon },\n      { label: \"Bookings\", icon: TicketIcon },\n      { label: \"Calendar\", icon: CalendarIcon },\n      { label: \"Messages\", icon: MessagesIcon },\n      { label: \"Students\", icon: UsersIcon },\n    ].map((item) => ({ ...item, active: item.label === page, onSelect: () => setPage(item.label) }))}\n    stage={{\n      picture: schoolSky,\n      children: (\n        <AppShellFigure value=\"1.2 m\" detail=\"Baleal, low tide 13:32\">\n          <DayLine label=\"Tide, low at 13:32\" points={tide} now=\"10:15\" marks={[today[0], today[3]].map((booking) => ({ id: booking.id, at: booking.time, label: booking.student, media: <Person name={booking.student} /> }))} />\n        </AppShellFigure>\n      ),\n    }}\n    phoneLayout={{ action: { label: \"New booking\", icon: PlusIcon, onClick: () => setPage(\"Bookings\") } }}\n  >\n    <ItemGroup className=\"gap-0\">\n      {today.map((booking) => (\n        <Item key={booking.id} size=\"sm\" className=\"flex-nowrap px-0\">\n          <Person name={booking.student} />\n          <ItemContent className=\"gap-0\">\n            <ItemTitle>{booking.student}</ItemTitle>\n            <ItemDescription>{booking.lesson}</ItemDescription>\n          </ItemContent>\n          <Text>{booking.time}</Text>\n        </Item>\n      ))}\n    </ItemGroup>\n  </AppShell>\n</div>"
+   },
+   {
     "name": "List",
     "code": "import { cn } from \"cn\"\nimport { AsteriskIcon, DownloadIcon, FilterLinesIcon, LogOutIcon, MoonIcon, PlusIcon, SlidersIcon, SunIcon, UserIcon } from \"@/components/icons\"\nimport { AppShell } from \"@/components/ui/app-shell\"\nimport { Button } from \"@/components/ui/button\"\nimport { DataTable } from \"@/components/ui/data-table\"\nimport { DropdownMenuItem, DropdownMenuSeparator } from \"@/components/ui/dropdown-menu\"\nimport { Empty, EmptyHeader, EmptyTitle } from \"@/components/ui/empty\"\n\n<div className={cn(\"h-160 w-256 max-w-full overflow-hidden rounded-lg border\", night === null ? undefined : theme.themeClass)}>\n  <AppShell\n    id=\"mare-list-demo\"\n    look=\"list\"\n    mainAs=\"section\"\n    brand={{ name: \"Maré\", logo: <AsteriskIcon /> }}\n    nav={[\n      item(\"Overview\", \"Today\"),\n      item(\"Bookings\", \"Today\", String(bookings.length)),\n      item(\"Calendar\", \"Today\"),\n      item(\"Messages\", \"Today\", \"3\"),\n      item(\"Students\", \"People\"),\n      item(\"Instructors\", \"People\"),\n      item(\"Schools\", \"People\"),\n      item(\"Payouts\", \"Money\"),\n      item(\"Reports\", \"Money\"),\n    ]}\n    settings={{ ...item(\"Settings\"), active: false, onSelect: () => setPage(\"General\"), items: settings.map((label) => item(label)) }}\n    foot={[\n      {\n        label: \"António Ferreira\",\n        detail: \"Head of Product\",\n        menu: (\n          <>\n            <DropdownMenuItem>\n              <UserIcon />\n              Profile\n            </DropdownMenuItem>\n            <DropdownMenuItem onClick={() => setNight(!theme.night)}>\n              {theme.night ? <SunIcon /> : <MoonIcon />}\n              {theme.night ? \"Day\" : \"Night\"}\n            </DropdownMenuItem>\n            <DropdownMenuSeparator />\n            <DropdownMenuItem>\n              <LogOutIcon />\n              Sign out\n            </DropdownMenuItem>\n          </>\n        ),\n      },\n    ]}\n    stripActions={\n      page === \"Bookings\" ? (\n        <>\n          <Tool label=\"Filter\">\n            <FilterLinesIcon />\n          </Tool>\n          <Tool label=\"Columns\" className=\"@max-4xl/app-shell:hidden\">\n            <SlidersIcon />\n          </Tool>\n          <Tool label=\"Export\" className=\"@max-4xl/app-shell:hidden\">\n            <DownloadIcon />\n          </Tool>\n          <Button>New booking</Button>\n        </>\n      ) : settings.includes(page) ? (\n        <Button>Save changes</Button>\n      ) : undefined\n    }\n    phoneLayout={page === \"Bookings\" ? { action: { label: \"New booking\", icon: PlusIcon, onClick: () => {} } } : undefined}\n    panel={\n      booking && {\n        open: true,\n        onOpenChange: (open) => !open && setPicked(null),\n        title: booking.student,\n        children: <BookingDetails booking={booking} />,\n      }\n    }\n  >\n    {page === \"Bookings\" ? (\n      <DataTable\n        columns={columns}\n        data={bookings}\n        getRowId={({ id }) => id}\n        toolbar=\"none\"\n        pagination={false}\n        onRowClick={({ id }) => setPicked(id)}\n        currentRowId={picked ?? undefined}\n        focusColumns={booking ? [\"time\", \"student\", \"payment\"] : undefined}\n        groupBy={({ day }) => day}\n        groups={Object.entries(days).map(([id, label]) => ({ id, label, detail: `${bookings.filter(({ day }) => day === id).length} bookings`, defaultOpen: true }))}\n        phoneRow={({ student, time, lesson, school, payment }) => ({ title: student, description: `${time}, ${lesson}, ${school}`, end: payment === \"Paid\" ? undefined : <Payment value={payment} /> })}\n      />\n    ) : page === \"General\" ? (\n      <General />\n    ) : (\n      <Empty>\n        <EmptyHeader>\n          <EmptyTitle>Nothing in {page} yet</EmptyTitle>\n        </EmptyHeader>\n      </Empty>\n    )}\n  </AppShell>\n</div>"
    },
@@ -538,6 +542,40 @@
    }
   ]
  },
+ "chat-question": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Choose one, pick a reply, true or false",
+    "code": "\n\n<Asked items={inChat} />"
+   },
+   {
+    "name": "Something to read",
+    "code": "\n\n<Asked items={[tide]} />"
+   },
+   {
+    "name": "Find the mistake, match",
+    "code": "\n\n<Asked items={words} />"
+   },
+   {
+    "name": "Written from a pad",
+    "code": "\n\n<Asked items={typed} start={{ rising: \"A maré\" }} />"
+   },
+   {
+    "name": "Marked",
+    "code": "import { ChatQuestion } from \"@/components/ui/chat-question\"\n\n<Brand>\n  {marked.map(([item, value]) => <ChatQuestion key={item.id} item={item} value={value} state=\"marked\" lang=\"pt-PT\" />)}\n</Brand>"
+   }
+  ]
+ },
+ "chat-test": {
+  "known": true,
+  "examples": [
+   {
+    "name": "A test, start to result",
+    "code": "import { cn } from \"cn\"\nimport { Face } from \"@/components/faces\"\nimport { ChatTest } from \"@/components/ui/chat-test\"\n\n<div className={cn(\"brand-sample w-full max-w-110 overflow-hidden rounded-xl border\", themeClass)}>\n  <ChatTest\n    title=\"Reading the waves\"\n    media={<img src=\"/media/surf.jpg\" alt=\"\" />}\n    from={{ name: \"Marta\", face: <Face name=\"Marta Silva\" /> }}\n    items={test}\n    pass={3}\n    letters=\"áàâãçéêíóôõú\"\n    lang=\"pt-PT\"\n    className=\"h-170\"\n  />\n</div>"
+   }
+  ]
+ },
  "checkbox": {
   "known": true,
   "examples": [
@@ -817,6 +855,19 @@
    {
     "name": "Disabled",
     "code": "import { DatePicker } from \"@/components/ui/date-picker\"\n\n<DatePicker aria-label=\"Tag due, disabled\" defaultValue={tagDay} disabled className=\"w-64\" />"
+   }
+  ]
+ },
+ "day-line": {
+  "known": true,
+  "examples": [
+   {
+    "name": "With people",
+    "code": "import { Person } from \"@/components/school\"\nimport { DayLine } from \"@/components/ui/day-line\"\nimport { Text } from \"@/components/ui/text\"\n\n<div className=\"flex w-full max-w-170 flex-col items-center gap-6\">\n  <DayLine label=\"Tide at Baleal, low at 13:32\" points={tide} now=\"09:45\" marks={lessons.map((lesson) => ({ id: lesson.at, at: lesson.at, label: lesson.who, media: <Person name={lesson.who} />, onSelect: () => setPicked(lesson) }))} />\n  <Text>\n    {picked.at}, {picked.who}\n  </Text>\n</div>"
+   },
+   {
+    "name": "The line alone",
+    "code": "import { DayLine } from \"@/components/ui/day-line\"\n\n<div className=\"w-full max-w-170\">\n  <DayLine label=\"How busy the beach gets, most at 15:00\" points={[{ at: \"07:00\", level: 0.05 }, { at: \"11:00\", level: 0.7 }, { at: \"13:00\", level: 0.45 }, { at: \"15:00\", level: 0.95 }, { at: \"19:00\", level: 0.1 }]} />\n</div>"
    }
   ]
  },

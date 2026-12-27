@@ -75,6 +75,7 @@ import {
   CourseFrameIcon,
   CourseOutlineIcon,
   CropRatioIcon,
+  DayLineIcon,
   DensityStripIcon,
   DiffIcon,
   DrawerIcon,
@@ -107,6 +108,8 @@ import {
   MegaphoneIcon,
   ModalIcon,
   NarratorIcon,
+  ChatQuestionIcon,
+  ChatTestIcon,
   NavigationMenuIcon,
   NumberFieldIcon,
   NumberFormatIcon,
@@ -191,6 +194,7 @@ import { ContextMeterDemo } from "./demos/context-meter"
 import { CopyButtonDemo } from "./demos/copy-button"
 import { DataTableDemo } from "./demos/data-table"
 import { DatePickerDemo } from "./demos/date-picker"
+import { DayLineDemo } from "./demos/day-line"
 import { DensityStripDemo } from "./demos/density-strip"
 import { PeriodPickerDemo } from "./demos/period-picker"
 import { InvoiceDemo } from "./demos/invoice"
@@ -260,6 +264,7 @@ import { SkeletonDemo } from "./demos/skeleton"
 import { SliderDemo } from "./demos/slider"
 import { OrbDemo } from "./demos/orb"
 import { NarratorDemo } from "./demos/narrator"
+import { ChatQuestionDemo, ChatTestDemo } from "./demos/chat-test"
 import { PulseDemo } from "./demos/pulse"
 import { SpinnerDemo } from "./demos/spinner"
 import { StatCardDemo } from "./demos/stat-card"
@@ -557,8 +562,9 @@ import { Button } from "@/components/ui/button"
     Demo: AppShellDemo,
     code: `import { AsteriskIcon, CircleUserIcon, DownloadIcon, MoonIcon, PlusIcon } from "@/components/icons"
 
-import { AppShell } from "@/components/ui/app-shell"
+import { AppShell, AppShellFigure } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
+import { DayLine } from "@/components/ui/day-line"
 
 // List: names down the left, a bar with where you are and the page's tools.
 // A new group starts 20 under the last. Settings opens its pages under it,
@@ -586,6 +592,26 @@ import { Button } from "@/components/ui/button"
     <BookingsTable />
   </AppShell>
 </div>
+
+// On your own picture: the page is a sheet over it on every screen, with one
+// figure on the sky. Every row needs an icon.
+<AppShell
+  look="list"
+  list={{ icons: true }}
+  brand={{ name: "Maré", logo: <AsteriskIcon /> }}
+  nav={nav}
+  stage={{
+    picture: { src: "/clouds-day.webp", srcDark: "/clouds-night.webp" },
+    children: (
+      <AppShellFigure value="1.2 m" detail="Baleal, low tide 13:32">
+        <DayLine label="Tide, low at 13:32" points={tide} />
+      </AppShellFigure>
+    ),
+  }}
+  phoneLayout={{ action: { label: "New booking", icon: PlusIcon, onClick: newBooking } }}
+>
+  <Today />
+</AppShell>
 
 // No icons, Settings pinned at the foot, Search opens
 // Command over the nav. The panel scrolls, not the window.
@@ -673,10 +699,14 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
       "List, in an app: `list={{ icons: true }}` puts each page's icon before its name. `views` is a menu after the page's name, for the same page seen another way (Members, Roles). A `foot` row takes a `face`.",
       "List, the page's title: the last name in the bar is the page's h1. A page that draws its own sets `list={{ heading: false }}`.",
       "List, a record: `panel` is a 360px column with a bar of its own, and the page gives it the room; under 1024px it fills the screen, with Back. `aside` stands the same way and stays.",
-      "List under 896px (1024px with `scroll=\"page\"`): the bar is the brand and Menu, which opens the list over the whole screen with Search first and the account at the foot. The page starts with its name, its icon buttons and `phoneLayout.action`.",
-      "List, on a phone, with `list.icons` and an icon on every row: a floating bar of icons at the foot holds the first four pages and Menu, on every page, so put the four used most first and give each an icon that is clear without its name. The page starts at the top with its name, and Back when the step before leads somewhere. `phoneLayout={{ layout: \"menu\" }}` keeps the button at the top.",
-      "List, on a tablet, with the same icons: from 672px a rail (80px) holds Menu and the first six pages, each icon over its name; Menu opens the whole list over the page. The whole list is back at 896px with a mouse, at 1024px under a finger, and at 1280px while an `aside` stands beside the page.",
-      "`phoneLayout.footer` pins a record's main button at the foot of a phone, over the bar.",
+      "List, on a phone or a tablet, with `list.icons` and an icon on every row: the page is a sheet that stands on a sky. Its bar of icons holds the first four pages, Menu, and `phoneLayout.action` as the round button, so put the four used most first and give each an icon that is clear without its name. Menu opens every page. From 1024px the whole list is back, unless the page has a `stage`.",
+      "`stage={{ picture: { src, srcDark } }}`: your own picture as the sky, at every width, desktop too. `crop` says where it sits on a phone, a tablet and wider. No picture gives the theme's plain sky, `--sky`.",
+      "`stage.children` stands on the sky: an App Shell Figure, which is one large value, a line under it and room for a drawing (Day Line, a small Chart, faces). One figure per page, the thing people come to check.",
+      "`stage.page`: `narrow` (the default) keeps the page a 380px column beside the sky from 1024px, for a short list or a record. `wide` puts it under the figure at full width, for tables and calendars. A page with no figure takes the whole height.",
+      "On a phone the sheet with a figure over it is pulled: drag it by its top, tap the grip or use the arrow keys. It rests at three heights.",
+      "`phoneLayout.footer` pins a record's main button at the foot. With a way back on the page it takes the bar's place, so Back and the button are all there is.",
+      "A `panel` on the sky is a second sheet: over the page on a phone, beside it with room. `foot` pins its buttons, `control` puts one at its top, and `showTitle={false}` keeps the title for a screen reader.",
+      "List without icons under 896px (1024px with `scroll=\"page\"`), or with `phoneLayout={{ layout: \"menu\" }}`: the bar is the brand and Menu, which opens the list over the whole screen with Search first and the account at the foot. The page starts with its name, its icon buttons and `phoneLayout.action`.",
       "Added to a phone's home screen: set `viewportFit: \"cover\"` in the app's viewport, and the bar and the page keep clear of the edges.",
       "List, more: `list={{ width: \"wide\" }}` is 380px from a 1280px window; `list.top`, `list.foot` and `list.content` put your own words over, under or in place of the rows. `scroll=\"page\"` scrolls the window instead of the page area, for a site.",
       "`look=\"strip\"`, the default: the sidebar sits on the page colour with no border; the panel on `--sheet` is the only surface. Nothing stacks inside it: sections sit on thin rules, tables keep their frame.",
@@ -793,6 +823,7 @@ import {
       "Next to a name in lists, comments and the account menu.",
       "Always give a fallback with initials, shown while the image loads or when there is none.",
       "Badge for status, like online. Group with a count when space is tight.",
+      "Four sizes: `sm` 24px, the default 32px, `lg` 40px, and `xl` 64px at the top of a record.",
     ],
   },
   {
@@ -963,6 +994,7 @@ import { Button } from "@/components/ui/button"
       "Ghost inside rows, title pills and toolbars, where a fill would be loud.",
       "Destructive only for actions that delete or cannot be undone.",
       "`busy` while what it started is running: dots at the same width, focus kept, more presses and submits ignored. Keep the label as it was, never a second one like Saving.",
+      "`size=\"face\"` is round and 44px across, for an Avatar that opens something.",
       "Under a finger it is 44px tall. The small sizes and icon buttons keep their size and answer in a 44px area.",
     ],
   },
@@ -1230,6 +1262,7 @@ import { Label } from "@/components/ui/label"
     use: [
       "Choices that are saved later, with the rest of a form.",
       "Picking several rows in a Table.",
+      "`look=\"round\"` for a list of things to do, ticked off as they are done.",
       "For a setting that applies straight away, use a Switch.",
     ],
   },
@@ -1693,6 +1726,41 @@ const columns = helper.columns([
     ],
   },
   {
+    slug: "day-line",
+    name: "Day Line",
+    group: "Data and Display",
+    icon: DayLineIcon,
+    description: "A day as one line that rises and falls, with who or what is on it at their hour.",
+    Demo: DayLineDemo,
+    code: `import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { DayLine } from "@/components/ui/day-line"
+
+// points are the day's highs and lows, each a time and a height from 0 to 1.
+<DayLine
+  label="Tide at Baleal, low at 13:32"
+  points={[
+    { at: "06:00", level: 0.8 },
+    { at: "13:32", level: 0.1 },
+    { at: "20:00", level: 0.9 },
+  ]}
+  now="09:45"
+  marks={lessons.map((lesson) => ({
+    id: lesson.id,
+    at: lesson.start,
+    label: lesson.who,
+    media: <Avatar><AvatarFallback>SN</AvatarFallback></Avatar>,
+    onSelect: () => open(lesson.id),
+  }))}
+/>`,
+    use: [
+      "The shape of one day, with a few people or things on it: a tide with its lessons, a kitchen's busy hours with its bookings.",
+      "`from` and `to` set the hours it covers, 07:00 to 19:00 unless you say. `now` draws an upright line.",
+      "A mark with `onSelect` is a button, 44px across. Keep to about six, an hour apart or more, so none stands on another.",
+      "It takes the colour of the text around it, so it works on App Shell's picture as well as on a page.",
+      "For figures people read off, use Chart. For a day someone plans in, use Schedule.",
+    ],
+  },
+  {
     slug: "density-strip",
     name: "Density Strip",
     group: "Data and Display",
@@ -1761,6 +1829,7 @@ import {
     use: [
       "The facts about one thing: a record's owner, status, dates and ids.",
       "Vertical for narrow spaces like a side panel, two columns where there is width.",
+      "`layout=\"icons\"` for four to six facts at the top of a record, two to a row: each label is an icon with its words inside it for a screen reader.",
       "Many records with the same fields belong in a Table.",
     ],
   },
@@ -2361,6 +2430,76 @@ import { Question, QuestionChoice, QuestionFeedback, QuestionList, QuestionPromp
     ],
   },
   {
+    slug: "chat-test",
+    name: "Chat Test",
+    group: "Inputs",
+    icon: ChatTestIcon,
+    description: "A test as one conversation: someone writes, each answer becomes the learner's own message, and the score comes in the same chat.",
+    Demo: ChatTestDemo,
+    code: `import { Avatar, AvatarImage } from "@/components/ui/avatar"
+import { ChatTest } from "@/components/ui/chat-test"
+import type { ChatItem } from "@/components/ui/chat-question"
+
+const items: ChatItem[] = [
+  { id: "wake", kind: "choice", look: "replies", say: "A que horas acordas?", hint: "You wake up at seven.", options: ["Acorda às sete.", "Acordo às sete."], answer: "Acordo às sete." },
+  { id: "board", kind: "write", say: "Já estou na praia.", hint: "Ask her: where is the board?", answer: "Onde está a prancha?" },
+]
+
+<ChatTest
+  title="Reading the waves"
+  media={<img src="/media/surf.jpg" alt="" />}
+  from={{ name: "Marta", face: <AvatarImage src="/marta.jpg" alt="" /> }}
+  items={items}
+  pass={2}
+  letters="áàâãçéêíóôõú"
+  lang="pt-PT"
+  progress={saved}
+  onProgressChange={save}
+  onHandIn={(result) => finish(result)}
+  onClose={leave}
+/>`,
+    use: [
+      "A whole screen: it is as tall as the window and scrolls inside itself. From `1024px` its picture stands beside the chat.",
+      "Nothing is marked before Hand in. The step before it names what is still blank, and any message can be pressed and changed.",
+      "`onProgressChange` gives the answers, the place and the plays used. Save them and pass them back as `progress` to pick a test up again, or with `handedIn` to show its result.",
+      "A slip of an accent counts as right and is pointed out. A `note` is never scored.",
+      "It reads best when the questions follow one another as a real chat would. Questions drawn at random need messages that stand alone.",
+      "Every word is in `labels` and `questionLabels`. For questions that are marked as they go, use Question.",
+    ],
+  },
+  {
+    slug: "chat-question",
+    name: "Chat Question",
+    group: "Inputs",
+    icon: ChatQuestionIcon,
+    description: "One question asked as a message, in ten kinds, with the answer as the learner's own message.",
+    Demo: ChatQuestionDemo,
+    code: `import { ChatQuestion } from "@/components/ui/chat-question"
+
+<ChatQuestion
+  item={{
+    id: "wake",
+    kind: "choice",
+    look: "replies",
+    say: "A que horas acordas?",
+    hint: "You wake up at seven.",
+    options: ["Acorda às sete.", "Acordo às sete."],
+    answer: "Acordo às sete.",
+  }}
+  value={value}
+  onValueChange={setValue}
+  state="open"
+  lang="pt-PT"
+/>`,
+    use: [
+      "Answered in the chat: `choice` (rows, or `look` `replies` or `pair`), `pictures`, `mistake` and `match`.",
+      "Answered from a pad the screen brings: `gap`, `build`, `voice`, `write` and `note`. Chat Test has the pad.",
+      "`state` is `open`, `answered` (the choices fold away, the answer can be pressed) or `marked` (right, almost or wrong in words, with what it should have been).",
+      "ChatTicket is something to read inside a message: a ticket, a timetable, a tide table. Pass it as `detail` with the question as `ask`.",
+      "`markChat` gives the mark of an answer, for a score of your own.",
+    ],
+  },
+  {
     slug: "section-reader",
     name: "Section Reader",
     group: "Layout",
@@ -2766,6 +2905,7 @@ import {
 </Item>`,
     use: [
       "One entry in a list: a booking, a school, a person or a release.",
+      "ItemCount in the media's place says how long until it, or how many: a figure with its unit under it, `current` for now.",
       "Group items with ItemGroup. Render it as a link when the whole row should open something.",
       "For a short list of label and value rows in a side panel or a card, use ItemGroup with variant=\"outline\" and size sm items: one frame, 32px rows, a hairline between them.",
       "Use Table when entries are compared column by column, and Card when one entry needs a panel of its own.",
@@ -4964,6 +5104,7 @@ import { Toggle } from "@/components/ui/toggle"
     use: [
       "A few short options that change a view, like a lesson level or sort order.",
       "Add multiple when more than one can be on.",
+      "`size=\"touch\"` is 44px tall, for choices on a sheet.",
       "To switch between whole panels of content, use Tabs. In a form, use Radio Group.",
     ],
   },

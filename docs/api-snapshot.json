@@ -240,6 +240,7 @@
       "scroll",
       "scrollRef",
       "settings",
+      "stage",
       "stripActions",
       "stripEnd",
       "takeover",
@@ -258,6 +259,11 @@
     "AppShellAsideStepper": null,
     "AppShellAsideWidth": null,
     "AppShellBrand": null,
+    "AppShellFigure": [
+      "children",
+      "detail",
+      "value"
+    ],
     "AppShellFootRow": null,
     "AppShellLabels": null,
     "AppShellList": null,
@@ -265,6 +271,7 @@
     "AppShellNavItem": null,
     "AppShellPanel": null,
     "AppShellPhoneLayout": null,
+    "AppShellStage": null,
     "AppShellTakeover": null,
     "AppShellViews": null,
     "useSearchShortcut": null
@@ -1707,6 +1714,58 @@
     ],
     "useChartAnimation": null
   },
+  "chat-question.tsx": {
+    "chatAnswered": null,
+    "ChatItem": null,
+    "ChatMark": null,
+    "ChatQuestion": [
+      "item",
+      "labels",
+      "lang",
+      "onChange",
+      "onPlayed",
+      "onValueChange",
+      "played",
+      "state",
+      "value"
+    ],
+    "ChatQuestionLabels": null,
+    "ChatTicket": [
+      "end",
+      "facts",
+      "lang",
+      "start"
+    ],
+    "chatTiles": null,
+    "ChatValue": null,
+    "chatWords": null,
+    "markChat": null
+  },
+  "chat-test.tsx": {
+    "ChatTest": [
+      "className",
+      "from",
+      "items",
+      "labels",
+      "lang",
+      "letters",
+      "media",
+      "mediaFocus",
+      "onClose",
+      "onHandIn",
+      "onLeave",
+      "onProgressChange",
+      "pass",
+      "progress",
+      "questionLabels",
+      "subtitle",
+      "subtitleLang",
+      "title",
+      "tools"
+    ],
+    "ChatTestProgress": null,
+    "ChatTestResult": null
+  },
   "checkbox.tsx": {
     "Checkbox": [
       "checked",
@@ -1717,6 +1776,7 @@
       "id",
       "indeterminate",
       "inputRef",
+      "look",
       "name",
       "nativeButton",
       "onCheckedChange",
@@ -2376,6 +2436,18 @@
       "value"
     ],
     "DateRangePreset": null
+  },
+  "day-line.tsx": {
+    "DayLine": [
+      "from",
+      "label",
+      "marks",
+      "now",
+      "points",
+      "to"
+    ],
+    "DayLineMark": null,
+    "DayLinePoint": null
   },
   "density-strip.tsx": {
     "DensityBin": null,
@@ -3398,6 +3470,11 @@
     ],
     "ItemActions": [],
     "ItemContent": [],
+    "ItemCount": [
+      "current",
+      "unit",
+      "value"
+    ],
     "ItemDescription": [],
     "ItemFooter": [],
     "ItemGroup": [
@@ -3454,6 +3531,7 @@
       "onSlowerChange",
       "peaks",
       "playing",
+      "playsLeft",
       "slowRate",
       "slower",
       "src",

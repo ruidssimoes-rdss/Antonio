@@ -546,6 +546,30 @@
    "also": ""
   },
   {
+   "name": "AppShellFigure",
+   "props": [
+    {
+     "name": "value",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "detail",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The content."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  },
+  {
    "name": "AppShell",
    "props": [
     {
@@ -654,6 +678,12 @@
      "type": "AppShellPhoneLayout",
      "required": false,
      "description": "The phone layout (below 768px): the menu button unless set, or the dock."
+    },
+    {
+     "name": "stage",
+     "type": "AppShellStage",
+     "required": false,
+     "description": "Added."
     },
     {
      "name": "foldBelow",
@@ -945,7 +975,7 @@
    "props": [
     {
      "name": "size",
-     "type": "\"default\" | \"sm\" | \"lg\"",
+     "type": "\"default\" | \"sm\" | \"lg\" | \"xl\"",
      "required": false,
      "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
@@ -1258,7 +1288,7 @@
     },
     {
      "name": "size",
-     "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"xl\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | \"icon-xl\"",
+     "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"xl\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | \"icon-xl\" | \"face\"",
      "required": false,
      "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
@@ -1799,10 +1829,235 @@
    "also": ""
   }
  ],
+ "chat-question": [
+  {
+   "name": "ChatTicket",
+   "props": [
+    {
+     "name": "start",
+     "type": "{ label: string; value: string }",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "end",
+     "type": "{ label: string; value: string }",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "facts",
+     "type": "{ label: string; value: string }[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "lang",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "ChatQuestion",
+   "props": [
+    {
+     "name": "item",
+     "type": "ChatItem",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "ChatValue",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: ChatValue) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "state",
+     "type": "\"open\" | \"answered\" | \"marked\"",
+     "required": false,
+     "description": "",
+     "default": "\"open\""
+    },
+    {
+     "name": "onChange",
+     "type": "() => void",
+     "required": false,
+     "description": "The answer was pressed, to change it."
+    },
+    {
+     "name": "played",
+     "type": "number",
+     "required": false,
+     "description": "How many times a voice message has been played.",
+     "default": "0"
+    },
+    {
+     "name": "onPlayed",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "lang",
+     "type": "string",
+     "required": false,
+     "description": "The language being learnt."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ChatQuestionLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without onChange)"
+  }
+ ],
+ "chat-test": [
+  {
+   "name": "ChatTest",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "The title."
+    },
+    {
+     "name": "subtitle",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "subtitleLang",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "media",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The test's picture: beside the chat from 1024px, and under the score."
+    },
+    {
+     "name": "mediaFocus",
+     "type": "string",
+     "required": false,
+     "description": "What to keep in view where the picture is cut tall, as \"40% 50%\"."
+    },
+    {
+     "name": "from",
+     "type": "{ name: string; face?: React.ReactNode }",
+     "required": true,
+     "description": "Who asks: an Avatar's child as the face."
+    },
+    {
+     "name": "items",
+     "type": "ChatItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "pass",
+     "type": "number",
+     "required": false,
+     "description": "How many right answers pass it."
+    },
+    {
+     "name": "progress",
+     "type": "Partial<ChatTestProgress>",
+     "required": false,
+     "description": "Where to start from: a test picked up again, or one already handed in."
+    },
+    {
+     "name": "onProgressChange",
+     "type": "(progress: ChatTestProgress) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onHandIn",
+     "type": "(result: ChatTestResult) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onClose",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onLeave",
+     "type": "() => void",
+     "required": false,
+     "description": "After the result; onClose without it.",
+     "default": "onClose"
+    },
+    {
+     "name": "tools",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "At the end of the top row: a Timer, a Theme Toggle."
+    },
+    {
+     "name": "letters",
+     "type": "string",
+     "required": false,
+     "description": "Letters a keyboard may lack, one button each over the field.",
+     "default": "\"\""
+    },
+    {
+     "name": "lang",
+     "type": "string",
+     "required": false,
+     "description": "The language being learnt."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ChatTestLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "questionLabels",
+     "type": "Partial<ChatQuestionLabels>",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
  "checkbox": [
   {
    "name": "Checkbox",
-   "props": [],
+   "props": [
+    {
+     "name": "look",
+     "type": "\"round\"",
+     "required": false,
+     "description": ""
+    }
+   ],
    "also": "CheckboxPrimitive.Root.Props"
   },
   {
@@ -3169,6 +3424,53 @@
    "also": ""
   }
  ],
+ "day-line": [
+  {
+   "name": "DayLine",
+   "props": [
+    {
+     "name": "points",
+     "type": "DayLinePoint[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "marks",
+     "type": "DayLineMark[]",
+     "required": false,
+     "description": "",
+     "default": "[]"
+    },
+    {
+     "name": "from",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"07:00\""
+    },
+    {
+     "name": "to",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"19:00\""
+    },
+    {
+     "name": "now",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "What the line is: \"Tide at Baleal, low at 13:32\"."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
  "density-strip": [
   {
    "name": "DensityStrip",
@@ -3240,7 +3542,7 @@
    "props": [
     {
      "name": "layout",
-     "type": "\"vertical\" | \"columns\" | \"half\"",
+     "type": "\"vertical\" | \"columns\" | \"half\" | \"icons\"",
      "required": false,
      "description": "",
      "default": "\"vertical\""
@@ -5705,6 +6007,30 @@
    "also": "<div>"
   },
   {
+   "name": "ItemCount",
+   "props": [
+    {
+     "name": "value",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "unit",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "current",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  },
+  {
    "name": "ItemContent",
    "props": [],
    "also": "<div>"
@@ -5885,6 +6211,12 @@
      "type": "(value: number) => void",
      "required": false,
      "description": "The waveform was moved, 0 to 100."
+    },
+    {
+     "name": "playsLeft",
+     "type": "number",
+     "required": false,
+     "description": "How many times it may still be played (look wave)."
     },
     {
      "name": "labels",
@@ -11281,7 +11613,7 @@
     },
     {
      "name": "size",
-     "type": "\"default\" | \"sm\" | \"lg\"",
+     "type": "\"default\" | \"sm\" | \"touch\" | \"lg\"",
      "required": false,
      "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""

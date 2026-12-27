@@ -180,6 +180,7 @@ const intents: Record<string, Intents> = {
   "piece/tree-view": { intents: ["show nested folders and files", "folders with arrows that open", "list of folders on the side"] },
   "piece/diff": { intents: ["show what changed between two texts", "red and green lines of what changed"] },
   "piece/activity-calendar": { intents: ["show daily activity as a heat map", "streak calendar", "squares showing which days were active", "contribution graph", "which days someone was active"] },
+  "piece/day-line": { intents: ["show a day as a curve with people on it", "draw the tide with the hour it is"] },
   "piece/density-strip": { intents: ["show where rows fall in time and narrow them"] },
 
   // Content
@@ -234,6 +235,8 @@ const intents: Record<string, Intents> = {
   "piece/read-along": { intents: ["highlight the words being said", "tap a sentence to hear it", "show the transcript of a recording"] },
   "piece/narrator": { intents: ["show a voice reading a long text aloud", "round bubble of soft blue that moves with the voice", "something calm to look at while an audiobook plays"], notFor: [{ when: "an assistant is doing the talking", signals: ["assistant", "agent", "thinking"], use: "pulse" }] },
   "piece/your-turn": { intents: ["pause for the learner to answer out loud"] },
+  "piece/chat-test": { intents: ["a quiz that feels like texting someone", "test someone in a chat, with the score at the end", "turn a list of questions into a conversation"] },
+  "piece/chat-question": { intents: ["quick replies to pick from under a message", "find the wrong word in a sentence", "match words to their meanings", "true or false inside a message"] },
   "piece/timer": { intents: ["show the time left on a timed test"] },
   "piece/note": {
     intents: ["good to know note in a lesson", "watch out note beside the text", "tinted callout in a read"],
@@ -275,6 +278,7 @@ const intents: Record<string, Intents> = {
   "block/chapter": { intents: ["course home page for a learner", "chapter page with its lessons"] },
   "block/read-along-lesson": { intents: ["a lesson to read, listen to or both", "an audiobook page that follows the voice"] },
   "block/practice": { intents: ["practice questions after a lesson"] },
+  "block/chapter-test": { intents: ["test at the end of a chapter as a conversation"] },
   "block/exam": { intents: ["timed exam with parts and hand in"] },
   "block/results": { intents: ["results after a quiz or exam with the score"] },
   "block/verb-forms": { intents: ["grammar page for a verb in every tense"] },

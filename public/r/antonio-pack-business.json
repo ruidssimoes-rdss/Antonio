@@ -6,6 +6,7 @@
   "registryDependencies": [
     "@antonio/antonio-theme",
     "@antonio/billing-usage",
+    "@antonio/day-line",
     "@antonio/density-strip",
     "@antonio/document-viewer",
     "@antonio/inspector",
@@ -25,6 +26,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.12.0"
+    "release": "6.13.0"
   }
 }

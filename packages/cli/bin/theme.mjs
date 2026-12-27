@@ -247,8 +247,8 @@ const tokens = {
 }
 
 // Tokens the generator leaves as globals.css has them: shadows, the bubble
-// tints, which read Primary themselves, and the cloth's grain settings.
-export const leftAlone = ["panel-shadow", "paper-shadow", "thumb-shadow", "bubble-tint", "bubble-tint-hover", "cloth-ring", "cloth-ring-hover", "cloth-inset", "cloth-sheet-ring", "cloth-grain-opacity", "cloth-grain-blend"]
+// tints, which read Primary themselves, the cloth's grain settings, and the sky.
+export const leftAlone = ["panel-shadow", "paper-shadow", "thumb-shadow", "bubble-tint", "bubble-tint-hover", "cloth-ring", "cloth-ring-hover", "cloth-inset", "cloth-sheet-ring", "cloth-grain-opacity", "cloth-grain-blend", "sky", "sky-foreground"]
 
 // What never takes the base's tint: white that has to stay white, and the
 // shades that sit over pictures.

@@ -34,7 +34,8 @@ function score(thing: Found, typed: string[]) {
   const name = thing.name.toLowerCase()
   if (name === typed.join(" ")) return 4
   if (thing.place.toLowerCase() === typed.join(" ")) return 1
-  if (name.startsWith(typed.join(" "))) return 3
+  // Of two names that start with it, the page people mean by the word itself.
+  if (name.startsWith(typed.join(" "))) return thing.synonyms.some((word) => word.toLowerCase() === typed.join(" ")) ? 3.5 : 3
   if (starts(thing.name)) return 2
   if (thing.synonyms.some((word) => word.toLowerCase() === typed.join(" "))) return 2
   return starts(thing.synonyms.join(" ")) ? 1 : 0

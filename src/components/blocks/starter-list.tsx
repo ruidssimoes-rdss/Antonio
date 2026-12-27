@@ -9,7 +9,8 @@ import {
   UsersIcon,
 } from "@/components/icons"
 import { Person, PersonName, school } from "@/components/school"
-import { AppShell, type AppShellAside } from "@/components/ui/app-shell"
+import { AppShell, AppShellFigure, type AppShellAside } from "@/components/ui/app-shell"
+import { AvatarGroup, AvatarGroupCount } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
@@ -19,7 +20,6 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/
 import { Field, FieldDescription, FieldGroup } from "@/components/ui/field"
 import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/components/ui/filter-bar"
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
-import { FocusedColumn } from "@/components/ui/page-column"
 import { SearchInput } from "@/components/ui/search-input"
 
 // List starter: a list page to start an app from, in the App Shell (List),
@@ -168,6 +168,20 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
       id="starter-list"
       aside={aside ?? undefined}
       {...school("Students")}
+      stage={{
+        ...school("Students").stage,
+        page: "wide",
+        children: inView.length > 0 && (
+          <AppShellFigure value={inView.length} detail={currentView.value === "stopped" ? "Students who stopped" : currentView.value === "private" ? "Students in private lessons" : "Students this season"}>
+            <AvatarGroup className="justify-center">
+              {inView.slice(0, 6).map(({ id, name }) => (
+                <Person key={id} name={name.replace(" de Albuquerque e Vasconcelos", "")} size="lg" />
+              ))}
+              {inView.length > 6 && <AvatarGroupCount>+{inView.length - 6}</AvatarGroupCount>}
+            </AvatarGroup>
+          </AppShellFigure>
+        ),
+      }}
       contentAlign="top"
       views={{
         label: "Students view",
@@ -189,7 +203,6 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
         title: "New student",
         actions: <Button onClick={() => setCreating(false)}>Add student</Button>,
         children: (
-          <FocusedColumn>
             <FieldGroup>
               {[
                 { id: "new-name", label: "Name", value: "Inês Lopes" },
@@ -204,7 +217,6 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
               ))}
               <FieldDescription>They get an email with the day, the beach and what to bring.</FieldDescription>
             </FieldGroup>
-          </FocusedColumn>
         ),
       }}
       panel={

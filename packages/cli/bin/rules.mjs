@@ -39,6 +39,7 @@ export const rhythm = {
 // sizes. By file, with the components that do when a file has others too.
 export const readingPieces = {
   "answer-field": null,
+  "chat-question": ["ChatQuestion", "ChatTicket"],
   "course-frame": ["CourseHeading", "CourseSection"],
   "course-outline": null,
   "exam-part": null,

@@ -28,6 +28,8 @@
     "@antonio/card",
     "@antonio/carousel",
     "@antonio/chart",
+    "@antonio/chat-question",
+    "@antonio/chat-test",
     "@antonio/checkbox",
     "@antonio/code-block",
     "@antonio/collapsible",
@@ -42,6 +44,7 @@
     "@antonio/course-outline",
     "@antonio/data-table",
     "@antonio/date-picker",
+    "@antonio/day-line",
     "@antonio/density-strip",
     "@antonio/description-list",
     "@antonio/dialog",
@@ -159,6 +162,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.12.0"
+    "release": "6.13.0"
   }
 }

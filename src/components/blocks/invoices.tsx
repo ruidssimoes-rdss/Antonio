@@ -2,12 +2,15 @@
 
 import * as React from "react"
 
+import { BarChart } from "recharts"
+
 import { AsteriskIcon, LinkIcon, MailIcon, PaperclipIcon, PlusIcon, PrinterIcon, ReceiptIcon, TrashIcon } from "@/components/icons"
 import { school } from "@/components/school"
 import { AmountInput } from "@/components/ui/amount-input"
-import { AppShell } from "@/components/ui/app-shell"
+import { AppShell, AppShellFigure } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { ChartBar, ChartContainer } from "@/components/ui/chart"
 import { useCopied } from "@/components/ui/copy-button"
 import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/ui/combobox"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
@@ -36,7 +39,6 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle }
 import { SearchInput } from "@/components/ui/search-input"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { StatRow } from "@/components/ui/stat-row"
 import { Text } from "@/components/ui/text"
 import { Textarea } from "@/components/ui/textarea"
 import { Toaster, toast } from "@/components/ui/toast"
@@ -192,22 +194,36 @@ function said(title: string, undo?: () => void) {
   })
 }
 
+const leftOf = (list: Entry[]) => list.reduce((total, invoice) => total + sumInvoice(invoice).left, 0)
+
+// On the picture: what came in over the last 30 days, a bar a day with the
+// best ones in full ink, and what is still to come.
+const cameIn = [180, 225, 210, 250, 690, 430, 190, 215, 200, 240, 275, 750, 420, 205, 230, 90, 210, 985, 460, 190, 205, 215, 235, 260, 820, 410, 195, 240, 255, 430].map((amount, day) => ({ day, amount }))
+const best = cameIn.filter(({ amount }) => amount > 600).map(({ day }) => day)
+
+function Standing({ invoices }: { invoices: Entry[] }) {
+  const left = leftOf(invoices.filter(isOpen))
+  const late = leftOf(invoices.filter(filters[3].shows))
+  const all = cameIn.reduce((total, { amount }) => total + amount, 0)
+  return (
+    <AppShellFigure value={formatMoney(all * 100).replace(/[.,]00$/, "")} detail={`Last 30 days, ${formatMoney(left)} to come in${late ? `, ${formatMoney(late)} late` : ""}`}>
+      <ChartContainer config={{ amount: { label: "Came in" } }} className="h-28 w-full" aria-label={`Money in over the last 30 days, ${best.length} days over 600 euros`}>
+        <BarChart accessibilityLayer data={cameIn} margin={{ top: 0, right: 0, bottom: 0, left: 0 }} barCategoryGap={2}>
+          <ChartBar dataKey="amount" highlight={best} />
+        </BarChart>
+      </ChartContainer>
+    </AppShellFigure>
+  )
+}
+
 function List({ invoices, onOpen }: { invoices: Entry[]; onOpen: (invoice: Entry) => void }) {
   const [filter, setFilter] = React.useState("all")
   const [search, setSearch] = React.useState("")
   const shows = filters.find((each) => each.value === filter)?.shows ?? filters[0].shows
   const words = search.trim().toLocaleLowerCase()
   const shown = invoices.filter((invoice) => shows(invoice) && `${nameOf(invoice)} ${invoice.number}`.toLocaleLowerCase().includes(words))
-  const sum = (list: Entry[]) => formatMoney(list.reduce((total, invoice) => total + sumInvoice(invoice).left, 0))
   return (
     <div className="flex min-w-0 flex-col gap-6">
-      <StatRow
-        look="framed"
-        items={[
-          { label: "To come in", value: sum(invoices.filter(isOpen)) },
-          { label: "Overdue", value: sum(invoices.filter(filters[3].shows)) },
-        ]}
-      />
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
           <div className="max-w-full min-w-0 overflow-x-auto">
@@ -655,7 +671,7 @@ function Screen({ state }: { state: InvoicesState }) {
 
   return (
     <>
-      <AppShell key={invoice ? "invoice" : "list"} id={invoice ? "mare-invoice" : "mare-invoices"} {...school("Invoices")} contentAlign="top" {...page}>
+      <AppShell key={invoice ? "invoice" : "list"} id={invoice ? "mare-invoice" : "mare-invoices"} {...school("Invoices")} stage={{ ...school("Invoices").stage, page: "wide", children: invoice || !invoices.length ? undefined : <Standing invoices={invoices} /> }} contentAlign="top" {...page}>
         {invoice ? (
           writing ? (
             <Write key={invoice.id} invoice={invoice} problem={problem} noCustomer={noCustomer} onChange={write} />

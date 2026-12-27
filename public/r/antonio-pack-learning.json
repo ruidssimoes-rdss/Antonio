@@ -7,6 +7,9 @@
     "@antonio/antonio-theme",
     "@antonio/answer-field",
     "@antonio/chapter",
+    "@antonio/chapter-test",
+    "@antonio/chat-question",
+    "@antonio/chat-test",
     "@antonio/course-frame",
     "@antonio/course-outline",
     "@antonio/exam",
@@ -38,7 +41,7 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.12.0",
+    "release": "6.13.0",
     "changes": [
       {
         "date": "2026-12-12",

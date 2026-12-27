@@ -103,7 +103,13 @@
         "@antonio/antonio-faces",
         "@antonio/antonio-icons",
         "@antonio/app-shell",
-        "@antonio/avatar"
+        "@antonio/avatar",
+        "@antonio/badge",
+        "@antonio/checkbox",
+        "@antonio/day-line",
+        "@antonio/description-list",
+        "@antonio/item",
+        "@antonio/text"
       ],
       "files": [
         {
@@ -644,6 +650,55 @@
       ]
     },
     {
+      "name": "chat-question",
+      "type": "registry:ui",
+      "title": "Chat Question",
+      "description": "One question asked as a message, in ten kinds, with the answer as the learner's own message.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/answer-field",
+        "@antonio/antonio-icons",
+        "@antonio/avatar",
+        "@antonio/bubble",
+        "@antonio/listen-player"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/chat-question.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chat-question.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-test",
+      "type": "registry:ui",
+      "title": "Chat Test",
+      "description": "A test as one conversation: someone writes, each answer becomes the learner's own message, and the score comes in the same chat.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/avatar",
+        "@antonio/bubble",
+        "@antonio/button",
+        "@antonio/chat-question",
+        "@antonio/intro-card",
+        "@antonio/question",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/chat-test.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chat-test.tsx"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -959,6 +1014,22 @@
           "path": "src/components/ui/date-picker.tsx",
           "type": "registry:ui",
           "target": "@ui/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "day-line",
+      "type": "registry:ui",
+      "title": "Day Line",
+      "description": "A day as one line that rises and falls, with who or what is on it at their hour.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/day-line.tsx",
+          "type": "registry:ui",
+          "target": "@ui/day-line.tsx"
         }
       ]
     },
@@ -3570,6 +3641,7 @@
         "@antonio/antonio-icons",
         "@antonio/antonio-school",
         "@antonio/app-shell",
+        "@antonio/avatar",
         "@antonio/badge",
         "@antonio/button",
         "@antonio/data-table",
@@ -3579,7 +3651,6 @@
         "@antonio/field",
         "@antonio/filter-bar",
         "@antonio/input-group",
-        "@antonio/page-column",
         "@antonio/search-input"
       ],
       "files": [
@@ -3600,9 +3671,6 @@
         "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/button",
-        "@antonio/card",
-        "@antonio/checkbox",
-        "@antonio/empty",
         "@antonio/error-state",
         "@antonio/inspector",
         "@antonio/item",
@@ -3646,7 +3714,7 @@
       "name": "starter-overview",
       "type": "registry:block",
       "title": "Overview starter",
-      "description": "The page an app opens on: a few figures, who is waiting, and today.",
+      "description": "The page an app opens on: the one figure of the day on a picture, and what comes next.",
       "dependencies": [
         "recharts@^3.8.0"
       ],
@@ -3655,16 +3723,20 @@
         "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
+        "@antonio/bubble",
         "@antonio/button",
         "@antonio/card",
         "@antonio/chart",
         "@antonio/data-table",
         "@antonio/empty",
         "@antonio/error-state",
+        "@antonio/field",
         "@antonio/item",
         "@antonio/link",
         "@antonio/stat-card",
-        "@antonio/text"
+        "@antonio/text",
+        "@antonio/toast",
+        "@antonio/toggle-group"
       ],
       "files": [
         {
@@ -3919,12 +3991,16 @@
       "type": "registry:block",
       "title": "Invoices",
       "description": "Writing an invoice, sending it and getting it paid.",
+      "dependencies": [
+        "recharts@^3.8.0"
+      ],
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/button",
         "@antonio/card",
+        "@antonio/chart",
         "@antonio/combobox",
         "@antonio/copy-button",
         "@antonio/data-table",
@@ -3939,7 +4015,6 @@
         "@antonio/search-input",
         "@antonio/segmented-control",
         "@antonio/select",
-        "@antonio/stat-row",
         "@antonio/text",
         "@antonio/textarea",
         "@antonio/toast",
@@ -4175,8 +4250,7 @@
         "@antonio/description-list",
         "@antonio/diff",
         "@antonio/schedule",
-        "@antonio/segmented-control",
-        "@antonio/text"
+        "@antonio/segmented-control"
       ],
       "files": [
         {
@@ -4334,6 +4408,28 @@
           "path": "src/components/blocks/practice.tsx",
           "type": "registry:component",
           "target": "@components/blocks/practice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chapter-test",
+      "type": "registry:block",
+      "title": "Chapter test",
+      "description": "The end of a chapter as a conversation, from its picture to the score.",
+      "registryDependencies": [
+        "@antonio/antonio-faces",
+        "@antonio/button",
+        "@antonio/chat-question",
+        "@antonio/chat-test",
+        "@antonio/course-frame",
+        "@antonio/intro-card",
+        "@antonio/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/chapter-test.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/chapter-test.tsx"
         }
       ]
     },
@@ -4782,6 +4878,8 @@
         "@antonio/card",
         "@antonio/carousel",
         "@antonio/chart",
+        "@antonio/chat-question",
+        "@antonio/chat-test",
         "@antonio/checkbox",
         "@antonio/code-block",
         "@antonio/collapsible",
@@ -4796,6 +4894,7 @@
         "@antonio/course-outline",
         "@antonio/data-table",
         "@antonio/date-picker",
+        "@antonio/day-line",
         "@antonio/density-strip",
         "@antonio/description-list",
         "@antonio/dialog",
@@ -4937,6 +5036,9 @@
         "@antonio/antonio-theme",
         "@antonio/answer-field",
         "@antonio/chapter",
+        "@antonio/chapter-test",
+        "@antonio/chat-question",
+        "@antonio/chat-test",
         "@antonio/course-frame",
         "@antonio/course-outline",
         "@antonio/exam",
@@ -4975,6 +5077,7 @@
       "registryDependencies": [
         "@antonio/antonio-theme",
         "@antonio/billing-usage",
+        "@antonio/day-line",
         "@antonio/density-strip",
         "@antonio/document-viewer",
         "@antonio/inspector",

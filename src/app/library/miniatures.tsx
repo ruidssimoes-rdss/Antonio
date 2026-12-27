@@ -61,6 +61,7 @@ import { DataTable, createDataTableColumns, dataTableSelectColumn } from "@/comp
 import { DatePicker } from "@/components/ui/date-picker"
 import { Totals } from "@/components/ui/totals"
 import { PeriodPicker } from "@/components/ui/period-picker"
+import { DayLine } from "@/components/ui/day-line"
 import { DensityStrip } from "@/components/ui/density-strip"
 import { GlassMark } from "@/components/ui/glass-mark"
 import { HalftoneField } from "@/components/ui/halftone-field"
@@ -1175,6 +1176,25 @@ const densityBins = Array.from({ length: 35 }, (_, i) => ({
   count: [3, 2, 4, 3, 5, 9, 8][i % 7] - (i > 10 && i < 17 ? 2 : 0),
 }))
 
+const tideToday = [
+  { at: "06:00", level: 0.82 },
+  { at: "13:32", level: 0.12 },
+  { at: "20:00", level: 0.9 },
+]
+
+// A tide with three lessons on it; awake, the hour moves on.
+function DayLineMini({ awake }: MiniatureProps) {
+  return (
+    <DayLine
+      className="w-64"
+      label="Tide, low at 13:32"
+      points={tideToday}
+      now={awake ? "12:15" : "09:45"}
+      marks={["09:00", "11:30", "16:00"].map((at, index) => ({ id: at, at, label: "Lesson", media: <Avatar size="sm"><AvatarFallback>{["SN", "MT", "FA"][index]}</AvatarFallback></Avatar> }))}
+    />
+  )
+}
+
 function DensityStripMini({ awake }: MiniatureProps) {
   return (
     <DensityStrip
@@ -1718,6 +1738,7 @@ function MarkerMini() {
 const miniaturesB: Record<string, ComponentType<{ awake: boolean }>> = {
   "data-table": DataTableMini,
   "date-picker": DatePickerMini,
+  "day-line": DayLineMini,
   "density-strip": DensityStripMini,
   "description-list": DescriptionListMini,
   diff: DiffMini,

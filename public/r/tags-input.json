@@ -19,11 +19,11 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "6.12.0",
+    "release": "6.13.0",
     "changes": [
       {
         "date": "2026-12-27",
-        "version": "6.12.0",
+        "version": "6.13.0",
         "kind": "Fixed",
         "text": "their fields are `16px` on a phone, so it does not zoom in when one is tapped."
       }
