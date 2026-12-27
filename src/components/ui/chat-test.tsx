@@ -156,6 +156,7 @@ function ChatTest({
   const [progress, setProgress] = React.useState<ChatTestProgress>({ ...start, ...progressProp, reached: Math.max(progressProp?.reached ?? 0, progressProp?.at ?? 0) })
   const { answers, at, reached, played, handedIn } = progress
   const root = React.useRef<HTMLDivElement>(null)
+  const full = React.useRef<HTMLSpanElement>(null)
   const pad = React.useRef<HTMLDivElement>(null)
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
   const still = useReducedMotion()
@@ -258,16 +259,65 @@ function ChatTest({
     pad.current?.querySelector<HTMLElement>("[data-next]")?.focus({ preventScroll: true })
   }, [done, at, still, show])
 
-  // A phone's keyboard: the screen gets shorter with it.
+  // A touch keyboard covers the foot of the window, and Safari then pushes the
+  // page up to show the field and shrinks innerHeight to match. So what is
+  // covered is told from 100dvh, which stays as it was. The chat gets as
+  // tall as what is left, and where it fills the window it stays at the top
+  // of what can be seen. In a longer page it only gets shorter. On a phone
+  // held sideways only the field is left over the keyboard.
   React.useEffect(() => {
     const view = window.visualViewport
     if (!view) return
+    let covered = 0
+    let shift = 0
+    let fills = false
+    let frame = 0
+    let until = 0
     const fit = () => {
-      root.current?.style.setProperty("--chat-keyboard", `${view.scale > 1 ? 0 : Math.max(0, Math.round(window.innerHeight - view.height))}px`)
-      show(false)
+      const chat = root.current
+      if (!chat) return
+      const whole = full.current?.offsetHeight ?? window.innerHeight
+      // Zoomed in by pinching, the view is smaller for another reason.
+      const now = view.scale > 1.01 ? 0 : Math.max(0, Math.round(whole - view.height))
+      if (now && !covered) {
+        // Safari's own bars can leave a page a little longer than the window.
+        const box = chat.getBoundingClientRect()
+        fills = Math.abs(box.top + window.scrollY) < 2 && Math.abs(box.height - whole) < 2 && document.documentElement.scrollHeight - whole < 120
+      }
+      const changed = now !== covered
+      covered = now
+      if (changed) chat.style.setProperty("--chat-keyboard", `${covered}px`)
+      if (fills) {
+        if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" })
+        // Never further than the keyboard is tall, so nothing is left behind once it closes.
+        const top = Math.min(view.offsetTop, covered)
+        shift = covered ? Math.round(top - (chat.getBoundingClientRect().top - shift)) : 0
+        chat.style.translate = shift ? `0 ${shift}px` : ""
+        if (!covered) fills = false
+      }
+      // Only when the height changes: scrolling back to read is left alone.
+      if (changed) show(false)
     }
-    view.addEventListener("resize", fit)
-    return () => view.removeEventListener("resize", fit)
+    // Safari can move the view once more after its last event, so it is
+    // followed for a moment longer.
+    const settle = () => {
+      fit()
+      frame = performance.now() < until ? requestAnimationFrame(settle) : 0
+    }
+    const follow = () => {
+      until = performance.now() + 600
+      if (frame) fit()
+      else settle()
+    }
+    view.addEventListener("resize", follow)
+    view.addEventListener("scroll", follow)
+    window.addEventListener("scroll", follow, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      view.removeEventListener("resize", follow)
+      view.removeEventListener("scroll", follow)
+      window.removeEventListener("scroll", follow)
+    }
   }, [show])
 
   const face = from.face && <Avatar size="lg">{from.face}</Avatar>
@@ -288,13 +338,14 @@ function ChatTest({
       style={mediaFocus ? ({ "--chat-focus": mediaFocus } as React.CSSProperties) : undefined}
       className={cn("relative [container-type:size] h-[calc(100dvh-var(--chat-keyboard,0px))] overflow-x-hidden overflow-y-auto overscroll-contain bg-background text-foreground [scrollbar-width:thin]", className)}
     >
+      <span aria-hidden="true" className="absolute size-0 overflow-hidden"><span ref={full} className="block h-dvh" /></span>
       <div className="flex min-h-full">
         <div className="mx-auto grid w-full max-w-160 px-3.5 @4xl:max-w-300 @4xl:grid-cols-[5fr_6fr] @4xl:gap-16 @4xl:px-8">
           <div aria-hidden="true" className="hidden @4xl:block">
             {cover(handedIn ? score : <>{title}{subtitle && <span lang={subtitleLang} className="block text-on-scrim/62">{subtitle}</span>}</>, "sticky top-6 my-6 [&_img]:object-(--chat-focus,center) h-[calc(100cqh-(--spacing(12)))]")}
           </div>
           <div className="flex min-w-0 flex-col">
-            <header className="sticky top-0 z-10 flex flex-col gap-3 bg-background pt-2.5 pb-3 @4xl:pt-6">
+            <header className="sticky top-0 z-10 flex flex-col gap-3 bg-background pt-2.5 pb-3 @4xl:pt-6 [@container(height<12rem)]:static">
               <h1 className="sr-only">{title}</h1>
               <div className="flex items-center gap-3">
                 {onClose && <Button variant="secondary" size="icon-xl" className="rounded-full" aria-label={labels.close} onClick={onClose}><CloseIcon /></Button>}
@@ -362,7 +413,7 @@ function ChatTest({
               })}
             </div>
 
-            <div ref={pad} className="sticky bottom-0 z-10 -mx-1.5 mt-auto pb-2 @4xl:pb-6">
+            <div ref={pad} className="sticky bottom-0 z-10 -mx-1.5 mt-auto pb-2 @4xl:pb-6 [@container(height<12rem)]:bg-background">
               <div data-slot="chat-pad" className={cn("flex flex-col gap-3 rounded-4xl bg-popover shadow-paper", handedIn || done || (item && (inChat(item) || item.kind === "match")) ? "p-2" : "p-3")}>
                 {handedIn ? (
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -446,7 +497,7 @@ function Pad({ item, value, onAnswer, letters, lang, labels, each, onSend, onBac
             className="field-sizing-content max-h-40 w-full resize-none rounded-2xl bg-secondary px-4 py-2.5 text-[length:var(--text-body)] leading-(--text-body--line-height) text-foreground outline-none placeholder:text-muted-foreground"
           />
           {letters && (
-            <div role="group" aria-label={labels.letters} className="-mx-3 flex gap-1.5 overflow-x-auto px-3 [scrollbar-width:none]">
+            <div role="group" aria-label={labels.letters} className="-mx-3 flex [@container(height<12rem)]:hidden gap-1.5 overflow-x-auto px-3 [scrollbar-width:none]">
               {[...letters].map((letter) => (
                 <Button key={letter} variant="secondary" lang={lang} onPointerDown={(event) => event.preventDefault()} onClick={() => type(letter)} className={cn(key, "min-w-10 flex-1 px-0")}>{letter}</Button>
               ))}
@@ -454,7 +505,7 @@ function Pad({ item, value, onAnswer, letters, lang, labels, each, onSend, onBac
           )}
         </>
       )}
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2 [@container(height<12rem)]:hidden">
         <Button variant="secondary" size="icon-xl" className="rounded-full" aria-label={labels.back} disabled={!onBack} onClick={onBack}><ChevronUpIcon /></Button>
         <span className="text-sm text-muted-foreground tabular-nums">{item.kind === "note" ? fill(labels.words, words.trim() ? words.trim().split(/\s+/).length : 0) : fill(labels.count, n, of)}</span>
         <Button variant={sent ? "default" : "secondary"} className={big} onClick={onSend}>{sent ? labels.send : labels.skip}</Button>
