@@ -69,6 +69,19 @@ const iconOptions = { none: "None", plus: "Plus", search: "Search", pencil: "Pen
 const text = (value: Value | undefined) => (typeof value === "string" ? value : "")
 const list = (value: Value | undefined) => (Array.isArray(value) ? value.filter((line) => line.trim()) : [])
 const on = (value: Value | undefined) => value === true
+// What tells options apart. Two may have the same name, and pieces that keep
+// a value need one of their own for each: Lessons, Lessons 2.
+const own = (names: string[]) => {
+  const taken = new Set<string>()
+  return names.map((name) => {
+    let value = name
+    for (let count = 2; taken.has(value); count++) value = `${name} ${count}`
+    taken.add(value)
+    return value
+  })
+}
+// The name of each value, for a field that shows the one chosen.
+const namesOf = (names: string[]) => Object.fromEntries(own(names).map((value, index) => [value, names[index]]))
 
 // A prop as it is written, or nothing where it is the piece's own default.
 const attr = (name: string, value: string | boolean | undefined, usual?: string) =>
@@ -92,9 +105,9 @@ const placed = (alone: boolean, place: string) => [width(alone), place].filter(B
 function Choices({ options }: { options: string[] }) {
   return (
     <SelectContent>
-      {options.map((option) => (
-        <SelectItem key={option} value={option}>
-          {option}
+      {own(options).map((value, index) => (
+        <SelectItem key={value} value={value}>
+          {options[index]}
         </SelectItem>
       ))}
     </SelectContent>
@@ -222,8 +235,8 @@ const specs: Spec[] = [
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button variant={text(values.look) as "outline"} size={Icon ? "icon" : "default"} aria-label={Icon ? text(values.label) : undefined} {...tag} />}>{Icon ? <Icon /> : text(values.label)}</DropdownMenuTrigger>
           <DropdownMenuContent className="w-48">
-            {list(values.options).map((option) => (
-              <DropdownMenuItem key={option}>{option}</DropdownMenuItem>
+            {list(values.options).map((option, index) => (
+              <DropdownMenuItem key={index}>{option}</DropdownMenuItem>
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
@@ -245,7 +258,7 @@ const specs: Spec[] = [
       <NavigationMenu aria-label="Links" {...tag} className={cn("flex-none", tag.className)}>
         <NavigationMenuList>
           {list(values.options).map((option, index) => (
-            <NavigationMenuItem key={option}>
+            <NavigationMenuItem key={index}>
               <NavigationMenuLink href="#" active={index === 0} className={navigationMenuTriggerStyle()}>
                 {option}
               </NavigationMenuLink>
@@ -298,16 +311,16 @@ const specs: Spec[] = [
       return (
         <Tabs key={each.join()} defaultValue={each[0]} {...tag}>
           <TabsList>
-            {each.map((option) => (
-              <TabsTrigger key={option} value={option}>
-                {option}
+            {own(each).map((value, index) => (
+              <TabsTrigger key={value} value={value}>
+                {each[index]}
               </TabsTrigger>
             ))}
           </TabsList>
         </Tabs>
       )
     },
-    code: (values) => wrap(`<Tabs${attr("defaultValue", list(values.options)[0])}>`, wrap("<TabsList>", list(values.options).map((option) => `<TabsTrigger${attr("value", option)}>${say(option)}</TabsTrigger>`).join("\n"), "</TabsList>"), "</Tabs>"),
+    code: (values) => wrap(`<Tabs${attr("defaultValue", list(values.options)[0])}>`, wrap("<TabsList>", own(list(values.options)).map((value, index) => `<TabsTrigger${attr("value", value)}>${say(list(values.options)[index])}</TabsTrigger>`).join("\n"), "</TabsList>"), "</Tabs>"),
   },
   {
     use: "piece/segmented-control",
@@ -319,15 +332,15 @@ const specs: Spec[] = [
       const each = list(values.options)
       return (
         <SegmentedControl key={each.join()} aria-label="Show" defaultValue={each[0]} size={text(values.size) as "default"} {...tag}>
-          {each.map((option) => (
-            <SegmentedControlItem key={option} value={option}>
-              {option}
+          {own(each).map((value, index) => (
+            <SegmentedControlItem key={value} value={value}>
+              {each[index]}
             </SegmentedControlItem>
           ))}
         </SegmentedControl>
       )
     },
-    code: (values, _, place) => wrap(`<SegmentedControl aria-label="Show"${attr("defaultValue", list(values.options)[0])}${attr("size", text(values.size), "default")}${attr("className", place)}>`, list(values.options).map((option) => `<SegmentedControlItem${attr("value", option)}>${say(option)}</SegmentedControlItem>`).join("\n"), "</SegmentedControl>"),
+    code: (values, _, place) => wrap(`<SegmentedControl aria-label="Show"${attr("defaultValue", list(values.options)[0])}${attr("size", text(values.size), "default")}${attr("className", place)}>`, own(list(values.options)).map((value, index) => `<SegmentedControlItem${attr("value", value)}>${say(list(values.options)[index])}</SegmentedControlItem>`).join("\n"), "</SegmentedControl>"),
   },
   {
     use: "piece/search-input",
@@ -379,7 +392,7 @@ const specs: Spec[] = [
       return (
         <Field data-disabled={on(values.disabled) || undefined} {...tag} className={cn(width(alone), tag.className)}>
           {text(values.label) && <FieldLabel htmlFor={tag["data-tinker"]}>{text(values.label)}</FieldLabel>}
-          <Select key={each.join()} defaultValue={each[0]} disabled={on(values.disabled)}>
+          <Select key={each.join()} items={namesOf(each)} defaultValue={each[0]} disabled={on(values.disabled)}>
             <SelectTrigger id={tag["data-tinker"]} aria-label={text(values.label) ? undefined : "No name"} className="w-full">
               <SelectValue />
             </SelectTrigger>
@@ -394,8 +407,8 @@ const specs: Spec[] = [
         [
           text(values.label) && `<FieldLabel>${say(text(values.label))}</FieldLabel>`,
           wrap(
-            `<Select${attr("defaultValue", list(values.options)[0])}${attr("disabled", on(values.disabled))}>`,
-            `${wrap(`<SelectTrigger className="w-full">`, "<SelectValue />", "</SelectTrigger>")}\n${wrap("<SelectContent>", list(values.options).map((option) => `<SelectItem${attr("value", option)}>${say(option)}</SelectItem>`).join("\n"), "</SelectContent>")}`,
+            `<Select${new Set(list(values.options)).size < list(values.options).length ? ` items={${JSON.stringify(namesOf(list(values.options)))}}` : ""}${attr("defaultValue", list(values.options)[0])}${attr("disabled", on(values.disabled))}>`,
+            `${wrap(`<SelectTrigger className="w-full">`, "<SelectValue />", "</SelectTrigger>")}\n${wrap("<SelectContent>", own(list(values.options)).map((value, index) => `<SelectItem${attr("value", value)}>${say(list(values.options)[index])}</SelectItem>`).join("\n"), "</SelectContent>")}`,
             "</Select>"
           ),
         ]
@@ -480,7 +493,7 @@ const specs: Spec[] = [
           <TableHeader>
             <TableRow>
               {columns.map((column, at) => (
-                <TableHead key={column} className={figures[at] ? "text-right" : undefined}>
+                <TableHead key={at} className={figures[at] ? "text-right" : undefined}>
                   {column}
                 </TableHead>
               ))}
@@ -489,8 +502,8 @@ const specs: Spec[] = [
           <TableBody>
             {rows.map((row, index) => (
               <TableRow key={index}>
-                {columns.map((column, at) => (
-                  <TableCell key={column} className={figures[at] ? "text-right tabular-nums" : undefined}>
+                {columns.map((_, at) => (
+                  <TableCell key={at} className={figures[at] ? "text-right tabular-nums" : undefined}>
                     {row[at]}
                   </TableCell>
                 ))}
