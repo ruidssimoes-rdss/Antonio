@@ -37,6 +37,7 @@ function Numbers({ which }: { which: string }) {
         const now = `win ${window.innerHeight} seen ${n(view.height)} moved ${n(view.offsetTop)} page ${n(window.scrollY)} chat ${n(chat.getBoundingClientRect().height)} top ${top}`
         if (!log.at(-1)?.endsWith(now)) log.push(`${((performance.now() - start) / 1000).toFixed(1)}s ${now}`)
         if (log.length > 6) log.shift()
+        box.current.style.font = "9px/12px ui-monospace, monospace"
         box.current.textContent = [
           which.toUpperCase(),
           `window ${window.innerHeight}  seen ${n(view.height)}  zoom ${view.scale.toFixed(2)}`,
@@ -54,7 +55,7 @@ function Numbers({ which }: { which: string }) {
     read()
     return () => cancelAnimationFrame(frame)
   }, [which])
-  return <pre ref={box} className="pointer-events-none fixed left-2 z-50 rounded-lg bg-foreground/85 p-2 font-mono text-[9px]/3 text-background" />
+  return <pre ref={box} className="pointer-events-none fixed left-2 z-50 rounded-lg bg-foreground/85 p-2 font-mono text-xs text-background" />
 }
 
 export default function KeyboardPage() {
