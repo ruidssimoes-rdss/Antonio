@@ -8,21 +8,21 @@ What changed in António, one entry per release, newest first. Small fixes and c
 
 ### New
 
-- **App Shell, the sheet over the sky**: `stage` puts a page on a picture of your own, a Day one and a Night one. On a phone the page is a sheet to pull up or let down with one large figure over it, on a tablet and a desktop it stands on the picture. Without a picture it is a plain sky, `--sky`.
+- **App Shell, the sheet over the sky**: on a phone a page is a sheet on a picture of your own (`stage`), a Day one and a Night one, to pull up or let down with one large figure over it. Without a picture it is a plain sky, `--sky`. `stage.keep` leaves the picture over the page an app opens on, on a tablet and a desktop too.
 - **App Shell Figure**: one large value on the sky, a line under it, and room for a drawing.
 - **Day Line**: a day as one line that rises and falls, with people on it at their hour.
 - **Item Count**: how long until a row, or how many, in the place of its picture.
 
 ### Updated
 
-- **App Shell**: made for phones and tablets, in the list look with `list={{ icons: true }}` and an icon on every row. One bar of icons at the foot of the sheet holds the first four pages, Menu and the page's action as a round button. With `stage` it is the same on a desktop, with a tooltip on each icon; without it the whole list comes back at `1024px`. `phoneLayout={{ layout: "menu" }}` keeps the button at the top.
-- **App Shell**: a record has Back at the top and its main button at the foot, in the bar's place (`phoneLayout.footer`). `panel` stands on the sky as a second sheet and takes `foot`, `control` and `showTitle`. A takeover rises from the foot of a phone.
+- **App Shell**: made for phones and tablets, in the list look with `list={{ icons: true }}` and an icon on every row. A bar of icons at the foot holds the first four pages, Menu and the page's action as a round button. A tablet has one page the width of the screen. From `1280px` it is the list, the bar and the page as before. `phoneLayout={{ layout: "menu" }}` keeps the button at the top.
+- **App Shell**: a record on a phone and a tablet has Back at the top and its main button at the foot, in the bar's place (`phoneLayout.footer`). `panel` takes `foot`, `control` and `showTitle`. A takeover rises from the foot of a phone.
 - **App Shell**: Back comes on its own on a phone wherever the step before leads somewhere. `phoneLayout={{ back: false }}` leaves it out.
 - **App Shell**: rows in the list are `44px` tall under a finger, `28px` with a mouse as before.
 - **Theme**: text steps up under a finger, `15px` for `13px` on a phone and `14px` on a tablet. Tables on a tablet stay at `13px`, with `8px` at the sides of a cell.
 - **Table**: `folds` for more columns than a phone has room for. Under `576px` of its own width, heads and cells with `fold` leave and `TableFold` shows what they held inside another cell.
 - **Reconciliation**: each line folds in two where there is no room for five columns, so the amount always shows. Approve is at the foot of a phone.
-- **Overview, List and Detail starters, Messages, Week, Invoices**: on the sheet over the sky, each with its own figure. The Overview starter opens on the day; its report is the state `figures`.
+- **Overview, List and Detail starters, Messages, Week, Invoices**: on a phone each stands on the sky with its own figure. The Overview starter opens on the day; its report is the state `figures`. The Detail starter is one column, its details behind a button.
 - **Avatar** `size="xl"`, **Button** `size="face"`, **Checkbox** `look="round"`, **Description List** `layout="icons"` and **Toggle Group** `size="touch"`, for records and sheets.
 - **Data Table**: Columns leaves on a phone when `phoneRow` is set, where there are none.
 - **Stat Card**: a long label in a row of tabs wraps.

@@ -110,17 +110,16 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // panel fills the screen. Under 896 (1024 with scroll="page") the bar is the
 // brand and Menu, which opens the list over the whole screen, and the
 // page starts with its name and its tools.
-// List in an app (list.icons, with an icon on every row) stands on a stage
-// under 1024: a plain sky, or the app's own picture (stage.picture), with the
-// page on a sheet over it. At the sheet's foot is a bar of icons: the first
-// four pages, Menu for the rest, and the page's one action as a round button.
-// From 672 the sheet is a panel 16 from the edges, and the right panel is a
-// second one beside it. With stage set, the frame is this at every width.
-// stage.children (a figure, a line of the day) stands on the picture and the
-// sheet leaves it room: on a phone the sheet pulls up over it or down off it,
-// by its grip or its title, and stops at three heights; from 672 the panel is
-// under the figure, and from 1024 beside it, 372 wide (stage.page "wide"
-// stays under it, for a table or a week). phoneLayout.footer (a record's main
+// List in an app (list.icons, with an icon on every row) has a layout for a
+// phone and one for a tablet. On a phone the page is a sheet on a sky, plain
+// or the app's own picture (stage.picture). stage.children (a figure, a line
+// of the day) stands on the picture and the sheet leaves it room: it pulls up
+// over it or down off it, by its grip or its title, and stops at three
+// heights. From 672 to 1280 there is one page, the width of the window. Both
+// end in a bar of icons: the first four pages, Menu for the rest, and the
+// page's one action as a round button. From 1280 it is the list, the bar and
+// the page. stage.keep leaves the picture and its figure over the page there
+// too, for the page an app opens on. phoneLayout.footer (a record's main
 // button) takes the bar's place where the page has a way back.
 // Keyboard: a skip link to the main panel comes first; Cmd+B (Ctrl+B) folds
 // the sidebar; Esc closes the takeover, else the right panel, and focus goes
@@ -286,11 +285,13 @@ function fill(text: string, values: Record<string, string>) {
 // List: what the page stands on. picture fills the frame behind it; without
 // one it is the theme's plain sky. crop is where the picture sits, as CSS
 // writes it ("50% 100% / cover"), for a phone, a tablet and wider. children
-// stand on the picture: an App Shell Figure, and under it a drawing.
+// stand on the picture: an App Shell Figure, and under it a drawing. keep
+// leaves both over the page on a tablet and a desktop, for the page an app
+// opens on; every other page has the whole room there.
 type AppShellStage = {
   picture?: { src: string; srcDark?: string; crop?: { phone?: string; tablet?: string; wide?: string } }
   children?: React.ReactNode
-  page?: "narrow" | "wide"
+  keep?: boolean
 }
 
 type AppShellPhoneLayout = {
@@ -1256,25 +1257,17 @@ const listAt = {
     page: "lg:pt-11.25 lg:pr-5 lg:pl-7",
     foot: "lg:pr-5 lg:pb-5 lg:pl-7",
   },
-  // On the stage under 1024: phone is what only the stage shows.
-  under: {
-    list: "@max-5xl/app-shell:hidden",
-    wide: "@max-5xl/app-shell:hidden",
-    phone: "@5xl/app-shell:hidden",
-    bar: "@max-5xl/app-shell:hidden @5xl/app-shell:h-14.25 @5xl/app-shell:px-5",
-    page: "@max-5xl/app-shell:px-5 @max-5xl/app-shell:pt-3 @max-5xl/app-shell:pb-6 @5xl/app-shell:pt-11.25 @5xl/app-shell:pr-5 @5xl/app-shell:pl-7",
-    foot: "@max-5xl/app-shell:px-5 @5xl/app-shell:pr-5 @5xl/app-shell:pb-5 @5xl/app-shell:pl-7",
-    column: "@max-5xl/app-shell:absolute @max-5xl/app-shell:z-10 @max-5xl/app-shell:overflow-hidden @max-5xl/app-shell:bg-sheet @max-5xl/app-shell:[--background:var(--sheet)] @max-2xl/app-shell:inset-x-0 @max-2xl/app-shell:top-[calc(--spacing(4)+env(safe-area-inset-top))] @max-2xl/app-shell:bottom-0 @max-2xl/app-shell:rounded-t-sheet @max-2xl/app-shell:shadow-sheet @2xl/app-shell:@max-5xl/app-shell:inset-y-4 @2xl/app-shell:@max-5xl/app-shell:left-4 @2xl/app-shell:@max-5xl/app-shell:rounded-sheet @2xl/app-shell:@max-5xl/app-shell:shadow-paper @5xl/app-shell:h-full @5xl/app-shell:flex-1",
-  },
-  // On the stage at every width.
+  // On the stage: a sheet over the sky on a phone, one page the width of the
+  // window on a tablet, and from 1280 the list with the page beside it. phone
+  // is what shows under that.
   stage: {
-    list: "hidden",
-    wide: "hidden",
-    phone: "",
-    bar: "hidden",
-    page: "px-5 pt-3 pb-6",
-    foot: "px-5",
-    column: "absolute z-10 overflow-hidden bg-sheet [--background:var(--sheet)] @max-2xl/app-shell:inset-x-0 @max-2xl/app-shell:bottom-0 @max-2xl/app-shell:rounded-t-sheet @max-2xl/app-shell:shadow-sheet @2xl/app-shell:bottom-4 @2xl/app-shell:left-4 @2xl/app-shell:rounded-sheet @2xl/app-shell:shadow-paper",
+    list: "@max-7xl/app-shell:hidden",
+    wide: "@max-7xl/app-shell:hidden",
+    phone: "@7xl/app-shell:hidden",
+    bar: "@max-7xl/app-shell:hidden @7xl/app-shell:h-14.25 @7xl/app-shell:px-5",
+    page: "@max-7xl/app-shell:px-5 @max-7xl/app-shell:pt-3 @max-7xl/app-shell:pb-6 @7xl/app-shell:pt-11.25 @7xl/app-shell:pr-5 @7xl/app-shell:pl-7",
+    foot: "@max-7xl/app-shell:px-5 @7xl/app-shell:pr-5 @7xl/app-shell:pb-5 @7xl/app-shell:pl-7",
+    column: "@max-7xl/app-shell:absolute @max-7xl/app-shell:inset-x-0 @max-7xl/app-shell:bottom-0 @max-7xl/app-shell:z-10 @max-7xl/app-shell:overflow-hidden @max-7xl/app-shell:bg-sheet @max-7xl/app-shell:[--background:var(--sheet)] @max-2xl/app-shell:rounded-t-sheet @max-2xl/app-shell:shadow-sheet @7xl/app-shell:h-full @7xl/app-shell:flex-1",
   },
 }
 
@@ -1512,8 +1505,9 @@ function ListBar({ nav, navLabel, action, menuOpen, onMenu, className }: { nav: 
 }
 
 // List: the plain sky, or the app's picture on it. Each width has its own
-// crop, so what is bright in a picture stays off the words over it.
-function ListSky({ picture, className }: { picture?: AppShellStage["picture"]; className?: string }) {
+// crop, so what is bright in a picture stays off the words over it. band is
+// the strip of it over a desktop page.
+function ListSky({ picture, band, className }: { picture?: AppShellStage["picture"]; band?: boolean; className?: string }) {
   const crop = (value = "50% 100% / cover") => value.split("/").map((part) => part.trim())
   const [phone, tablet, wide] = [picture?.crop?.phone, picture?.crop?.tablet, picture?.crop?.wide].map(crop)
   return (
@@ -1535,8 +1529,11 @@ function ListSky({ picture, className }: { picture?: AppShellStage["picture"]; c
       }
       className={cn(
         "absolute inset-0 bg-sky print:hidden",
+        picture && "bg-(image:--sky-day) bg-no-repeat dark:bg-(image:--sky-night)",
         picture &&
-          "bg-(image:--sky-day) bg-size-(--sky-size) bg-position-(--sky-at) bg-no-repeat dark:bg-(image:--sky-night) @2xl/app-shell:bg-size-(--sky-size-tablet) @2xl/app-shell:bg-position-(--sky-at-tablet) @5xl/app-shell:bg-size-(--sky-size-wide) @5xl/app-shell:bg-position-(--sky-at-wide) @2xl/app-shell:[@media(max-height:40rem)]:bg-cover @2xl/app-shell:[@media(max-height:40rem)]:bg-center",
+          (band
+            ? "bg-size-(--sky-size-wide) bg-position-(--sky-at-wide)"
+            : "bg-size-(--sky-size) bg-position-(--sky-at) @2xl/app-shell:bg-size-(--sky-size-tablet) @2xl/app-shell:bg-position-(--sky-at-tablet) @2xl/app-shell:[@media(max-height:40rem)]:bg-cover @2xl/app-shell:[@media(max-height:40rem)]:bg-center"),
         className
       )}
     />
@@ -1719,9 +1716,8 @@ function ListPage({ pageScroll, fill: whole, viewportRef, children }: { pageScro
   )
 }
 
-// On the stage a record's panel is 400 wide, and what is pinned under a page
-// is as tall and as round as the bar it stands in for.
-const floatWidth = 400
+// What is pinned under a page on the stage is as tall and as round as the bar
+// it stands in for.
 const stageFoot = "shrink-0 [&_[data-slot=button]:not([data-size^=icon])]:min-h-12 [&_[data-slot=button]:not([data-size^=icon])]:rounded-full [&_[data-slot=button]:not([data-size^=icon])]:px-6 [&_[data-slot=button][data-size=icon]]:size-12 [&_[data-slot=button][data-size=icon]]:rounded-full"
 
 // List: a column beside the page (the right panel, the docked aside), with a
@@ -1732,29 +1728,25 @@ function ListColumn({
   headingRef,
   onClose,
   pageScroll,
-  float,
 }: {
   aside: AppShellAside & Pick<AppShellPanel, "showTitle">
   titleId?: string
   headingRef?: React.Ref<HTMLHeadingElement>
   onClose?: () => void
   pageScroll?: boolean
-  // On the stage: a panel of its own beside the page's, as tall as float says.
-  float?: string
 }) {
   const labels = React.useContext(LabelsContext)
   return (
     <div
       data-surface="panel"
-      style={{ width: width === "half" ? "50cqw" : (width ?? (float === undefined ? 360 : floatWidth)) }}
+      style={{ width: width === "half" ? "50cqw" : (width ?? 360) }}
       className={cn(
         "flex shrink-0 flex-col",
-        float === undefined
-          ? cn("border-l border-border bg-background", pageScroll ? "sticky top-0 h-dvh" : "h-full")
-          : cn("absolute right-4 bottom-4 z-10 overflow-hidden rounded-sheet bg-sheet [--background:var(--sheet)] shadow-paper animate-in fade-in-0 slide-in-from-bottom-4 duration-move ease-drum motion-reduce:animate-none", float)
+        "border-l border-border bg-background",
+        pageScroll ? "sticky top-0 h-dvh" : "h-full"
       )}
     >
-      <div className={cn("flex shrink-0 items-center gap-3", float === undefined ? "h-14.25 border-b border-border pr-5 pl-6" : "min-h-14 pt-1 pr-3 pl-5")}>
+      <div className="flex h-14.25 shrink-0 items-center gap-3 border-b border-border pr-5 pl-6">
         <h2 id={titleId} ref={headingRef} tabIndex={-1} className={cn("min-w-0 flex-1 truncate font-medium outline-none", listText)}>
           {showTitle === false ? <span className="sr-only">{title}</span> : title}
         </h2>
@@ -1785,9 +1777,9 @@ function ListColumn({
         )}
       </div>
       <ScrollProgress className="min-h-0 flex-1">
-        <div className={float === undefined ? "px-6 pt-11.25 pb-6" : "px-5 pt-2 pb-6"}>{children}</div>
+        <div className="px-6 pt-11.25 pb-6">{children}</div>
       </ScrollProgress>
-      {foot && <div className={float === undefined ? "shrink-0 border-t border-border px-6 py-4" : cn("px-4 pt-2 pb-4", stageFoot)}>{foot}</div>}
+      {foot && <div className="shrink-0 border-t border-border px-6 py-4">{foot}</div>}
     </div>
   )
 }
@@ -2210,8 +2202,7 @@ function AppShell({
   // Under this the shell is a phone's: a list and a page need the room.
   // List in an app stands on its stage there, or at every width.
   const staged = list && !pageScroll && phoneLayout?.layout !== "menu" && Boolean(listOptions.icons) && nav.length > 0 && nav.every((item) => item.icon)
-  const everStaged = staged && Boolean(stage)
-  const phoneBelow = everStaged ? Infinity : pageScroll || staged ? 1024 : list ? 896 : 768
+  const phoneBelow = staged ? 1280 : pageScroll ? 1024 : list ? 896 : 768
   const mainId = React.useId()
   const root = React.useRef<HTMLDivElement>(null)
   const panelHeading = React.useRef<HTMLHeadingElement>(null)
@@ -2331,9 +2322,7 @@ function AppShell({
   }, [onSearchProp])
   // The right panel fills the screen with Back: on a phone, and in List until
   // there is room for it beside the page.
-  // On the stage it is a second panel from 768, and under that it takes the
-  // sheet over.
-  const panelFull = staged ? width !== null && width < 768 : narrow || (list && asideNarrow)
+  const panelFull = list ? asideNarrow || (narrow && !staged) : narrow
   // A new page or record brings the sheet back to the middle.
   const [stopAt, setStopAt] = React.useState<{ on: string; stop: SheetStop }>({ on: "", stop: 1 })
   const pageOn = `${(trail ?? pathToCurrent([...nav, ...(settings ? [settings] : []), ...(foot ?? [])])).at(-1)?.label} ${Boolean(panel?.open)}`
@@ -2860,8 +2849,8 @@ function AppShell({
       </Sheet>
     )
   if (list) {
-    const at: Record<"list" | "wide" | "phone" | "bar" | "page" | "foot", string> & { column?: string } = listAt[pageScroll ? "page" : everStaged ? "stage" : staged ? "under" : "inside"]
-    const mayBeStaged = staged && (everStaged || mayBeNarrow)
+    const at: Record<"list" | "wide" | "phone" | "bar" | "page" | "foot", string> & { column?: string } = listAt[pageScroll ? "page" : staged ? "stage" : "inside"]
+    const mayBeStaged = staged && mayBeNarrow
     // The account, then the rows that are only rows: those join Settings.
     const accounts = (foot ?? []).filter((row) => row.menu || row.initials || row.detail)
     const last = [...(settings ? [settings] : []), ...(foot ?? []).filter((row) => !accounts.includes(row))]
@@ -2892,17 +2881,11 @@ function AppShell({
     )
     const asideFull = aside && !docked
     // The stage: what stands on the picture, and the room the sheet leaves it.
-    const figure = everStaged ? stage?.children : undefined
-    const wideStage = stage?.page === "wide"
-    const beside = staged && !panelFull && ((panel && panelOpen) || (docked && aside && asideShown)) ? (panel && panelOpen ? floatWidth : aside?.width === "half" ? width! / 2 : (aside?.width ?? floatWidth)) : 0
+    const figure = staged ? stage?.children : undefined
+    const kept = Boolean(figure && stage?.keep)
     const back = steps.length > 1 && (phoneLayout?.back ?? leadsBack)
     const barShown = !(back && phoneLayout?.footer)
     const stop = sheetStop
-    const float = !figure
-      ? "top-4"
-      : wideStage
-        ? "h-(--size-float-wide)"
-        : "h-(--size-float) @5xl/app-shell:top-4 @5xl/app-shell:h-auto"
     // A phone's page starts with its name and tools. A page that fills its
     // room draws its own top, so there they come only with a phone action.
     const phoneTop = phoneHead && mayBeNarrow && (
@@ -2928,8 +2911,7 @@ function AppShell({
           {header}
           {tools}
           {asideFull && asideButton}
-          {/* Closed beside a page on its picture, the aside comes back from here. */}
-          {everStaged && docked && aside?.closable && !asideShown && (
+          {staged && narrow && docked && aside?.closable && !asideShown && (
             <Button ref={asideToggleRef} variant="ghost" size="icon" aria-label={fill(labels.openPanel, { title: aside.title })} onClick={() => setAsideShown(true)}>
               <SideSheetIcon />
             </Button>
@@ -2962,22 +2944,6 @@ function AppShell({
           >
             {canFold && <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: foldScript(id, foldedBelow, 0) }} />}
             {skipLink}
-            {staged && <ListSky picture={stage?.picture} className={at.phone} />}
-            {figure && (
-              <div
-                data-slot="app-shell-stage"
-                data-surface="sky"
-                inert={inertNow && !panelFull}
-                style={{ "--beside": beside ? `${beside + 16}px` : "0px" } as React.CSSProperties}
-                className={cn(
-                  "absolute inset-x-0 top-0 flex h-62 flex-col items-center overflow-hidden @2xl/app-shell:[@media(max-height:40rem)]:hidden pt-[calc(--spacing(5)+env(safe-area-inset-top))] text-foreground @2xl/app-shell:h-auto",
-                  wideStage ? "@2xl/app-shell:bottom-(--size-float-wide) @2xl/app-shell:pt-8" : "@2xl/app-shell:pt-16 @5xl/app-shell:right-(--beside) @5xl/app-shell:left-97 @5xl/app-shell:pt-14"
-                )}
-              >
-                {figure}
-              </div>
-            )}
-            {!everStaged && (
             <aside
               data-slot="app-shell-sidebar"
               inert={inertNow}
@@ -3017,24 +2983,35 @@ function AppShell({
                 </>
               )}
             </aside>
+            <div className={staged ? "relative flex h-full min-w-0 flex-1 overflow-hidden" : "contents"}>
+            {mayBeStaged && <ListSky picture={stage?.picture} className={cn(at.phone, !kept && "@2xl/app-shell:hidden")} />}
+            {/* A figure the size has no place for is not drawn, so a chart in it is not measured at nothing. */}
+            {mayBeStaged && figure && (kept || width === null || width < 672) && (
+              <div
+                data-slot="app-shell-stage"
+                data-surface="sky"
+                inert={inertNow && !panelFull}
+                className={cn(
+                  "absolute inset-x-0 top-0 flex h-62 flex-col items-center overflow-hidden pt-[calc(--spacing(5)+env(safe-area-inset-top))] text-foreground",
+                  at.phone,
+                  kept ? "@2xl/app-shell:bottom-(--size-float) @2xl/app-shell:h-auto @2xl/app-shell:pt-14 @2xl/app-shell:[@media(max-height:40rem)]:hidden" : "@2xl/app-shell:hidden"
+                )}
+              >
+                {figure}
+              </div>
             )}
             <div
               ref={sheet}
               data-slot="app-shell-column"
               inert={staged ? takeoverOpen : inertNow}
-              style={staged && beside ? ({ "--beside": `${beside + 32}px` } as React.CSSProperties) : undefined}
               className={cn(
                 "flex min-w-0 flex-col",
                 staged ? at.column : cn("flex-1", !pageScroll && "h-full"),
-                everStaged && [
-                  "transition-[height] duration-move ease-drum motion-reduce:transition-none",
+                staged && [
+                  "@max-2xl/app-shell:transition-[height] duration-move ease-drum motion-reduce:transition-none",
                   figure ? ["@max-2xl/app-shell:h-(--size-sheet-low)", "@max-2xl/app-shell:h-(--size-sheet)", "@max-2xl/app-shell:h-(--size-sheet-tall)"][stop] : "@max-2xl/app-shell:h-(--size-sheet-tall)",
-                  figure ? (wideStage ? "@2xl/app-shell:h-(--size-float-wide)" : "@2xl/app-shell:h-(--size-float) @5xl/app-shell:top-4 @5xl/app-shell:h-auto") : "@2xl/app-shell:top-4",
-                  beside ? "@2xl/app-shell:right-(--beside)" : "@2xl/app-shell:right-4",
-                  figure && !wideStage && "@5xl/app-shell:right-auto @5xl/app-shell:w-93",
-                ],
-                staged && !everStaged && beside && !docked && "@2xl/app-shell:@max-5xl/app-shell:right-(--beside)",
-                staged && !everStaged && !(beside && !docked) && "@2xl/app-shell:@max-5xl/app-shell:right-4"
+                  kept ? "@2xl/app-shell:@max-7xl/app-shell:h-(--size-float) @2xl/app-shell:@max-7xl/app-shell:rounded-t-sheet @2xl/app-shell:@max-7xl/app-shell:shadow-sheet @2xl/app-shell:@max-7xl/app-shell:[@media(max-height:40rem)]:h-(--size-sheet-tall)" : "@2xl/app-shell:@max-7xl/app-shell:top-0",
+                ]
               )}
             >
               {figure && (
@@ -3085,7 +3062,7 @@ function AppShell({
                 {!(narrow && phoneHead) && (
                   <div className={cn("flex shrink-0 items-center gap-0.5 empty:hidden", at.wide)}>
                     {tools}
-                    {!everStaged && docked && aside?.closable && (
+                    {!(staged && narrow) && docked && aside?.closable && (
                       <Button ref={asideToggleRef} variant="ghost" size="icon" aria-label={asideShown ? labels.hidePanel : labels.showPanel} aria-expanded={asideShown} onClick={() => setAsideShown(!asideShown)}>
                         <SideSheetIcon />
                       </Button>
@@ -3114,12 +3091,20 @@ function AppShell({
                       children
                     )
                   ) : (
-                    <div data-surface="panel" className={cn("flex w-full flex-1 flex-col px-4 pt-6 pb-16", at.page, staged && figure && "@max-2xl/app-shell:pt-0")}>
+                    <>
+                    {kept && (unmeasured || !narrow) && (
+                      <div data-slot="app-shell-stage" data-surface="sky" className={cn("relative flex h-80 shrink-0 flex-col items-center overflow-hidden pt-12 text-foreground", at.wide)}>
+                        <ListSky picture={stage?.picture} band />
+                        <div className="relative flex w-full flex-col items-center">{figure}</div>
+                      </div>
+                    )}
+                    <div data-surface="panel" className={cn("flex w-full flex-1 flex-col px-4 pt-6 pb-16", at.page, staged && figure && "@max-2xl/app-shell:pt-0", kept && "@2xl/app-shell:mx-auto @2xl/app-shell:max-w-2xl")}>
                       {phoneTop}
                       <div data-slot="app-shell-content" data-align={contentAlign} className={cn("flex w-full min-w-0 flex-col gap-2.5", contentAlign === "center" && "my-auto")}>
                         {children}
                       </div>
                     </div>
+                    </>
                   )}
                 </ListPage>
                 {floating && (
@@ -3146,7 +3131,7 @@ function AppShell({
                       at.phone
                     )}
                   >
-                    {phoneLayout.footer}
+                    {staged ? <div className="mx-auto w-full @2xl/app-shell:max-w-100">{phoneLayout.footer}</div> : phoneLayout.footer}
                   </div>
                 )}
                 {mayBeStaged && barShown && <ListBar nav={nav} navLabel={navLabel} action={phoneLayout?.action} menuOpen={menuOpen} onMenu={() => setMenuOpen(true)} className={at.phone} />}
@@ -3158,7 +3143,7 @@ function AppShell({
                   aria-label={panel.title}
                   data-slot="app-shell-phone-panel"
                   data-surface="panel"
-                  className={cn("absolute inset-x-0 bottom-0 z-10 flex flex-col bg-sheet [--background:var(--sheet)] animate-in fade-in-0 duration-quick ease-drum", figure ? "top-6 @2xl/app-shell:top-0" : "top-0")}
+                  className={cn("absolute inset-x-0 bottom-0 z-10 flex flex-col bg-sheet [--background:var(--sheet)] animate-in fade-in-0 duration-quick ease-drum", figure ? "top-6 @2xl/app-shell:top-0" : "top-0", "@7xl/app-shell:hidden")}
                 >
                   <div className="flex min-h-14 shrink-0 items-center gap-2 px-2">
                     <button ref={phoneBack} type="button" aria-label={fill(labels.backFrom, { title: panel.title })} className={listTouchTool} onClick={() => panel.onOpenChange(false)}>
@@ -3168,20 +3153,21 @@ function AppShell({
                     {panel.control}
                   </div>
                   <ScrollProgress className="min-h-0 flex-1">
-                    <div className="px-5 pt-2 pb-6">{panel.children}</div>
+                    <div className="mx-auto w-full px-5 pt-2 pb-6 @2xl/app-shell:max-w-110">{panel.children}</div>
                   </ScrollProgress>
-                  {panel.foot && <div className={cn("px-4 pt-2 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))]", stageFoot)}>{panel.foot}</div>}
+                  {panel.foot && <div className={cn("px-4 pt-2 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))]", stageFoot)}><div className="mx-auto w-full @2xl/app-shell:max-w-100">{panel.foot}</div></div>}
                 </div>
               )}
             </div>
+            </div>
             {panel && panelOpen && !panelFull ? (
               <aside aria-label={panel.title} className="contents">
-                <ListColumn aside={panel} headingRef={panelHeading} onClose={() => panel.onOpenChange(false)} pageScroll={pageScroll} float={staged && narrow ? float : undefined} />
+                <ListColumn aside={panel} headingRef={panelHeading} onClose={() => panel.onOpenChange(false)} pageScroll={pageScroll} />
               </aside>
             ) : (
               docked && aside && asideShown && (
-                <aside ref={asideElement} aria-labelledby={asideTitleId} data-slot="app-shell-aside" className={everStaged ? "contents" : cn("contents", at.wide)}>
-                  <ListColumn aside={aside} titleId={asideTitleId} onClose={aside.closable ? () => setAsideShown(false) : undefined} pageScroll={pageScroll} float={everStaged ? float : undefined} />
+                <aside ref={asideElement} aria-labelledby={asideTitleId} data-slot="app-shell-aside" className={cn("contents", staged ? "@max-5xl/app-shell:hidden" : at.wide)}>
+                  <ListColumn aside={aside} titleId={asideTitleId} onClose={aside.closable ? () => setAsideShown(false) : undefined} pageScroll={pageScroll} />
                 </aside>
               )
             )}

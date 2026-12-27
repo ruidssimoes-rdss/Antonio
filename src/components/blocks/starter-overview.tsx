@@ -22,13 +22,15 @@ import { Text } from "@/components/ui/text"
 import { Toaster, toast } from "@/components/ui/toast"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
-// Overview starter: the first page of an app, in the App Shell (List) on its
-// stage, told with a surf school's day. On the picture stands the one thing
+// Overview starter: the first page of an app, in the App Shell (List), told
+// with a surf school's day. It keeps the picture over the page at every size
+// (stage.keep), as the one page that does. On it stands the one thing
 // that decides the day, large (the sea), and a line of the day with everyone
 // who comes on it. The page says what is next and how long until it, then
 // who waits for an answer, then the days after. A row, or a face on the
-// line, opens the booking in the second panel (on a phone, in the sheet's
-// place), and the picture then shows that booking's hour. A status is there
+// line, opens the booking in a column beside the page. On a phone and an upright
+// tablet it takes the page's place, and the picture shows that booking's hour.
+// A status is there
 // only when it asks for something. Swap the figure and the rows for the app's
 // own.
 //
@@ -389,9 +391,22 @@ function Home({ state, aside }: { state: StarterOverviewState; aside?: AppShellA
       <AppShell
         id="starter-overview"
         {...school("Overview", { counts: state === "empty" ? { Bookings: 0, Messages: 0 } : undefined })}
-        stage={{ ...school("Overview").stage, children: state === "error" ? undefined : open ? <BookingFigure booking={open} now={open.day === "Today" ? now : undefined} /> : <DayFigure bookings={today} now={now} onOpen={setOpenId} /> }}
+        stage={{ ...school("Overview").stage, keep: true, children: state === "error" ? undefined : (
+            <>
+              {/* An open booking takes the picture where it covers the page, not where it stands beside it. */}
+              {open && (
+                <div className="w-full @5xl/app-shell:hidden">
+                  <BookingFigure booking={open} now={open.day === "Today" ? now : undefined} />
+                </div>
+              )}
+              <div className={open ? "hidden w-full @5xl/app-shell:block" : "w-full"}>
+                <DayFigure bookings={today} now={now} onOpen={setOpenId} />
+              </div>
+            </>
+          ) }}
         trail={[{ label: "Today" }]}
         aside={aside ?? undefined}
+        stripActions={<Button onClick={() => setAdding(true)}>New booking</Button>}
         phoneLayout={{ action: { label: "New booking", icon: PlusIcon, onClick: () => setAdding(true) } }}
         takeover={{
           open: adding,

@@ -617,7 +617,6 @@
     "--sheet",
     "--size-aside",
     "--size-float",
-    "--size-float-wide",
     "--size-focus",
     "--size-list",
     "--size-list-end",
@@ -635,7 +634,7 @@
     "--text-nav-lead",
     "--text-nav-lead--line-height"
    ],
-   "size": 40561,
+   "size": 40223,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -6567,6 +6566,10 @@
     },
     {
      "kind": "block",
+     "slug": "starter-detail"
+    },
+    {
+     "kind": "block",
      "slug": "starter-settings"
     },
     {
@@ -6609,6 +6612,7 @@
    "usedBy": [
     "reading-app/aula/[id]",
     "site/library",
+    "site/patterns/record",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
     "site/tinker"
@@ -9687,6 +9691,10 @@
     },
     {
      "kind": "block",
+     "slug": "week"
+    },
+    {
+     "kind": "block",
      "slug": "agent-approval"
     },
     {
@@ -10931,6 +10939,10 @@
     {
      "kind": "piece",
      "slug": "intro-card"
+    },
+    {
+     "kind": "block",
+     "slug": "invoices"
     },
     {
      "kind": "block",
@@ -12526,6 +12538,10 @@
     },
     {
      "kind": "piece",
+     "slug": "page-column"
+    },
+    {
+     "kind": "piece",
      "slug": "page-header"
     },
     {
@@ -14032,6 +14048,10 @@
     },
     {
      "kind": "piece",
+     "slug": "stat-row"
+    },
+    {
+     "kind": "piece",
      "slug": "text"
     },
     {
@@ -14696,6 +14716,10 @@
     {
      "kind": "piece",
      "slug": "segmented-control"
+    },
+    {
+     "kind": "piece",
+     "slug": "text"
     }
    ],
    "usedIn": [],

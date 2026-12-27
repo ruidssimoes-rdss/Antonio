@@ -10,13 +10,14 @@ import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm }
 import { DiffValue } from "@/components/ui/diff"
 import { Schedule, type ScheduleBand, type ScheduleEvent } from "@/components/ui/schedule"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
+import { Text } from "@/components/ui/text"
 
 // Week: a school's lessons in the App Shell (List), on a Schedule. The wind
 // on Thursday shades the hours it takes, the lessons it moved are struck
 // through where they were and outlined where they went, and the one still to
 // be agreed is dashed. Everything else stays quiet. A lesson opens in the
 // column beside the week. On a phone it is one day at a time, with the days
-// along the top. What stands on the picture is the week in one figure. The stage's states: the week, one day, and a lesson open.
+// along the top. On a phone the week stands on the picture in one figure. The stage's states: the week, one day, and a lesson open.
 
 type WeekState = "week" | "day" | "open"
 
@@ -82,7 +83,6 @@ function Screen({ state }: { state: WeekState }) {
       {...school("Calendar")}
       stage={{
         ...school("Calendar").stage,
-        page: "wide",
         children: open ? (
           <AppShellFigure value={open.start} detail={`${dayName(open.date)}, ${open.school}`} />
         ) : (
@@ -92,6 +92,9 @@ function Screen({ state }: { state: WeekState }) {
       contentAlign="fill"
       stripActions={
         <>
+          <Text variant="muted" className={open ? "@max-6xl/app-shell:hidden" : "@max-2xl/app-shell:hidden"}>
+            {label}
+          </Text>
           <Button size="icon" variant="ghost" aria-label="Previous week" disabled={week === 0} onClick={() => setWeek(0)}>
             <ChevronLeftIcon />
           </Button>
@@ -109,6 +112,7 @@ function Screen({ state }: { state: WeekState }) {
             <SegmentedControlItem value="week">Week</SegmentedControlItem>
             <SegmentedControlItem value="day">Day</SegmentedControlItem>
           </SegmentedControl>
+          <Button>New booking</Button>
         </>
       }
       phoneLayout={{ action: { label: "New booking", icon: PlusIcon, onClick: () => {} } }}

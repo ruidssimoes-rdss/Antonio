@@ -3674,6 +3674,7 @@
         "@antonio/error-state",
         "@antonio/inspector",
         "@antonio/item",
+        "@antonio/page-column",
         "@antonio/page-header",
         "@antonio/text"
       ],
@@ -4015,6 +4016,7 @@
         "@antonio/search-input",
         "@antonio/segmented-control",
         "@antonio/select",
+        "@antonio/stat-row",
         "@antonio/text",
         "@antonio/textarea",
         "@antonio/toast",
@@ -4250,7 +4252,8 @@
         "@antonio/description-list",
         "@antonio/diff",
         "@antonio/schedule",
-        "@antonio/segmented-control"
+        "@antonio/segmented-control",
+        "@antonio/text"
       ],
       "files": [
         {

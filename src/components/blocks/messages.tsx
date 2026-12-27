@@ -273,7 +273,6 @@ function Screen({ state }: { state: MessagesState }) {
       {...school("Messages", { counts: { Messages: needs } })}
       stage={{
         ...school("Messages").stage,
-        page: "wide",
         children: (
           <AppShellFigure value={needs || "Nobody"} detail={needs ? "Waiting for you" : "is waiting for you"}>
             <div className="flex justify-center gap-3">
@@ -300,6 +299,7 @@ function Screen({ state }: { state: MessagesState }) {
       contentAlign="fill"
       stripActions={
         <>
+          <Button variant="outline">New message</Button>
           <Bell open={state === "notifications"} />
         </>
       }

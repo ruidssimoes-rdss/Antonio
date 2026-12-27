@@ -93,7 +93,7 @@ const journeys = [
   {
     screen: "starter-list",
     does: "the bar is there with each page named, and Menu opens the rest",
-    on: ["desk", "phone", "upright", "side"],
+    on: ["phone", "upright", "side"],
     run: async (page) => {
       for (const name of [/^Overview/, /^Bookings/, /^Calendar/, /^Messages/]) await inView(page, button(bottomBar(page), name), `${name} in the bar`)
       await until("the bar's buttons should be wide enough for a finger", () => bottomBar(page).getByRole("button").evaluateAll((all) => all.every((el) => el.offsetWidth >= 44 && el.offsetHeight >= 44)))
@@ -104,7 +104,7 @@ const journeys = [
   {
     screen: "starter-detail",
     does: "a record has Back at the top and its main button at the foot, in the bar's place",
-    on: ["desk", "phone", "upright", "side"],
+    on: ["phone", "upright", "side"],
     run: async (page) => {
       await inView(page, page.getByRole("link", { name: "Back, Bookings" }).filter({ visible: true }), "Back")
       await inView(page, button(page, "Confirm booking"), "Confirm booking")
@@ -113,16 +113,26 @@ const journeys = [
     },
   },
   {
+    screen: "starter-list",
+    does: "a desktop has the whole list with its names, and no bar at the foot",
+    on: ["desk"],
+    run: async (page) => {
+      await inView(page, page.locator("[data-slot=app-shell-sidebar]").getByRole("button", { name: "Payouts" }), "Payouts in the list")
+      await until("the bar should not be there", async () => (await bottomBar(page).filter({ visible: true }).count()) === 0)
+    },
+  },
+  {
     screen: "starter-detail",
-    does: "Details closes and opens again beside the record",
+    does: "Details opens beside the record and closes again",
     on: ["desk", "side"],
     run: async (page) => {
       const details = page.getByText("MR-2047", { exact: true }).filter({ visible: true })
+      await until("Details should wait", async () => (await details.count()) === 0)
+      await button(page, /^(Open Details|Show panel)$/).click()
       await shown(details, "Details")
       await button(page, "Close Details").click()
       await until("Details should be gone", async () => (await details.count()) === 0)
-      await button(page, "Open Details").click()
-      await shown(details, "Details")
+      await focused(button(page, /^(Open Details|Show panel)$/), "its button")
     },
   },
   {

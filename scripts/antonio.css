@@ -427,13 +427,12 @@
   --size-list-start-wide: 48px;
   --size-list-end-wide: 40px;
   /* App Shell on its stage. The sheet on a phone at its three heights: low
-     shows the picture, tall covers it. Panels from 672: beside their figure,
-     or under it. A short window gives the sheet the room. */
+     shows the picture, tall covers it. float is the page an app opens on, on a
+     tablet, under its figure. A short window gives the page the room. */
   --size-sheet-low: 12.75rem;
   --size-sheet: max(100% - 15.5rem, min(100% - 1rem, 24rem));
   --size-sheet-tall: calc(100% - 1rem);
-  --size-float: min(100% - 2rem, max(18rem, min(56%, 100% - 21rem)));
-  --size-float-wide: min(100% - 2rem, max(18rem, 100% - 18rem));
+  --size-float: min(100% - 2rem, max(18rem, 100% - 22rem));
   /* App Shell's Strip aside: the docked panel beside the content. */
   --size-aside: 360px;
   /* Blurs: the tooltip's glass and labels over images; faded words in a

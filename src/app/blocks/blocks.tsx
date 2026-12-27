@@ -125,7 +125,7 @@ const blocks: Block[] = [
       { value: "new", label: "New student" },
     ],
     use: [
-      "Parts: How many there are and their faces on the sky, one round button in the bar, Search and filters on the list's toolbar, the framed Data Table, each person with their face, a row opening the right panel, New student opening the takeover.",
+      "Parts: How many there are and their faces on a phone's sky, one main button, Search and filters on the list's toolbar, the framed Data Table, each person with their face, a row opening the right panel, New student opening the takeover.",
       "The first list in a new app: rename the record and swap the columns, keep the arrangement.",
       "Search is the icon on the list's toolbar; the app's one Search stays in the top strip.",
     ],
@@ -146,7 +146,7 @@ const blocks: Block[] = [
       { value: "error", label: "Error" },
     ],
     use: [
-      "Parts: The hour on the sky, the record on a sheet with its facts as icons and what is left to do, its main button at the foot, and its properties in an Inspector on a second sheet that closes and comes back.",
+      "Parts: The record in one column with its facts as icons and what is left to do, its main button in the bar or at the foot of a phone and a tablet, and its properties in an Inspector that opens from its button.",
       "One record and everything about it: a booking, a customer, an order.",
       "Values that can change edit where they sit in the aside; the content keeps the record's own work.",
     ],

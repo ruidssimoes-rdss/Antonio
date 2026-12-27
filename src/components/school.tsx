@@ -75,7 +75,7 @@ function PersonName({ name }: { name: string }) {
 const sky = {
   src: "/blocks/editorial/clouds-day.webp",
   srcDark: "/blocks/editorial/clouds-night.webp",
-  crop: { phone: "66% 2.75rem / auto 60%", tablet: "12% 0% / auto 100%", wide: "0% 100% / auto 130%" },
+  crop: { phone: "66% 2.75rem / auto 60%", tablet: "70% -5rem / max(100%, 78rem) auto", wide: "50% 24% / cover" },
 }
 
 // active is the page someone is on. counts changes what waits on a page, and

@@ -9,18 +9,19 @@ import { Button } from "@/components/ui/button"
 import { ErrorState, ErrorStateContent, ErrorStateDescription, ErrorStateHeader, ErrorStateMedia, ErrorStateTitle } from "@/components/ui/error-state"
 import { Inspector, InspectorDate, InspectorItem, InspectorSelect, InspectorText, InspectorValue, type InspectorOption } from "@/components/ui/inspector"
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
+import { FocusedColumn } from "@/components/ui/page-column"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { Text } from "@/components/ui/text"
 
-// Detail starter: one record on its own page, in the App Shell (List) on its
-// stage, told with one of a surf school's bookings. Rename Booking to the
-// app's own record. On the picture stands what the record is about, large:
-// its hour, and where that is in the day. The page is the record: who, what
-// they need in a few lines, the four facts with an icon each, what is left to
-// do, then what happened with the face of who did it. Its main button is at
-// the foot, always in reach, with the second one beside it; the rest is in
-// the menu at the top. Every property to edit is in the aside, an Inspector:
-// a second panel from 1024, a Sheet from its button under that.
+// Detail starter: one record on its own page, in the App Shell (List), told
+// with one of a surf school's bookings. Rename Booking to the app's own
+// record. The page is one column: who, what they need in a few lines, the four
+// facts with an icon each, what is left to do, then what happened with the
+// face of who did it. Its main button is in the bar, and at the foot of a
+// phone and a tablet with the second one beside it; the rest is in the menu at
+// the top. On a phone the record's hour, and where that is in the day, stands
+// on the picture. Every property to edit is in the aside, an Inspector, closed
+// until its button is pressed: a column from 1024, a Sheet under that.
 //
 // state shows the page under strain, to check before it ships: "long" (a
 // name, a summary and tasks two and a half times as long, three times the
@@ -113,6 +114,7 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
   const name = long ? "Francisco Almeida de Albuquerque e Vasconcelos and nine friends" : "Francisco Almeida"
   const [done, setDone] = React.useState<Record<string, boolean>>(() => Object.fromEntries(tasks.map((task) => [task.id, task.done])))
   const [confirmed, setConfirmed] = React.useState(false)
+  const [details, setDetails] = React.useState(false)
   const booking = {
     id: "MR-2047",
     day: "Today",
@@ -142,7 +144,7 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
       trail={[{ label: "Bookings", href: "#" }, { label: name }]}
       header={
         <PageHeader look="toprow">
-          <PageHeaderActions more={[{ label: "Move to another day" }, { label: "Cancel booking", variant: "destructive" }]} />
+          <PageHeaderActions more={[{ label: "Move to another day" }, { label: "Cancel booking", variant: "destructive" }]} primary={{ label: confirmed ? "Confirmed, undo" : "Confirm booking", onClick: () => setConfirmed(!confirmed) }} />
         </PageHeader>
       }
       stage={{ ...school("Bookings").stage, children: state === "error" ? undefined : <BookingFigure booking={{ ...booking, who: "Francisco Almeida" }} now="09:47" /> }}
@@ -160,6 +162,8 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
         ),
       }}
       aside={aside === null ? undefined : (aside ?? { title: "Details", closable: true, children: <StarterDetailInspector /> })}
+      asideOpen={aside ? undefined : details}
+      onAsideOpenChange={setDetails}
     >
       {state === "error" ? (
         <ErrorState>
@@ -175,6 +179,7 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
           </ErrorStateContent>
         </ErrorState>
       ) : (
+        <FocusedColumn>
         <BookingRecord booking={booking} heading="h2" onTick={(id, ticked) => setDone((current) => ({ ...current, [id]: ticked }))}>
           {empty ? (
             <Text variant="muted">Nothing to do yet, and nothing has happened. Both show here.</Text>
@@ -185,6 +190,7 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
             </section>
           )}
         </BookingRecord>
+        </FocusedColumn>
       )}
     </AppShell>
   )

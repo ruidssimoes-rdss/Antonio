@@ -170,7 +170,6 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
       {...school("Students")}
       stage={{
         ...school("Students").stage,
-        page: "wide",
         children: inView.length > 0 && (
           <AppShellFigure value={inView.length} detail={currentView.value === "stopped" ? "Students who stopped" : currentView.value === "private" ? "Students in private lessons" : "Students this season"}>
             <AvatarGroup className="justify-center">

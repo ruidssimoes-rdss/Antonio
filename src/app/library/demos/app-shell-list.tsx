@@ -189,8 +189,7 @@ function ListDemo() {
   )
 }
 
-// On your own picture: the page is a sheet, the tide stands over it, and the
-// bar's icons are the first four pages. The demo is wide, so it stands beside.
+// On your own picture: the page an app opens on, with the tide over it.
 const tide = [
   { at: "06:00", level: 0.82 },
   { at: "13:32", level: 0.12 },
@@ -217,6 +216,7 @@ function StageDemo() {
             { label: "Students", icon: UsersIcon },
           ].map((item) => ({ ...item, active: item.label === page, onSelect: () => setPage(item.label) }))}
           stage={{
+            keep: true,
             picture: schoolSky,
             children: (
               <AppShellFigure value="1.2 m" detail="Baleal, low tide 13:32">

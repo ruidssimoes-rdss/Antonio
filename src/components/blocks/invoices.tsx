@@ -41,6 +41,7 @@ import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmente
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Text } from "@/components/ui/text"
 import { Textarea } from "@/components/ui/textarea"
+import { StatRow } from "@/components/ui/stat-row"
 import { Toaster, toast } from "@/components/ui/toast"
 import { Totals } from "@/components/ui/totals"
 
@@ -196,7 +197,7 @@ function said(title: string, undo?: () => void) {
 
 const leftOf = (list: Entry[]) => list.reduce((total, invoice) => total + sumInvoice(invoice).left, 0)
 
-// On the picture: what came in over the last 30 days, a bar a day with the
+// On a phone's picture: what came in over the last 30 days, a bar a day with the
 // best ones in full ink, and what is still to come.
 const cameIn = [180, 225, 210, 250, 690, 430, 190, 215, 200, 240, 275, 750, 420, 205, 230, 90, 210, 985, 460, 190, 205, 215, 235, 260, 820, 410, 195, 240, 255, 430].map((amount, day) => ({ day, amount }))
 const best = cameIn.filter(({ amount }) => amount > 600).map(({ day }) => day)
@@ -224,6 +225,14 @@ function List({ invoices, onOpen }: { invoices: Entry[]; onOpen: (invoice: Entry
   const shown = invoices.filter((invoice) => shows(invoice) && `${nameOf(invoice)} ${invoice.number}`.toLocaleLowerCase().includes(words))
   return (
     <div className="flex min-w-0 flex-col gap-6">
+      <StatRow
+        look="framed"
+        className="@max-2xl/app-shell:hidden"
+        items={[
+          { label: "To come in", value: formatMoney(leftOf(invoices.filter(isOpen))) },
+          { label: "Overdue", value: formatMoney(leftOf(invoices.filter(filters[3].shows))) },
+        ]}
+      />
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
           <div className="max-w-full min-w-0 overflow-x-auto">
@@ -671,7 +680,7 @@ function Screen({ state }: { state: InvoicesState }) {
 
   return (
     <>
-      <AppShell key={invoice ? "invoice" : "list"} id={invoice ? "mare-invoice" : "mare-invoices"} {...school("Invoices")} stage={{ ...school("Invoices").stage, page: "wide", children: invoice || !invoices.length ? undefined : <Standing invoices={invoices} /> }} contentAlign="top" {...page}>
+      <AppShell key={invoice ? "invoice" : "list"} id={invoice ? "mare-invoice" : "mare-invoices"} {...school("Invoices")} stage={{ ...school("Invoices").stage, children: invoice || !invoices.length ? undefined : <Standing invoices={invoices} /> }} contentAlign="top" {...page}>
         {invoice ? (
           writing ? (
             <Write key={invoice.id} invoice={invoice} problem={problem} noCustomer={noCustomer} onChange={write} />
