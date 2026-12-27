@@ -45,6 +45,11 @@
    "slug": "ambient",
    "name": "Ambient",
    "line": "Quiet moving textures and marks for a hero or an empty space."
+  },
+  {
+   "slug": "showpieces",
+   "name": "Showpieces",
+   "line": "Pictures and pages that move: one on a site, where people should stop and look."
   }
  ],
  "unverifiedScreens": [],
@@ -1467,6 +1472,34 @@
     {
      "kind": "piece",
      "slug": "read-along-player"
+    },
+    {
+     "kind": "piece",
+     "slug": "spending-limit"
+    },
+    {
+     "kind": "piece",
+     "slug": "site-fill"
+    },
+    {
+     "kind": "piece",
+     "slug": "setup-view"
+    },
+    {
+     "kind": "piece",
+     "slug": "drop-note"
+    },
+    {
+     "kind": "piece",
+     "slug": "discount-code"
+    },
+    {
+     "kind": "piece",
+     "slug": "price-builder"
+    },
+    {
+     "kind": "piece",
+     "slug": "radio-dial"
     },
     {
      "kind": "piece",
@@ -3270,7 +3303,7 @@
     "--foreground",
     "--success"
    ],
-   "size": 4868,
+   "size": 5183,
    "synonyms": [],
    "intents": [
     "show what changed between two texts",
@@ -3884,7 +3917,7 @@
    "requiresTokens": [
     "--logo-1"
    ],
-   "size": 4316,
+   "size": 4326,
    "synonyms": []
   },
   {
@@ -4017,7 +4050,7 @@
     "--duration-theme",
     "--ease-even"
    ],
-   "size": 1580,
+   "size": 2529,
    "synonyms": [
     "dark mode",
     "light mode"
@@ -4687,6 +4720,10 @@
     },
     {
      "kind": "piece",
+     "slug": "notification-inbox"
+    },
+    {
+     "kind": "piece",
      "slug": "invoice-lines"
     },
     {
@@ -4696,6 +4733,10 @@
     {
      "kind": "piece",
      "slug": "answer-field"
+    },
+    {
+     "kind": "piece",
+     "slug": "price-builder"
     },
     {
      "kind": "block",
@@ -6008,6 +6049,10 @@
     },
     {
      "kind": "piece",
+     "slug": "input"
+    },
+    {
+     "kind": "piece",
      "slug": "popover"
     },
     {
@@ -6023,7 +6068,7 @@
    ],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 4054,
+   "size": 5451,
    "synonyms": [],
    "intents": [
     "show notifications in a bell menu",
@@ -7745,6 +7790,22 @@
      "slug": "number-field"
     },
     {
+     "kind": "piece",
+     "slug": "spending-limit"
+    },
+    {
+     "kind": "piece",
+     "slug": "discount-code"
+    },
+    {
+     "kind": "piece",
+     "slug": "price-builder"
+    },
+    {
+     "kind": "piece",
+     "slug": "feature-shows"
+    },
+    {
      "kind": "block",
      "slug": "pricing"
     }
@@ -8068,6 +8129,10 @@
     {
      "kind": "piece",
      "slug": "read-along-player"
+    },
+    {
+     "kind": "piece",
+     "slug": "price-builder"
     },
     {
      "kind": "block",
@@ -8730,6 +8795,10 @@
    ],
    "usedIn": [
     {
+     "kind": "piece",
+     "slug": "price-builder"
+    },
+    {
      "kind": "block",
      "slug": "right-panels"
     }
@@ -8853,6 +8922,10 @@
     {
      "kind": "piece",
      "slug": "read-along-player"
+    },
+    {
+     "kind": "piece",
+     "slug": "activity-strip"
     },
     {
      "kind": "block",
@@ -9463,8 +9536,12 @@
     "reading-app/guia",
     "site/tinker"
    ],
-   "requiresTokens": [],
-   "size": 2170,
+   "requiresTokens": [
+    "--duration-leave",
+    "--duration-theme",
+    "--ease-drum"
+   ],
+   "size": 2428,
    "synonyms": [
     "tab bar"
    ],
@@ -11780,6 +11857,1791 @@
     "date": "2026-12-26",
     "release": "6.9.0"
    }
+  },
+  {
+   "kind": "piece",
+   "slug": "job-tree",
+   "name": "Job Tree",
+   "line": "One job split between helpers, each saying how far it is, where the one that needs an answer asks for it.",
+   "short": "One job, several helpers",
+   "path": "/library/job-tree",
+   "status": "experimental",
+   "job": "Conversation",
+   "tags": [],
+   "pack": "assistant",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/job-tree.tsx"
+   ],
+   "alternativeTo": [
+    "trace"
+   ],
+   "pairsWith": [
+    "activity-strip"
+   ],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [
+    "--ease-even",
+    "--raised-edge"
+   ],
+   "size": 1682,
+   "synonyms": [
+    "subagents",
+    "parallel tasks",
+    "agent tree",
+    "task tree"
+   ],
+   "intents": [
+    "show several helpers working on one job",
+    "see which part of a job waits for an answer"
+   ],
+   "notFor": [
+    {
+     "when": "one job runs step by step",
+     "signals": [
+      "steps",
+      "one after another",
+      "log"
+     ],
+     "use": "trace"
+    }
+   ],
+   "a11y": "Each job says its name, state and note as text; the buttons of a question are in the reading order, under it.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "activity-strip",
+   "name": "Activity Strip",
+   "line": "What is running now, on a strip that hangs from the top edge and opens into every step so far.",
+   "short": "What is running, up top",
+   "path": "/library/activity-strip",
+   "status": "experimental",
+   "job": "Conversation",
+   "tags": [],
+   "pack": "assistant",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/activity-strip.tsx"
+   ],
+   "alternativeTo": [
+    "trace"
+   ],
+   "pairsWith": [
+    "job-tree"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "spinner"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1527,
+   "synonyms": [
+    "dynamic island",
+    "live activity",
+    "status strip"
+   ],
+   "intents": [
+    "keep what is running in sight at the top",
+    "show progress in a small strip at the top edge"
+   ],
+   "notFor": [
+    {
+     "when": "how far one thing is",
+     "signals": [
+      "per cent",
+      "percentage",
+      "upload"
+     ],
+     "use": "progress"
+    }
+   ],
+   "a11y": "A button that says the step at work and whether it is open; each new step is read out politely.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "spending-limit",
+   "name": "Spending Limit",
+   "line": "What has been spent and by whom, as a field of dots, with a line to drag to say where it stops.",
+   "short": "Spent, and where it stops",
+   "path": "/library/spending-limit",
+   "status": "experimental",
+   "job": "Data",
+   "tags": [],
+   "pack": "business",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/spending-limit.tsx"
+   ],
+   "alternativeTo": [
+    "meter"
+   ],
+   "pairsWith": [
+    "stat-card"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "rolling-counter"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [
+    "--foreground",
+    "--raised-edge",
+    "--weight-display"
+   ],
+   "size": 2718,
+   "synonyms": [
+    "budget",
+    "usage limit",
+    "spend cap",
+    "credits"
+   ],
+   "intents": [
+    "set a limit on what something may spend",
+    "see who spent the budget"
+   ],
+   "notFor": [
+    {
+     "when": "only how full something is",
+     "signals": [
+      "quota",
+      "storage",
+      "how full"
+     ],
+     "use": "meter"
+    }
+   ],
+   "a11y": "The limit is a slider with arrow keys and says its sum; spenders are buttons with their amounts.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "call-card",
+   "name": "Call Card",
+   "line": "A call that is on: who is in it, who is talking and for how long, with a button to join.",
+   "short": "A call that is on",
+   "path": "/library/call-card",
+   "status": "experimental",
+   "job": "Conversation",
+   "tags": [],
+   "pack": "base",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/call-card.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [
+    "avatar"
+   ],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [
+    "--raised-edge",
+    "--weight-display"
+   ],
+   "size": 1857,
+   "synonyms": [
+    "voice call",
+    "huddle",
+    "meeting",
+    "video call",
+    "join a call"
+   ],
+   "intents": [
+    "join a call that is already on",
+    "see who is talking in a call"
+   ],
+   "notFor": [],
+   "a11y": "Who talks is said in words; mute and camera are toggles that say their state.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "site-fill",
+   "name": "Site Fill",
+   "line": "A form that fills itself from a website, field by field, and says what the site did not.",
+   "short": "A form from a website",
+   "path": "/library/site-fill",
+   "status": "experimental",
+   "job": "Forms",
+   "tags": [],
+   "pack": "base",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/site-fill.tsx"
+   ],
+   "alternativeTo": [
+    "form"
+   ],
+   "pairsWith": [
+    "setup-view"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [
+    "--raised-edge"
+   ],
+   "size": 2505,
+   "synonyms": [
+    "autofill",
+    "import from website",
+    "brand import",
+    "onboarding from url"
+   ],
+   "intents": [
+    "fill a form from a web address",
+    "get a company's details from its website"
+   ],
+   "notFor": [],
+   "a11y": "The fields are a list of names and values, and the end of the reading is announced.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "setup-view",
+   "name": "Setup View",
+   "line": "A question on one side and the app itself on the other, moving in on the part the answer changes.",
+   "short": "Set up while looking at it",
+   "path": "/library/setup-view",
+   "status": "experimental",
+   "job": "Frame",
+   "tags": [],
+   "pack": "base",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/setup-view.tsx"
+   ],
+   "alternativeTo": [
+    "stepper"
+   ],
+   "pairsWith": [
+    "site-fill"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [
+    "--raised-edge",
+    "--weight-display"
+   ],
+   "size": 1478,
+   "synonyms": [
+    "onboarding",
+    "setup wizard",
+    "live preview",
+    "first run"
+   ],
+   "intents": [
+    "set something up while seeing the result",
+    "walk a new person through choices with a live preview"
+   ],
+   "notFor": [
+    {
+     "when": "steps with pages of their own",
+     "signals": [
+      "checkout",
+      "pages",
+      "long form"
+     ],
+     "use": "stepper"
+    }
+   ],
+   "a11y": "The picture is hidden from a screen reader; the question is a heading with its own fields and buttons.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "picture-questions",
+   "name": "Picture Questions",
+   "line": "The questions people ask before they book, each with a picture that comes into focus with its answer.",
+   "short": "Questions, each pictured",
+   "path": "/library/picture-questions",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "marketing",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/picture-questions.tsx"
+   ],
+   "alternativeTo": [
+    "accordion"
+   ],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1133,
+   "synonyms": [
+    "faq",
+    "frequently asked questions"
+   ],
+   "intents": [
+    "answer questions before a booking with pictures"
+   ],
+   "notFor": [
+    {
+     "when": "there are many questions",
+     "signals": [
+      "many questions",
+      "long list",
+      "help centre"
+     ],
+     "use": "accordion"
+    }
+   ],
+   "a11y": "Each question is a button that opens its answer, one at a time.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "opening-bar",
+   "name": "Opening Bar",
+   "line": "A small bar over a site's picture that opens downward into the whole menu, in large type.",
+   "short": "A site menu that opens down",
+   "path": "/library/opening-bar",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "marketing",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/opening-bar.tsx"
+   ],
+   "alternativeTo": [
+    "navigation-menu"
+   ],
+   "pairsWith": [
+    "sky-hero"
+   ],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [
+    "--weight-display"
+   ],
+   "size": 1634,
+   "synonyms": [
+    "hamburger menu",
+    "overlay menu",
+    "fullscreen menu",
+    "site menu"
+   ],
+   "intents": [
+    "put a site's menu over a large picture",
+    "open a full menu in large type"
+   ],
+   "notFor": [
+    {
+     "when": "an app's own menu",
+     "signals": [
+      "app",
+      "dashboard",
+      "sidebar"
+     ],
+     "use": "sidebar"
+    }
+   ],
+   "a11y": "A nav with a button that says Menu or Close; Escape and choosing a page close it.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "page-lines",
+   "name": "Page Lines",
+   "line": "A line for each part of a long page, which fills as it is read and takes you there.",
+   "short": "A line for each part",
+   "path": "/library/page-lines",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "reading",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/page-lines.tsx"
+   ],
+   "alternativeTo": [
+    "course-outline"
+   ],
+   "pairsWith": [
+    "reader"
+   ],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1991,
+   "synonyms": [
+    "table of contents",
+    "minimap",
+    "scroll spy",
+    "on this page"
+   ],
+   "intents": [
+    "jump between the parts of a long page",
+    "show where someone is in a long read"
+   ],
+   "notFor": [
+    {
+     "when": "a course with lessons",
+     "signals": [
+      "course",
+      "lessons",
+      "chapters"
+     ],
+     "use": "course-outline"
+    }
+   ],
+   "a11y": "A nav of buttons, each with the name of its part; the current one is marked.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "quick-question",
+   "name": "Quick Question",
+   "line": "One question with two or three plain words for an answer. It thanks and leaves on its own.",
+   "short": "One question, then gone",
+   "path": "/library/quick-question",
+   "status": "experimental",
+   "job": "Feedback",
+   "tags": [],
+   "pack": "base",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/quick-question.tsx"
+   ],
+   "alternativeTo": [
+    "rating"
+   ],
+   "pairsWith": [
+    "drop-note"
+   ],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1605,
+   "synonyms": [
+    "micro survey",
+    "feedback prompt",
+    "nps",
+    "poll"
+   ],
+   "intents": [
+    "ask one quick question after something is done",
+    "get feedback in one press"
+   ],
+   "notFor": [
+    {
+     "when": "stars or a score",
+     "signals": [
+      "stars",
+      "score",
+      "out of five"
+     ],
+     "use": "rating"
+    }
+   ],
+   "a11y": "A named group of buttons; the thanks are read out politely and Escape sends it away.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "drop-note",
+   "name": "Drop Note",
+   "line": "A way to write to the people behind a page: a drop that lands at its foot and opens into a note.",
+   "short": "A note to the people behind",
+   "path": "/library/drop-note",
+   "status": "experimental",
+   "job": "Feedback",
+   "tags": [],
+   "pack": "base",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/drop-note.tsx"
+   ],
+   "alternativeTo": [
+    "quick-question"
+   ],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [
+    "--foreground"
+   ],
+   "size": 2406,
+   "synonyms": [
+    "feedback widget",
+    "contact button",
+    "send feedback"
+   ],
+   "intents": [
+    "let someone write to the people behind a page",
+    "collect feedback in a small note"
+   ],
+   "notFor": [
+    {
+     "when": "one question with set answers",
+     "signals": [
+      "yes or no",
+      "quick question",
+      "set answers"
+     ],
+     "use": "quick-question"
+    }
+   ],
+   "a11y": "A button that opens a small form; Escape closes it and keeps the words.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "slide-to-confirm",
+   "name": "Slide to Confirm",
+   "line": "A knob to drag all the way across, for the thing on a phone that cannot be taken back.",
+   "short": "Slide it to say yes",
+   "path": "/library/slide-to-confirm",
+   "status": "experimental",
+   "job": "Forms",
+   "tags": [],
+   "pack": "base",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/slide-to-confirm.tsx"
+   ],
+   "alternativeTo": [
+    "confirm-popover",
+    "alert-dialog"
+   ],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1765,
+   "synonyms": [
+    "swipe to confirm",
+    "slide to pay",
+    "slide to unlock",
+    "swipe button"
+   ],
+   "intents": [
+    "confirm with a slide of the thumb",
+    "stop a payment from being pressed by mistake"
+   ],
+   "notFor": [
+    {
+     "when": "a desktop screen, or a delete",
+     "signals": [
+      "delete",
+      "desktop",
+      "are you sure"
+     ],
+     "use": "alert-dialog"
+    }
+   ],
+   "a11y": "With a keyboard, hold Enter or Space for a second. What came of it is read out.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "discount-code",
+   "name": "Discount Code",
+   "line": "The field where a code goes at the till. When it works it turns over into a ticket, and the price rolls.",
+   "short": "A code that becomes a ticket",
+   "path": "/library/discount-code",
+   "status": "experimental",
+   "job": "Forms",
+   "tags": [],
+   "pack": "business",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/discount-code.tsx"
+   ],
+   "alternativeTo": [
+    "input-group"
+   ],
+   "pairsWith": [
+    "totals"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "rolling-counter"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 2697,
+   "synonyms": [
+    "coupon",
+    "promo code",
+    "voucher",
+    "gift code"
+   ],
+   "intents": [
+    "take a discount code at checkout",
+    "show a price coming down"
+   ],
+   "notFor": [],
+   "a11y": "A labelled field with its error under it; the ticket and the new price are read out.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "price-builder",
+   "name": "Price Builder",
+   "line": "For something with no fixed price: how often, how many and what else, with the price rolling to match.",
+   "short": "A price people build",
+   "path": "/library/price-builder",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "business",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/price-builder.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [
+    "totals"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "input"
+    },
+    {
+     "kind": "piece",
+     "slug": "rolling-counter"
+    },
+    {
+     "kind": "piece",
+     "slug": "segmented-control"
+    },
+    {
+     "kind": "piece",
+     "slug": "slider"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [
+    "--raised-edge",
+    "--weight-display"
+   ],
+   "size": 1923,
+   "synonyms": [
+    "price calculator",
+    "quote builder",
+    "estimate",
+    "configurator"
+   ],
+   "intents": [
+    "let someone work out a price for a group",
+    "build a quote on a site"
+   ],
+   "notFor": [],
+   "a11y": "Every choice is a labelled control, and the price is read out when it settles.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "share-drip",
+   "name": "Share Drip",
+   "line": "A picture whose foot melts into the ways to share it, in the picture's own colour.",
+   "short": "Share from the picture",
+   "path": "/library/share-drip",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/share-drip.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 2178,
+   "synonyms": [
+    "share menu",
+    "social share",
+    "gooey menu"
+   ],
+   "intents": [
+    "share a picture from the picture itself"
+   ],
+   "notFor": [
+    {
+     "when": "a list of actions",
+     "signals": [
+      "menu",
+      "many actions",
+      "list"
+     ],
+     "use": "menu"
+    }
+   ],
+   "a11y": "A button that opens a row of named buttons; Escape closes it.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "hand-fan",
+   "name": "Hand Fan",
+   "line": "A few pictures held like a hand of cards. Press one and it is lifted out.",
+   "short": "Pictures held like cards",
+   "path": "/library/hand-fan",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/hand-fan.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1298,
+   "synonyms": [
+    "card fan",
+    "fanned cards",
+    "hand of cards"
+   ],
+   "intents": [
+    "show a few pictures as a hand of cards"
+   ],
+   "notFor": [
+    {
+     "when": "people have to look at each picture",
+     "signals": [
+      "gallery",
+      "full size",
+      "zoom"
+     ],
+     "use": "lightbox"
+    }
+   ],
+   "a11y": "Every card is a button with the picture's name.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "picture-row",
+   "name": "Picture Row",
+   "line": "A few pictures side by side in one frame, where the one you point at has the room.",
+   "short": "A row where one opens",
+   "path": "/library/picture-row",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/picture-row.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1099,
+   "synonyms": [
+    "expanding gallery",
+    "accordion gallery",
+    "image accordion"
+   ],
+   "intents": [
+    "let one picture in a row open up"
+   ],
+   "notFor": [
+    {
+     "when": "pictures to look through one by one",
+     "signals": [
+      "slides",
+      "next and previous",
+      "carousel"
+     ],
+     "use": "carousel"
+    }
+   ],
+   "a11y": "Every picture is a button with its name; the arrow keys go along the row.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "lamp-table",
+   "name": "Lamp Table",
+   "line": "Pictures on a dark table that never ends, under one lamp that follows the pointer.",
+   "short": "Pictures under one lamp",
+   "path": "/library/lamp-table",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/lamp-table.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 2013,
+   "synonyms": [
+    "infinite canvas",
+    "spotlight gallery",
+    "endless grid"
+   ],
+   "intents": [
+    "wander over many pictures in the dark"
+   ],
+   "notFor": [],
+   "a11y": "The arrow keys slide the table, Enter lifts the picture under the lamp and Escape puts it back.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "bay-window",
+   "name": "Bay Window",
+   "line": "A card with a real distance in it: a bay at dusk that you can lean into and step through.",
+   "short": "A card with distance in it",
+   "path": "/library/bay-window",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/bay-window.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 2730,
+   "synonyms": [
+    "parallax card",
+    "depth card",
+    "portal"
+   ],
+   "intents": [
+    "step through a picture into what is behind it"
+   ],
+   "notFor": [],
+   "a11y": "A button that says where it leads; Escape steps back.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "picture-ball",
+   "name": "Picture Ball",
+   "line": "Many pictures on a ball you can flick, which always rests with one in front.",
+   "short": "A ball of pictures to flick",
+   "path": "/library/picture-ball",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/picture-ball.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 2173,
+   "synonyms": [
+    "image sphere",
+    "globe gallery",
+    "3d gallery"
+   ],
+   "intents": [
+    "turn a ball of pictures with a finger"
+   ],
+   "notFor": [],
+   "a11y": "The arrow keys turn it, and the picture in front says its name.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "curved-wall",
+   "name": "Curved Wall",
+   "line": "Two rows of pictures on a wall that bends round you and goes past slowly.",
+   "short": "A wall that bends round you",
+   "path": "/library/curved-wall",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/curved-wall.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1502,
+   "synonyms": [
+    "curved gallery",
+    "panorama",
+    "marquee of images"
+   ],
+   "intents": [
+    "let pictures go past on a curved wall"
+   ],
+   "notFor": [
+    {
+     "when": "logos or words going past",
+     "signals": [
+      "logos",
+      "words",
+      "ticker"
+     ],
+     "use": "carousel"
+    }
+   ],
+   "a11y": "One named picture to a screen reader; the arrow keys walk along it.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "hanging-cloth",
+   "name": "Hanging Cloth",
+   "line": "A picture printed on cloth that hangs from two pins, sways, and can be pulled by any thread.",
+   "short": "A picture on moving cloth",
+   "path": "/library/hanging-cloth",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/hanging-cloth.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 2780,
+   "synonyms": [
+    "cloth simulation",
+    "flag",
+    "fabric"
+   ],
+   "intents": [
+    "show a picture as cloth in the wind"
+   ],
+   "notFor": [],
+   "a11y": "A button; Enter hangs the next picture and its name is read out.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "paper-swallow",
+   "name": "Paper Swallow",
+   "line": "The swallow from Portuguese walls, folded from one sheet, beating its wings in a quiet corner.",
+   "short": "A folded bird that flies",
+   "path": "/library/paper-swallow",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/paper-swallow.tsx"
+   ],
+   "alternativeTo": [
+    "empty"
+   ],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 2403,
+   "synonyms": [
+    "origami",
+    "bird",
+    "404 illustration"
+   ],
+   "intents": [
+    "put something alive on an empty page"
+   ],
+   "notFor": [
+    {
+     "when": "an empty list in an app",
+     "signals": [
+      "empty list",
+      "no results",
+      "nothing yet"
+     ],
+     "use": "empty"
+    }
+   ],
+   "a11y": "A named picture; Enter startles it and the arrow keys turn it.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "radio-dial",
+   "name": "Radio Dial",
+   "line": "A radio for the front of a small site: the dial tunes between a few places, and its middle goes in.",
+   "short": "Tune between a few places",
+   "path": "/library/radio-dial",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/radio-dial.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 3212,
+   "synonyms": [
+    "radio",
+    "tuner",
+    "knob menu"
+   ],
+   "intents": [
+    "choose between a few places by turning a dial"
+   ],
+   "notFor": [],
+   "a11y": "The dial is a slider with arrow keys that says the place; the names on the screen are buttons.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "book-shelf",
+   "name": "Book Shelf",
+   "line": "Cloth bound books on a shelf. Press a spine and it slides out; press again and it opens on a page.",
+   "short": "Books that slide out",
+   "path": "/library/book-shelf",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/book-shelf.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [
+    "reader"
+   ],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 3065,
+   "synonyms": [
+    "bookshelf",
+    "library",
+    "book covers",
+    "reading list"
+   ],
+   "intents": [
+    "show books on a shelf that open"
+   ],
+   "notFor": [
+    {
+     "when": "a list to search or sort",
+     "signals": [
+      "search",
+      "sort",
+      "many books"
+     ],
+     "use": "data-table"
+    }
+   ],
+   "a11y": "Each spine is a button that says its title; Escape puts the book back.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "turning-ribbon",
+   "name": "Turning Ribbon",
+   "line": "Pictures set along one band that winds round itself and turns slowly, bent and lit for real.",
+   "short": "Pictures along one band",
+   "path": "/library/turning-ribbon",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/turning-ribbon.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 2360,
+   "synonyms": [
+    "helix",
+    "spiral gallery",
+    "dna"
+   ],
+   "intents": [
+    "turn pictures round on a ribbon"
+   ],
+   "notFor": [],
+   "a11y": "One named picture to a screen reader; the arrow keys turn it.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "folder-stack",
+   "name": "Folder Stack",
+   "line": "Folders that slide up over each other as you scroll, each tab always in sight.",
+   "short": "Folders that slide up",
+   "path": "/library/folder-stack",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/folder-stack.tsx"
+   ],
+   "alternativeTo": [
+    "tabs"
+   ],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1664,
+   "synonyms": [
+    "stacked cards",
+    "sticky cards",
+    "card stack"
+   ],
+   "intents": [
+    "go through a few offers as folders"
+   ],
+   "notFor": [
+    {
+     "when": "tabs in an app",
+     "signals": [
+      "app",
+      "switch view",
+      "settings"
+     ],
+     "use": "tabs"
+    }
+   ],
+   "a11y": "A region that scrolls, with a button for each folder.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "soaked-quotes",
+   "name": "Soaked Quotes",
+   "line": "What people said, on cards where colour soaks into the paper from where you touch.",
+   "short": "Words, and colour soaking in",
+   "path": "/library/soaked-quotes",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/soaked-quotes.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [
+    "--raised-edge"
+   ],
+   "size": 2509,
+   "synonyms": [
+    "testimonials",
+    "reviews",
+    "quotes"
+   ],
+   "intents": [
+    "show what people said about a place"
+   ],
+   "notFor": [
+    {
+     "when": "scores and dates",
+     "signals": [
+      "stars",
+      "score",
+      "date"
+     ],
+     "use": "rating"
+    }
+   ],
+   "a11y": "Each quote is a button and reads as text whether it is coloured or not.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "sand-words",
+   "name": "Sand Words",
+   "line": "A line of large type that the wind takes away grain by grain, with the next one coming together behind it.",
+   "short": "Lines the wind takes away",
+   "path": "/library/sand-words",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/sand-words.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [
+    "--foreground"
+   ],
+   "size": 2624,
+   "synonyms": [
+    "particle text",
+    "text dissolve",
+    "dust text"
+   ],
+   "intents": [
+    "let one line of type blow away into the next"
+   ],
+   "notFor": [],
+   "a11y": "A button; each line is read out as it comes.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "work-pile",
+   "name": "Work Pile",
+   "line": "A few pieces of work as a pile of cards. Throw the top one and it comes back at the bottom.",
+   "short": "Work to throw through",
+   "path": "/library/work-pile",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/work-pile.tsx"
+   ],
+   "alternativeTo": [
+    "flashcard"
+   ],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [
+    "--weight-display"
+   ],
+   "size": 2083,
+   "synonyms": [
+    "card stack",
+    "swipe cards",
+    "tinder cards",
+    "portfolio"
+   ],
+   "intents": [
+    "go through work by throwing cards"
+   ],
+   "notFor": [
+    {
+     "when": "cards to learn from",
+     "signals": [
+      "learn",
+      "words",
+      "review"
+     ],
+     "use": "flashcard"
+    }
+   ],
+   "a11y": "A button that says what is on top; the arrow keys throw it.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "coast-walk",
+   "name": "Coast Walk",
+   "line": "A road down the Portuguese coast, drawn as you scroll, with a stamp put down at every stop.",
+   "short": "A road down the coast",
+   "path": "/library/coast-walk",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/coast-walk.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 3470,
+   "synonyms": [
+    "map story",
+    "scroll map",
+    "route",
+    "journey",
+    "stamps"
+   ],
+   "intents": [
+    "tell a journey down the coast on a map"
+   ],
+   "notFor": [],
+   "a11y": "A dot with the stop's name for each stop; pressing one goes there. The map is hidden from a screen reader.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "five-suns",
+   "name": "Five Suns",
+   "line": "A welcome: five suns come in low, ride round once and settle, and the words come up under them.",
+   "short": "A welcome, once",
+   "path": "/library/five-suns",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/five-suns.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1427,
+   "synonyms": [
+    "welcome screen",
+    "intro animation",
+    "splash"
+   ],
+   "intents": [
+    "welcome someone the first time they come in"
+   ],
+   "notFor": [
+    {
+     "when": "something is loading",
+     "signals": [
+      "loading",
+      "wait",
+      "busy"
+     ],
+     "use": "spinner"
+    }
+   ],
+   "a11y": "What stands under it cannot be reached until it is there; with reduced motion that is at once.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "dropped-prints",
+   "name": "Dropped Prints",
+   "line": "A few photo prints on a desk, a little crooked. Let the top one drop to see the next.",
+   "short": "Photo prints on a desk",
+   "path": "/library/dropped-prints",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/dropped-prints.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1608,
+   "synonyms": [
+    "polaroid",
+    "photo stack",
+    "photo prints"
+   ],
+   "intents": [
+    "go through a few photo prints"
+   ],
+   "notFor": [
+    {
+     "when": "pictures to look at closely",
+     "signals": [
+      "zoom",
+      "full screen",
+      "gallery"
+     ],
+     "use": "lightbox"
+    }
+   ],
+   "a11y": "A button that says the picture on top; Enter goes on.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "falling-pictures",
+   "name": "Falling Pictures",
+   "line": "A title that pictures fall out of as the pointer moves. They bounce once and are gone.",
+   "short": "A title pictures fall from",
+   "path": "/library/falling-pictures",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/falling-pictures.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1421,
+   "synonyms": [
+    "image trail",
+    "mouse trail",
+    "cursor trail"
+   ],
+   "intents": [
+    "let pictures fall from a title"
+   ],
+   "notFor": [],
+   "a11y": "Only the title is read; the pictures are decoration and take no presses.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "sky-hero",
+   "name": "Sky Hero",
+   "line": "A picture the height of the screen with the title in it, and the page as a sheet that slides up over it.",
+   "short": "A picture, then the page",
+   "path": "/library/sky-hero",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/sky-hero.tsx"
+   ],
+   "alternativeTo": [
+    "page-header"
+   ],
+   "pairsWith": [
+    "opening-bar",
+    "sticker-foot"
+   ],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [
+    "--weight-display"
+   ],
+   "size": 1927,
+   "synonyms": [
+    "hero",
+    "landing hero",
+    "parallax hero",
+    "scroll reveal text"
+   ],
+   "intents": [
+    "open a site on a full picture",
+    "light up words as someone scrolls"
+   ],
+   "notFor": [
+    {
+     "when": "a page inside an app",
+     "signals": [
+      "app",
+      "dashboard",
+      "settings"
+     ],
+     "use": "page-header"
+    }
+   ],
+   "a11y": "The title is the page's heading and is read whole.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "sticker-foot",
+   "name": "Sticker Foot",
+   "line": "The foot of a site as a box lid: the name large across it and stickers that can be peeled off.",
+   "short": "A foot with stickers on it",
+   "path": "/library/sticker-foot",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/sticker-foot.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [
+    "sky-hero"
+   ],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 2402,
+   "synonyms": [
+    "footer",
+    "big footer",
+    "stickers"
+   ],
+   "intents": [
+    "end a site with its name set large"
+   ],
+   "notFor": [],
+   "a11y": "Each sticker is a button that the arrow keys move; the name is text.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "letter-name",
+   "name": "Letter Name",
+   "line": "A name set large in small letters that part under the pointer.",
+   "short": "A name made of letters",
+   "path": "/library/letter-name",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "showpieces",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/letter-name.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [
+    "--foreground"
+   ],
+   "size": 1938,
+   "synonyms": [
+    "ascii art",
+    "text made of letters",
+    "type art"
+   ],
+   "intents": [
+    "set a name large in small letters"
+   ],
+   "notFor": [],
+   "a11y": "One picture with the name as its text.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "feature-shows",
+   "name": "Feature Shows",
+   "line": "What a product does, each thing shown doing it in a small box over its name.",
+   "short": "Features shown doing it",
+   "path": "/library/feature-shows",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "marketing",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/feature-shows.tsx"
+   ],
+   "alternativeTo": [
+    "drawn-squares"
+   ],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "rolling-counter"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [
+    "--raised-edge",
+    "--weight-display"
+   ],
+   "size": 2019,
+   "synonyms": [
+    "features section",
+    "feature grid",
+    "bento"
+   ],
+   "intents": [
+    "show what a product does with small scenes"
+   ],
+   "notFor": [],
+   "a11y": "A list of names; the scenes are hidden from a screen reader and rest off screen.",
+   "since": "6.14.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "drawn-squares",
+   "name": "Drawn Squares",
+   "line": "Four equal squares, each a promise with a small drawing that draws itself when you come to it.",
+   "short": "Four promises, drawn",
+   "path": "/library/drawn-squares",
+   "status": "experimental",
+   "job": "Site",
+   "tags": [],
+   "pack": "marketing",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/drawn-squares.tsx"
+   ],
+   "alternativeTo": [
+    "feature-shows"
+   ],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1595,
+   "synonyms": [
+    "how it works",
+    "steps section",
+    "line drawings"
+   ],
+   "intents": [
+    "explain how something works in four squares"
+   ],
+   "notFor": [],
+   "a11y": "Four names as text; the drawings are hidden from a screen reader.",
+   "since": "6.14.0"
   },
   {
    "kind": "piece",
@@ -16434,9 +18296,7 @@
    "line": "Study: drag to confirm, built on the Slider spring.",
    "path": "/motion/slide-to-confirm",
    "status": "experimental",
-   "aliases": [
-    "library/slide-to-confirm"
-   ],
+   "aliases": [],
    "alternativeTo": [],
    "pairsWith": [],
    "composedOf": [],

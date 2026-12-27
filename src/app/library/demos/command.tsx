@@ -24,6 +24,7 @@ import {
   CommandShortcut,
 } from "@/components/ui/command"
 
+import { ShelfSearchExample } from "./relatives"
 import { Row } from "./row"
 
 function MareCommands() {
@@ -93,6 +94,7 @@ function CommandDemo() {
         <MareCommands />
       </CommandDialog>
     </Row>
+      <ShelfSearchExample />
     </>
   )
 }

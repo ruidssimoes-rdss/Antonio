@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "antonio-pack-showpieces",
+  "title": "Showpieces pack",
+  "description": "Pictures and pages that move: one on a site, where people should stop and look. Every piece and block in António's Showpieces pack, with the theme.",
+  "registryDependencies": [
+    "@antonio/antonio-theme",
+    "@antonio/bay-window",
+    "@antonio/book-shelf",
+    "@antonio/coast-walk",
+    "@antonio/curved-wall",
+    "@antonio/dropped-prints",
+    "@antonio/falling-pictures",
+    "@antonio/five-suns",
+    "@antonio/folder-stack",
+    "@antonio/hand-fan",
+    "@antonio/hanging-cloth",
+    "@antonio/lamp-table",
+    "@antonio/letter-name",
+    "@antonio/paper-swallow",
+    "@antonio/picture-ball",
+    "@antonio/picture-row",
+    "@antonio/radio-dial",
+    "@antonio/sand-words",
+    "@antonio/share-drip",
+    "@antonio/sky-hero",
+    "@antonio/soaked-quotes",
+    "@antonio/sticker-foot",
+    "@antonio/turning-ribbon",
+    "@antonio/work-pile"
+  ],
+  "type": "registry:item",
+  "meta": {
+    "release": "6.14.0"
+  }
+}

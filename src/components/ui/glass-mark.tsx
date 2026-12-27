@@ -294,4 +294,4 @@ function GlassMark({ size, speed = 1, interactive = true, drift = false, label =
   )
 }
 
-export { GlassMark }
+export { GlassMark, MARK as markPath }

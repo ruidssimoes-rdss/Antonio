@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/context-menu"
 import { Kbd } from "@/components/ui/kbd"
 
+import { PreviewMenuExample } from "./relatives"
 import { Row } from "./row"
 
 function BookingCard({ hint }: { hint: string }) {
@@ -110,6 +111,7 @@ function ContextMenuDemo() {
         </ContextMenuContent>
       </ContextMenu>
     </Row>
+      <PreviewMenuExample />
     </>
   )
 }

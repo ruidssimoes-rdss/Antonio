@@ -13,6 +13,7 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu"
 
+import { ShopBarExample } from "./relatives"
 import { Row } from "./row"
 
 const pieces = [
@@ -43,66 +44,69 @@ function ListItem({
 
 function NavigationMenuDemo() {
   return (
-    <Row label="Menus, icons and a plain link">
-      <NavigationMenu>
-        <NavigationMenuList className="flex-wrap">
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Lessons</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <ul className="w-96">
-                <ListItem title="Beginner">
-                  First time on a board, in white water, with a soft top.
-                </ListItem>
-                <ListItem title="Improver">
-                  Green waves, turning and reading the line-up.
-                </ListItem>
-                <ListItem title="Private">
-                  One instructor, one student, any level.
-                </ListItem>
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Schools</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <ul className="grid w-96 gap-2 md:w-125 md:grid-cols-2">
-                {pieces.map((piece) => (
-                  <ListItem key={piece.title} title={piece.title}>
-                    {piece.description}
+    <>
+      <Row label="Menus, icons and a plain link">
+        <NavigationMenu>
+          <NavigationMenuList className="flex-wrap">
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Lessons</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="w-96">
+                  <ListItem title="Beginner">
+                    First time on a board, in white water, with a soft top.
                   </ListItem>
-                ))}
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Maré 2.4</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <ul className="grid w-48">
-                <li>
-                  <NavigationMenuLink href="#">
-                    <CircleDashedIcon />
-                    To do
-                  </NavigationMenuLink>
-                  <NavigationMenuLink href="#">
-                    <CircleDotIcon />
-                    In review
-                  </NavigationMenuLink>
-                  <NavigationMenuLink href="#">
-                    <CircleCheckIcon />
-                    Done
-                  </NavigationMenuLink>
-                </li>
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuLink href="#" className={navigationMenuTriggerStyle()}>
-              Changelog
-            </NavigationMenuLink>
-          </NavigationMenuItem>
-        </NavigationMenuList>
-      </NavigationMenu>
-    </Row>
+                  <ListItem title="Improver">
+                    Green waves, turning and reading the line-up.
+                  </ListItem>
+                  <ListItem title="Private">
+                    One instructor, one student, any level.
+                  </ListItem>
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Schools</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid w-96 gap-2 md:w-125 md:grid-cols-2">
+                  {pieces.map((piece) => (
+                    <ListItem key={piece.title} title={piece.title}>
+                      {piece.description}
+                    </ListItem>
+                  ))}
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Maré 2.4</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid w-48">
+                  <li>
+                    <NavigationMenuLink href="#">
+                      <CircleDashedIcon />
+                      To do
+                    </NavigationMenuLink>
+                    <NavigationMenuLink href="#">
+                      <CircleDotIcon />
+                      In review
+                    </NavigationMenuLink>
+                    <NavigationMenuLink href="#">
+                      <CircleCheckIcon />
+                      Done
+                    </NavigationMenuLink>
+                  </li>
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuLink href="#" className={navigationMenuTriggerStyle()}>
+                Changelog
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
+      </Row>
+      <ShopBarExample />
+    </>
   )
 }
 

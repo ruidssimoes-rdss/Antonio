@@ -31,6 +31,7 @@ function ShelfSearch({
   labels?: Partial<typeof shelfSearchLabels>
 }) {
   const labels = { ...shelfSearchLabels, ...given }
+  const id = React.useId()
   const [open, setOpen] = React.useState(false)
   const [text, setText] = React.useState("")
   const field = React.useRef<HTMLInputElement>(null)

@@ -50,20 +50,27 @@ import {
 import {
   AccordionOpenIcon,
   ActionBarIcon,
+  ActivityStripIcon,
   AlertDialogIcon,
   AlignCenterIcon,
   AlignLeftIcon,
   AnswerFieldIcon,
   AppShellIcon,
+  BayWindowIcon,
   BeforeAfterIcon,
+  BookShelfIcon,
   BrandIcon,
   BreadcrumbIcon,
   ButtonGroupIcon,
   ButtonIcon,
   CalendarRangeIcon,
+  CallCardIcon,
   CardIcon,
   CarouselIcon,
+  ChatQuestionIcon,
+  ChatTestIcon,
   CheckboxCheckedIcon,
+  CoastWalkIcon,
   CodeSquareIcon,
   ComboboxIcon,
   CommandIcon,
@@ -75,74 +82,103 @@ import {
   CourseFrameIcon,
   CourseOutlineIcon,
   CropRatioIcon,
+  CurvedWallIcon,
   DensityStripIcon,
   DiffIcon,
+  DiscountCodeIcon,
   DrawerIcon,
+  DrawnSquaresIcon,
+  DropNoteIcon,
   DropdownIcon,
+  DroppedPrintsIcon,
   ExamPartIcon,
+  FallingPicturesIcon,
+  FeatureShowsIcon,
   FeedLayoutIcon,
   FileUpIcon,
+  FiveSunsIcon,
   FlashcardIcon,
   FloatingToolbarIcon,
+  FolderStackIcon,
   FormFieldsIcon,
   FormsTableIcon,
   HalftoneIcon,
+  HandFanIcon,
+  HangingClothIcon,
   HeadingIcon,
   HighlighterIcon,
   HorizontalRuleIcon,
   InputGroupIcon,
   IntroCardIcon,
+  InvoiceLinesIcon,
+  JobTreeIcon,
   KeyValueIcon,
   KeyboardIcon,
   KeyframeIcon,
-  InvoiceLinesIcon,
   KpiCardIcon,
   LabelPillIcon,
+  LampTableIcon,
   LayoutCardsIcon,
   LayoutListIcon,
   LayoutSplitIcon,
+  LetterNameIcon,
   LightboxIcon,
   LoaderCircleIcon,
   MediaSlotIcon,
   MegaphoneIcon,
   ModalIcon,
   NarratorIcon,
-  ChatQuestionIcon,
-  ChatTestIcon,
   NavigationMenuIcon,
   NumberFieldIcon,
   NumberFormatIcon,
+  OpeningBarIcon,
   OrbIcon,
   OtpIcon,
   OverlayLayoutIcon,
-  PageDotsIcon,
   PageColumnIcon,
+  PageDotsIcon,
+  PageLinesIcon,
   PageStripIcon,
-  PasswordFieldIcon,
   PaperIcon,
+  PaperSwallowIcon,
+  PasswordFieldIcon,
   PeekCardIcon,
+  PictureBallIcon,
+  PictureQuestionsIcon,
+  PictureRowIcon,
   PilcrowIcon,
   PopoverIcon,
+  PriceBuilderIcon,
   PrismLightIcon,
   PromptComposerIcon,
   PulseIcon,
-  TotalsIcon,
+  QuickQuestionIcon,
   QuotaBarIcon,
+  RadioDialIcon,
   RadioGroupIcon,
   ReaderIcon,
   RequiredFieldIcon,
   ResizableIcon,
+  SandWordsIcon,
   ScrollAreaIcon,
   SectionReaderIcon,
   SegmentedControlIcon,
   SelectedRowIcon,
+  SetupViewIcon,
+  ShareDripIcon,
+  SiteFillIcon,
   SkeletonLoaderIcon,
+  SkyHeroIcon,
+  SlideToConfirmIcon,
+  SoakedQuotesIcon,
   SolutionStepsIcon,
   SortColumnIcon,
+  SpendingLimitIcon,
   SphereIcon,
   SplitLayoutIcon,
   StatRowIcon,
   StatusDotIcon,
+  StickerFootIcon,
   TableIcon,
   TabsIcon,
   TagInputIcon,
@@ -155,13 +191,59 @@ import {
   ToggleListIcon,
   ToggleOnIcon,
   TooltipIcon,
+  TotalsIcon,
   TourIcon,
+  TurningRibbonIcon,
   VerticalTimelineIcon,
   WordCardIcon,
   WordTilesIcon,
+  WorkPileIcon,
 } from "@/components/site-icons"
 
 import { cutRule, pickRule, textRule } from "./pick-rule"
+import {
+  ActivityStripDemo,
+  CallCardDemo,
+  DiscountCodeDemo,
+  DropNoteDemo,
+  JobTreeDemo,
+  OpeningBarDemo,
+  PageLinesDemo,
+  PictureQuestionsDemo,
+  PriceBuilderDemo,
+  QuickQuestionDemo,
+  SetupViewDemo,
+  SiteFillDemo,
+  SlideToConfirmDemo,
+  SpendingLimitDemo,
+} from "./demos/at-work"
+import {
+  BayWindowDemo,
+  BookShelfDemo,
+  CoastWalkDemo,
+  CurvedWallDemo,
+  DrawnSquaresDemo,
+  DroppedPrintsDemo,
+  FallingPicturesDemo,
+  FeatureShowsDemo,
+  FiveSunsDemo,
+  FolderStackDemo,
+  HandFanDemo,
+  HangingClothDemo,
+  LampTableDemo,
+  LetterNameDemo,
+  PaperSwallowDemo,
+  PictureBallDemo,
+  PictureRowDemo,
+  RadioDialDemo,
+  SandWordsDemo,
+  ShareDripDemo,
+  SkyHeroDemo,
+  SoakedQuotesDemo,
+  StickerFootDemo,
+  TurningRibbonDemo,
+  WorkPileDemo,
+} from "./demos/showpieces"
 import { AccordionDemo } from "./demos/accordion"
 import { ActionBarDemo } from "./demos/action-bar"
 import { AlertDemo } from "./demos/alert"
@@ -316,7 +398,7 @@ import { ShortcutSheetDemo } from "./demos/shortcut-sheet"
 import { SwatchPickerDemo } from "./demos/swatch-picker"
 
 // The filter's groups, in menu order.
-const groups = ["Layout", "Navigation", "Actions", "Inputs", "Selection and Pickers", "Data and Display", "Media and Charts", "Overlays", "Feedback", "Conversation", "Ambient"] as const
+const groups = ["Layout", "Navigation", "Actions", "Inputs", "Selection and Pickers", "Data and Display", "Media and Charts", "Overlays", "Feedback", "Conversation", "Ambient", "Showpieces"] as const
 
 type Group = (typeof groups)[number]
 
@@ -331,6 +413,7 @@ const groupIcons: Record<Group | "all", IconComponent> = {
   "Data and Display": LayoutCardsIcon,
   "Media and Charts": BarChartIcon,
   Ambient: WavesIcon,
+  Showpieces: PictureBallIcon,
   Feedback: CircleAlertIcon,
   Conversation: MessagesIcon,
   Layout: LayoutSplitIcon,
@@ -5309,6 +5392,727 @@ const files: TreeNode[] = [
     use: [
       "From `640px` the word, meaning, status and listen sit in columns; on a phone the meaning goes under the word and the status hides.",
       "Status is a Badge: New, Learning or Known. `lang` (default `pt-PT`) marks the words' language."
+    ],
+  },
+  {
+    slug: "job-tree",
+    name: "Job Tree",
+    group: "Conversation",
+    icon: JobTreeIcon,
+    description: "One job split between helpers, each saying how far it is, where the one that needs an answer asks for it.",
+    Demo: JobTreeDemo,
+    code: `import { Button } from "@/components/ui/button"
+import { Job, JobTree, JobTreeRoot } from "@/components/ui/job-tree"
+
+<JobTree>
+  <JobTreeRoot>Plan the August classes</JobTreeRoot>
+  <Job name="Matching teachers" state="working" progress={60} note="60%" />
+  <Job name="Friday evenings" state="asking" note="Waits for you">
+    <p className="text-sm">Marta is away on the 14th. Ask Miguel?</p>
+    <Button onClick={askMiguel}>Ask Miguel</Button>
+  </Job>
+</JobTree>`,
+    use: [
+      "For two to six jobs that run side by side. For one job step by step, use Trace.",
+      "States: waiting, working, asking, done and left. Children show while it asks.",
+      "Only one job should ask at a time.",
+    ],
+  },
+  {
+    slug: "activity-strip",
+    name: "Activity Strip",
+    group: "Conversation",
+    icon: ActivityStripIcon,
+    description: "What is running now, on a strip that hangs from the top edge and opens into every step so far.",
+    Demo: ActivityStripDemo,
+    code: `import { ActivityStrip } from "@/components/ui/activity-strip"
+
+<div className="relative">
+  <ActivityStrip
+    steps={[{ label: "Reading the forecast", result: "1.2 m" }, { label: "Writing to the class" }]}
+    current={1}
+    doneLabel="The 9:30 class is ready"
+  />
+</div>`,
+    use: [
+      "Its frame has to be relative; in the body it hangs from the window.",
+      "`current` is the step at work, or the number of steps once all is done.",
+      "One to a page.",
+    ],
+  },
+  {
+    slug: "spending-limit",
+    name: "Spending Limit",
+    group: "Data and Display",
+    icon: SpendingLimitIcon,
+    description: "What has been spent and by whom, as a field of dots, with a line to drag to say where it stops.",
+    Demo: SpendingLimitDemo,
+    code: `import { SpendingLimit } from "@/components/ui/spending-limit"
+
+<SpendingLimit
+  title="Assistant, August"
+  spenders={[{ label: "Bookings", amount: 4.2 }, { label: "Messages", amount: 2.35 }]}
+  limit={limit}
+  max={20}
+  onLimitChange={setLimit}
+  running={running}
+  onRunningChange={setRunning}
+/>`,
+    use: [
+      "Up to four spenders: each has its own strength of ink.",
+      "The limit never goes under what is already spent.",
+      "Leave out `onRunningChange` where nothing can be paused.",
+    ],
+  },
+  {
+    slug: "call-card",
+    name: "Call Card",
+    group: "Conversation",
+    icon: CallCardIcon,
+    description: "A call that is on: who is in it, who is talking and for how long, with a button to join.",
+    Demo: CallCardDemo,
+    code: `import { CallCard } from "@/components/ui/call-card"
+
+<CallCard
+  title="Monday, before the first class"
+  seconds={754}
+  people={people}
+  talking="marta"
+  joined={joined}
+  onJoinedChange={setJoined}
+/>`,
+    use: [
+      "`people` take an Avatar as `media`.",
+      "The app holds the call; this shows it and asks for things.",
+      "The microphone, the camera and the screen come once you are in.",
+    ],
+  },
+  {
+    slug: "site-fill",
+    name: "Site Fill",
+    group: "Inputs",
+    icon: SiteFillIcon,
+    description: "A form that fills itself from a website, field by field, and says what the site did not.",
+    Demo: SiteFillDemo,
+    code: `import { SiteFill } from "@/components/ui/site-fill"
+
+<SiteFill
+  fields={[{ key: "name", label: "Name" }, { key: "phone", label: "Phone" }]}
+  reading={reading}
+  found={found}
+  onRead={readSite}
+/>`,
+    use: [
+      "The app reads the site and hands over `found`.",
+      "A value left out of `found` shows as not on the site. Never guess one.",
+      "Let people change every field afterwards in the form it fills.",
+    ],
+  },
+  {
+    slug: "setup-view",
+    name: "Setup View",
+    group: "Layout",
+    icon: SetupViewIcon,
+    description: "A question on one side and the app itself on the other, moving in on the part the answer changes.",
+    Demo: SetupViewDemo,
+    code: `import { SetupPart, SetupView } from "@/components/ui/setup-view"
+
+<SetupView
+  onDone={finish}
+  steps={[
+    { id: "name", question: "What is it called?", answer: <NameField />, zoom: 1.7, at: "0% 0%" },
+    { id: "all", question: "That is it" },
+  ]}
+>
+  <SetupPart step="name">{name}</SetupPart>
+</SetupView>`,
+    use: [
+      "Three to five questions, each with one short answer.",
+      "Wrap each part of the picture in Setup Part with its step.",
+      "End on a step with no zoom, so the whole is seen once.",
+    ],
+  },
+  {
+    slug: "picture-questions",
+    name: "Picture Questions",
+    group: "Data and Display",
+    icon: PictureQuestionsIcon,
+    description: "The questions people ask before they book, each with a picture that comes into focus with its answer.",
+    Demo: PictureQuestionsDemo,
+    code: `import { PictureQuestions } from "@/components/ui/picture-questions"
+
+<PictureQuestions
+  questions={[
+    { question: "What if it rains?", answer: "We go in the rain.", picture: "/rain.webp" },
+  ]}
+/>`,
+    use: [
+      "Three to five questions. For more, use Accordion.",
+      "Each picture has to say something about its answer.",
+    ],
+  },
+  {
+    slug: "opening-bar",
+    name: "Opening Bar",
+    group: "Navigation",
+    icon: OpeningBarIcon,
+    description: "A small bar over a site's picture that opens downward into the whole menu, in large type.",
+    Demo: OpeningBarDemo,
+    code: `import { OpeningBar } from "@/components/ui/opening-bar"
+
+<OpeningBar
+  className="absolute inset-x-3 top-3"
+  links={[{ label: "Classes", href: "/classes" }, { label: "Find us", href: "/find-us" }]}
+  aside="Ericeira, 17°"
+/>`,
+    use: [
+      "For three to six pages over a full picture.",
+      "Dark in Day and Night, as it stands on a picture.",
+    ],
+  },
+  {
+    slug: "page-lines",
+    name: "Page Lines",
+    group: "Navigation",
+    icon: PageLinesIcon,
+    description: "A line for each part of a long page, which fills as it is read and takes you there.",
+    Demo: PageLinesDemo,
+    code: `import { PageLines } from "@/components/ui/page-lines"
+
+<PageLines
+  className="fixed top-1/2 right-3 -translate-y-1/2"
+  parts={[{ id: "arrive", title: "When to arrive" }, { id: "bring", title: "What to bring" }]}
+/>`,
+    use: [
+      "Each `id` is the id of that part's element on the page.",
+      "For four to twelve parts. A course has Course Outline.",
+    ],
+  },
+  {
+    slug: "quick-question",
+    name: "Quick Question",
+    group: "Feedback",
+    icon: QuickQuestionIcon,
+    description: "One question with two or three plain words for an answer. It thanks and leaves on its own.",
+    Demo: QuickQuestionDemo,
+    code: `import { QuickQuestion } from "@/components/ui/quick-question"
+
+<div className="relative">
+  <QuickQuestion question="Was booking easy?" answers={["Yes", "Almost", "No"]} onAnswer={save} />
+</div>`,
+    use: [
+      "Ask right after the thing it is about, once.",
+      "Two or three answers, a word or two each.",
+      "More than one question is the Questionnaire screen.",
+    ],
+  },
+  {
+    slug: "drop-note",
+    name: "Drop Note",
+    group: "Feedback",
+    icon: DropNoteIcon,
+    description: "A way to write to the people behind a page: a drop that lands at its foot and opens into a note.",
+    Demo: DropNoteDemo,
+    code: `import { DropNote } from "@/components/ui/drop-note"
+
+<div className="relative">
+  <DropNote onSend={(text) => send(text)} />
+</div>`,
+    use: [
+      "It fills its frame, which has to be relative, and lets the page under it be used.",
+      "One to a page, and never beside a chat button.",
+    ],
+  },
+  {
+    slug: "slide-to-confirm",
+    name: "Slide to Confirm",
+    group: "Actions",
+    icon: SlideToConfirmIcon,
+    description: "A knob to drag all the way across, for the thing on a phone that cannot be taken back.",
+    Demo: SlideToConfirmDemo,
+    code: `import { SlideToConfirm } from "@/components/ui/slide-to-confirm"
+
+<SlideToConfirm doneLabel="Calling the beach" onConfirm={call}>
+  Slide to call the beach
+</SlideToConfirm>`,
+    use: [
+      "For a call, a payment or a door: things done standing up, with one thumb.",
+      "On a desktop, use Alert Dialog or Confirm Popover.",
+      "Give it a new `key` to use it again.",
+    ],
+  },
+  {
+    slug: "discount-code",
+    name: "Discount Code",
+    group: "Inputs",
+    icon: DiscountCodeIcon,
+    description: "The field where a code goes at the till. When it works it turns over into a ticket, and the price rolls.",
+    Demo: DiscountCodeDemo,
+    code: `import { DiscountCode, PriceCut } from "@/components/ui/discount-code"
+
+<PriceCut price={160} off={applied ? 40 : 0} />
+<DiscountCode applied={applied} failed={failed} onApply={check} onRemove={() => setApplied(null)} />`,
+    use: [
+      "The app checks the code: `checking` while it does, `failed` when it does not work.",
+      "Price Cut strikes the old price and rolls to the new one.",
+    ],
+  },
+  {
+    slug: "price-builder",
+    name: "Price Builder",
+    group: "Inputs",
+    icon: PriceBuilderIcon,
+    description: "For something with no fixed price: how often, how many and what else, with the price rolling to match.",
+    Demo: PriceBuilderDemo,
+    code: `import { PriceBuilder } from "@/components/ui/price-builder"
+
+<PriceBuilder
+  periods={[{ id: "monthly", label: "Every month", note: "a month" }]}
+  amount={{ label: "People", min: 8, max: 40 }}
+  extras={[{ id: "lunch", label: "Lunch on the beach" }]}
+  defaultChoice={{ period: "monthly", amount: 16, extras: ["lunch"] }}
+  price={priceOf}
+  says={({ amount }) => (amount > 24 ? "Two groups" : "One group")}
+  onSend={hold}
+/>`,
+    use: [
+      "The sums are the app's own, in `price`.",
+      "`says` puts the choice in words: what it buys, not what it costs.",
+      "Plans side by side are the Pricing screen.",
+    ],
+  },
+  {
+    slug: "share-drip",
+    name: "Share Drip",
+    group: "Showpieces",
+    icon: ShareDripIcon,
+    description: "A picture whose foot melts into the ways to share it, in the picture's own colour.",
+    Demo: ShareDripDemo,
+    code: `import { LinkIcon } from "@/components/icons"
+import { ShareDrip } from "@/components/ui/share-drip"
+
+<ShareDrip
+  picture={{ src: "/print.webp", name: "Blinds" }}
+  ways={[{ id: "link", label: "Copy the link", icon: <LinkIcon /> }]}
+  onShare={share}
+/>`,
+    use: [
+      "Three or four ways.",
+      "For one picture that matters, not for each in a list.",
+    ],
+  },
+  {
+    slug: "hand-fan",
+    name: "Hand Fan",
+    group: "Showpieces",
+    icon: HandFanIcon,
+    description: "A few pictures held like a hand of cards. Press one and it is lifted out.",
+    Demo: HandFanDemo,
+    code: `import { HandFan } from "@/components/ui/hand-fan"
+
+<HandFan pictures={[{ src: "/clouds.webp", name: "Cloud" }, { src: "/tiles.webp", name: "Ceramic" }]} />`,
+    use: [
+      "Three to seven pictures of one thing.",
+    ],
+  },
+  {
+    slug: "picture-row",
+    name: "Picture Row",
+    group: "Showpieces",
+    icon: PictureRowIcon,
+    description: "A few pictures side by side in one frame, where the one you point at has the room.",
+    Demo: PictureRowDemo,
+    code: `import { PictureRow } from "@/components/ui/picture-row"
+
+<PictureRow pictures={pictures} defaultOpen={1} />`,
+    use: [
+      "Four to seven pictures, all worth cropping tall.",
+    ],
+  },
+  {
+    slug: "lamp-table",
+    name: "Lamp Table",
+    group: "Showpieces",
+    icon: LampTableIcon,
+    description: "Pictures on a dark table that never ends, under one lamp that follows the pointer.",
+    Demo: LampTableDemo,
+    code: `import { LampTable } from "@/components/ui/lamp-table"
+
+<LampTable pictures={pictures} />`,
+    use: [
+      "Twelve pictures or more; they repeat.",
+      "Give it a page of its own.",
+    ],
+  },
+  {
+    slug: "bay-window",
+    name: "Bay Window",
+    group: "Showpieces",
+    icon: BayWindowIcon,
+    description: "A card with a real distance in it: a bay at dusk that you can lean into and step through.",
+    Demo: BayWindowDemo,
+    code: `import { BayWindow } from "@/components/ui/bay-window"
+
+<BayWindow title="The bay at seven">
+  <p>Water 17°, no wind, nobody out yet.</p>
+</BayWindow>`,
+    use: [
+      "What stands in it comes up once someone is inside.",
+      "One to a page.",
+    ],
+  },
+  {
+    slug: "picture-ball",
+    name: "Picture Ball",
+    group: "Showpieces",
+    icon: PictureBallIcon,
+    description: "Many pictures on a ball you can flick, which always rests with one in front.",
+    Demo: PictureBallDemo,
+    code: `import { PictureBall } from "@/components/ui/picture-ball"
+
+<PictureBall pictures={pictures} onFrontChange={setFront} />`,
+    use: [
+      "Twelve pictures or more; they repeat until the ball is full.",
+    ],
+  },
+  {
+    slug: "curved-wall",
+    name: "Curved Wall",
+    group: "Showpieces",
+    icon: CurvedWallIcon,
+    description: "Two rows of pictures on a wall that bends round you and goes past slowly.",
+    Demo: CurvedWallDemo,
+    code: `import { CurvedWall } from "@/components/ui/curved-wall"
+
+<CurvedWall pictures={pictures} />`,
+    use: [
+      "A band across a page. Nothing on it can be opened.",
+      "Twelve pictures or more.",
+    ],
+  },
+  {
+    slug: "hanging-cloth",
+    name: "Hanging Cloth",
+    group: "Showpieces",
+    icon: HangingClothIcon,
+    description: "A picture printed on cloth that hangs from two pins, sways, and can be pulled by any thread.",
+    Demo: HangingClothDemo,
+    code: `import { HangingCloth } from "@/components/ui/hanging-cloth"
+
+<HangingCloth pictures={pictures} />`,
+    use: [
+      "One to a page: it draws all the time it is seen.",
+      "Pictures without words in them; the cloth bends them.",
+    ],
+  },
+  {
+    slug: "paper-swallow",
+    name: "Paper Swallow",
+    group: "Showpieces",
+    icon: PaperSwallowIcon,
+    description: "The swallow from Portuguese walls, folded from one sheet, beating its wings in a quiet corner.",
+    Demo: PaperSwallowDemo,
+    code: `import { PaperSwallow } from "@/components/ui/paper-swallow"
+
+<PaperSwallow className="h-80" />`,
+    use: [
+      "For a page that is not there, the end of something, or a wait.",
+    ],
+  },
+  {
+    slug: "radio-dial",
+    name: "Radio Dial",
+    group: "Showpieces",
+    icon: RadioDialIcon,
+    description: "A radio for the front of a small site: the dial tunes between a few places, and its middle goes in.",
+    Demo: RadioDialDemo,
+    code: `import { RadioDial } from "@/components/ui/radio-dial"
+
+<RadioDial
+  places={[{ src: "/bay.webp", name: "The bay" }, { src: "/garden.webp", name: "The garden" }]}
+  onEnter={(index) => setPlace(index)}
+/>`,
+    use: [
+      "Three to five places, once on a site.",
+      "Keep a plain menu on the page too.",
+    ],
+  },
+  {
+    slug: "book-shelf",
+    name: "Book Shelf",
+    group: "Showpieces",
+    icon: BookShelfIcon,
+    description: "Cloth bound books on a shelf. Press a spine and it slides out; press again and it opens on a page.",
+    Demo: BookShelfDemo,
+    code: `import { BookShelf } from "@/components/ui/book-shelf"
+
+<BookShelf
+  books={[
+    { title: "Tide Table", text: "High at 6:12, low at 12:24.", picture: "/clouds.webp", cloth: "#26415f", ink: "#f3e9d4", thick: 30, tall: 206 },
+  ]}
+/>`,
+    use: [
+      "Five to twelve books. More want a list.",
+      "`cloth` and `ink` are each book's own colours; keep them easy to read together.",
+    ],
+  },
+  {
+    slug: "turning-ribbon",
+    name: "Turning Ribbon",
+    group: "Showpieces",
+    icon: TurningRibbonIcon,
+    description: "Pictures set along one band that winds round itself and turns slowly, bent and lit for real.",
+    Demo: TurningRibbonDemo,
+    code: `import { TurningRibbon } from "@/components/ui/turning-ribbon"
+
+<TurningRibbon pictures={pictures} />`,
+    use: [
+      "The first twelve pictures are used.",
+      "A picture for a page: nothing on it can be opened.",
+    ],
+  },
+  {
+    slug: "folder-stack",
+    name: "Folder Stack",
+    group: "Showpieces",
+    icon: FolderStackIcon,
+    description: "Folders that slide up over each other as you scroll, each tab always in sight.",
+    Demo: FolderStackDemo,
+    code: `import { FolderStack } from "@/components/ui/folder-stack"
+
+<FolderStack
+  folders={[
+    { title: "First time", text: "Two hours, flat water, a long board.", picture: "/clouds.webp", colour: "#f1e6cf" },
+  ]}
+/>`,
+    use: [
+      "Three or four things a place offers.",
+      "`colour` is the card it is cut from: light, as its text is dark.",
+      "It scrolls inside its own height.",
+    ],
+  },
+  {
+    slug: "soaked-quotes",
+    name: "Soaked Quotes",
+    group: "Showpieces",
+    icon: SoakedQuotesIcon,
+    description: "What people said, on cards where colour soaks into the paper from where you touch.",
+    Demo: SoakedQuotesDemo,
+    code: `import { SoakedQuotes } from "@/components/ui/soaked-quotes"
+
+<SoakedQuotes
+  quotes={[
+    { text: "I went for one class. That was in March.", name: "Sofia Nunes", colours: ["#8fc1e8", "#d6e9f6", "#7fb0dc"] },
+  ]}
+/>`,
+    use: [
+      "Three or four short lines, from people who agreed to be named.",
+      "Three light colours of one family for each; the text turns dark on them.",
+    ],
+  },
+  {
+    slug: "sand-words",
+    name: "Sand Words",
+    group: "Showpieces",
+    icon: SandWordsIcon,
+    description: "A line of large type that the wind takes away grain by grain, with the next one coming together behind it.",
+    Demo: SandWordsDemo,
+    code: `import { SandWords } from "@/components/ui/sand-words"
+
+<SandWords lines={["Nothing here is urgent.", "Come when you can."]} />`,
+    use: [
+      "Three or four short lines.",
+      "One to a page, with room round it.",
+    ],
+  },
+  {
+    slug: "work-pile",
+    name: "Work Pile",
+    group: "Showpieces",
+    icon: WorkPileIcon,
+    description: "A few pieces of work as a pile of cards. Throw the top one and it comes back at the bottom.",
+    Demo: WorkPileDemo,
+    code: `import { WorkPile } from "@/components/ui/work-pile"
+
+<WorkPile
+  cards={[
+    { title: "The tile wall", text: "Six hundred by hand", picture: "/tiles.webp", colour: "#ece3cf" },
+  ]}
+/>`,
+    use: [
+      "Three to six pieces.",
+      "`colour` is the card itself: light, as its text is dark.",
+    ],
+  },
+  {
+    slug: "coast-walk",
+    name: "Coast Walk",
+    group: "Showpieces",
+    icon: CoastWalkIcon,
+    description: "A road down the Portuguese coast, drawn as you scroll, with a stamp put down at every stop.",
+    Demo: CoastWalkDemo,
+    code: `import { CoastWalk } from "@/components/ui/coast-walk"
+
+<CoastWalk
+  stops={[
+    { name: "Peniche", lon: -9.36, lat: 39.355, picture: "/clouds.webp", value: "45" },
+    { name: "Sagres", lon: -8.94, lat: 37.02, picture: "/gold.webp", value: "90" },
+  ]}
+/>`,
+    use: [
+      "From Peniche to Sagres, three to eight stops, north to south.",
+      "It scrolls inside its own height.",
+      "Stamp can be used on its own.",
+    ],
+  },
+  {
+    slug: "five-suns",
+    name: "Five Suns",
+    group: "Showpieces",
+    icon: FiveSunsIcon,
+    description: "A welcome: five suns come in low, ride round once and settle, and the words come up under them.",
+    Demo: FiveSunsDemo,
+    code: `import { Button } from "@/components/ui/button"
+import { FiveSuns } from "@/components/ui/five-suns"
+
+<FiveSuns>
+  <p>Good to have you, António</p>
+  <Button size="lg">Set up the school</Button>
+</FiveSuns>`,
+    use: [
+      "Only the first time someone comes in.",
+      "It takes three seconds: never put it before something people come back for.",
+    ],
+  },
+  {
+    slug: "dropped-prints",
+    name: "Dropped Prints",
+    group: "Showpieces",
+    icon: DroppedPrintsIcon,
+    description: "A few photo prints on a desk, a little crooked. Let the top one drop to see the next.",
+    Demo: DroppedPrintsDemo,
+    code: `import { DroppedPrints } from "@/components/ui/dropped-prints"
+
+<DroppedPrints pictures={[{ src: "/bay.webp", name: "The bay" }, { src: "/tiles.webp", name: "Ceramic" }]} />`,
+    use: [
+      "Three to six pictures from one day.",
+    ],
+  },
+  {
+    slug: "falling-pictures",
+    name: "Falling Pictures",
+    group: "Showpieces",
+    icon: FallingPicturesIcon,
+    description: "A title that pictures fall out of as the pointer moves. They bounce once and are gone.",
+    Demo: FallingPicturesDemo,
+    code: `import { FallingPictures } from "@/components/ui/falling-pictures"
+
+<FallingPictures pictures={pictures}>
+  <h1>Forty summers</h1>
+</FallingPictures>`,
+    use: [
+      "Once on a site, behind a short title.",
+      "The title stays readable and can be selected.",
+    ],
+  },
+  {
+    slug: "sky-hero",
+    name: "Sky Hero",
+    group: "Showpieces",
+    icon: SkyHeroIcon,
+    description: "A picture the height of the screen with the title in it, and the page as a sheet that slides up over it.",
+    Demo: SkyHeroDemo,
+    code: `import { Button } from "@/components/ui/button"
+import { SkyHero, SkyWords } from "@/components/ui/sky-hero"
+
+<SkyHero picture="/clouds.webp" title="Go outside this week" actions={<Button size="lg">Find a class</Button>}>
+  <SkyWords>We teach in Portuguese and in English, in winter and in summer.</SkyWords>
+</SkyHero>`,
+    use: [
+      "A light picture: the title on it is dark.",
+      "Sky Words light up as they are read; one paragraph, not a page.",
+    ],
+  },
+  {
+    slug: "sticker-foot",
+    name: "Sticker Foot",
+    group: "Showpieces",
+    icon: StickerFootIcon,
+    description: "The foot of a site as a box lid: the name large across it and stickers that can be peeled off.",
+    Demo: StickerFootDemo,
+    code: `import { StickerFoot } from "@/components/ui/sticker-foot"
+
+<StickerFoot
+  name="Maré"
+  stickers={[
+    { art: "wave", label: "Wave sticker", x: 20, y: 30, turn: -8 },
+    { art: "sun", label: "Sun sticker", x: 60, y: 45, turn: 6 },
+  ]}
+/>`,
+    use: [
+      "The last thing on a site, under its links.",
+      "Five drawings: wave, sun, fish, tile and bread.",
+      "A short name, up to nine letters.",
+    ],
+  },
+  {
+    slug: "letter-name",
+    name: "Letter Name",
+    group: "Showpieces",
+    icon: LetterNameIcon,
+    description: "A name set large in small letters that part under the pointer.",
+    Demo: LetterNameDemo,
+    code: `import { LetterName } from "@/components/ui/letter-name"
+
+<LetterName name="Maré" words="wave tide sand salt board" className="h-72 w-full" />`,
+    use: [
+      "For the foot of a site.",
+      "`words` are your own; the letters come from them.",
+    ],
+  },
+  {
+    slug: "feature-shows",
+    name: "Feature Shows",
+    group: "Showpieces",
+    icon: FeatureShowsIcon,
+    description: "What a product does, each thing shown doing it in a small box over its name.",
+    Demo: FeatureShowsDemo,
+    code: `import { FeatureShow, FeatureShows, ShowFill, ShowLevel, ShowQueue } from "@/components/ui/feature-shows"
+
+<FeatureShows>
+  <FeatureShow title="Follows the tide">
+    <ShowLevel levels={[1.2, 2.1, 3.4, 2.8]} unit="m" />
+  </FeatureShow>
+  <FeatureShow title="Finds the full days">
+    <ShowFill weeks={[[40, 60, 30, 85, 50], [50, 30, 90, 40, 60]]} />
+  </FeatureShow>
+</FeatureShows>`,
+    use: [
+      "Three of them, or six.",
+      "The name says it all: no sentence under it.",
+      "Your own scene goes in as children.",
+    ],
+  },
+  {
+    slug: "drawn-squares",
+    name: "Drawn Squares",
+    group: "Showpieces",
+    icon: DrawnSquaresIcon,
+    description: "Four equal squares, each a promise with a small drawing that draws itself when you come to it.",
+    Demo: DrawnSquaresDemo,
+    code: `import { DrawnSquares } from "@/components/ui/drawn-squares"
+
+<DrawnSquares
+  squares={[
+    { title: "Tell us when you can", drawing: "tell" },
+    { title: "We find your class", drawing: "match" },
+    { title: "Pay after the first", drawing: "pay" },
+    { title: "Your weeks, planned", drawing: "plan" },
+  ]}
+/>`,
+    use: [
+      "Four, always.",
+      "Drawings: tell, match, pay and plan.",
     ],
   },
 ]

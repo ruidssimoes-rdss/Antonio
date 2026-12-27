@@ -98,6 +98,11 @@ const allow = [
   { file: "src/app/get-started/page.tsx", text: "#5fb8ac", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
   { file: "src/app/get-started/page.tsx", text: "#111111", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
   { file: "src/app/llms.txt/llms.ts", text: "#efefef", rule: "colour", why: "Example text: the Night ceiling stated in the agent rules, not a colour in use." },
+  { file: "src/app/library/demos/showpieces.tsx", text: "#", rule: "colour", why: "Example content: the cloth of a book, the card of a folder and the paint of a quote, handed over as the site's own colours." },
+  { file: "src/app/library/demos/at-work.tsx", text: "colours: [", rule: "colour", why: "Example content: the colours found on a website, shown as swatches." },
+  { file: "src/app/library/pieces.tsx", text: 'cloth: "#', rule: "colour", why: "Example text: a site's own colour in a code sample, for the thing it is on." },
+  { file: "src/app/library/pieces.tsx", text: 'colour: "#', rule: "colour", why: "Example text: a site's own colour in a code sample, for the thing it is on." },
+  { file: "src/app/library/pieces.tsx", text: 'colours: ["#', rule: "colour", why: "Example text: a site's own colour in a code sample, for the thing it is on." },
   // motion
   { file: "src/components/ui/switch.tsx", text: "duration-[320ms", rule: "arbitrary", why: "The Switch's squish, a physical control; 320 is part of its feel." },
   { file: "src/components/ui/drawer.tsx", text: "400ms", rule: "arbitrary", why: "Stock: the drawer's swipe-scaled close." },

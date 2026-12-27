@@ -50,6 +50,15 @@ function ActionBarIcon(props: IconProps) {
   )
 }
 
+function ActivityStripIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M1.75 2.25h12.5M4 2.25V4.5a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2.25" />
+      <path d="M4.5 10h7m-7 3H9" />
+    </Icon>
+  )
+}
+
 function AlertDialogIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -112,11 +121,32 @@ function AppShellIcon(props: IconProps) {
   )
 }
 
+function BayWindowIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="12.5" height="11.5" x="1.75" y="2.25" rx="2" />
+      <path d="M1.75 10c2-1.25 3.25-1.25 5 0s3.25 1.25 5 0 2.5-.75 2.5-.75" />
+      <circle cx="10.5" cy="6" r="1.5" />
+    </Icon>
+  )
+}
+
 function BeforeAfterIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <rect width="12" height="8.5" x="2" y="3.75" rx="2.25" />
       <line x1="8" x2="8" y1="1.5" y2="14.5" />
+    </Icon>
+  )
+}
+
+function BookShelfIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M1.75 13.5h12.5" />
+      <rect width="2.5" height="10" x="2.75" y="3.5" rx=".75" />
+      <rect width="3" height="11.25" x="5.25" y="2.25" rx=".75" />
+      <path d="m9.5 4.25 2.25-.5L14 13l-2.25.5Z" />
     </Icon>
   )
 }
@@ -181,6 +211,16 @@ function CalendarRangeIcon(props: IconProps) {
   )
 }
 
+function CallCardIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M10.75 5.5V4.25a1.5 1.5 0 0 0-1.5-1.5h-6a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5V10.5" />
+      <path d="M10.75 6.75 14.25 5v6l-3.5-1.75" />
+      <circle cx="6.25" cy="8" r="1.5" />
+    </Icon>
+  )
+}
+
 function CardIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -236,6 +276,16 @@ function CheckboxGroupIcon(props: IconProps) {
       <line x1="8.5" x2="14" y1="4.75" y2="4.75" />
       <rect width="4.5" height="4.5" x="2" y="9" rx="1.25" />
       <line x1="8.5" x2="14" y1="11.25" y2="11.25" />
+    </Icon>
+  )
+}
+
+function CoastWalkIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M6 1.75c-2 2 .75 3-.75 5s1 3.25-.25 5S5.5 14 5.5 14" />
+      <path strokeDasharray=".01 2.25" d="M9 3.25c2 1.5.5 3 1.5 4.75s2 2 1.5 4.5" />
+      <circle cx="12" cy="13" r="1" />
     </Icon>
   )
 }
@@ -375,6 +425,14 @@ function CropRatioIcon(props: IconProps) {
   )
 }
 
+function CurvedWallIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M1.75 3.5c4 1.5 8.5 1.5 12.5 0v9c-4-1.5-8.5-1.5-12.5 0Zm0 4.5h12.5M6 4.5v7m4-7v7" />
+    </Icon>
+  )
+}
+
 function DateFieldIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -407,6 +465,15 @@ function DiffIcon(props: IconProps) {
   )
 }
 
+function DiscountCodeIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.75 3.5h10.5a1 1 0 0 1 1 1v1.75a1.75 1.75 0 0 0 0 3.5v1.75a1 1 0 0 1-1 1H2.75a1 1 0 0 1-1-1V9.75a1.75 1.75 0 0 0 0-3.5V4.5a1 1 0 0 1 1-1" />
+      <path d="m6.5 9.5 3-3m-3 0v.01m3 2.99v.01" />
+    </Icon>
+  )
+}
+
 function DrawerIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -417,11 +484,38 @@ function DrawerIcon(props: IconProps) {
   )
 }
 
+function DrawnSquaresIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="11.5" height="11.5" x="2.25" y="2.25" rx="1.5" />
+      <path d="M8 2.25v11.5M2.25 8h11.5m-9.5-2.5L5 6l1-1.5m4 .75h1.75M4.25 11H6m4 .5 1.75-1.5" />
+    </Icon>
+  )
+}
+
+function DropNoteIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M8 1.75C10 4 11.25 5.5 11.25 7a3.25 3.25 0 0 1-6.5 0C4.75 5.5 6 4 8 1.75" />
+      <path d="M3 13.75h10" />
+    </Icon>
+  )
+}
+
 function DropdownIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <rect width="12" height="7" x="2" y="4.5" rx="2.25" />
       <path d="M8.25 7.25 10 9l1.75-1.75" />
+    </Icon>
+  )
+}
+
+function DroppedPrintsIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="8.5" height="9.5" x="4.25" y="2.25" rx="1" />
+      <path d="M4.25 9h8.5M2.5 5v7.75a1 1 0 0 0 1 1H10" />
     </Icon>
   )
 }
@@ -452,6 +546,26 @@ function ExamPartIcon(props: IconProps) {
     <Icon {...props}>
       <rect width="10" height="12.5" x="3" y="1.75" rx="2.25" />
       <path d="m5.75 8.25 1.5 1.5 3-3.25" />
+    </Icon>
+  )
+}
+
+function FallingPicturesIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3 3h10M5.5 3v1.75m5-1.75v1.75" />
+      <rect width="3.5" height="3.5" x="3" y="6.75" rx=".75" />
+      <rect width="3.5" height="3.5" x="9" y="9.75" rx=".75" transform="rotate(12 10.75 11.5)" />
+    </Icon>
+  )
+}
+
+function FeatureShowsIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="5.5" height="7" x="1.75" y="2.25" rx="1.25" />
+      <rect width="5.5" height="7" x="8.75" y="2.25" rx="1.25" />
+      <path d="M2.75 12.5h3.5m3.5 0h3.5M3.5 5.75l1 1L6 5m4.5 2V6m2 1V4.5" />
     </Icon>
   )
 }
@@ -498,6 +612,18 @@ function FileWarningIcon(props: IconProps) {
   )
 }
 
+function FiveSunsIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="8" cy="4" r="1.75" />
+      <circle cx="11.8" cy="6.75" r="1.75" />
+      <circle cx="10.35" cy="11.25" r="1.75" />
+      <circle cx="5.65" cy="11.25" r="1.75" />
+      <circle cx="4.2" cy="6.75" r="1.75" />
+    </Icon>
+  )
+}
+
 function FlashcardIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -514,6 +640,14 @@ function FloatingToolbarIcon(props: IconProps) {
       <circle cx="5" cy="8" r=".9" fill="currentColor" stroke="none" />
       <circle cx="8" cy="8" r=".9" fill="currentColor" stroke="none" />
       <circle cx="11" cy="8" r=".9" fill="currentColor" stroke="none" />
+    </Icon>
+  )
+}
+
+function FolderStackIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2 5.5v-1a1 1 0 0 1 1-1h3L7 5h6a1 1 0 0 1 1 1M2 5.5h12v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Zm3-3.75h4" />
     </Icon>
   )
 }
@@ -581,6 +715,24 @@ function HalftoneIcon(props: IconProps) {
       <circle cx="3.25" cy="12.75" r="1.7" fill="currentColor" stroke="none" />
       <circle cx="8" cy="12.75" r="1.2" fill="currentColor" stroke="none" />
       <circle cx="12.75" cy="12.75" r=".8" fill="currentColor" stroke="none" />
+    </Icon>
+  )
+}
+
+function HandFanIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="5.5" height="8" x="5.25" y="3.25" rx="1.25" />
+      <path d="M4.25 5 2 5.75l2.25 6.75 1.5-.5m6-7 2.25.75-2.25 6.75-1.5-.5" />
+    </Icon>
+  )
+}
+
+function HangingClothIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2 3h12M3.5 3v9c1.5-1 2.5-1 4 0 1.75 1.25 3.25 1.25 5 0V3" />
+      <path d="M4.5 1.75V3m7-1.25V3" />
     </Icon>
   )
 }
@@ -667,6 +819,17 @@ function InvoiceLinesIcon(props: IconProps) {
   )
 }
 
+function JobTreeIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="4" cy="3.5" r="1.75" />
+      <path d="M4 5.25v6.5a1.5 1.5 0 0 0 1.5 1.5h3M4 7.75h4.5" />
+      <circle cx="10.5" cy="7.75" r="1.75" />
+      <circle cx="10.5" cy="13" r="1.5" />
+    </Icon>
+  )
+}
+
 function KeyValueIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -718,6 +881,15 @@ function LabelPillIcon(props: IconProps) {
       <rect width="12.5" height="7" x="1.75" y="4.5" rx="3.5" />
       <circle cx="5" cy="8" r=".9" fill="currentColor" stroke="none" />
       <line x1="7" x2="11.25" y1="8" y2="8" />
+    </Icon>
+  )
+}
+
+function LampTableIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M8 1.75v3m-3.5 3.5a3.5 3.5 0 0 1 7 0Z" />
+      <path d="M3.5 13.5 5 10.75m3 2.75v-2.75m4.5 2.75L11 10.75" />
     </Icon>
   )
 }
@@ -787,6 +959,15 @@ function LayoutSplitIcon(props: IconProps) {
       <line x1="8" x2="8" y1="2.5" y2="13.5" />
       <path d="M5.5 6.5 4 8l1.5 1.5" />
       <path d="M10.5 6.5 12 8l-1.5 1.5" />
+    </Icon>
+  )
+}
+
+function LetterNameIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="m2.5 12.5 2.5-9 2.5 9m-4-3h3" />
+      <path d="M10 4v.01m2 1.49v.01m-2 1.74v.01m3 1.24v.01M11 10v.01M13.5 12v.01m-3.5.49v.01" />
     </Icon>
   )
 }
@@ -987,6 +1168,15 @@ function NumberFormatIcon(props: IconProps) {
   )
 }
 
+function OpeningBarIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="12.5" height="11.5" x="1.75" y="2.25" rx="2" />
+      <path d="M4.5 5h2m5 0h.01M4.5 8.25h5M4.5 11H8" />
+    </Icon>
+  )
+}
+
 function OrbIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1046,6 +1236,14 @@ function PageGridIcon(props: IconProps) {
   )
 }
 
+function PageLinesIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M9.5 3h4.75M6.5 6.25h7.75M9.5 9.5h4.75m-3.5 3.25h3.5" />
+    </Icon>
+  )
+}
+
 function PageStripIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1065,6 +1263,14 @@ function PanelTopIcon(props: IconProps) {
       <circle cx="4.25" cy="4.4" r=".55" fill="currentColor" stroke="none" />
       <circle cx="5.9" cy="4.4" r=".55" fill="currentColor" stroke="none" />
       <circle cx="7.55" cy="4.4" r=".55" fill="currentColor" stroke="none" />
+    </Icon>
+  )
+}
+
+function PaperSwallowIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M1.75 4 7 8l7.25-5L9.5 9.5l-1.5 4L7 8m2.5 1.5L13 12" />
     </Icon>
   )
 }
@@ -1111,6 +1317,36 @@ function PeekCardIcon(props: IconProps) {
   )
 }
 
+function PictureBallIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="8" cy="8" r="6" />
+      <rect width="4.5" height="4.5" x="5.75" y="5.75" rx="1" />
+      <path d="M3 5.25v1.5m10-1.5v1.5M3 9.5V11m10-1.5V11" />
+    </Icon>
+  )
+}
+
+function PictureQuestionsIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="5.5" height="11.5" x="8.75" y="2.25" rx="1.5" />
+      <path d="M1.75 4h4.5m-4.5 4h4.5m-4.5 4h4.5" />
+      <path d="m8.75 11 2-2 3.5 3" />
+    </Icon>
+  )
+}
+
+function PictureRowIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="2" height="10" x="1.75" y="3" rx="1" />
+      <rect width="5.5" height="10" x="5.25" y="3" rx="1.5" />
+      <rect width="2" height="10" x="12.25" y="3" rx="1" />
+    </Icon>
+  )
+}
+
 function PilcrowIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1135,6 +1371,17 @@ function PopoverIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M4.25 13.5h7.5A2.25 2.25 0 0 0 14 11.25v-4A2.25 2.25 0 0 0 11.75 5H10L8 2.5 6 5H4.25A2.25 2.25 0 0 0 2 7.25v4a2.25 2.25 0 0 0 2.25 2.25" />
+    </Icon>
+  )
+}
+
+function PriceBuilderIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2 4.5h12m-12 7h12" />
+      <circle cx="10.25" cy="4.5" r="1.75" />
+      <circle cx="5.75" cy="11.5" r="1.75" />
+      <path d="M6.5 8h3" />
     </Icon>
   )
 }
@@ -1196,11 +1443,31 @@ function PushTransitionIcon(props: IconProps) {
   )
 }
 
+function QuickQuestionIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M1.75 2.25h12.5" />
+      <rect width="10" height="7.5" x="3" y="2.25" rx="2" />
+      <path d="M5.5 6h1m3 0h1M8 12.75v.01" />
+    </Icon>
+  )
+}
+
 function QuotaBarIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <rect width="12.5" height="5" x="1.75" y="5.5" rx="2.5" />
       <rect width="7" height="5" x="1.75" y="5.5" fill="currentColor" stroke="none" rx="2.5" />
+    </Icon>
+  )
+}
+
+function RadioDialIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="12.5" height="9" x="1.75" y="4.25" rx="2" />
+      <path d="M4.5 4.25 9 1.75m-4.75 5.5h3.5m-3.5 3h2.5" />
+      <circle cx="10.75" cy="8.75" r="2" />
     </Icon>
   )
 }
@@ -1271,6 +1538,15 @@ function RulerIcon(props: IconProps) {
         <line x1="9.5" x2="9.5" y1="5.25" y2="7.25" />
         <line x1="12" x2="12" y1="5.25" y2="6.5" />
       </g>
+    </Icon>
+  )
+}
+
+function SandWordsIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2 6.5h5m-5 3h3.5" />
+      <path d="M9.5 6.5v.01m2-1.26v.01m2-1.26v.01M8 9.5v.01m2.25-.76v.01m2-1.26v.01M14 6.25v.01m-4 4.99v.01M12.5 10v.01" />
     </Icon>
   )
 }
@@ -1376,6 +1652,38 @@ function SelectedRowIcon(props: IconProps) {
   )
 }
 
+function SetupViewIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="12.5" height="10.5" x="1.75" y="2.75" rx="2" />
+      <path d="M6.25 2.75v10.5M3.5 6h.75M3.5 8.5h.75" />
+      <circle cx="10.25" cy="8" r="1.75" />
+    </Icon>
+  )
+}
+
+function ShareDripIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="10.5" height="6" x="2.75" y="1.75" rx="1.5" />
+      <path d="M4.75 7.75v2m3.25-2v3m3.25-3v2" />
+      <circle cx="4.75" cy="11.75" r="1" />
+      <circle cx="8" cy="13" r="1" />
+      <circle cx="11.25" cy="11.75" r="1" />
+    </Icon>
+  )
+}
+
+function SiteFillIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="6" cy="6" r="4" />
+      <path d="M2 6h8M6 2c1.5 1.25 1.5 6.75 0 8m0-8c-1.5 1.25-1.5 6.75 0 8" />
+      <path d="M12.5 5.5v8m-2.25-2.25 2.25 2.25 2.25-2.25" />
+    </Icon>
+  )
+}
+
 function SkeletonLoaderIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1387,10 +1695,30 @@ function SkeletonLoaderIcon(props: IconProps) {
   )
 }
 
+function SkyHeroIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="12.5" height="11.5" x="1.75" y="2.25" rx="2" />
+      <path d="M1.75 9.75h12.5M5.5 5.5h5" />
+      <path d="m6.75 11.75 1.25-1 1.25 1" />
+    </Icon>
+  )
+}
+
 function SlashIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <line x1="10.5" x2="5.5" y1="2.5" y2="13.5" />
+    </Icon>
+  )
+}
+
+function SlideToConfirmIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="12.5" height="7" x="1.75" y="4.5" rx="3.5" />
+      <circle cx="5.25" cy="8" r="1.5" />
+      <path d="m9.25 6.5 1.5 1.5-1.5 1.5" />
     </Icon>
   )
 }
@@ -1428,6 +1756,15 @@ function SmilePlusIcon(props: IconProps) {
   )
 }
 
+function SoakedQuotesIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="11.5" height="11.5" x="2.25" y="2.25" rx="2" />
+      <path d="M4 11c0-2 1.5-2 2-3.25S8 6 9.5 7s2.5.75 2.5 2.5-1.25 2-2.5 2.25S4 13 4 11" />
+    </Icon>
+  )
+}
+
 function SolutionStepsIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1454,6 +1791,15 @@ function SpannerIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M11.2 2.2a3.7 3.7 0 0 0-4.7 4.7l-3.9 3.9a1.84 1.84 0 0 0 2.6 2.6l3.9-3.9a3.7 3.7 0 0 0 4.7-4.7L11.5 7l-1.9-.6L9 4.5z" />
+    </Icon>
+  )
+}
+
+function SpendingLimitIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2 12.5h12m-3.5-10v11" />
+      <path d="M3.5 9.5v.01M6 9.5v.01m2.25-.01v.01M3.5 7v.01M6 7v.01M8.25 7v.01M3.5 4.5v.01M6 4.5v.01m6.75 4.99v.01" />
     </Icon>
   )
 }
@@ -1502,6 +1848,16 @@ function StatusDotIcon(props: IconProps) {
     <Icon {...props}>
       <circle cx="8" cy="8" r="5.75" />
       <circle cx="8" cy="8" r="2.4" fill="currentColor" stroke="none" />
+    </Icon>
+  )
+}
+
+function StickerFootIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.25 11.5h11.5m-11.5 2.25h11.5" />
+      <path d="M12.25 6.25a4.25 4.25 0 1 1-3-4.05Z" />
+      <path d="M9.25 2.2v3a1 1 0 0 0 1 1h2" />
     </Icon>
   )
 }
@@ -1728,6 +2084,14 @@ function TourIcon(props: IconProps) {
   )
 }
 
+function TurningRibbonIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.5 3.25c4 0 7 2.25 7 4.75s-3 4.75-7 4.75m11-9.5c-4 0-7 2.25-7 4.75s3 4.75 7 4.75" />
+    </Icon>
+  )
+}
+
 function UnderlineIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1769,30 +2133,44 @@ function WordTilesIcon(props: IconProps) {
   )
 }
 
+function WorkPileIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="11.5" height="7" x="2.25" y="2.25" rx="1.5" />
+      <path d="M3.75 11.5h8.5M5.5 13.75h5" />
+    </Icon>
+  )
+}
+
 export type { IconComponent, IconProps }
 
 export {
   AccordionOpenIcon,
   ActionBarIcon,
+  ActivityStripIcon,
   AlertDialogIcon,
   AlignCenterIcon,
   AlignLeftIcon,
   AlignRightIcon,
   AnswerFieldIcon,
   AppShellIcon,
+  BayWindowIcon,
   BeforeAfterIcon,
+  BookShelfIcon,
   BoxIcon,
   BrandIcon,
   BreadcrumbIcon,
   ButtonGroupIcon,
   ButtonIcon,
   CalendarRangeIcon,
+  CallCardIcon,
   CardIcon,
   CarouselIcon,
   ChatQuestionIcon,
   ChatTestIcon,
   CheckboxCheckedIcon,
   CheckboxGroupIcon,
+  CoastWalkIcon,
   CodeIcon,
   CodeSquareIcon,
   CollapseLeftPanelIcon,
@@ -1807,26 +2185,37 @@ export {
   CourseFrameIcon,
   CourseOutlineIcon,
   CropRatioIcon,
+  CurvedWallIcon,
   DateFieldIcon,
   DensityStripIcon,
   DiffIcon,
+  DiscountCodeIcon,
   DrawerIcon,
+  DrawnSquaresIcon,
+  DropNoteIcon,
   DropdownIcon,
+  DroppedPrintsIcon,
   EaseOutIcon,
   ErrorStateIcon,
   ExamPartIcon,
+  FallingPicturesIcon,
+  FeatureShowsIcon,
   FeedLayoutIcon,
   FileArchiveIcon,
   FileUpIcon,
   FileWarningIcon,
+  FiveSunsIcon,
   FlashcardIcon,
   FloatingToolbarIcon,
+  FolderStackIcon,
   FormFieldsIcon,
   FormsTableIcon,
   ForwardIcon,
   GenieLampIcon,
   GitBranchIcon,
   HalftoneIcon,
+  HandFanIcon,
+  HangingClothIcon,
   HeadingIcon,
   HighlighterIcon,
   HoldToRecordIcon,
@@ -1835,11 +2224,13 @@ export {
   InputGroupIcon,
   IntroCardIcon,
   InvoiceLinesIcon,
+  JobTreeIcon,
   KeyValueIcon,
   KeyboardIcon,
   KeyframeIcon,
   KpiCardIcon,
   LabelPillIcon,
+  LampTableIcon,
   LayoutBentoIcon,
   LayoutCardsIcon,
   LayoutDashboardIcon,
@@ -1847,6 +2238,7 @@ export {
   LayoutHeaderIcon,
   LayoutListIcon,
   LayoutSplitIcon,
+  LetterNameIcon,
   LightboxIcon,
   ListDetailIcon,
   ListSearchIcon,
@@ -1865,28 +2257,37 @@ export {
   NavigationMenuIcon,
   NumberFieldIcon,
   NumberFormatIcon,
+  OpeningBarIcon,
   OrbIcon,
   OtpIcon,
   OverlayLayoutIcon,
   PageColumnIcon,
   PageDotsIcon,
   PageGridIcon,
+  PageLinesIcon,
   PageStripIcon,
   PanelTopIcon,
   PaperIcon,
+  PaperSwallowIcon,
   PasswordFieldIcon,
   PauseCircleIcon,
   PeekCardIcon,
+  PictureBallIcon,
+  PictureQuestionsIcon,
+  PictureRowIcon,
   PilcrowIcon,
   PointerIcon,
   PopoverIcon,
+  PriceBuilderIcon,
   PricingColumnsIcon,
   PrismLightIcon,
   PromptComposerIcon,
   PromptIcon,
   PulseIcon,
   PushTransitionIcon,
+  QuickQuestionIcon,
   QuotaBarIcon,
+  RadioDialIcon,
   RadioGroupIcon,
   ReaderIcon,
   RefreshCcwIcon,
@@ -1894,6 +2295,7 @@ export {
   ResizableIcon,
   RocketIcon,
   RulerIcon,
+  SandWordsIcon,
   SaveIcon,
   ScrollAreaIcon,
   ScrollDepthIcon,
@@ -1904,19 +2306,27 @@ export {
   SelectAllIcon,
   SelectBoxIcon,
   SelectedRowIcon,
+  SetupViewIcon,
+  ShareDripIcon,
+  SiteFillIcon,
   SkeletonLoaderIcon,
+  SkyHeroIcon,
   SlashIcon,
+  SlideToConfirmIcon,
   SlideToStopIcon,
   SmartphoneIcon,
   SmilePlusIcon,
+  SoakedQuotesIcon,
   SolutionStepsIcon,
   SortColumnIcon,
   SpannerIcon,
+  SpendingLimitIcon,
   SphereIcon,
   SplitLayoutIcon,
   SpringIcon,
   StatRowIcon,
   StatusDotIcon,
+  StickerFootIcon,
   SwapSquareIcon,
   TableIcon,
   TabletIcon,
@@ -1939,8 +2349,10 @@ export {
   TotalsIcon,
   TourHotspotIcon,
   TourIcon,
+  TurningRibbonIcon,
   UnderlineIcon,
   VerticalTimelineIcon,
   WordCardIcon,
   WordTilesIcon,
+  WorkPileIcon,
 }

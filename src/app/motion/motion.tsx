@@ -519,9 +519,9 @@ import { Button } from "@/components/ui/button"
     group: "Studies",
     Stage: SlideToConfirmStage,
     demos: ["Default", "Danger", "Disabled"],
-    code: `/* A study, not a piece: the kit confirms a risky action with
-   Hold to Confirm (or Alert Dialog). The code lives with the
-   Motion pages, in src/app/motion/slide-to-confirm.tsx. */
+    code: `/* A study of the small one, for a desktop: the kit's own Slide to
+   Confirm is large, for a thumb. The code lives with the Motion
+   pages, in src/app/motion/slide-to-confirm.tsx. */
 
 /* The thumb rides the Slider's rubber spring, in slider.tsx */
 import { rubber, Spring } from "@/components/ui/slider"

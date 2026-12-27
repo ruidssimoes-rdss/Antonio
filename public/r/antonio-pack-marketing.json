@@ -6,15 +6,19 @@
   "registryDependencies": [
     "@antonio/antonio-theme",
     "@antonio/brand-sphere",
+    "@antonio/drawn-squares",
     "@antonio/editorial-page",
+    "@antonio/feature-shows",
     "@antonio/media-slot",
+    "@antonio/opening-bar",
     "@antonio/peek-card",
+    "@antonio/picture-questions",
     "@antonio/pricing",
     "@antonio/screen-stage",
     "@antonio/site-nav"
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.12.0"
+    "release": "6.14.0"
   }
 }

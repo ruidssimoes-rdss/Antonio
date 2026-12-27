@@ -133,6 +133,8 @@
   --color-range: var(--range);
   --color-scrim: var(--scrim);
   --color-on-scrim: var(--on-scrim);
+  --color-ticket: var(--ticket);
+  --color-on-ticket: var(--on-ticket);
   --color-picture-foot: var(--picture-foot);
   --color-bubble-tint: var(--bubble-tint);
   --color-bubble-tint-hover: var(--bubble-tint-hover);
@@ -162,6 +164,7 @@
   --radius-panel: var(--radius);
   --ease-drum: var(--ease-drum);
   --ease-even: var(--ease-even);
+  --ease-spring: var(--ease-spring);
 }
 
 /* Tailwind has no theme namespace for durations, so the motion durations
@@ -580,6 +583,7 @@
 :root {
   --ease-drum: cubic-bezier(.2, .7, .2, 1);
   --ease-even: cubic-bezier(.4, 0, .2, 1);
+  --ease-spring: cubic-bezier(.3, 1.25, .5, 1);
   --duration-overlay: 100ms;
   --duration-quick: 150ms;
   --duration-leave: 200ms;
@@ -1091,6 +1095,9 @@
   --scrim: rgb(0 0 0 / 40%);
   /* Words over a picture on a shade (Media Slot's caption): white in both themes. */
   --on-scrim: #ffffff;
+  /* A discount ticket: printed paper, the same in Day and Night. */
+  --ticket: #1f4e79;
+  --on-ticket: #fdf6e6;
   /* The ground a picture fades into at its foot, under white words. */
   --picture-foot: #231f1e;
   --bubble-tint: oklch(from var(--primary) 0.93 calc(c * 0.4) h);

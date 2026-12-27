@@ -36,6 +36,14 @@
       "style"
     ]
   },
+  "account-card.tsx": {
+    "AccountCard": [
+      "detail",
+      "media",
+      "name"
+    ],
+    "AccountCardItem": []
+  },
   "action-bar.tsx": {
     "ActionBar": [
       "children",
@@ -68,6 +76,16 @@
     "activityCalendarLabels": null,
     "ActivityCalendarLabels": null,
     "ActivityLevel": null
+  },
+  "activity-strip.tsx": {
+    "ActivityStep": null,
+    "ActivityStrip": [
+      "current",
+      "doneLabel",
+      "onOpenChange",
+      "open",
+      "steps"
+    ]
   },
   "alert-dialog.tsx": {
     "AlertDialog": [
@@ -273,6 +291,14 @@
     "asChild": null,
     "AsChild": null
   },
+  "ask-screen.tsx": {
+    "AskScreen": [
+      "composer",
+      "onSuggest",
+      "suggestions",
+      "title"
+    ]
+  },
   "aspect-ratio.tsx": {
     "AspectRatio": [
       "ratio"
@@ -445,6 +471,27 @@
     ],
     "BannerText": []
   },
+  "bay-window.tsx": {
+    "BayWindow": [
+      "inLabel",
+      "outLabel",
+      "title"
+    ]
+  },
+  "bending-compare.tsx": {
+    "BendingCompare": [
+      "after",
+      "before",
+      "label"
+    ]
+  },
+  "book-shelf.tsx": {
+    "BookShelf": [
+      "books",
+      "onOpen"
+    ],
+    "ShelfBook": null
+  },
   "brand-mark.tsx": {
     "BrandMark": [
       "look",
@@ -612,6 +659,24 @@
       "locale",
       "modifiers"
     ]
+  },
+  "call-card.tsx": {
+    "CallCard": [
+      "camera",
+      "joined",
+      "labels",
+      "muted",
+      "onCameraChange",
+      "onJoinedChange",
+      "onMutedChange",
+      "onShare",
+      "people",
+      "seconds",
+      "talking",
+      "title"
+    ],
+    "callCardLabels": null,
+    "Caller": null
   },
   "card.tsx": {
     "Card": [
@@ -1786,6 +1851,17 @@
       "indeterminate"
     ]
   },
+  "coast-walk.tsx": {
+    "CoastStop": null,
+    "CoastWalk": [
+      "stops"
+    ],
+    "Stamp": [
+      "name",
+      "picture",
+      "value"
+    ]
+  },
   "code-block.tsx": {
     "CodeBlock": [
       "size",
@@ -2286,6 +2362,17 @@
     ],
     "useCopied": null
   },
+  "copy-menu.tsx": {
+    "CopyMenu": [
+      "labels",
+      "pictures",
+      "text"
+    ],
+    "copyMenuLabels": null,
+    "CopyMenuPart": [
+      "part"
+    ]
+  },
   "corner-fold.tsx": {
     "CornerFold": [
       "className",
@@ -2344,6 +2431,12 @@
       "look"
     ],
     "CourseOutlineItem": null
+  },
+  "curved-wall.tsx": {
+    "CurvedWall": [
+      "label",
+      "pictures"
+    ]
   },
   "data-table.tsx": {
     "createDataTableColumns": null,
@@ -2428,6 +2521,19 @@
       "value"
     ],
     "DateRangePreset": null
+  },
+  "day-planner.tsx": {
+    "DayPlanner": [
+      "labels",
+      "level",
+      "onDoneChange",
+      "onRecord",
+      "onStop",
+      "plans",
+      "recording"
+    ],
+    "dayPlannerLabels": null,
+    "Plan": null
   },
   "density-strip.tsx": {
     "DensityBin": null,
@@ -2557,6 +2663,24 @@
     ],
     "useDirection": null
   },
+  "discount-code.tsx": {
+    "Discount": null,
+    "DiscountCode": [
+      "applied",
+      "checking",
+      "failed",
+      "labels",
+      "onApply",
+      "onRemove"
+    ],
+    "discountCodeLabels": null,
+    "PriceCut": [
+      "currency",
+      "locale",
+      "off",
+      "price"
+    ]
+  },
   "document-viewer.tsx": {
     "DocumentMark": null,
     "DocumentPage": null,
@@ -2643,6 +2767,19 @@
       "render",
       "style"
     ]
+  },
+  "drawn-squares.tsx": {
+    "DrawnSquares": [
+      "squares"
+    ],
+    "SquareDrawing": null
+  },
+  "drop-note.tsx": {
+    "DropNote": [
+      "labels",
+      "onSend"
+    ],
+    "dropNoteLabels": null
   },
   "dropdown-menu.tsx": {
     "DropdownMenu": [
@@ -2822,6 +2959,12 @@
     "menuWidth": null,
     "useMenuGlide": null
   },
+  "dropped-prints.tsx": {
+    "DroppedPrints": [
+      "label",
+      "pictures"
+    ]
+  },
   "empty.tsx": {
     "Empty": [
       "bordered",
@@ -2877,6 +3020,34 @@
       "className",
       "parts",
       "waitingLabel"
+    ]
+  },
+  "face-ring.tsx": {
+    "FaceRing": [
+      "label",
+      "total",
+      "value"
+    ]
+  },
+  "falling-pictures.tsx": {
+    "FallingPictures": [
+      "pictures"
+    ]
+  },
+  "feature-shows.tsx": {
+    "FeatureShow": [
+      "title"
+    ],
+    "FeatureShows": [],
+    "ShowFill": [
+      "weeks"
+    ],
+    "ShowLevel": [
+      "levels",
+      "unit"
+    ],
+    "ShowQueue": [
+      "people"
     ]
   },
   "field.tsx": {
@@ -2985,6 +3156,11 @@
     "filterQueryMatch": null,
     "FilterTerm": null
   },
+  "five-suns.tsx": {
+    "FiveSuns": [
+      "againLabel"
+    ]
+  },
   "flashcard.tsx": {
     "Flashcard": [
       "className",
@@ -2998,6 +3174,17 @@
       "revealed",
       "term"
     ]
+  },
+  "flip-dots.tsx": {
+    "FlipDots": [
+      "children"
+    ]
+  },
+  "folder-stack.tsx": {
+    "FolderStack": [
+      "folders"
+    ],
+    "StackFolder": null
   },
   "form.tsx": {
     "Fieldset": [
@@ -3042,12 +3229,25 @@
       "label",
       "size",
       "speed"
-    ]
+    ],
+    "markPath": null
   },
   "halftone-field.tsx": {
     "HalftoneField": [
       "seed",
       "speed"
+    ]
+  },
+  "hand-fan.tsx": {
+    "HandFan": [
+      "onPick",
+      "pictures"
+    ]
+  },
+  "hanging-cloth.tsx": {
+    "HangingCloth": [
+      "label",
+      "pictures"
     ]
   },
   "hold-to-confirm.tsx": {
@@ -3470,12 +3670,44 @@
     ],
     "ItemTitle": []
   },
+  "job-tree.tsx": {
+    "Job": [
+      "name",
+      "note",
+      "progress",
+      "state"
+    ],
+    "JobState": null,
+    "JobTree": [],
+    "JobTreeRoot": [
+      "action",
+      "icon"
+    ]
+  },
   "kbd.tsx": {
     "Kbd": [],
     "KbdGroup": []
   },
+  "keycap.tsx": {
+    "Keycap": [
+      "code",
+      "onPress"
+    ]
+  },
   "label.tsx": {
     "Label": []
+  },
+  "lamp-table.tsx": {
+    "LampTable": [
+      "label",
+      "pictures"
+    ]
+  },
+  "letter-name.tsx": {
+    "LetterName": [
+      "name",
+      "words"
+    ]
   },
   "lightbox.tsx": {
     "Lightbox": [
@@ -3485,6 +3717,21 @@
     "LightboxItem": null,
     "LightboxTrigger": [
       "index"
+    ]
+  },
+  "like-button.tsx": {
+    "LikeButton": [
+      "className",
+      "count",
+      "defaultPressed",
+      "disabled",
+      "locale",
+      "nativeButton",
+      "onPressedChange",
+      "pressed",
+      "render",
+      "style",
+      "value"
     ]
   },
   "link.tsx": {
@@ -3511,6 +3758,23 @@
       "slower",
       "src",
       "value"
+    ]
+  },
+  "lit-mesh.ts": {
+    "litMesh": null,
+    "LitMesh": null
+  },
+  "mail-envelope.tsx": {
+    "MailEnvelope": [
+      "state"
+    ],
+    "MailEnvelopeState": null
+  },
+  "mark-on-chain.tsx": {
+    "MarkOnChain": [
+      "label",
+      "path",
+      "size"
     ]
   },
   "marker.tsx": {
@@ -3776,6 +4040,17 @@
       "warning"
     ]
   },
+  "month-cards.tsx": {
+    "MonthCards": [
+      "closeLabel",
+      "events",
+      "locale",
+      "month",
+      "today",
+      "weekStart"
+    ],
+    "MonthEvent": null
+  },
   "narrator.tsx": {
     "Narrator": [
       "level",
@@ -3888,6 +4163,16 @@
     ],
     "NoteKind": null
   },
+  "notice-pile.tsx": {
+    "Notice": null,
+    "NoticePile": [
+      "labels",
+      "notices",
+      "onOpenChange",
+      "open"
+    ],
+    "noticePileLabels": null
+  },
   "notification-inbox.tsx": {
     "Notification": null,
     "NotificationInbox": [
@@ -3902,7 +4187,9 @@
       "onAction",
       "onMarkAllRead",
       "onOpenChange",
+      "onReply",
       "onSelect",
+      "onSettled",
       "open"
     ],
     "notificationLabels": null,
@@ -3914,7 +4201,9 @@
       "notifications",
       "now",
       "onAction",
-      "onSelect"
+      "onReply",
+      "onSelect",
+      "onSettled"
     ]
   },
   "number-field.tsx": {
@@ -3954,6 +4243,29 @@
     ],
     "NumberFieldProps": null
   },
+  "open-shelf.tsx": {
+    "OpenShelf": [
+      "items",
+      "onOpenChange",
+      "open"
+    ],
+    "ShelfItem": null
+  },
+  "opening-bar.tsx": {
+    "OpeningBar": [
+      "aside",
+      "closeLabel",
+      "links",
+      "openLabel"
+    ],
+    "OpeningBarLink": null
+  },
+  "opening-columns.tsx": {
+    "OpeningColumn": null,
+    "OpeningColumns": [
+      "columns"
+    ]
+  },
   "orb.tsx": {
     "Orb": [
       "intensity",
@@ -3976,6 +4288,12 @@
     "ReadingColumn": [
       "bare",
       "width"
+    ]
+  },
+  "page-fold.tsx": {
+    "PageFold": [
+      "label",
+      "pages"
     ]
   },
   "page-grid.tsx": {
@@ -4020,6 +4338,13 @@
       "size",
       "wrap"
     ]
+  },
+  "page-lines.tsx": {
+    "PageLines": [
+      "label",
+      "parts"
+    ],
+    "PagePart": null
   },
   "page-strip.tsx": {
     "PagedPage": null,
@@ -4104,6 +4429,11 @@
       "text"
     ]
   },
+  "paper-swallow.tsx": {
+    "PaperSwallow": [
+      "label"
+    ]
+  },
   "paper.tsx": {
     "Paper": [
       "className",
@@ -4135,6 +4465,16 @@
     ],
     "PeekCardTitle": []
   },
+  "people-chart.tsx": {
+    "PeopleChart": [
+      "onSelectedChange",
+      "pace",
+      "people",
+      "periods",
+      "selected"
+    ],
+    "PeopleChartPerson": null
+  },
   "period-picker.tsx": {
     "formatPeriod": null,
     "Period": null,
@@ -4155,6 +4495,39 @@
     "PeriodPreset": null,
     "periodRange": null,
     "PeriodStatus": null
+  },
+  "picture-ball.tsx": {
+    "PictureBall": [
+      "label",
+      "onFrontChange",
+      "pictures"
+    ]
+  },
+  "picture-questions.tsx": {
+    "PictureQuestion": null,
+    "PictureQuestions": [
+      "questions"
+    ]
+  },
+  "picture-row.tsx": {
+    "PictureRow": [
+      "defaultOpen",
+      "pictures"
+    ]
+  },
+  "picture-zoom.tsx": {
+    "PictureZoom": [
+      "pictures",
+      "words"
+    ]
+  },
+  "pocket-magazine.tsx": {
+    "MagazinePiece": null,
+    "PocketMagazine": [
+      "labels",
+      "onChange",
+      "pieces"
+    ]
   },
   "popover.tsx": {
     "Popover": [
@@ -4204,6 +4577,31 @@
       "render",
       "style"
     ]
+  },
+  "preview-menu.tsx": {
+    "PreviewAction": null,
+    "PreviewMenu": [
+      "actions",
+      "children",
+      "label",
+      "onValueChange",
+      "value"
+    ]
+  },
+  "price-builder.tsx": {
+    "PriceBuilder": [
+      "amount",
+      "currency",
+      "defaultChoice",
+      "extras",
+      "labels",
+      "onSend",
+      "periods",
+      "price",
+      "says"
+    ],
+    "priceBuilderLabels": null,
+    "PriceChoice": null
   },
   "progress.tsx": {
     "Progress": [
@@ -4394,6 +4792,25 @@
       "render"
     ]
   },
+  "quick-question.tsx": {
+    "QuickQuestion": [
+      "answers",
+      "onAnswer",
+      "onOpenChange",
+      "open",
+      "question",
+      "thanks"
+    ]
+  },
+  "radio-dial.tsx": {
+    "RadioDial": [
+      "backLabel",
+      "goLabel",
+      "label",
+      "onEnter",
+      "places"
+    ]
+  },
   "radio-group.tsx": {
     "RadioGroup": [
       "className",
@@ -4431,6 +4848,15 @@
       "render",
       "required",
       "style",
+      "value"
+    ]
+  },
+  "rating-bar.tsx": {
+    "RatingBar": [
+      "defaultValue",
+      "disabled",
+      "labels",
+      "onValueChange",
       "value"
     ]
   },
@@ -4567,6 +4993,15 @@
       "rows"
     ]
   },
+  "record-player.tsx": {
+    "RecordPlayer": [
+      "by",
+      "cover",
+      "labels",
+      "src",
+      "title"
+    ]
+  },
   "resizable.tsx": {
     "forgetLearnedWidths": null,
     "ResizableHandle": [
@@ -4612,11 +5047,33 @@
       "style"
     ]
   },
+  "return-chart.tsx": {
+    "ReturnCell": null,
+    "ReturnChart": [
+      "after",
+      "groups",
+      "marked",
+      "title"
+    ],
+    "ReturnGroup": null
+  },
+  "rising-lines.tsx": {
+    "RisingLines": [
+      "children",
+      "text"
+    ]
+  },
   "rolling-counter.tsx": {
     "RollingCounter": [
       "format",
       "locale",
       "value"
+    ]
+  },
+  "sand-words.tsx": {
+    "SandWords": [
+      "label",
+      "lines"
     ]
   },
   "scene.tsx": {
@@ -4893,6 +5350,27 @@
       "style"
     ]
   },
+  "setup-view.tsx": {
+    "SetupPart": [
+      "step"
+    ],
+    "SetupStep": null,
+    "SetupView": [
+      "labels",
+      "onDone",
+      "steps"
+    ],
+    "setupViewLabels": null
+  },
+  "share-drip.tsx": {
+    "ShareDrip": [
+      "onShare",
+      "picture",
+      "shareLabel",
+      "ways"
+    ],
+    "ShareWay": null
+  },
   "sheet.tsx": {
     "Sheet": [
       "actionsRef",
@@ -4948,6 +5426,41 @@
       "render",
       "style"
     ]
+  },
+  "shelf-search.tsx": {
+    "Shelf": null,
+    "ShelfSearch": [
+      "labels",
+      "onPick",
+      "onSearch",
+      "shelves"
+    ],
+    "shelfSearchLabels": null
+  },
+  "shop-bar.tsx": {
+    "BagItem": null,
+    "ShopBar": [
+      "bag",
+      "currency",
+      "labels",
+      "locale",
+      "logo",
+      "menus",
+      "onCountChange",
+      "onPay"
+    ],
+    "shopBarLabels": null,
+    "ShopMenu": null,
+    "useShopBar": null
+  },
+  "short-steps.tsx": {
+    "ShortStep": null,
+    "ShortSteps": [
+      "labels",
+      "onDone",
+      "steps"
+    ],
+    "shortStepsLabels": null
   },
   "shortcut-sheet.tsx": {
     "Shortcut": null,
@@ -5056,6 +5569,20 @@
       "grow"
     ]
   },
+  "site-fill.tsx": {
+    "SiteFill": [
+      "defaultAddress",
+      "fields",
+      "found",
+      "labels",
+      "onClear",
+      "onColoursChange",
+      "onRead",
+      "reading"
+    ],
+    "siteFillLabels": null,
+    "SiteFound": null
+  },
   "site-grid.tsx": {
     "SiteGrid": [],
     "SiteGridLink": [],
@@ -5100,6 +5627,33 @@
       "shape"
     ]
   },
+  "sky-hero.tsx": {
+    "SkyHero": [
+      "actions",
+      "children",
+      "picture",
+      "title"
+    ],
+    "SkyWords": [
+      "children"
+    ]
+  },
+  "sky-orb.tsx": {
+    "SkyOrb": [
+      "level",
+      "size",
+      "state"
+    ],
+    "SkyOrbState": null
+  },
+  "slide-to-confirm.tsx": {
+    "SlideToConfirm": [
+      "children",
+      "disabled",
+      "doneLabel",
+      "onConfirm"
+    ]
+  },
   "slider.tsx": {
     "rubber": null,
     "Slider": [
@@ -5132,6 +5686,12 @@
     "SliderProps": null,
     "Spring": null
   },
+  "soaked-quotes.tsx": {
+    "SoakedQuote": null,
+    "SoakedQuotes": [
+      "quotes"
+    ]
+  },
   "sound-toggle.tsx": {
     "SoundToggle": [
       "asChild",
@@ -5145,6 +5705,14 @@
       "render",
       "size",
       "style"
+    ]
+  },
+  "sound-wheel.tsx": {
+    "SoundWheel": [
+      "label",
+      "names",
+      "onValueChange",
+      "value"
     ]
   },
   "sounds.ts": {
@@ -5162,6 +5730,24 @@
     "SoundName": null,
     "sounds": null,
     "whistle": null
+  },
+  "spending-limit.tsx": {
+    "Spender": null,
+    "SpendingLimit": [
+      "currency",
+      "labels",
+      "limit",
+      "locale",
+      "max",
+      "onLimitChange",
+      "onRunningChange",
+      "running",
+      "spenders",
+      "status",
+      "step",
+      "title"
+    ],
+    "spendingLimitLabels": null
   },
   "spinner.tsx": {
     "Spinner": [
@@ -5244,6 +5830,13 @@
       "style"
     ]
   },
+  "spring-wheel.tsx": {
+    "SpringWheel": [
+      "label",
+      "onChange",
+      "pictures"
+    ]
+  },
   "stage-theme.ts": {
     "StageTheme": null,
     "StageThemeProvider": [
@@ -5298,6 +5891,14 @@
       "title"
     ],
     "StepStatus": null
+  },
+  "sticker-foot.tsx": {
+    "Sticker": null,
+    "StickerArt": null,
+    "StickerFoot": [
+      "name",
+      "stickers"
+    ]
   },
   "swatch-picker.tsx": {
     "Swatch": [
@@ -5430,7 +6031,8 @@
   },
   "theme-toggle.tsx": {
     "ThemeToggle": [
-      "className"
+      "className",
+      "look"
     ]
   },
   "time-picker.tsx": {
@@ -5756,6 +6358,12 @@
       "keep"
     ]
   },
+  "turning-ribbon.tsx": {
+    "TurningRibbon": [
+      "label",
+      "pictures"
+    ]
+  },
   "use-fluid-hover.ts": {
     "fluidMark": null,
     "motionMs": null,
@@ -5765,6 +6373,25 @@
     "growFromTrigger": null,
     "useGenie": null,
     "useMergedRefs": null
+  },
+  "use-motion.ts": {
+    "clamp": null,
+    "Drag": null,
+    "drawCover": null,
+    "isNight": null,
+    "isReady": null,
+    "lerp": null,
+    "loadPicture": null,
+    "Picture": null,
+    "prefersReducedMotion": null,
+    "readToken": null,
+    "Spring": null,
+    "toward": null,
+    "useDrag": null,
+    "useFrame": null,
+    "usePaint": null,
+    "useSize": null,
+    "wrap": null
   },
   "use-reduced-motion.ts": {
     "prefersReducedMotion": null,
@@ -5831,6 +6458,19 @@
       "tiles",
       "value",
       "why"
+    ]
+  },
+  "work-pile.tsx": {
+    "WorkCard": null,
+    "WorkPile": [
+      "cards",
+      "label",
+      "onChange"
+    ]
+  },
+  "working-line.tsx": {
+    "WorkingLine": [
+      "icon"
     ]
   },
   "your-turn.tsx": {

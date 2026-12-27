@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "face-ring",
+  "title": "face-ring",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/face-ring.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Face Ring: a ring round an Avatar that means something: how much of today\n// is done, how full a week is. It closes as the work does and turns to the\n// success colour when it is whole. Never put it on for looks.\n// label says it in words. Reduced motion: the ring steps.\n\nfunction FaceRing({\n  value,\n  total,\n  label,\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"span\"> & {\n  value: number\n  total: number\n  // \"2 of 4 done today\"\n  label: string\n}) {\n  const part = total ? Math.min(1, Math.max(0, value / total)) : 0\n  return (\n    <span data-slot=\"face-ring\" role=\"img\" aria-label={label} className={cn(\"relative inline-flex rounded-full p-1\", className)} {...props}>\n      <svg viewBox=\"0 0 64 64\" fill=\"none\" aria-hidden=\"true\" className=\"absolute inset-0 size-full -rotate-90\">\n        <circle cx=\"32\" cy=\"32\" r=\"30.5\" strokeWidth=\"2.5\" className=\"stroke-control-edge\" />\n        <circle\n          cx=\"32\"\n          cy=\"32\"\n          r=\"30.5\"\n          strokeWidth=\"3\"\n          strokeLinecap=\"round\"\n          pathLength={100}\n          strokeDasharray={`${part * 100} 100`}\n          className={cn(\"transition-[stroke-dasharray,stroke] duration-theme ease-drum motion-reduce:transition-none\", part === 0 && \"opacity-0\", part === 1 ? \"stroke-success\" : \"stroke-foreground\")}\n        />\n      </svg>\n      {children}\n    </span>\n  )\n}\n\nexport { FaceRing }\n",
+      "type": "registry:ui",
+      "target": "@ui/face-ring.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.14.0"
+  }
+}

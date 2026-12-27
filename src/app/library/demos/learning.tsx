@@ -31,6 +31,7 @@ import { WordTiles } from "@/components/ui/word-tiles"
 import { YourTurn, type YourTurnState } from "@/components/ui/your-turn"
 
 import { useDemoTheme } from "./demo-theme"
+import { OpeningColumnsExample, RecordPlayerExample } from "./relatives"
 import { Row } from "./row"
 
 function Box({ children, className }: { children: React.ReactNode; className?: string }) {
@@ -172,6 +173,7 @@ function StatRowDemo() {
       <Row label="B Framed">
         <Brand><StatRow look="framed" items={[{ value: "75%", label: "right" }, { value: "4 min", label: "taken" }, { value: "3", label: "words learnt" }, { value: "4 days", label: "in a row" }]} /></Brand>
       </Row>
+      <OpeningColumnsExample />
     </>
   )
 }
@@ -433,6 +435,7 @@ function ListenPlayerDemo() {
         <AnswerField answer="A maré está a subir." lang="pt-PT" />
       </Brand>
     </Row>
+      <RecordPlayerExample />
     </>
   )
 }

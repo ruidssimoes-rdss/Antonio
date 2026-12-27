@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rising-lines",
+  "title": "rising-lines",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/use-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/rising-lines.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { useSize } from \"@/components/ui/use-motion\"\n\n// Rising Lines: a sentence set large that comes up one line at a time, as the\n// browser broke it, warming from sand to ink. Once on a page, for the\n// sentence the page is about; Prose is for the rest. It is read whole by a\n// screen reader. Reduced motion: it is simply there.\n\nfunction RisingLines({\n  text,\n  className,\n  children,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  text: string\n  // Under it, once the last line is up: who said it.\n  children?: React.ReactNode\n}) {\n  const [root, { width }] = useSize<HTMLDivElement>()\n  const measure = React.useRef<HTMLParagraphElement>(null)\n  const [lines, setLines] = React.useState<string[]>([])\n  const [up, setUp] = React.useState(false)\n  // Words are set once unseen; a line is every word that stands level.\n  React.useEffect(() => {\n    const read = () => {\n      let top = -99\n      const found: string[] = []\n      for (const word of measure.current?.children ?? []) {\n        const at = (word as HTMLElement).offsetTop\n        if (Math.abs(at - top) > 4) found.push(\"\")\n        top = at\n        found[found.length - 1] += word.textContent\n      }\n      setLines(found)\n    }\n    const frame = requestAnimationFrame(read)\n    return () => cancelAnimationFrame(frame)\n  }, [width, text])\n  React.useEffect(() => {\n    if (!root.current) return\n    const watch = new IntersectionObserver(([entry]) => entry?.isIntersecting && setUp(true), { threshold: 0.4 })\n    watch.observe(root.current)\n    return () => watch.disconnect()\n  }, [root])\n  const type = \"text-display tracking-tight text-pretty\"\n  return (\n    <div ref={root} data-slot=\"rising-lines\" className={cn(\"relative w-full max-w-170\", className)} {...props}>\n      <p ref={measure} aria-hidden=\"true\" className={cn(type, \"invisible absolute inset-x-0 top-0\")}>\n        {text.split(\" \").map((word, i) => (\n          <span key={i}>{word} </span>\n        ))}\n      </p>\n      <p className=\"sr-only\">{text}</p>\n      <p aria-hidden=\"true\" className={type}>\n        {lines.map((line, i) => (\n          <span key={i} className=\"-mb-1 block overflow-hidden pb-1\">\n            <span\n              style={{ transitionDelay: `${i * 95}ms` }}\n              className={cn(\"block whitespace-nowrap transition-[translate,color] duration-1000 ease-drum motion-reduce:translate-y-0 motion-reduce:transition-none\", up ? \"text-foreground\" : \"translate-y-full text-warning\")}\n            >\n              {line}\n            </span>\n          </span>\n        ))}\n      </p>\n      {children && (\n        <div style={{ transitionDelay: `${lines.length * 95 + 350}ms` }} className={cn(\"mt-5 text-sm transition-opacity duration-theme ease-even motion-reduce:opacity-100\", !up && \"opacity-0\")}>\n          {children}\n        </div>\n      )}\n    </div>\n  )\n}\n\nexport { RisingLines }\n",
+      "type": "registry:ui",
+      "target": "@ui/rising-lines.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.14.0"
+  }
+}

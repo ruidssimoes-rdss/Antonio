@@ -12,6 +12,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 
+import { SpringWheelExample } from "./relatives"
 import { Row } from "./row"
 
 const schools = [
@@ -86,6 +87,7 @@ function CarouselDemo() {
           </Carousel>
         </div>
       </Row>
+      <SpringWheelExample />
     </>
   )
 }

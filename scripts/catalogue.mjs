@@ -21,7 +21,7 @@ import { join } from "node:path"
 import ts from "typescript"
 import { z } from "zod"
 
-import { itemOf } from "../src/catalogue/item-files.ts"
+import { pageOf } from "../src/catalogue/item-files.ts"
 
 const root = join(import.meta.dirname, "..")
 const read = (path) => readFileSync(join(root, path), "utf8")
@@ -207,7 +207,7 @@ const mark = (c, screen) => {
 for (const path of [...walk("src/app"), ...walk("src/components")]) {
   if (skip.some((pattern) => pattern.test(path))) continue
   const screen = screenOf(path)
-  for (const [, file] of read(path).matchAll(/@\/components\/(?:ui|blocks)\/([a-z0-9-]+)/g)) mark(cardOfFile.get(itemOf(file)), screen)
+  for (const [, file] of read(path).matchAll(/@\/components\/(?:ui|blocks)\/([a-z0-9-]+)/g)) mark(cardOfFile.get(pageOf(file)), screen)
 }
 // A Pattern that starts from a block uses it: the Pattern is António's own
 // worked screen, and the first thing an agent copies.

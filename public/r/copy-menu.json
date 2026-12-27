@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-menu",
+  "title": "copy-menu",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/animated-icon",
+    "@antonio/antonio-icons",
+    "@antonio/button",
+    "@antonio/dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/copy-menu.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { AnimatedCopyCapture } from \"@/components/ui/animated-icon\"\nimport { ChevronDownIcon, LayersIcon, TypeIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\"\n\n// Copy Menu: copies a post's words, or its words together with its pictures,\n// so both can be pasted into a letter or a page in one go. The main button\n// copies the words; the one beside it asks which. What was copied stays lit\n// for a moment and the rest steps back, so there is no doubt about what is\n// on the clipboard: wrap the pictures and the words in CopyMenuPart.\n// A browser that cannot hold pictures and words together gets the words.\n\ntype Copied = \"words\" | \"all\"\n\nconst CopyMenuContext = React.createContext<Copied | null>(null)\nconst copyMenuLabels = { copy: \"Copy\", copied: \"Copied\", copiedAll: \"Copied with pictures\", more: \"More ways to copy\", words: \"Words only\", all: \"Words and pictures\" }\n\nconst escapeHtml = (text: string) => text.replace(/[&<>\"]/g, (c) => `&#${c.charCodeAt(0)};`)\n\nfunction CopyMenu({\n  text,\n  pictures,\n  labels: given,\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"div\"> & {\n  text: string\n  // The addresses of the pictures, in the order they are shown.\n  pictures: string[]\n  labels?: Partial<typeof copyMenuLabels>\n}) {\n  const labels = { ...copyMenuLabels, ...given }\n  const [copied, setCopied] = React.useState<Copied | null>(null)\n  const timer = React.useRef<number | undefined>(undefined)\n  React.useEffect(() => () => window.clearTimeout(timer.current), [])\n\n  async function copy(what: Copied) {\n    let got = what\n    try {\n      if (what === \"all\" && typeof ClipboardItem !== \"undefined\") {\n        const html = `<p>${escapeHtml(text)}</p>${pictures.map((src) => `<img src=\"${escapeHtml(new URL(src, document.baseURI).href)}\">`).join(\"\")}`\n        await navigator.clipboard.write([new ClipboardItem({ \"text/plain\": new Blob([text], { type: \"text/plain\" }), \"text/html\": new Blob([html], { type: \"text/html\" }) })])\n      } else {\n        got = \"words\"\n        await navigator.clipboard.writeText(text)\n      }\n    } catch {\n      return\n    }\n    setCopied(got)\n    window.clearTimeout(timer.current)\n    timer.current = window.setTimeout(() => setCopied(null), 1800)\n  }\n\n  const said = copied === \"all\" ? labels.copiedAll : copied ? labels.copied : labels.copy\n  return (\n    <CopyMenuContext.Provider value={copied}>\n      <div data-slot=\"copy-menu\" className={cn(\"flex flex-col gap-3\", className)} {...props}>\n        {children}\n        <div className=\"flex items-center gap-0.5\">\n          <Button variant=\"secondary\" className=\"rounded-e-xs\" onClick={() => void copy(\"words\")}>\n            <AnimatedCopyCapture done={copied !== null} data-icon=\"inline-start\" />\n            {said}\n          </Button>\n          <DropdownMenu>\n            <DropdownMenuTrigger render={<Button variant=\"secondary\" size=\"icon\" aria-label={labels.more} className=\"rounded-s-xs\" />}>\n              <ChevronDownIcon />\n            </DropdownMenuTrigger>\n            <DropdownMenuContent align=\"end\">\n              <DropdownMenuItem onClick={() => void copy(\"words\")}>\n                <TypeIcon />\n                {labels.words}\n              </DropdownMenuItem>\n              <DropdownMenuItem onClick={() => void copy(\"all\")}>\n                <LayersIcon />\n                {labels.all}\n              </DropdownMenuItem>\n            </DropdownMenuContent>\n          </DropdownMenu>\n          <span aria-live=\"polite\" className=\"sr-only\">\n            {copied ? said : \"\"}\n          </span>\n        </div>\n      </div>\n    </CopyMenuContext.Provider>\n  )\n}\n\nfunction CopyMenuPart({ part, className, ...props }: React.ComponentProps<\"div\"> & { part: \"words\" | \"pictures\" }) {\n  const copied = React.useContext(CopyMenuContext)\n  return <div data-slot=\"copy-menu-part\" className={cn(\"transition-opacity duration-move ease-even\", copied === \"words\" && part === \"pictures\" && \"opacity-40\", className)} {...props} />\n}\n\nexport { CopyMenu, CopyMenuPart, copyMenuLabels }\n",
+      "type": "registry:ui",
+      "target": "@ui/copy-menu.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.14.0"
+  }
+}

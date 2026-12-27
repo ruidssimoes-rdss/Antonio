@@ -8,6 +8,7 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle }
 import { SoundToggle } from "@/components/ui/sound-toggle"
 import { playSound, useSounds } from "@/components/ui/use-sounds"
 
+import { SoundWheelExample } from "./relatives"
 import { Row } from "./row"
 
 const toy = [
@@ -110,6 +111,7 @@ function SoundsDemo() {
           </p>
         </div>
       </Row>
+      <SoundWheelExample />
     </>
   )
 }

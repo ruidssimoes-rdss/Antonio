@@ -4,6 +4,7 @@ import { cn } from "cn"
 
 import { Lightbox, LightboxTrigger, type LightboxItem } from "@/components/ui/lightbox"
 
+import { PictureZoomExample } from "./relatives"
 import { Row } from "./row"
 
 // The images are drawn here from the chart greys, so they follow Day and
@@ -73,18 +74,21 @@ const items: LightboxItem[] = [
 
 function LightboxDemo() {
   return (
-    <Lightbox items={items}>
-      <Row label="Images and a PDF page">
-        {scenes.map((scene, index) => (
-          <LightboxTrigger key={items[index].id} index={index} aria-label={`Open ${items[index].title}`}>
-            <Plate scene={scene} className="w-40 rounded-none" />
+    <>
+      <Lightbox items={items}>
+        <Row label="Images and a PDF page">
+          {scenes.map((scene, index) => (
+            <LightboxTrigger key={items[index].id} index={index} aria-label={`Open ${items[index].title}`}>
+              <Plate scene={scene} className="w-40 rounded-none" />
+            </LightboxTrigger>
+          ))}
+          <LightboxTrigger index={3} aria-label="Open Release notes.pdf">
+            <Page thumb />
           </LightboxTrigger>
-        ))}
-        <LightboxTrigger index={3} aria-label="Open Release notes.pdf">
-          <Page thumb />
-        </LightboxTrigger>
-      </Row>
-    </Lightbox>
+        </Row>
+      </Lightbox>
+      <PictureZoomExample />
+    </>
   )
 }
 
