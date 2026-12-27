@@ -412,6 +412,11 @@ function AnswerFieldDemo() {
           <AnswerField answer="É meio-dia." lang="pt-PT" defaultValue="E meio-dia." defaultChecked why="Meio-dia is noon; é, not são, because it is one hour." />
         </Brand>
       </Row>
+      <Row label="Marked by the app, with its own note">
+        <Brand>
+          <AnswerField answer="A maré está a subir." lang="pt-PT" defaultValue="A maré esta a subir" defaultChecked mark={(value) => (value.includes("esta ") ? { mark: "almost", note: "Esta is this. Está is the verb." } : undefined)} />
+        </Brand>
+      </Row>
     </>
   )
 }
@@ -431,6 +436,11 @@ function ListenPlayerDemo() {
       <Brand className="flex flex-col gap-4">
         <ListenPlayer duration={3} value={playing ? 35 : 0} playing={playing} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
         <AnswerField answer="A maré está a subir." lang="pt-PT" />
+      </Brand>
+    </Row>
+    <Row label="A file that did not load">
+      <Brand className="flex flex-col gap-4">
+        <ListenPlayer look="wave" src="data:audio/mpeg;base64,AA==" />
       </Brand>
     </Row>
     </>

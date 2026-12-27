@@ -2,7 +2,7 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
-## 6.13.0
+## 6.14.0
 
 27 December 2026
 
@@ -36,6 +36,22 @@ What changed in António, one entry per release, newest first. Small fixes and c
 ### Fixed
 
 - **Command, Combobox, Tags Input, Filter Bar, Inline Edit**: their fields are `16px` on a phone, so it does not zoom in when one is tapped.
+
+## 6.13.0
+
+27 December 2026
+
+Every setting here is optional. Without them, a test looks and scores as it did in 6.12.0.
+
+### Updated
+
+- **Chat Test**: `accentCost` is what a missing accent costs, so a score can be 8.5. `marking="each"` marks each answer as it is sent, for practice. A question can carry `why`, a line on the reason, and `link`, where to read it again. `mark` brings your app's own marking, with a note and points.
+- **Chat Question**: the same `mark`, `why` and `link`, and `rate` and `onError` for voice messages. `judgeChat` and `chatPoints` help with a score of your own.
+- **Answer Field, Word Tiles**: `mark`, your app's own marking.
+- **Listen Player**: `rate` for how fast it plays, and `onError`. A recording that does not load says so and can be tried again, and never uses up a play.
+- **Intro Card**: `fill`, an opening as tall as the window, with the button and the facts in view. `mediaFocus` is what the picture keeps in view.
+- **Toolbar**: `docked`, a bar across the bottom edge of a phone. Course Frame takes it as `barDocked`.
+- **Chapter test**: a B1 test with half points, a practice marked as it goes, and a cover as tall as the window.
 
 ## 6.12.0
 

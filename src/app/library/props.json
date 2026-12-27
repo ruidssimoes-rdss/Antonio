@@ -394,6 +394,12 @@
      "description": ""
     },
     {
+     "name": "mark",
+     "type": "AnswerMarker",
+     "required": false,
+     "description": "The app's own marking, in place of the one here."
+    },
+    {
      "name": "why",
      "type": "React.ReactNode",
      "required": false,
@@ -1908,6 +1914,38 @@
      "description": ""
     },
     {
+     "name": "rate",
+     "type": "number",
+     "required": false,
+     "description": "How fast a voice message plays, 1 as recorded."
+    },
+    {
+     "name": "onError",
+     "type": "(started: boolean) => void",
+     "required": false,
+     "description": "Its file did not load."
+    },
+    {
+     "name": "mark",
+     "type": "ChatMarker",
+     "required": false,
+     "description": "The app's own marking, in place of the one here."
+    },
+    {
+     "name": "link",
+     "type": "React.ElementType",
+     "required": false,
+     "description": "The element a question's link renders as: \"a\" or the app's link.",
+     "default": "\"a\""
+    },
+    {
+     "name": "announce",
+     "type": "boolean",
+     "required": false,
+     "description": "Read the mark out when it appears.",
+     "default": "true"
+    },
+    {
      "name": "lang",
      "type": "string",
      "required": false,
@@ -1920,7 +1958,7 @@
      "description": "Its built-in words, to translate or reword them."
     }
    ],
-   "also": "ComponentProps<\"div\"> (without onChange)"
+   "also": "ComponentProps<\"div\"> (without onChange, onError)"
   }
  ],
  "chat-test": [
@@ -1973,7 +2011,45 @@
      "name": "pass",
      "type": "number",
      "required": false,
-     "description": "How many right answers pass it."
+     "description": "How many points pass it, one for each right answer."
+    },
+    {
+     "name": "accentCost",
+     "type": "number",
+     "required": false,
+     "description": "What a slip of an accent costs, 0 to 1.",
+     "default": "0"
+    },
+    {
+     "name": "marking",
+     "type": "\"end\" | \"each\"",
+     "required": false,
+     "description": "When answers are marked: all at the end, or each as it is sent.",
+     "default": "\"end\""
+    },
+    {
+     "name": "mark",
+     "type": "ChatMarker",
+     "required": false,
+     "description": "The app's own marking, as Chat Question takes it."
+    },
+    {
+     "name": "rate",
+     "type": "number",
+     "required": false,
+     "description": "How fast voice messages play, 1 as recorded."
+    },
+    {
+     "name": "onError",
+     "type": "(item: ChatItem) => void",
+     "required": false,
+     "description": "A voice message's file did not load."
+    },
+    {
+     "name": "link",
+     "type": "React.ElementType",
+     "required": false,
+     "description": "The element a question's link renders as: \"a\" or the app's link."
     },
     {
      "name": "progress",
@@ -2822,6 +2898,13 @@
      "required": false,
      "description": "",
      "default": "\"Actions\""
+    },
+    {
+     "name": "barDocked",
+     "type": "boolean",
+     "required": false,
+     "description": "On a phone, the bar at the window's bottom edge, full width.",
+     "default": "false"
     },
     {
      "name": "width",
@@ -5707,6 +5790,19 @@
      "default": "\"page\""
     },
     {
+     "name": "fill",
+     "type": "boolean",
+     "required": false,
+     "description": "As tall as the window, the picture growing to fit (page look, with a picture).",
+     "default": "false"
+    },
+    {
+     "name": "mediaFocus",
+     "type": "string",
+     "required": false,
+     "description": "What to keep in view where the picture is cut, as \"40% 50%\"."
+    },
+    {
      "name": "breakout",
      "type": "boolean",
      "required": false,
@@ -6192,6 +6288,19 @@
      "required": false,
      "description": "",
      "default": "0.75"
+    },
+    {
+     "name": "rate",
+     "type": "number",
+     "required": false,
+     "description": "How fast it plays, 1 as recorded.",
+     "default": "1"
+    },
+    {
+     "name": "onError",
+     "type": "(started: boolean) => void",
+     "required": false,
+     "description": "The file did not load, or stopped loading: started says if it was playing by then."
     },
     {
      "name": "look",
@@ -11632,6 +11741,13 @@
      "required": false,
      "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
+    },
+    {
+     "name": "docked",
+     "type": "boolean",
+     "required": false,
+     "description": "Below 640px: full width, on the bottom edge of the window.",
+     "default": "false"
     }
    ],
    "also": "ToolbarPrimitive.Root.Props"
@@ -12085,6 +12201,12 @@
      "type": "string[]",
      "required": false,
      "description": ""
+    },
+    {
+     "name": "mark",
+     "type": "AnswerMarker",
+     "required": false,
+     "description": "The app's own marking: the sentence built and the right one."
     },
     {
      "name": "why",

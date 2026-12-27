@@ -127,6 +127,18 @@ function ToolbarDemo() {
           <ToolbarButton disabled>Publish</ToolbarButton>
         </Toolbar>
       </Row>
+      <Row label="Docked, full width on a phone">
+        {/* The transform keeps the fixed bar inside its box here; in an app it sits on the window's edge. */}
+        <div className="flex h-40 w-full max-w-110 translate-x-0 items-end justify-center overflow-hidden rounded-xl border bg-muted p-4 max-sm:p-0">
+          <Toolbar docked aria-label="Exam part 2">
+            <ToolbarButton>Back</ToolbarButton>
+            <ToolbarSeparator />
+            <ToolbarButton>Question 3 of 8</ToolbarButton>
+            <ToolbarSeparator />
+            <ToolbarButton>Next</ToolbarButton>
+          </Toolbar>
+        </div>
+      </Row>
     </>
   )
 }

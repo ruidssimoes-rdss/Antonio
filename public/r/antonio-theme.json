@@ -20,11 +20,11 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.13.0",
+    "release": "6.14.0",
     "changes": [
       {
         "date": "2026-12-27",
-        "version": "6.13.0",
+        "version": "6.14.0",
         "kind": "Updated",
         "text": "text steps up under a finger, `14px` for `13px`, with headings and figures a step below their desktop size on a phone's sky. Tables on a tablet stay at `13px`, with `8px` at the sides of a cell."
       },

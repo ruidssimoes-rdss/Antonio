@@ -550,6 +550,7 @@ import { Button } from "@/components/ui/button"
     use: [
       "Put it inside an open Question. The field and Check are `48px` tall; once checked, a tinted box says right, almost or wrong and why. Case, spaces and end punctuation never count; any answer in accept is right.",
       "A miss only on accents is almost: the answer shows with the letters to fix underlined. markAnswer is exported for the app's own scoring.",
+      "`mark` is your own marking in place of António's: it gets the answer given and the right one, and returns `right`, `almost` or `wrong`, with a `note` if you like. Word Tiles takes the same.",
       "Answer Scene sets up a reply: the scene in the learner's language, the line in a bubble with its own listen button.",
     ],
   },
@@ -2363,6 +2364,7 @@ import { IntroCard } from "@/components/ui/intro-card"
     use: [
       "With a picture, the picture is the opening: `420px` tall on a phone, `400px` above it, `440px` on an open page. Its foot fades into a dark ground, so white words read on any picture. Keep faces and the subject in its upper half.",
       "The title is `32px` on a phone, `40px` from there and `44px` on an open page. `subtitle` is its second line, a tone quieter: the same words in the other language, or what it is about.",
+      "`fill` makes the opening as tall as the window: the picture takes the height that is left, so the button and the facts are in view on a phone. Set `--opener-less` to the room around it; Course Frame with `opener` sets it for you. `mediaFocus` is what to keep in view where the picture is cut, as `40% 50%`.",
       "One button in `actions`: the width of a phone, at the end of the row above it. `back` is the round button at the top and `eyebrow` the dark tag.",
       "`media` is your own picture; without it a Scene in the brand is drawn from `seed`. `media={false}`, or an `aside` with no `media`, leaves the picture out and the words lead.",
       "`IntroCardPicture` is the picture on its own, for what comes next, and `IntroCardFacts` the row of tags.",
@@ -2464,9 +2466,13 @@ const items: ChatItem[] = [
       "A whole screen: it is as tall as the window and scrolls inside itself. From `1024px` its picture stands beside the chat.",
       "Nothing is marked before Hand in. The step before it names what is still blank, and any message can be pressed and changed.",
       "`onProgressChange` gives the answers, the place and the plays used. Save them and pass them back as `progress` to pick a test up again, or with `handedIn` to show its result.",
-      "A slip of an accent counts as right and is pointed out. A `note` is never scored.",
+      "A slip of an accent counts as right and is pointed out. `accentCost={0.5}` makes it cost half a point, so the score, `pass` and `onHandIn` can be 8.5. A `note` is never scored.",
+      "`marking=\"each\"` is for practice: each answer is marked as it is sent and cannot be changed after. A right one moves on by itself, any other waits for Next, and the result follows the last one.",
+      "A question can carry `why`, a line on the reason, and `link`, a label and an address such as Read §3. Both show under what the answer should have been. Pass your app's own link as `link` on the test.",
+      "`mark` is your own marking: it gets the question and the answer and returns `right`, `almost` or `wrong`, or an object with a `note` and `points` from 0 to 1. Return nothing to leave an answer to António.",
+      "`rate` is how fast voice messages play. A file that does not load says so, can be tried again and never uses up a play; `onError` tells your app which.",
       "It reads best when the questions follow one another as a real chat would. Questions drawn at random need messages that stand alone.",
-      "Every word is in `labels` and `questionLabels`. For questions that are marked as they go, use Question.",
+      "Every word is in `labels` and `questionLabels`. For practice as a list on a page, use Question.",
     ],
   },
   {
@@ -2498,7 +2504,9 @@ const items: ChatItem[] = [
       "Answered from a pad the screen brings: `gap`, `build`, `voice`, `write` and `note`. Chat Test has the pad.",
       "`state` is `open`, `answered` (the choices fold away, the answer can be pressed) or `marked` (right, almost or wrong in words, with what it should have been).",
       "ChatTicket is something to read inside a message: a ticket, a timetable, a tide table. Pass it as `detail` with the question as `ask`.",
-      "`markChat` gives the mark of an answer, for a score of your own.",
+      "`mark` is your own marking, with a `note` that stands under the answer. `why` and `link` on the question show there too.",
+      "`judgeChat` gives the mark of an answer and `chatPoints` what it is worth, with an `accentCost`, for a score of your own.",
+      "A voice message takes `rate`, and `onError` when its file does not load. `onPlayed` waits until there is sound.",
     ],
   },
   {
@@ -2998,6 +3006,7 @@ const items: LightboxItem[] = [
     use: [
       "Give it src and it plays the file itself. With text to speech, leave src out, call onPlay and pass playing, value and duration.",
       "`look=\"wave\"` is for a longer listen at the top of a page: a waveform that fills as it plays and moves with a press, a drag or the arrow keys. Pass the recording's own `peaks` when you have them.",
+      "`rate` is how fast it plays, `1` as recorded. A file that does not load says so and can be tried again; `onError` tells your app, and `onPlay` waits until there is sound.",
       "Put an Answer Field under it for listen and write.",
     ],
   },
@@ -5156,6 +5165,7 @@ import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/ui/toolba
       "Tools for an editor or a canvas, grouped by job with separators.",
       "One Tab stop: Tab reaches the bar, the arrow keys move inside it.",
       "The dock is for a short row of icon only places or tools, each with a tooltip. It stays still on touch and with reduced motion.",
+      "`docked` is for a task's screen: below `640px` the bar runs the full width of the window's bottom edge, clear of a phone's home bar. Leave room for it under the last line, and set `viewport-fit=cover` so the phone gives its safe area. Course Frame takes `barDocked`.",
       "For a few page actions, plain Buttons are simpler.",
     ],
   },
