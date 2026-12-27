@@ -17,10 +17,12 @@ const items: ChatItem[] = [
 ]
 const progress = { at: 2, answers: { a: "Acordo às sete.", b: "Saímos" } }
 
-function Numbers() {
+function Numbers({ which }: { which: string }) {
   const box = React.useRef<HTMLPreElement>(null)
   React.useEffect(() => {
     let frame = 0
+    const log: string[] = []
+    const start = performance.now()
     const most = { moved: 0, scrolled: 0, keyboard: 0 }
     const read = () => {
       const view = window.visualViewport
@@ -31,12 +33,18 @@ function Numbers() {
         most.moved = Math.max(most.moved, n(view.offsetTop))
         most.scrolled = Math.max(most.scrolled, n(window.scrollY))
         most.keyboard = Math.max(most.keyboard, n(window.innerHeight - view.height))
+        // The last states it went through, so one screenshot tells the order.
+        const now = `win ${window.innerHeight} seen ${n(view.height)} moved ${n(view.offsetTop)} page ${n(window.scrollY)} chat ${n(chat.getBoundingClientRect().height)} top ${top}`
+        if (!log.at(-1)?.endsWith(now)) log.push(`${((performance.now() - start) / 1000).toFixed(1)}s ${now}`)
+        if (log.length > 6) log.shift()
         box.current.textContent = [
+          which.toUpperCase(),
           `window ${window.innerHeight}  seen ${n(view.height)}  zoom ${view.scale.toFixed(2)}`,
           `view moved ${n(view.offsetTop)} (most ${most.moved})`,
           `page scrolled ${n(window.scrollY)} (most ${most.scrolled})`,
           `keyboard ${n(window.innerHeight - view.height)} (most ${most.keyboard})`,
           `top bar ${top === 0 ? "IN PLACE" : `OFF BY ${top}`}`,
+          ...log,
         ].join("\n")
         // Kept inside what can be seen, whatever the page does.
         box.current.style.top = `${view.offsetTop + 130}px`
@@ -45,8 +53,8 @@ function Numbers() {
     }
     read()
     return () => cancelAnimationFrame(frame)
-  }, [])
-  return <pre ref={box} className="pointer-events-none fixed left-2 z-50 rounded-lg bg-foreground/85 p-2 font-mono text-xs text-background" />
+  }, [which])
+  return <pre ref={box} className="pointer-events-none fixed left-2 z-50 rounded-lg bg-foreground/85 p-2 font-mono text-[9px]/3 text-background" />
 }
 
 export default function KeyboardPage() {
@@ -72,7 +80,7 @@ export default function KeyboardPage() {
   )
   return (
     <>
-      <Numbers key={which} />
+      <Numbers key={`numbers-${which}`} which={which} />
       {which === "page" ? (
         <div className="flex flex-col gap-4 p-4">
           <p className="h-100">A longer page. Scroll to the test under this, then tap its field: the page must not jump back up here.</p>

@@ -156,6 +156,7 @@ function ChatTest({
   const [progress, setProgress] = React.useState<ChatTestProgress>({ ...start, ...progressProp, reached: Math.max(progressProp?.reached ?? 0, progressProp?.at ?? 0) })
   const { answers, at, reached, played, handedIn } = progress
   const root = React.useRef<HTMLDivElement>(null)
+  const full = React.useRef<HTMLSpanElement>(null)
   const pad = React.useRef<HTMLDivElement>(null)
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
   const still = useReducedMotion()
@@ -258,8 +259,9 @@ function ChatTest({
     pad.current?.querySelector<HTMLElement>("[data-next]")?.focus({ preventScroll: true })
   }, [done, at, still, show])
 
-  // A touch keyboard covers the foot of the window without making it shorter,
-  // and Safari then pushes the page up to show the field. The chat gets as
+  // A touch keyboard covers the foot of the window, and Safari then pushes the
+  // page up to show the field and shrinks innerHeight to match. So what is
+  // covered is told from 100dvh, which stays as it was. The chat gets as
   // tall as what is left, and where it fills the window it stays at the top
   // of what can be seen. In a longer page it only gets shorter.
   React.useEffect(() => {
@@ -271,18 +273,19 @@ function ChatTest({
     const fit = () => {
       const chat = root.current
       if (!chat) return
+      const whole = full.current?.offsetHeight ?? window.innerHeight
       // Zoomed in by pinching, the view is smaller for another reason.
-      const now = view.scale > 1.01 ? 0 : Math.max(0, Math.round(window.innerHeight - view.height))
+      const now = view.scale > 1.01 ? 0 : Math.max(0, Math.round(whole - view.height))
       if (now && !covered) {
         // Safari's own bars can leave a page a little longer than the window.
         const box = chat.getBoundingClientRect()
-        fills = Math.abs(box.top + window.scrollY) < 2 && Math.abs(box.height - window.innerHeight) < 2 && document.documentElement.scrollHeight - window.innerHeight < 120
+        fills = Math.abs(box.top + window.scrollY) < 2 && Math.abs(box.height - whole) < 2 && document.documentElement.scrollHeight - whole < 120
       }
       const changed = now !== covered
       covered = now
       if (changed) chat.style.setProperty("--chat-keyboard", `${covered}px`)
       if (fills) {
-        if (window.scrollY > 0) window.scrollTo(0, 0)
+        if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" })
         // Never further than the keyboard is tall, so nothing is left behind once it closes.
         const top = Math.min(view.offsetTop, covered)
         shift = covered ? Math.round(top - (chat.getBoundingClientRect().top - shift)) : 0
@@ -320,6 +323,7 @@ function ChatTest({
       style={mediaFocus ? ({ "--chat-focus": mediaFocus } as React.CSSProperties) : undefined}
       className={cn("relative [container-type:size] h-[calc(100dvh-var(--chat-keyboard,0px))] overflow-x-hidden overflow-y-auto overscroll-contain bg-background text-foreground [scrollbar-width:thin]", className)}
     >
+      <span aria-hidden="true" className="absolute size-0 overflow-hidden"><span ref={full} className="block h-dvh" /></span>
       <div className="flex min-h-full">
         <div className="mx-auto grid w-full max-w-160 px-3.5 @4xl:max-w-300 @4xl:grid-cols-[5fr_6fr] @4xl:gap-16 @4xl:px-8">
           <div aria-hidden="true" className="hidden @4xl:block">
