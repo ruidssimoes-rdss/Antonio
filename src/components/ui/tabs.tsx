@@ -15,6 +15,9 @@ import { useMergedRefs } from "@/components/ui/use-genie"
 // the panel only rises after the user has changed tab, and the indicator jumps
 // while the list is resizing. Reduced motion: the indicator jumps, panels fade.
 // Hover is António's fluid hover across the strip, under the indicator.
+// The edges list has no tray: its mark is a soft fill whose leading edge goes
+// ahead and whose other edge catches up, so it stretches on the way. For a few
+// large tabs at the head of a page.
 
 function Tabs({
   className,
@@ -48,6 +51,7 @@ const tabsListVariants = cva(
       variant: {
         default: "bg-sunken",
         line: "gap-1 bg-transparent",
+        edges: "bg-transparent p-0 group-data-horizontal/tabs:h-9 pointer-coarse:group-data-horizontal/tabs:h-11",
       },
     },
     defaultVariants: {
@@ -103,8 +107,11 @@ function TabsList({
       <TabsPrimitive.Indicator
         data-slot="tabs-indicator"
         className={cn(
-          "pointer-events-none absolute top-0 left-0 transition-[translate,width,height] duration-move ease-drum group-data-resizing/tabs-list:transition-none motion-reduce:transition-none",
-          variant === "line"
+          "pointer-events-none absolute group-data-resizing/tabs-list:transition-none motion-reduce:transition-none",
+          variant !== "edges" && "top-0 left-0 transition-[translate,width,height] duration-move ease-drum",
+          variant === "edges"
+            ? "inset-y-0 right-(--active-tab-right) left-(--active-tab-left) rounded-lg bg-secondary [transition:left_var(--lead)_var(--ease-drum),right_var(--trail)_var(--ease-drum)] [--lead:var(--duration-leave)] [--trail:var(--duration-theme)] data-[activation-direction=right]:[--lead:var(--duration-theme)] data-[activation-direction=right]:[--trail:var(--duration-leave)]"
+            : variant === "line"
             ? "bg-foreground group-data-horizontal/tabs:h-0.5 group-data-horizontal/tabs:w-(--active-tab-width) group-data-horizontal/tabs:translate-x-(--active-tab-left) group-data-horizontal/tabs:translate-y-[calc(var(--active-tab-top)+var(--active-tab-height)+--spacing(0.75))] group-data-vertical/tabs:h-(--active-tab-height) group-data-vertical/tabs:w-0.5 group-data-vertical/tabs:translate-x-[calc(var(--active-tab-left)+var(--active-tab-width)+--spacing(0.5))] group-data-vertical/tabs:translate-y-(--active-tab-top)"
             : "h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded-md border border-transparent bg-on-sunken shadow-thumb"
         )}

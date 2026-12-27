@@ -220,6 +220,25 @@ function CalendarIcon(props: IconProps) {
   )
 }
 
+function CameraOffIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 4h-.5a1.75 1.75 0 0 0-1.75 1.75v4.5c0 .97.78 1.75 1.75 1.75h5.25c.66 0 1.23-.36 1.53-.9" />
+      <path d="M7 4h1.75c.97 0 1.75.78 1.75 1.75v1.5l3.75-2.1v5.7" />
+      <path d="m2.25 2.25 11.5 11.5" />
+    </Icon>
+  )
+}
+
+function CameraIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="8.75" height="8" x="1.75" y="4" rx="1.75" />
+      <path d="m10.5 7.25 3.75-2.1v5.7l-3.75-2.1" />
+    </Icon>
+  )
+}
+
 function CheckIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -565,6 +584,14 @@ function HeadphonesIcon(props: IconProps) {
   )
 }
 
+function HeartIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M8 13.4c-4-2.7-5.9-4.7-5.9-7.1a3.05 3.05 0 0 1 3.1-3.1c1.2 0 2.2.6 2.8 1.6.6-1 1.6-1.6 2.8-1.6a3.05 3.05 0 0 1 3.1 3.1c0 2.4-1.9 4.4-5.9 7.1" />
+    </Icon>
+  )
+}
+
 function HistoryIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -776,6 +803,29 @@ function MessagesIcon(props: IconProps) {
     <Icon {...props}>
       <path d="M6.75 6.5h5.5A1.75 1.75 0 0 1 14 8.25V11a1.75 1.75 0 0 1-1.75 1.75H12v1.75l-2.5-1.75H6.75A1.75 1.75 0 0 1 5 11V8.25A1.75 1.75 0 0 1 6.75 6.5" />
       <path d="M11 4.5v-.75A1.75 1.75 0 0 0 9.25 2h-5.5A1.75 1.75 0 0 0 2 3.75V6.5a1.75 1.75 0 0 0 1.75 1.75H4v1.5L5 9" />
+    </Icon>
+  )
+}
+
+function MicOffIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M5.75 5.75V7a2.25 2.25 0 0 0 3.6 1.8" />
+      <path d="M10.25 6.5V4a2.25 2.25 0 0 0-4.2-1.1" />
+      <path d="M3.25 7.5A4.75 4.75 0 0 0 11 11.15" />
+      <path d="M12.75 7.5a4.7 4.7 0 0 1-.5 2.1" />
+      <path d="M8 12.25v2" />
+      <path d="m2.25 2.25 11.5 11.5" />
+    </Icon>
+  )
+}
+
+function MicIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="4.5" height="7.5" x="5.75" y="1.75" rx="2.25" />
+      <path d="M3.25 7.5a4.75 4.75 0 0 0 9.5 0" />
+      <path d="M8 12.25v2" />
     </Icon>
   )
 }
@@ -1252,6 +1302,8 @@ export {
   BookmarkIcon,
   CalendarCheckIcon,
   CalendarIcon,
+  CameraIcon,
+  CameraOffIcon,
   CheckIcon,
   ChevronDownIcon,
   ChevronLeftIcon,
@@ -1287,6 +1339,7 @@ export {
   GridViewIcon,
   HashIcon,
   HeadphonesIcon,
+  HeartIcon,
   HistoryIcon,
   HomeIcon,
   InboxIcon,
@@ -1308,6 +1361,8 @@ export {
   MessageIcon,
   MessageQuestionIcon,
   MessagesIcon,
+  MicIcon,
+  MicOffIcon,
   MinusIcon,
   MonitorIcon,
   MoonIcon,
