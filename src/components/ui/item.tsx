@@ -133,8 +133,8 @@ function ItemMedia({
 // under it. current is the one that is now, in the accent.
 function ItemCount({ value, unit, current, className, ...props }: Omit<React.ComponentProps<"div">, "children"> & { value: React.ReactNode; unit?: React.ReactNode; current?: boolean }) {
   return (
-    <div data-slot="item-count" className={cn("flex w-13 shrink-0 flex-col items-center", className)} {...props}>
-      <span className={cn("text-[length:var(--text-figure)] leading-(--text-figure--line-height) tracking-(--text-figure--letter-spacing) tabular-nums", current && "text-info-ink")}>{value}</span>
+    <div data-slot="item-count" className={cn("flex w-10 shrink-0 flex-col items-center", className)} {...props}>
+      <span className={cn("text-heading tabular-nums", current && "text-info-ink")}>{value}</span>
       {unit && <span className="text-xs text-muted-foreground">{unit}</span>}
     </div>
   )

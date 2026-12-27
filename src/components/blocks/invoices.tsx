@@ -396,7 +396,7 @@ function One({ invoice, onRemind, onLink, onRemovePayment }: { invoice: Entry; o
         </div>
         <div className="flex flex-wrap gap-2">
           {open && (
-            <Button variant="outline" onClick={onRemind}>
+            <Button variant="outline" className="@max-7xl/app-shell:hidden" onClick={onRemind}>
               <MailIcon data-icon="inline-start" />
               Send reminder
             </Button>
@@ -662,13 +662,22 @@ function Screen({ state }: { state: InvoicesState }) {
         phoneLayout: {
           back: true,
           footer:
-            sums && (writing || isOpen(invoice)) ? (
+            invoice && isOpen(invoice) && !writing ? (
+              <div className="flex items-center gap-2">
+                <Button className="flex-1" onClick={() => setAsking("payment")}>
+                  Record payment
+                </Button>
+                <Button variant="secondary" size="icon" aria-label="Send reminder" onClick={() => setAsking("reminder")}>
+                  <MailIcon />
+                </Button>
+              </div>
+            ) : sums && writing ? (
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex min-w-0 flex-col">
-                  <Text variant="quiet">{writing ? "Total" : "Left to pay"}</Text>
-                  <Text variant="title">{formatMoney(writing ? sums.total : sums.left)}</Text>
+                  <Text variant="quiet">Total</Text>
+                  <Text variant="title">{formatMoney(sums.total)}</Text>
                 </div>
-                <Button onClick={writing ? trySend : () => setAsking("payment")}>{writing ? "Send" : "Record payment"}</Button>
+                <Button onClick={trySend}>Send</Button>
               </div>
             ) : undefined,
         },

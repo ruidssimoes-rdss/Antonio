@@ -2,8 +2,8 @@
 
 import * as React from "react"
 
-import { MessagesIcon, TriangleAlertIcon } from "@/components/icons"
-import { BookingFigure, BookingRecord, Person, school } from "@/components/school"
+import { TriangleAlertIcon } from "@/components/icons"
+import { BookingActions, BookingFigure, BookingRecord, Person, school, useSchoolSheets } from "@/components/school"
 import { AppShell, type AppShellAside } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
 import { ErrorState, ErrorStateContent, ErrorStateDescription, ErrorStateHeader, ErrorStateMedia, ErrorStateTitle } from "@/components/ui/error-state"
@@ -12,6 +12,7 @@ import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } f
 import { FocusedColumn } from "@/components/ui/page-column"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { Text } from "@/components/ui/text"
+import { Toaster, toast } from "@/components/ui/toast"
 
 // Detail starter: one record on its own page, in the App Shell (List), told
 // with one of a surf school's bookings. Rename Booking to the app's own
@@ -56,11 +57,11 @@ const demoActivity = [
 
 // The record's properties, each edited where it sits: the starter's aside,
 // and a part another page can dock beside its own content.
-function StarterDetailInspector() {
+function StarterDetailInspector({ confirmed }: { confirmed?: boolean }) {
   return (
     <Inspector>
       <InspectorItem label="Status">
-        <InspectorSelect options={statuses} defaultValue="waiting" />
+        <InspectorSelect key={String(confirmed)} options={statuses} defaultValue={confirmed ? "confirmed" : "waiting"} />
       </InspectorItem>
       <InspectorItem label="Instructor">
         <InspectorSelect options={instructors} defaultValue="Miguel Costa" />
@@ -114,6 +115,15 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
   const name = long ? "Francisco Almeida de Albuquerque e Vasconcelos and nine friends" : "Francisco Almeida"
   const [done, setDone] = React.useState<Record<string, boolean>>(() => Object.fromEntries(tasks.map((task) => [task.id, task.done])))
   const [confirmed, setConfirmed] = React.useState(false)
+  const [paid, setPaid] = React.useState(false)
+  const sheets = useSchoolSheets({ onSend: (who) => toast.add({ title: `Sent to ${who.split(" ")[0]}` }) })
+  const settle = (change: (value: boolean) => void, title: string) => {
+    change(true)
+    const id = toast.add({ title, actionProps: { children: "Undo", onClick: () => (change(false), toast.close(id)) } })
+  }
+  const confirm = () => settle(setConfirmed, "Francisco is confirmed")
+  const pay = () => settle(setPaid, "€270 from Francisco")
+  const write = () => sheets.write("Francisco Almeida")
   const [details, setDetails] = React.useState(false)
   const booking = {
     id: "MR-2047",
@@ -126,6 +136,7 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
     beach: "Peniche",
     price: 270,
     confirmed,
+    paid,
     note: empty
       ? ""
       : `A group of friends. They booked for eight and are ten since this morning, so Ana joins Miguel. The two extra places are €45 each.${
@@ -137,31 +148,24 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
   }
 
   return (
+    <>
     <AppShell
       id="starter-detail"
+      takeover={sheets.takeover}
       {...school("Bookings")}
       contentAlign="top"
       trail={[{ label: "Bookings", href: "#" }, { label: name }]}
       header={
         <PageHeader look="toprow">
-          <PageHeaderActions more={[{ label: "Move to another day" }, { label: "Cancel booking", variant: "destructive" }]} primary={{ label: confirmed ? "Confirmed, undo" : "Confirm booking", onClick: () => setConfirmed(!confirmed) }} />
+          <PageHeaderActions more={[...(confirmed && !paid ? [{ label: "Mark €270 paid", onClick: pay }] : []), { label: "Move to another day" }, { label: "Cancel booking", variant: "destructive" }]} primary={confirmed ? { label: "Write to Francisco", onClick: write } : { label: "Confirm booking", onClick: confirm }} />
         </PageHeader>
       }
       stage={{ ...school("Bookings").stage, children: state === "error" ? undefined : <BookingFigure booking={{ ...booking, who: "Francisco Almeida" }} now="09:47" /> }}
       phoneLayout={{
         title: "hidden",
-        footer: (
-          <div className="flex items-center gap-2">
-            <Button className="flex-1" onClick={() => setConfirmed(!confirmed)} variant={confirmed ? "secondary" : "default"}>
-              {confirmed ? "Confirmed, undo" : "Confirm booking"}
-            </Button>
-            <Button variant="secondary" size="icon" aria-label="Write to Francisco">
-              <MessagesIcon />
-            </Button>
-          </div>
-        ),
+        footer: <BookingActions booking={{ ...booking, who: "Francisco Almeida" }} now="09:47" onConfirm={confirm} onPaid={pay} onWrite={write} />,
       }}
-      aside={aside === null ? undefined : (aside ?? { title: "Details", closable: true, children: <StarterDetailInspector /> })}
+      aside={aside === null ? undefined : (aside ?? { title: "Details", closable: true, children: <StarterDetailInspector confirmed={confirmed} /> })}
       asideOpen={aside ? undefined : details}
       onAsideOpenChange={setDetails}
     >
@@ -193,6 +197,8 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
         </FocusedColumn>
       )}
     </AppShell>
+    <Toaster />
+    </>
   )
 }
 

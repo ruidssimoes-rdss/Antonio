@@ -1470,8 +1470,8 @@ function ListBar({ nav, navLabel, action, menuOpen, onMenu, className }: { nav: 
     </Tooltip>
   )
   return (
-    <div data-slot="app-shell-dock-row" className={cn("mx-auto flex w-full max-w-md shrink-0 items-center gap-1 @2xl/app-shell:max-w-lg @2xl/app-shell:gap-4 px-4 pt-2 pb-[calc(--spacing(3)+env(safe-area-inset-bottom))]", className)}>
-      <nav aria-label={navLabel} data-slot="app-shell-dock" className="min-w-0 flex-1">
+    <div data-slot="app-shell-dock-row" className={cn("mx-auto flex w-full max-w-md shrink-0 items-center gap-1 px-5 pt-2 @2xl/app-shell:max-w-lg @2xl/app-shell:gap-4 pb-[calc(--spacing(3)+env(safe-area-inset-bottom))]", className)}>
+      <nav aria-label={navLabel} data-slot="app-shell-dock" className="-ml-3.25 min-w-0 flex-1">
         <ul className="flex justify-between">
           {pages.map((item) => (
             <li key={item.href ?? item.label} className="min-w-0">
@@ -1540,7 +1540,7 @@ function ListSky({ picture, className }: { picture?: AppShellStage["picture"]; c
 // drawing that belongs to it.
 function AppShellFigure({ value, detail, className, children, ...props }: Omit<React.ComponentProps<"div">, "children"> & { value: React.ReactNode; detail?: React.ReactNode; children?: React.ReactNode }) {
   return (
-    <div data-slot="app-shell-figure" className={cn("flex w-full flex-col items-center gap-5 text-center @2xl/app-shell:gap-8", className)} {...props}>
+    <div data-slot="app-shell-figure" className={cn("flex w-full flex-col items-center gap-4 text-center @2xl/app-shell:gap-8", className)} {...props}>
       <div className="flex max-w-full flex-col gap-1 px-5">
         <p className="text-stage text-balance wrap-break-word tabular-nums @2xl/app-shell:text-hero">{value}</p>
         {detail && <p className="text-sm text-balance">{detail}</p>}
@@ -1991,16 +1991,16 @@ function PhoneDock({ nav, navLabel, onMenu }: { nav: AppShellNavItem[]; navLabel
 
 // The aside as a Sheet (below 1024): its body scrolls, its foot is pinned
 // with the same line above it while the body runs on under it.
-function AsideSheetBody({ aside }: { aside: AppShellAside }) {
+function AsideSheetBody({ aside, rises }: { aside: AppShellAside; rises?: boolean }) {
   const [viewport, setViewport] = React.useState<HTMLDivElement | null>(null)
   const foot = useRunsOn(aside.foot ? viewport : null)
   return (
     <>
       <ScrollProgress className="min-h-0 flex-1" viewportRef={setViewport}>
-        <div className={cn("p-4", tickGutter)}>{aside.children}</div>
+        <div className={cn("p-4", rises && "px-5 pt-1", tickGutter)}>{aside.children}</div>
       </ScrollProgress>
       {aside.foot && (
-        <div className="relative shrink-0 p-4">
+        <div className={cn("relative shrink-0 p-4", rises && "px-5")}>
           <FootRule {...foot} />
           {aside.foot}
         </div>
@@ -2828,19 +2828,24 @@ function AppShell({
     </CommandDialog>
   )
 
+  // On a phone's stage everything that opens rises from the foot.
+  const asideRises = staged && width !== null && width < 672
   const asideSheet = aside && mayBeAsideNarrow && (
       <Sheet open={asideSheetOpen} onOpenChange={setAsideSheetOpen}>
         <SheetContent
-          side="right"
+          side={asideRises ? "bottom" : "right"}
           closeLabel={labels.close}
-          className="gap-0 p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] data-[side=right]:w-(--size-aside) data-[side=right]:max-w-full"
+          className={cn(
+            "gap-0 p-0 pb-[env(safe-area-inset-bottom)]",
+            asideRises ? "max-h-(--size-sheet-tall) rounded-t-sheet data-[side=bottom]:border-t-0" : "pt-[env(safe-area-inset-top)] data-[side=right]:w-(--size-aside) data-[side=right]:max-w-full"
+          )}
         >
-          <div className="flex h-14 shrink-0 items-center gap-3 border-b border-border pr-12 pl-4">
-            <SheetTitle className="min-w-0 flex-1 truncate text-sm font-medium">{aside.title}</SheetTitle>
+          <div className={cn("flex shrink-0 items-center gap-3", asideRises ? "min-h-12 pt-1 pr-14 pl-5" : "h-14 border-b border-border pr-12 pl-4")}>
+            <SheetTitle className={cn("min-w-0 flex-1 truncate font-medium", asideRises ? "text-[length:var(--text-heading)] leading-(--text-heading--line-height)" : "text-sm")}>{aside.title}</SheetTitle>
             {aside.control}
           </div>
           <SheetDescription className="sr-only">{aside.title}</SheetDescription>
-          <AsideSheetBody aside={aside} />
+          <AsideSheetBody aside={aside} rises={asideRises} />
         </SheetContent>
       </Sheet>
     )
@@ -2898,7 +2903,7 @@ function AppShell({
         <div
           className={cn(
             "flex shrink-0 items-center gap-2 [&_[data-variant]:not([role=group]_*)]:min-h-11 [&_[data-variant][aria-label]]:size-11 [&_[data-variant][aria-label]_svg]:size-5",
-            "[&_[data-slot=page-header]]:w-auto [&_[data-slot=page-header]]:[container-type:normal] [&_[data-slot=page-header-toprow]]:gap-x-0",
+            "[&_[data-slot=page-header]]:w-auto [&_[data-slot=page-header]]:[container-type:normal] [&_[data-slot=page-header-toprow]]:gap-x-0 [&_[data-slot=page-header-actions]_[aria-haspopup]]:border-transparent [&_[data-slot=page-header-actions]_[aria-haspopup]]:bg-transparent",
             (phoneLayout?.action || phoneLayout?.footer) && "[&_[data-slot=app-shell-tools]>[data-variant]:not([aria-label])]:hidden",
             // The foot holds the main button; the page's other actions stay in their menu.
             phoneLayout?.action ? "[&_[data-slot=page-header-actions]]:hidden" : phoneLayout?.footer && "[&_[data-slot=page-header-actions]>[data-slot=button]:not([aria-haspopup])]:hidden"
@@ -2988,7 +2993,7 @@ function AppShell({
                 data-surface="sky"
                 inert={inertNow && !panelFull}
                 className={cn(
-                  "absolute inset-x-0 top-0 flex h-62 flex-col items-center overflow-hidden pt-[calc(--spacing(5)+env(safe-area-inset-top))] text-foreground",
+                  "absolute inset-x-0 top-0 flex h-54 flex-col items-center overflow-hidden pt-[calc(--spacing(4)+env(safe-area-inset-top))] text-foreground",
                   at.phone,
                   kept ? "@2xl/app-shell:bottom-(--size-float) @2xl/app-shell:h-auto @2xl/app-shell:pt-14 @2xl/app-shell:[@media(max-height:40rem)]:hidden" : "@2xl/app-shell:hidden"
                 )}
@@ -3114,7 +3119,7 @@ function AppShell({
                     data-slot="app-shell-phone-footer"
                     className={cn(
                       "shrink-0 pt-3",
-                      staged ? cn("px-4", stageFoot, barShown ? "pb-1" : "pb-[calc(--spacing(4)+env(safe-area-inset-bottom))]") : "border-t border-border bg-background px-4 pb-[calc(--spacing(3)+env(safe-area-inset-bottom))]",
+                      staged ? cn("px-5", stageFoot, barShown ? "pb-1" : "pb-[calc(--spacing(4)+env(safe-area-inset-bottom))]") : "border-t border-border bg-background px-4 pb-[calc(--spacing(3)+env(safe-area-inset-bottom))]",
                       pageScroll && "sticky bottom-0 z-20",
                       at.phone
                     )}
@@ -3133,7 +3138,7 @@ function AppShell({
                   data-surface="panel"
                   className={cn("absolute inset-x-0 bottom-0 z-10 flex flex-col bg-sheet [--background:var(--sheet)] animate-in fade-in-0 duration-quick ease-drum", figure ? "top-6 @2xl/app-shell:top-0" : "top-0", "@7xl/app-shell:hidden")}
                 >
-                  <div className="flex min-h-14 shrink-0 items-center gap-2 px-2">
+                  <div className="flex min-h-11 shrink-0 items-center gap-1 px-2 @2xl/app-shell:min-h-14">
                     <button ref={phoneBack} type="button" aria-label={fill(labels.backFrom, { title: panel.title })} className={listTouchTool} onClick={() => panel.onOpenChange(false)}>
                       <ArrowLeftIcon />
                     </button>
@@ -3143,7 +3148,7 @@ function AppShell({
                   <ScrollProgress className="min-h-0 flex-1">
                     <div className="mx-auto w-full px-5 pt-2 pb-6 @2xl/app-shell:max-w-110">{panel.children}</div>
                   </ScrollProgress>
-                  {panel.foot && <div className={cn("px-4 pt-2 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))]", stageFoot)}><div className="mx-auto w-full @2xl/app-shell:max-w-100">{panel.foot}</div></div>}
+                  {panel.foot && <div className={cn("px-5 pt-2 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))]", stageFoot)}><div className="mx-auto w-full @2xl/app-shell:max-w-100">{panel.foot}</div></div>}
                 </div>
               )}
             </div>

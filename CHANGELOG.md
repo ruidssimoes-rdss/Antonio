@@ -19,11 +19,14 @@ What changed in António, one entry per release, newest first. Small fixes and c
 - **App Shell**: a record on a phone and a tablet has Back at the top and its main button at the foot, in the bar's place (`phoneLayout.footer`). `panel` takes `foot`, `control` and `showTitle`. A takeover rises from the foot of a phone.
 - **App Shell**: Back comes on its own on a phone wherever the step before leads somewhere. `phoneLayout={{ back: false }}` leaves it out.
 - **App Shell**: rows in the list are `44px` tall under a finger, `28px` with a mouse as before.
-- **Theme**: text steps up under a finger, `15px` for `13px` on a phone and `14px` on a tablet. Tables on a tablet stay at `13px`, with `8px` at the sides of a cell.
+- **Theme**: text steps up under a finger, `14px` for `13px`, with headings and figures a step below their desktop size on a phone's sky. Tables on a tablet stay at `13px`, with `8px` at the sides of a cell.
 - **Table**: `folds` for more columns than a phone has room for. Under `576px` of its own width, heads and cells with `fold` leave and `TableFold` shows what they held inside another cell.
 - **Reconciliation**: each line folds in two where there is no room for five columns, so the amount always shows. Approve is at the foot of a phone.
 - **Overview, List and Detail starters, Messages, Week, Invoices**: on a phone each stands on the sky with its own figure. The Overview starter opens on the day; its report is the state `figures`. The Detail starter is one column, its details behind a button.
 - **Avatar** `size="xl"`, **Button** `size="face"`, **Checkbox** `look="round"`, **Description List** `layout="icons"` and **Toggle Group** `size="touch"`, for records and sheets.
+- **Overview, Detail, List, Messages, Week and Invoices**: every button does its job, with Undo in the toast: book someone, write to them, move a lesson, add a student, mark a booking paid. Each screen has one main button.
+- **App Shell**: the aside rises from the foot of a phone, as a takeover does.
+- **Diff Review**: its foot stays in view while a long draft scrolls.
 - **Data Table**: Columns leaves on a phone when `phoneRow` is set, where there are none.
 - **Stat Card**: a long label in a row of tabs wraps.
 - **Toast**: stands over the bar, or over the main button in its place.

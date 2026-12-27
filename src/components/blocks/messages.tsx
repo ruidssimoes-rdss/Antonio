@@ -19,7 +19,7 @@ import {
   WalletIcon,
   type IconComponent,
 } from "@/components/icons"
-import { Person, school } from "@/components/school"
+import { Person, school, useSchoolSheets } from "@/components/school"
 import { AppShell, AppShellFigure } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
 import { DiffReview } from "@/components/ui/diff"
@@ -30,6 +30,7 @@ import { NotificationInbox, type Notification } from "@/components/ui/notificati
 import { PromptBox } from "@/components/ui/prompt-box"
 import { Separator } from "@/components/ui/separator"
 import { Text } from "@/components/ui/text"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 // Messages: a school's inbox in the App Shell (List), sorted by what each
@@ -267,13 +268,18 @@ function Screen({ state }: { state: MessagesState }) {
     setReading(false)
   }
 
+  const sheets = useSchoolSheets({ onSend: (who) => toast.add({ title: `Sent to ${who.split(" ")[0]}` }) })
+
   return (
+    <>
     <AppShell
       id="mare-messages"
+      takeover={sheets.takeover}
       {...school("Messages", { counts: { Messages: needs } })}
       stage={{
         ...school("Messages").stage,
-        children: (
+        // A message open on a phone has the whole screen.
+        children: reading ? undefined : (
           <AppShellFigure value={needs || "Nobody"} detail={needs ? "Waiting for you" : "is waiting for you"}>
             <div className="flex justify-center gap-3">
               {order
@@ -299,11 +305,11 @@ function Screen({ state }: { state: MessagesState }) {
       contentAlign="fill"
       stripActions={
         <>
-          <Button variant="outline">New message</Button>
+          <Button variant="outline" onClick={() => sheets.write()}>New message</Button>
           <Bell open={state === "notifications"} />
         </>
       }
-      phoneLayout={{ action: { label: "New message", icon: PlusIcon, onClick: () => {} }, title: !reading }}
+      phoneLayout={{ action: reading ? undefined : { label: "New message", icon: PlusIcon, onClick: () => sheets.write() }, title: !reading }}
     >
       <Inbox
         open={reading}
@@ -395,6 +401,8 @@ function Screen({ state }: { state: MessagesState }) {
         </InboxMessage>
       </Inbox>
     </AppShell>
+    <Toaster />
+    </>
   )
 }
 

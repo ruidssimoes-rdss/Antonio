@@ -3,12 +3,13 @@
 import * as React from "react"
 
 import {
+  MessagesIcon,
   PlusIcon,
   SearchIcon,
   TriangleAlertIcon,
   UsersIcon,
 } from "@/components/icons"
-import { Person, PersonName, school } from "@/components/school"
+import { Person, PersonName, school, useSchoolSheets } from "@/components/school"
 import { AppShell, AppShellFigure, type AppShellAside } from "@/components/ui/app-shell"
 import { AvatarGroup, AvatarGroupCount } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -21,6 +22,7 @@ import { Field, FieldDescription, FieldGroup } from "@/components/ui/field"
 import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/components/ui/filter-bar"
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
 import { SearchInput } from "@/components/ui/search-input"
+import { Toaster, toast } from "@/components/ui/toast"
 
 // List starter: a list page to start an app from, in the App Shell (List),
 // told with a surf school's students. Rename Student to the app's own record
@@ -140,6 +142,20 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
   const [view, setView] = React.useState<View>("all")
   const [openId, setOpenId] = React.useState<string | null>(state === "open" ? "S-210" : null)
   const [creating, setCreating] = React.useState(state === "new")
+  // The two sheets of every screen (book, write), or this one's own.
+  const [asked, setAsked] = React.useState(false)
+  const sheets = useSchoolSheets({
+    onBook: ({ who, day, start }) => toast.add({ title: `${who.split(" ")[0]} is booked, ${day} ${start}` }),
+    onSend: (who) => toast.add({ title: `Sent to ${who.split(" ")[0]}` }),
+  })
+  const ask = (go: () => void) => {
+    setAsked(true)
+    go()
+  }
+  const create = () => {
+    setAsked(false)
+    setCreating(true)
+  }
   const addFilter = React.useRef<HTMLButtonElement>(null)
   const currentView = views.find((each) => each.value === view) ?? views[0]
   const inView = students.filter((student) => currentView.shows(student))
@@ -164,13 +180,20 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
   ))
 
   return (
+    <>
     <AppShell
       id="starter-list"
       aside={aside ?? undefined}
       {...school("Students")}
       stage={{
         ...school("Students").stage,
-        children: inView.length > 0 && (
+        children: open ? (
+          <AppShellFigure value={formatDate(open.next).replace(/ \d{4}$/, "")} detail={`${open.status === "Stopped" ? "Last lesson" : "Next lesson"}, with ${open.instructor.split(" ")[0]}`}>
+            <div className="flex justify-center">
+              <Person name={open.instructor.replace(" de Albuquerque", "")} size="lg" />
+            </div>
+          </AppShellFigure>
+        ) : inView.length > 0 && (
           <AppShellFigure value={inView.length} detail={currentView.value === "stopped" ? "Students who stopped" : currentView.value === "private" ? "Students in private lessons" : "Students this season"}>
             <AvatarGroup className="justify-center">
               {inView.slice(0, 6).map(({ id, name }) => (
@@ -191,16 +214,16 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
           if (next) setView(next.value)
         },
       }}
-      stripActions={<Button onClick={() => setCreating(true)}>New student</Button>}
+      stripActions={<Button onClick={create}>New student</Button>}
       phoneLayout={{
         layout: phoneLayout,
-        action: { label: "New student", icon: PlusIcon, onClick: () => setCreating(true) },
+        action: { label: "New student", icon: PlusIcon, onClick: create },
       }}
-      takeover={{
+      takeover={asked ? sheets.takeover : {
         open: creating,
         onOpenChange: setCreating,
         title: "New student",
-        actions: <Button onClick={() => setCreating(false)}>Add student</Button>,
+        actions: <Button onClick={() => (setCreating(false), toast.add({ title: "Inês is added" }))}>Add student</Button>,
         children: (
             <FieldGroup>
               {[
@@ -223,6 +246,16 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
           open: true,
           onOpenChange: (next) => !next && setOpenId(null),
           title: open.name,
+          foot: (
+            <div className="flex items-center gap-2">
+              <Button className="flex-1" onClick={() => ask(() => sheets.book(open.name))}>
+                Book a lesson
+              </Button>
+              <Button variant="secondary" size="icon" aria-label={`Write to ${open.name.split(" ")[0]}`} onClick={() => ask(() => sheets.write(open.name))}>
+                <MessagesIcon />
+              </Button>
+            </div>
+          ),
           description: open.id,
           children: (
             <div className="flex flex-col gap-6">
@@ -254,10 +287,6 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
                   <DescriptionDetails numeric>{open.lessons}</DescriptionDetails>
                 </DescriptionItem>
               </DescriptionList>
-              <div className="flex gap-2">
-                <Button variant="outline">Open student</Button>
-                <Button variant="ghost">Write to them</Button>
-              </div>
             </div>
           ),
         }
@@ -326,8 +355,9 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
         phoneRow={(student) => ({
           media: <Person name={student.name} />,
           title: student.name,
-          description: `${student.level}, ${formatDate(student.next)}`,
-          end: (
+          description: `${student.level}, ${formatDate(student.next).replace(/ \d{4}$/, "")}`,
+          // Active is the rule, so only the others say what they are.
+          end: student.status !== "Active" && (
             <Badge look="status" tone={tones[student.status]}>
               {student.status}
             </Badge>
@@ -345,6 +375,8 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
       />
       )}
     </AppShell>
+    <Toaster />
+    </>
   )
 }
 

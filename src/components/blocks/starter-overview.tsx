@@ -3,8 +3,8 @@
 import * as React from "react"
 import { BarChart, XAxis } from "recharts"
 
-import { BarChartIcon, CalendarIcon, MessagesIcon, PlusIcon, TriangleAlertIcon } from "@/components/icons"
-import { BookingFigure, BookingRecord, DayFigure, Person, PersonName, SeaLine, bookingNeeds, school, type Booking } from "@/components/school"
+import { BarChartIcon, CalendarIcon, PlusIcon, TriangleAlertIcon } from "@/components/icons"
+import { BookingActions, BookingFigure, BookingRecord, DayFigure, Person, PersonName, SeaLine, bookingNeeds, school, useSchoolSheets, type Booking } from "@/components/school"
 import { AppShell, type AppShellAside } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
 import { Bubble, BubbleContent, BubbleGroup } from "@/components/ui/bubble"
@@ -14,13 +14,11 @@ import { ChartBar, ChartContainer, type ChartConfig } from "@/components/ui/char
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { ErrorState, ErrorStateContent, ErrorStateDescription, ErrorStateHeader, ErrorStateMedia, ErrorStateTitle } from "@/components/ui/error-state"
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Item, ItemActions, ItemContent, ItemCount, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { Link } from "@/components/ui/link"
 import { StatCard, StatCardTabs } from "@/components/ui/stat-card"
 import { Text } from "@/components/ui/text"
 import { Toaster, toast } from "@/components/ui/toast"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 // Overview starter: the first page of an app, in the App Shell (List), told
 // with a surf school's day. It keeps the picture over the page on a tablet too
@@ -355,20 +353,10 @@ function said(title: string, undo: () => void) {
 }
 
 const order = ["Today", "Tomorrow", "Friday", "Saturday"]
-const people = ["Rita Gomes", "Pedro Matos", "Beatriz Carvalho", "Diogo Ribeiro"]
-const kinds = ["Beginner", "Improver", "Private"]
-const free = [
-  { day: "Tomorrow", start: "11:00", end: "12:30" },
-  { day: "Friday", start: "11:00", end: "12:30" },
-  { day: "Saturday", start: "11:00", end: "12:30" },
-]
-
 function Home({ state, aside }: { state: StarterOverviewState; aside?: AppShellAside | null }) {
   const long = state === "long"
   const [bookings, setBookings] = React.useState(() => (state === "empty" ? [] : long ? week.map((each) => ({ ...each, who: `${each.who}${longer}`, teacher: `${each.teacher}${longer}` })) : week))
   const [openId, setOpenId] = React.useState<string | null>(state === "open" ? "francisco" : null)
-  const [adding, setAdding] = React.useState(state === "new")
-  const [draft, setDraft] = React.useState({ who: people[0], what: "Private", at: 0 })
   const open = bookings.find(({ id }) => id === openId)
   const today = bookings.filter(({ day }) => day === "Today")
   const later = [...new Set(bookings.map(({ day }) => day))].filter((day) => day !== "Today")
@@ -377,13 +365,17 @@ function Home({ state, aside }: { state: StarterOverviewState; aside?: AppShellA
     change(booking.id, part)
     said(words, () => change(booking.id, booking))
   }
-  const add = () => {
-    const slot = free[draft.at]
-    const id = `new-${bookings.length}`
-    setBookings((all) => [...all, { id, who: draft.who, what: draft.what, ...slot, teacher: "Miguel Costa", beach: "Baleal", price: draft.what === "Private" ? 60 : 45, confirmed: true, note: "", todo: todo("Set a board aside") }].sort((a, b) => order.indexOf(a.day) - order.indexOf(b.day) || minutes(a.start) - minutes(b.start)))
-    setAdding(false)
-    said(`${draft.who.split(" ")[0]} is booked for ${slot.day.toLowerCase()}`, () => setBookings((all) => all.filter((each) => each.id !== id)))
-  }
+  const sheets = useSchoolSheets({
+    start: state === "new" ? "book" : undefined,
+    onBook: ({ who, what, day, start, end }) => {
+      const id = `new-${bookings.length}`
+      setBookings((all) => [...all, { id, who, what, day, start, end, teacher: "Miguel Costa", beach: "Baleal", price: what === "Private" ? 60 : 45, confirmed: true, note: "", todo: todo("Set a board aside") }].sort((a, b) => order.indexOf(a.day) - order.indexOf(b.day) || minutes(a.start) - minutes(b.start)))
+      said(`${who.split(" ")[0]} is booked for ${day === "Tomorrow" ? "tomorrow" : day}`, () => setBookings((all) => all.filter((each) => each.id !== id)))
+      // The new row comes into view, clear of the message at the foot.
+      window.setTimeout(() => document.getElementById(`booking-${id}`)?.scrollIntoView({ block: "center" }), 50)
+    },
+    onSend: (who) => toast.add({ title: `Sent to ${who.split(" ")[0]}` }),
+  })
   const first = open?.who.split(" ")[0]
 
   return (
@@ -406,53 +398,9 @@ function Home({ state, aside }: { state: StarterOverviewState; aside?: AppShellA
           ) }}
         trail={[{ label: "Today" }]}
         aside={aside ?? undefined}
-        stripActions={<Button onClick={() => setAdding(true)}>New booking</Button>}
-        phoneLayout={{ action: { label: "New booking", icon: PlusIcon, onClick: () => setAdding(true) } }}
-        takeover={{
-          open: adding,
-          onOpenChange: setAdding,
-          title: "New booking",
-          actions: (
-            <Button onClick={add}>
-              Book {draft.who.split(" ")[0]}, {free[draft.at].day.toLowerCase()} {free[draft.at].start}
-            </Button>
-          ),
-          children: (
-            <FieldGroup>
-              <Field>
-                <FieldLabel id="new-who">Who</FieldLabel>
-                <ToggleGroup aria-labelledby="new-who" size="touch" variant="outline" className="flex-wrap" value={[draft.who]} onValueChange={([who]) => who && setDraft({ ...draft, who })}>
-                  {people.map((who) => (
-                    <ToggleGroupItem key={who} value={who} aria-label={who}>
-                      <Person name={who} size="sm" />
-                      {who.split(" ")[0]}
-                    </ToggleGroupItem>
-                  ))}
-                </ToggleGroup>
-              </Field>
-              <Field>
-                <FieldLabel id="new-what">Lesson</FieldLabel>
-                <ToggleGroup aria-labelledby="new-what" size="touch" variant="outline" className="flex-wrap" value={[draft.what]} onValueChange={([what]) => what && setDraft({ ...draft, what })}>
-                  {kinds.map((what) => (
-                    <ToggleGroupItem key={what} value={what}>
-                      {what}
-                    </ToggleGroupItem>
-                  ))}
-                </ToggleGroup>
-              </Field>
-              <Field>
-                <FieldLabel id="new-when">When</FieldLabel>
-                <ToggleGroup aria-labelledby="new-when" size="touch" variant="outline" className="flex-wrap" value={[String(draft.at)]} onValueChange={([at]) => at && setDraft({ ...draft, at: Number(at) })}>
-                  {free.map(({ day, start }, index) => (
-                    <ToggleGroupItem key={day} value={String(index)}>
-                      {day}, {start}
-                    </ToggleGroupItem>
-                  ))}
-                </ToggleGroup>
-              </Field>
-            </FieldGroup>
-          ),
-        }}
+        stripActions={<Button onClick={() => sheets.book()}>New booking</Button>}
+        phoneLayout={{ action: { label: "New booking", icon: PlusIcon, onClick: () => sheets.book() } }}
+        takeover={sheets.takeover}
         panel={
           open && {
             open: true,
@@ -460,26 +408,13 @@ function Home({ state, aside }: { state: StarterOverviewState; aside?: AppShellA
             title: open.who,
             showTitle: false,
             foot: (
-              <div className="flex items-center gap-2">
-                {!open.confirmed ? (
-                  <Button className="flex-1" onClick={() => settle(open, { confirmed: true }, `${first} is confirmed`)}>
-                    Confirm booking
-                  </Button>
-                ) : !open.paid ? (
-                  <Button className="flex-1" onClick={() => settle(open, { paid: true }, `€${open.price} from ${first}`)}>
-                    Take €{open.price}
-                  </Button>
-                ) : (
-                  <Button variant="secondary" className="flex-1">
-                    Write to {first}
-                  </Button>
-                )}
-                {(!open.confirmed || !open.paid) && (
-                  <Button variant="secondary" size="icon" aria-label={`Write to ${first}`}>
-                    <MessagesIcon />
-                  </Button>
-                )}
-              </div>
+              <BookingActions
+                booking={open}
+                now={now}
+                onConfirm={() => settle(open, { confirmed: true }, `${first} is confirmed`)}
+                onPaid={() => settle(open, { paid: true }, `€${open.price} from ${first}`)}
+                onWrite={() => sheets.write(open.who)}
+              />
             ),
             children: (
               <BookingRecord booking={open} onTick={(id, done) => change(open.id, { todo: open.todo.map((each) => (each.id === id ? { ...each, done } : each)) })}>
@@ -528,7 +463,7 @@ function Home({ state, aside }: { state: StarterOverviewState; aside?: AppShellA
             <SeaLine className="@max-7xl/app-shell:hidden" />
             <ItemGroup aria-label="Today" className="-mx-2.5 w-auto gap-0">
               {today.map((booking) => (
-                <Item key={booking.id} size="sm" className="flex-nowrap" aria-current={booking.id === openId || undefined} render={<button type="button" onClick={() => setOpenId(booking.id)} />}>
+                <Item key={booking.id} id={`booking-${booking.id}`} size="sm" className="flex-nowrap" aria-current={booking.id === openId || undefined} render={<button type="button" onClick={() => setOpenId(booking.id)} />}>
                   <ItemCount {...until(booking)} />
                   <ItemContent className="gap-0">
                     <ItemDescription>
@@ -550,7 +485,7 @@ function Home({ state, aside }: { state: StarterOverviewState; aside?: AppShellA
                   {bookings
                     .filter((booking) => booking.day === day)
                     .map((booking) => (
-                      <Item key={booking.id} size="sm" className="flex-nowrap" aria-current={booking.id === openId || undefined} render={<button type="button" onClick={() => setOpenId(booking.id)} />}>
+                      <Item key={booking.id} id={`booking-${booking.id}`} size="sm" className="flex-nowrap" aria-current={booking.id === openId || undefined} render={<button type="button" onClick={() => setOpenId(booking.id)} />}>
                         <Person name={long ? booking.who.replace(longer, "") : booking.who} size="lg" />
                         <ItemContent className="gap-0">
                           <ItemTitle>{booking.who}</ItemTitle>

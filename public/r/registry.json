@@ -105,11 +105,16 @@
         "@antonio/app-shell",
         "@antonio/avatar",
         "@antonio/badge",
+        "@antonio/button",
         "@antonio/checkbox",
         "@antonio/day-line",
         "@antonio/description-list",
+        "@antonio/field",
         "@antonio/item",
         "@antonio/text",
+        "@antonio/textarea",
+        "@antonio/toast",
+        "@antonio/toggle-group",
         "@antonio/utils"
       ],
       "files": [
@@ -3652,7 +3657,8 @@
         "@antonio/field",
         "@antonio/filter-bar",
         "@antonio/input-group",
-        "@antonio/search-input"
+        "@antonio/search-input",
+        "@antonio/toast"
       ],
       "files": [
         {
@@ -3677,7 +3683,8 @@
         "@antonio/item",
         "@antonio/page-column",
         "@antonio/page-header",
-        "@antonio/text"
+        "@antonio/text",
+        "@antonio/toast"
       ],
       "files": [
         {
@@ -3732,13 +3739,11 @@
         "@antonio/data-table",
         "@antonio/empty",
         "@antonio/error-state",
-        "@antonio/field",
         "@antonio/item",
         "@antonio/link",
         "@antonio/stat-card",
         "@antonio/text",
-        "@antonio/toast",
-        "@antonio/toggle-group"
+        "@antonio/toast"
       ],
       "files": [
         {
@@ -4230,6 +4235,7 @@
         "@antonio/prompt-box",
         "@antonio/separator",
         "@antonio/text",
+        "@antonio/toast",
         "@antonio/tooltip"
       ],
       "files": [
@@ -4254,7 +4260,8 @@
         "@antonio/diff",
         "@antonio/schedule",
         "@antonio/segmented-control",
-        "@antonio/text"
+        "@antonio/text",
+        "@antonio/toast"
       ],
       "files": [
         {

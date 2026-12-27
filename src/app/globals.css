@@ -277,10 +277,10 @@
   --text-hero: 3.5rem;
   --text-hero--line-height: 3.75rem;
   --text-hero--letter-spacing: -0.03em;
-  /* Stage step: the one figure over a picture, on a phone (44; App Shell
+  /* Stage step: the one figure over a picture, on a phone (34; App Shell
      Figure takes the hero step from a tablet up). */
-  --text-stage: 2.75rem;
-  --text-stage--line-height: 3.25rem;
+  --text-stage: 2.125rem;
+  --text-stage--line-height: 2.5rem;
   --text-stage--letter-spacing: -0.02em;
   --text-display-lg: 2.5rem;
   --text-display-lg--line-height: 1;
@@ -427,7 +427,7 @@
      shows the picture, tall covers it. float is the page an app opens on, on a
      tablet, under its figure. A short window gives the page the room. */
   --size-sheet-low: 12.75rem;
-  --size-sheet: max(100% - 15.5rem, min(100% - 1rem, 24rem));
+  --size-sheet: max(100% - 13.5rem, min(100% - 1rem, 24rem));
   --size-sheet-tall: calc(100% - 1rem);
   --size-float: min(100% - 2rem, max(18rem, 100% - 22rem));
   /* App Shell's Strip aside: the docked panel beside the content. */
@@ -1000,29 +1000,29 @@
    be touched, so it keeps the sizes it was drawn at. */
 @media (pointer: coarse) {
   :root {
-    /* Words step up with them: read at arm's length, often standing. 15 for
-       13 on a phone; a tablet, which shows more at once, takes 14 (below). */
-    --text-xs: 0.8125rem;
-    --text-xs--line-height: 1.125rem;
-    --text-sm: 0.9375rem;
+    /* Words step up with them: read at arm's length, often standing. 14 for
+       13. What someone types stays at 16, so a phone never zooms in on it. */
+    --text-xs: 0.75rem;
+    --text-xs--line-height: 1rem;
+    --text-sm: 0.875rem;
     --text-sm--line-height: 1.25rem;
-    --text-body: 0.9375rem;
-    --text-body--line-height: 1.375rem;
-    --text-copy: 0.9375rem;
+    --text-body: 0.875rem;
+    --text-body--line-height: 1.25rem;
+    --text-copy: 0.875rem;
     --text-copy--line-height: 1.25rem;
-    --text-reading: 0.9375rem;
-    --text-reading--line-height: 1.5rem;
-    --text-lead: 1.0625rem;
+    --text-reading: 0.875rem;
+    --text-reading--line-height: 1.375rem;
+    --text-lead: 0.9375rem;
     --text-lead--line-height: 1.5rem;
-    --text-section: 1.0625rem;
+    --text-section: 1rem;
     --text-section--line-height: 1.5rem;
-    --text-heading: 1.375rem;
+    --text-heading: 1.25rem;
     --text-nav: 0.9375rem;
     --size-row: 2.75rem;
     --size-row-lg: 2.75rem;
     --size-control: 2.75rem;
     --size-control-lg: 2.75rem;
-    --size-control-text: 0.9375rem;
+    --size-control-text: 0.875rem;
   }
 
   [inert] {
@@ -1051,13 +1051,6 @@
 }
 
 @media (pointer: coarse) and (width >= 40rem) {
-  :root {
-    --text-sm: 0.875rem;
-    --text-body: 0.875rem;
-    --text-copy: 0.875rem;
-    --size-control-text: 0.875rem;
-  }
-
   /* A table keeps its 13: its columns are what a tablet is for. */
   [data-slot="table"] {
     --text-sm: 0.8125rem;
