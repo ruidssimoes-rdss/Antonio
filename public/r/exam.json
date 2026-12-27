@@ -21,7 +21,7 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "6.15.0",
+    "release": "6.15.1",
     "changes": [
       {
         "date": "2026-12-13",
