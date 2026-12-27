@@ -37,7 +37,7 @@ function OpeningColumns({ columns, className, ...props }: Omit<React.ComponentPr
               <span className="text-figure font-(--weight-display) sm:block">{value}</span>
               <span className="text-sm whitespace-nowrap">{label}</span>
             </span>
-            <span className={cn("absolute bottom-4 left-4 w-64 max-w-[calc(100%-2rem)] text-body text-on-scrim transition-[opacity,translate] duration-theme ease-drum motion-reduce:transition-none", !on && "translate-y-2 opacity-0")}>{text}</span>
+            <span className={cn("absolute bottom-4 left-4 w-64 max-w-[calc(100%-2rem)] text-[length:var(--text-body)] leading-(--text-body--line-height) text-on-scrim transition-[opacity,translate] duration-theme ease-drum motion-reduce:transition-none", !on && "translate-y-2 opacity-0")}>{text}</span>
             <span aria-hidden="true" className="absolute inset-0 rounded-xl ring-ring ring-inset group-focus-visible/column:ring-3" />
           </button>
         )

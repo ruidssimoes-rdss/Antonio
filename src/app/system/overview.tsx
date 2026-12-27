@@ -22,8 +22,11 @@ const card = "relative rounded-xl p-1 pb-0 inset-ring inset-ring-border"
 // its own icon.
 type Card = { href: string; name: string; kind: string; slug: string; state?: string; picture?: ReactNode }
 
-// The pieces that frame a whole screen.
-const frames = new Set(["app-shell", "course-frame", "sidebar", "split-layout"])
+// The pieces that frame a whole screen, and the ones that are a picture themselves.
+const frames = new Set([
+  "app-shell", "course-frame", "sidebar", "split-layout",
+  "bay-window", "book-shelf", "coast-walk", "curved-wall", "drawn-squares", "dropped-prints", "falling-pictures", "feature-shows", "five-suns", "folder-stack", "hand-fan", "hanging-cloth", "lamp-table", "letter-name", "paper-swallow", "picture-ball", "picture-row", "radio-dial", "sand-words", "share-drip", "sky-hero", "soaked-quotes", "sticker-foot", "work-pile", "setup-view", "picture-questions", "opening-bar", "price-builder", "job-tree", "spending-limit", "call-card", "site-fill", "page-lines", "drop-note", "activity-strip", "quick-question",
+])
 
 // The pieces that never stop once they play. A tile holds them still.
 const still = new Set(["attachment", "code-block", "glass-mark", "halftone-field", "input-otp", "marker", "narrator", "orb", "prompt-box", "pulse", "skeleton", "spinner"])

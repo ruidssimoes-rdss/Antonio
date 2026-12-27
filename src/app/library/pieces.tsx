@@ -193,7 +193,6 @@ import {
   TooltipIcon,
   TotalsIcon,
   TourIcon,
-  TurningRibbonIcon,
   VerticalTimelineIcon,
   WordCardIcon,
   WordTilesIcon,
@@ -241,7 +240,6 @@ import {
   SkyHeroDemo,
   SoakedQuotesDemo,
   StickerFootDemo,
-  TurningRibbonDemo,
   WorkPileDemo,
 } from "./demos/showpieces"
 import { AccordionDemo } from "./demos/accordion"
@@ -5855,21 +5853,6 @@ import { ShareDrip } from "@/components/ui/share-drip"
     use: [
       "Five to twelve books. More want a list.",
       "`cloth` and `ink` are each book's own colours; keep them easy to read together.",
-    ],
-  },
-  {
-    slug: "turning-ribbon",
-    name: "Turning Ribbon",
-    group: "Showpieces",
-    icon: TurningRibbonIcon,
-    description: "Pictures set along one band that winds round itself and turns slowly, bent and lit for real.",
-    Demo: TurningRibbonDemo,
-    code: `import { TurningRibbon } from "@/components/ui/turning-ribbon"
-
-<TurningRibbon pictures={pictures} />`,
-    use: [
-      "The first twelve pictures are used.",
-      "A picture for a page: nothing on it can be opened.",
     ],
   },
   {

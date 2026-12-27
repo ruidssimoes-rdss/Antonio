@@ -70,7 +70,7 @@ function BayWindow({
         className="relative h-80 w-58 shrink-0 overflow-hidden rounded-3xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         <canvas ref={canvas} aria-hidden="true" className="block size-full" />
-        <span aria-hidden="true" className={cn("pointer-events-none absolute bottom-4 left-4 text-section text-on-scrim transition-opacity duration-move", inside && "opacity-0")}>
+        <span aria-hidden="true" className={cn("pointer-events-none absolute bottom-4 left-4 text-[length:var(--text-section)] leading-(--text-section--line-height) text-on-scrim transition-opacity duration-move", inside && "opacity-0")}>
           {title}
         </span>
       </button>

@@ -29,7 +29,6 @@ import { ShareDrip } from "@/components/ui/share-drip"
 import { SkyHero, SkyWords } from "@/components/ui/sky-hero"
 import { SoakedQuotes, type SoakedQuote } from "@/components/ui/soaked-quotes"
 import { StickerFoot, type Sticker } from "@/components/ui/sticker-foot"
-import { TurningRibbon } from "@/components/ui/turning-ribbon"
 import { WorkPile, type WorkCard } from "@/components/ui/work-pile"
 
 import { large, picture, pictures, some } from "./pictures-sample"
@@ -142,14 +141,6 @@ function BookShelfDemo() {
   return (
     <Row label="Nine books">
       <BookShelf books={books} />
-    </Row>
-  )
-}
-
-function TurningRibbonDemo() {
-  return (
-    <Row label="Twelve pictures">
-      <TurningRibbon pictures={pictures} />
     </Row>
   )
 }
@@ -372,6 +363,5 @@ export {
   SkyHeroDemo,
   SoakedQuotesDemo,
   StickerFootDemo,
-  TurningRibbonDemo,
   WorkPileDemo,
 }

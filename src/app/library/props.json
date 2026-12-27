@@ -8265,6 +8265,13 @@
      "description": "The id of each part's element on the page, in order."
     },
     {
+     "name": "side",
+     "type": "\"left\" | \"right\"",
+     "required": false,
+     "description": "The side of the page it stands on.",
+     "default": "\"left\""
+    },
+    {
      "name": "label",
      "type": "string",
      "required": false,
@@ -13984,27 +13991,6 @@
     }
    ],
    "also": "ComponentProps<\"span\"> (without children)"
-  }
- ],
- "turning-ribbon": [
-  {
-   "name": "TurningRibbon",
-   "props": [
-    {
-     "name": "pictures",
-     "type": "Picture[]",
-     "required": true,
-     "description": ""
-    },
-    {
-     "name": "label",
-     "type": "string",
-     "required": false,
-     "description": "The visible label.",
-     "default": "\"A ribbon of pictures\""
-    }
-   ],
-   "also": "ComponentProps<\"div\"> (without children)"
   }
  ],
  "word-card": [

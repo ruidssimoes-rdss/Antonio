@@ -4342,7 +4342,8 @@
   "page-lines.tsx": {
     "PageLines": [
       "label",
-      "parts"
+      "parts",
+      "side"
     ],
     "PagePart": null
   },
@@ -6356,12 +6357,6 @@
       "children",
       "cut",
       "keep"
-    ]
-  },
-  "turning-ribbon.tsx": {
-    "TurningRibbon": [
-      "label",
-      "pictures"
     ]
   },
   "use-fluid-hover.ts": {

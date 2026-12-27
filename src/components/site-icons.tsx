@@ -2084,14 +2084,6 @@ function TourIcon(props: IconProps) {
   )
 }
 
-function TurningRibbonIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M2.5 3.25c4 0 7 2.25 7 4.75s-3 4.75-7 4.75m11-9.5c-4 0-7 2.25-7 4.75s3 4.75 7 4.75" />
-    </Icon>
-  )
-}
-
 function UnderlineIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2349,7 +2341,6 @@ export {
   TotalsIcon,
   TourHotspotIcon,
   TourIcon,
-  TurningRibbonIcon,
   UnderlineIcon,
   VerticalTimelineIcon,
   WordCardIcon,

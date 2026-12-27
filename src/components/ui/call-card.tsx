@@ -109,7 +109,7 @@ function CallCard({
           type="button"
           onClick={() => onJoinedChange(!joined)}
           className={cn(
-            "h-12 min-w-0 flex-1 rounded-full text-body font-medium outline-none transition-colors duration-move focus-visible:ring-3 focus-visible:ring-ring/50",
+            "h-12 min-w-0 flex-1 rounded-full text-[length:var(--text-body)] leading-(--text-body--line-height) font-medium outline-none transition-colors duration-move focus-visible:ring-3 focus-visible:ring-ring/50",
             joined ? "bg-destructive-subtle text-destructive-ink" : "bg-primary text-primary-foreground"
           )}
         >

@@ -4770,26 +4770,6 @@
       ]
     },
     {
-      "name": "turning-ribbon",
-      "type": "registry:ui",
-      "title": "Turning Ribbon",
-      "description": "Pictures set along one band that winds round itself and turns slowly, bent and lit for real.",
-      "dependencies": [
-        "cn@^0.5.2"
-      ],
-      "registryDependencies": [
-        "@antonio/lit-mesh",
-        "@antonio/use-motion"
-      ],
-      "files": [
-        {
-          "path": "src/components/ui/turning-ribbon.tsx",
-          "type": "registry:ui",
-          "target": "@ui/turning-ribbon.tsx"
-        }
-      ]
-    },
-    {
       "name": "use-fluid-hover",
       "type": "registry:hook",
       "title": "use-fluid-hover",
@@ -5144,8 +5124,10 @@
         "@antonio/button",
         "@antonio/nav-item",
         "@antonio/navigation-menu",
+        "@antonio/opening-bar",
         "@antonio/sheet",
         "@antonio/site-grid",
+        "@antonio/sky-hero",
         "@antonio/text"
       ],
       "files": [
@@ -5168,6 +5150,7 @@
         "@antonio/card",
         "@antonio/page-column",
         "@antonio/page-header",
+        "@antonio/price-builder",
         "@antonio/rolling-counter",
         "@antonio/segmented-control",
         "@antonio/site-column",
@@ -5603,6 +5586,7 @@
         "@antonio/diff",
         "@antonio/hold-to-confirm",
         "@antonio/item",
+        "@antonio/job-tree",
         "@antonio/message",
         "@antonio/prompt-box",
         "@antonio/text",
@@ -6370,7 +6354,6 @@
         "@antonio/trace",
         "@antonio/tree-view",
         "@antonio/truncate",
-        "@antonio/turning-ribbon",
         "@antonio/word-card",
         "@antonio/word-list",
         "@antonio/word-tiles",
@@ -6547,7 +6530,6 @@
         "@antonio/sky-hero",
         "@antonio/soaked-quotes",
         "@antonio/sticker-foot",
-        "@antonio/turning-ribbon",
         "@antonio/work-pile"
       ]
     },

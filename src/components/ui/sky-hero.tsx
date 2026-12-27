@@ -68,7 +68,7 @@ function SkyHero({
     head.current.style.opacity = String(clamp(1 - gone / 260, 0, 1))
   })
   return (
-    <section data-slot="sky-hero" className={cn("w-full", className)} {...props}>
+    <section data-slot="sky-hero" data-register="site" className={cn("w-full", className)} {...props}>
       <div ref={top} className="relative h-130 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img ref={sky} src={picture} alt="" className="absolute inset-0 size-full object-cover" />

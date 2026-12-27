@@ -258,7 +258,6 @@ const intents: Record<string, Intents> = {
   "piece/paper-swallow": { intents: ["put something alive on an empty page"], notFor: [{ when: "an empty list in an app", signals: ["empty list", "no results", "nothing yet"], use: "empty" }] },
   "piece/radio-dial": { intents: ["choose between a few places by turning a dial"] },
   "piece/book-shelf": { intents: ["show books on a shelf that open"], notFor: [{ when: "a list to search or sort", signals: ["search", "sort", "many books"], use: "data-table" }] },
-  "piece/turning-ribbon": { intents: ["turn pictures round on a ribbon"] },
   "piece/folder-stack": { intents: ["go through a few offers as folders"], notFor: [{ when: "tabs in an app", signals: ["app", "switch view", "settings"], use: "tabs" }] },
   "piece/soaked-quotes": { intents: ["show what people said about a place"], notFor: [{ when: "scores and dates", signals: ["stars", "score", "date"], use: "rating" }] },
   "piece/sand-words": { intents: ["let one line of type blow away into the next"] },

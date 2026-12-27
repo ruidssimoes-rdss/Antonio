@@ -26,7 +26,7 @@ function PictureQuestions({ questions, className, ...props }: Omit<React.Compone
                   aria-expanded={open === i}
                   aria-controls={`${id}${i}`}
                   onClick={() => setOpen(i)}
-                  className={cn("min-h-11 w-full rounded-sm text-left text-lead outline-none transition-colors duration-move focus-visible:ring-3 focus-visible:ring-ring/50", open !== i && "text-muted-foreground hover:text-foreground")}
+                  className={cn("min-h-11 w-full rounded-sm text-left text-[length:var(--text-lead)] leading-(--text-lead--line-height) outline-none transition-colors duration-move focus-visible:ring-3 focus-visible:ring-ring/50", open !== i && "text-muted-foreground hover:text-foreground")}
                 >
                   {question}
                 </button>

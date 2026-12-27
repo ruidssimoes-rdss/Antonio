@@ -67,8 +67,8 @@ function Job({
       <style href="antonio-job-tree" precedence="default">
         {jobTreeCss}
       </style>
-      <span aria-hidden="true" className="absolute -top-8 left-5 h-17 w-4 rounded-bl-lg border-b border-l border-control-edge group-first-of-type/job:h-17" />
-      <span aria-hidden="true" className="absolute inset-y-0 left-5 border-l border-control-edge group-last-of-type/job:hidden" />
+      <span aria-hidden="true" className="absolute top-0 left-5 h-9 w-4 rounded-bl-lg border-b border-l border-control-edge" />
+      <span aria-hidden="true" className="absolute top-7 bottom-0 left-5 border-l border-control-edge group-last-of-type/job:hidden" />
       {state === "working" && <span aria-hidden="true" data-slot="job-dot" className="absolute top-0 left-5 size-1.5 rounded-full bg-foreground" />}
       <div className="relative rounded-xl bg-card px-3 py-2.5 ring-1 ring-(--raised-edge)">
         <div className="flex items-start gap-2">

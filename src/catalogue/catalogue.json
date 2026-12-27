@@ -8812,7 +8812,7 @@
     "--size-thumb",
     "--size-tick"
    ],
-   "size": 6608,
+   "size": 6600,
    "synonyms": [
     "range"
    ],
@@ -11671,7 +11671,7 @@
    "requiresTokens": [
     "--secondary"
    ],
-   "size": 2785,
+   "size": 2838,
    "synonyms": [],
    "intents": [
     "play a short audio clip to listen and write",
@@ -11881,13 +11881,20 @@
     "activity-strip"
    ],
    "composedOf": [],
-   "usedIn": [],
-   "usedBy": [],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "agent-approval"
+    }
+   ],
+   "usedBy": [
+    "site/patterns/review-agent-work"
+   ],
    "requiresTokens": [
     "--ease-even",
     "--raised-edge"
    ],
-   "size": 1682,
+   "size": 1688,
    "synonyms": [
     "subagents",
     "parallel tasks",
@@ -11910,7 +11917,11 @@
     }
    ],
    "a11y": "Each job says its name, state and note as text; the buttons of a question are in the reading order, under it.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -11965,7 +11976,11 @@
     }
    ],
    "a11y": "A button that says the step at work and whether it is open; each new step is read out politely.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12029,7 +12044,11 @@
     }
    ],
    "a11y": "The limit is a slider with arrow keys and says its sum; spenders are buttons with their amounts.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12056,9 +12075,11 @@
    "usedBy": [],
    "requiresTokens": [
     "--raised-edge",
+    "--text-body",
+    "--text-body--line-height",
     "--weight-display"
    ],
-   "size": 1857,
+   "size": 1885,
    "synonyms": [
     "voice call",
     "huddle",
@@ -12072,7 +12093,11 @@
    ],
    "notFor": [],
    "a11y": "Who talks is said in words; mute and camera are toggles that say their state.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12120,7 +12145,11 @@
    ],
    "notFor": [],
    "a11y": "The fields are a list of names and values, and the end of the reading is announced.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12179,7 +12208,11 @@
     }
    ],
    "a11y": "The picture is hidden from a screen reader; the question is a heading with its own fields and buttons.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12204,8 +12237,11 @@
    "composedOf": [],
    "usedIn": [],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 1133,
+   "requiresTokens": [
+    "--text-lead",
+    "--text-lead--line-height"
+   ],
+   "size": 1160,
    "synonyms": [
     "faq",
     "frequently asked questions"
@@ -12225,7 +12261,11 @@
     }
    ],
    "a11y": "Each question is a button that opens its answer, one at a time.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12250,7 +12290,12 @@
     "sky-hero"
    ],
    "composedOf": [],
-   "usedIn": [],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "site-nav"
+    }
+   ],
    "usedBy": [],
    "requiresTokens": [
     "--weight-display"
@@ -12278,7 +12323,11 @@
     }
    ],
    "a11y": "A nav with a button that says Menu or Close; Escape and choosing a page close it.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12306,7 +12355,7 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 1991,
+   "size": 2088,
    "synonyms": [
     "table of contents",
     "minimap",
@@ -12329,7 +12378,11 @@
     }
    ],
    "a11y": "A nav of buttons, each with the name of its part; the current one is marked.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12380,7 +12433,11 @@
     }
    ],
    "a11y": "A named group of buttons; the thanks are read out politely and Escape sends it away.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12435,7 +12492,11 @@
     }
    ],
    "a11y": "A button that opens a small form; Escape closes it and keeps the words.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12485,7 +12546,11 @@
     }
    ],
    "a11y": "With a keyboard, hold Enter or Space for a second. What came of it is read out.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12535,7 +12600,11 @@
    ],
    "notFor": [],
    "a11y": "A labelled field with its error under it; the ticket and the new price are read out.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12579,7 +12648,12 @@
      "slug": "slider"
     }
    ],
-   "usedIn": [],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "pricing"
+    }
+   ],
    "usedBy": [],
    "requiresTokens": [
     "--raised-edge",
@@ -12598,7 +12672,11 @@
    ],
    "notFor": [],
    "a11y": "Every choice is a labelled control, and the price is read out when it settles.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12643,7 +12721,11 @@
     }
    ],
    "a11y": "A button that opens a row of named buttons; Escape closes it.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12688,7 +12770,11 @@
     }
    ],
    "a11y": "Every card is a button with the picture's name.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12711,8 +12797,11 @@
    "composedOf": [],
    "usedIn": [],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 1099,
+   "requiresTokens": [
+    "--text-body",
+    "--text-body--line-height"
+   ],
+   "size": 1126,
    "synonyms": [
     "expanding gallery",
     "accordion gallery",
@@ -12733,7 +12822,11 @@
     }
    ],
    "a11y": "Every picture is a button with its name; the arrow keys go along the row.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12768,7 +12861,11 @@
    ],
    "notFor": [],
    "a11y": "The arrow keys slide the table, Enter lifts the picture under the lamp and Escape puts it back.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12791,8 +12888,11 @@
    "composedOf": [],
    "usedIn": [],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 2730,
+   "requiresTokens": [
+    "--text-section",
+    "--text-section--line-height"
+   ],
+   "size": 2758,
    "synonyms": [
     "parallax card",
     "depth card",
@@ -12803,7 +12903,11 @@
    ],
    "notFor": [],
    "a11y": "A button that says where it leads; Escape steps back.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12827,7 +12931,7 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 2173,
+   "size": 2252,
    "synonyms": [
     "image sphere",
     "globe gallery",
@@ -12838,7 +12942,11 @@
    ],
    "notFor": [],
    "a11y": "The arrow keys turn it, and the picture in front says its name.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12883,7 +12991,11 @@
     }
    ],
    "a11y": "One named picture to a screen reader; the arrow keys walk along it.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12918,7 +13030,11 @@
    ],
    "notFor": [],
    "a11y": "A button; Enter hangs the next picture and its name is read out.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -12965,7 +13081,11 @@
     }
    ],
    "a11y": "A named picture; Enter startles it and the arrow keys turn it.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -13005,7 +13125,11 @@
    ],
    "notFor": [],
    "a11y": "The dial is a slider with arrow keys that says the place; the names on the screen are buttons.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -13053,42 +13177,11 @@
     }
    ],
    "a11y": "Each spine is a button that says its title; Escape puts the book back.",
-   "since": "6.14.0"
-  },
-  {
-   "kind": "piece",
-   "slug": "turning-ribbon",
-   "name": "Turning Ribbon",
-   "line": "Pictures set along one band that winds round itself and turns slowly, bent and lit for real.",
-   "short": "Pictures along one band",
-   "path": "/library/turning-ribbon",
-   "status": "experimental",
-   "job": "Site",
-   "tags": [],
-   "pack": "showpieces",
-   "layer": "composed",
-   "aliases": [],
-   "files": [
-    "@ui/turning-ribbon.tsx"
-   ],
-   "alternativeTo": [],
-   "pairsWith": [],
-   "composedOf": [],
-   "usedIn": [],
-   "usedBy": [],
-   "requiresTokens": [],
-   "size": 2360,
-   "synonyms": [
-    "helix",
-    "spiral gallery",
-    "dna"
-   ],
-   "intents": [
-    "turn pictures round on a ribbon"
-   ],
-   "notFor": [],
-   "a11y": "One named picture to a screen reader; the arrow keys turn it.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -13135,7 +13228,11 @@
     }
    ],
    "a11y": "A region that scrolls, with a button for each folder.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -13182,7 +13279,11 @@
     }
    ],
    "a11y": "Each quote is a button and reads as text whether it is coloured or not.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -13219,7 +13320,11 @@
    ],
    "notFor": [],
    "a11y": "A button; each line is read out as it comes.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -13269,7 +13374,11 @@
     }
    ],
    "a11y": "A button that says what is on top; the arrow keys throw it.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -13293,7 +13402,7 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 3470,
+   "size": 3513,
    "synonyms": [
     "map story",
     "scroll map",
@@ -13306,7 +13415,11 @@
    ],
    "notFor": [],
    "a11y": "A dot with the stop's name for each stop; pressing one goes there. The map is hidden from a screen reader.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -13351,7 +13464,11 @@
     }
    ],
    "a11y": "What stands under it cannot be reached until it is there; with reduced motion that is at once.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -13375,7 +13492,7 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 1608,
+   "size": 1617,
    "synonyms": [
     "polaroid",
     "photo stack",
@@ -13396,7 +13513,11 @@
     }
    ],
    "a11y": "A button that says the picture on top; Enter goes on.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -13431,7 +13552,11 @@
    ],
    "notFor": [],
    "a11y": "Only the title is read; the pictures are decoration and take no presses.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -13457,12 +13582,17 @@
     "sticker-foot"
    ],
    "composedOf": [],
-   "usedIn": [],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "site-nav"
+    }
+   ],
    "usedBy": [],
    "requiresTokens": [
     "--weight-display"
    ],
-   "size": 1927,
+   "size": 1937,
    "synonyms": [
     "hero",
     "landing hero",
@@ -13485,7 +13615,11 @@
     }
    ],
    "a11y": "The title is the page's heading and is read whole.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -13511,7 +13645,7 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 2402,
+   "size": 2409,
    "synonyms": [
     "footer",
     "big footer",
@@ -13522,7 +13656,11 @@
    ],
    "notFor": [],
    "a11y": "Each sticker is a button that the arrow keys move; the name is text.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -13559,7 +13697,11 @@
    ],
    "notFor": [],
    "a11y": "One picture with the name as its text.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -13604,7 +13746,11 @@
    ],
    "notFor": [],
    "a11y": "A list of names; the scenes are hidden from a screen reader and rest off screen.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -13641,7 +13787,11 @@
    ],
    "notFor": [],
    "a11y": "Four names as text; the drawings are hidden from a screen reader.",
-   "since": "6.14.0"
+   "since": "6.14.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.14.0"
+   }
   },
   {
    "kind": "piece",
@@ -14907,11 +15057,19 @@
     },
     {
      "kind": "piece",
+     "slug": "opening-bar"
+    },
+    {
+     "kind": "piece",
      "slug": "sheet"
     },
     {
      "kind": "piece",
      "slug": "site-grid"
+    },
+    {
+     "kind": "piece",
+     "slug": "sky-hero"
     },
     {
      "kind": "piece",
@@ -15153,6 +15311,10 @@
     {
      "kind": "piece",
      "slug": "page-header"
+    },
+    {
+     "kind": "piece",
+     "slug": "price-builder"
     },
     {
      "kind": "piece",
@@ -16557,6 +16719,10 @@
     {
      "kind": "piece",
      "slug": "item"
+    },
+    {
+     "kind": "piece",
+     "slug": "job-tree"
     },
     {
      "kind": "piece",

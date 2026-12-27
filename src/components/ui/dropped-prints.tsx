@@ -6,7 +6,7 @@ import { cn } from "cn"
 import { prefersReducedMotion, useDrag, type Picture } from "@/components/ui/use-motion"
 
 // Dropped Prints: a few photo prints on a desk, a little crooked. Let the top
-// one drop and it goes to the back of the pile. Pull it down, press it or
+// one drop and it goes to the back of the pile. Pull it off, press it or
 // press Enter. For a handful of pictures from one day.
 // Reduced motion: the pile changes at once.
 
@@ -34,8 +34,8 @@ function DroppedPrints({ pictures, label = "Next print", className, ...props }: 
   }
   const drag = useDrag({
     move: ({ tx, ty }) => pull(tx * 0.5, Math.max(0, ty)),
-    up: ({ ty, vy }, moved) => {
-      if (!moved || ty > 60 || vy > 400) drop()
+    up: ({ tx, ty, vy }, moved) => {
+      if (!moved || Math.hypot(tx, ty) > 60 || vy > 400) drop()
       pull(0, 0)
     },
   })

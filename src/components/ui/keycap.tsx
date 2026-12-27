@@ -64,7 +64,7 @@ function Keycap({
       onPointerLeave={() => setDown(false)}
       onPointerCancel={() => setDown(false)}
       onClick={onPress}
-      className={cn("group/key relative h-20 min-w-20 rounded-2xl bg-control-edge pb-2 text-lead text-foreground outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50", className)}
+      className={cn("group/key relative h-20 min-w-20 rounded-2xl bg-control-edge pb-2 text-[length:var(--text-lead)] leading-(--text-lead--line-height) text-foreground outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50", className)}
       {...props}
     >
       <span className="flex h-full items-start rounded-2xl bg-card p-3 ring-1 ring-control-edge transition-transform duration-move ease-spring ring-inset group-data-down/key:translate-y-1.5 group-data-down/key:bg-muted group-data-down/key:duration-overlay group-data-down/key:ease-even motion-reduce:transform-none">{children}</span>

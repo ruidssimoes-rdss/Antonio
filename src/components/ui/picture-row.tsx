@@ -29,7 +29,7 @@ function PictureRow({ pictures, defaultOpen = 0, className, ...props }: Omit<Rea
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt="" draggable={false} className="absolute top-0 left-1/2 h-full w-auto max-w-none min-w-full -translate-x-1/2 object-cover" />
-          <span aria-hidden="true" className={cn("absolute inset-x-0 bottom-0 bg-linear-to-t from-scrim to-transparent p-3 pt-10 text-left text-body whitespace-nowrap text-on-scrim transition-opacity duration-move", open !== i && "opacity-0")}>
+          <span aria-hidden="true" className={cn("absolute inset-x-0 bottom-0 bg-linear-to-t from-scrim to-transparent p-3 pt-10 text-left text-[length:var(--text-body)] leading-(--text-body--line-height) whitespace-nowrap text-on-scrim transition-opacity duration-move", open !== i && "opacity-0")}>
             {name}
           </span>
           <span aria-hidden="true" className="absolute inset-0 rounded-xl ring-ring ring-inset group-focus-visible/picture:ring-3" />

@@ -19,7 +19,7 @@ type SliderProps = Omit<SliderPrimitive.Root.Props, "format"> & {
   minGap?: number
 }
 
-// The one spring in António, shared with the Slide to Confirm study. Semi-implicit Euler in small steps, so it stays
+// The spring of a held thumb, shared with the Slide to Confirm study. Semi-implicit Euler in small steps, so it stays
 // steady at any frame rate. Settles to the target exactly.
 class Spring {
   value: number

@@ -154,6 +154,7 @@ const allow = [
   { file: "src/components/ui/site-fill.tsx", text: "text-base", rule: "ladder", why: "A field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md, as Input." },
   // mood
   { file: "src/components/ui/prose.tsx", text: "text-book", rule: "mood", why: "Prose size=\"book\": a size asked for by name; without it Prose takes the page's mood." },
+  { file: "src/components/blocks/pricing.tsx", text: "max-w-100", rule: "mood", why: "A Price Builder is a card you hold in one look, 400, centred under its title." },
   { file: "src/components/blocks/agent-approval.tsx", text: "max-w-140", rule: "mood", why: "A conversation in an app keeps a line of its own, 560, the width its composer has too." },
   // signal
   { file: "src/app/library/miniatures.tsx", text: "border-tooltip-border/80", rule: "signal", why: "The glass tooltip in its miniature: the bordered tooltip is its look, its shadow only in Day." },

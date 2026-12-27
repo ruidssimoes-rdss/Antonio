@@ -590,7 +590,7 @@
    },
    {
     "name": "Who came back",
-    "code": "import { ReturnChart } from \"@/components/ui/return-chart\"\n\n<ReturnChart\n  className=\"w-full max-w-160\"\n  marked=\"March\"\n  title={(cell) => (cell ? `${cell.value}% of ${cell.group.name} came back after ${cell.after}` : \"March stays longest\")}\n  groups={[\n    { name: \"January\", values: [100, 52, 38, 31, 27, 24] },\n    { name: \"February\", values: [100, 55, 41, 35, 30] },\n    { name: \"March\", values: [100, 71, 60, 55] },\n    { name: \"April\", values: [100, 58, 44] },\n    { name: \"May\", values: [100, 61] },\n  ]}\n/>"
+    "code": "import { ReturnChart } from \"@/components/ui/return-chart\"\n\n<ReturnChart\n  className=\"w-full max-w-160\"\n  marked=\"March\"\n  title={(cell) => (cell ? `${cell.value}% of ${cell.group.name} came back after ${cell.after === 1 ? \"a month\" : `${cell.after} months`}` : \"March stays longest\")}\n  groups={[\n    { name: \"January\", values: [100, 52, 38, 31, 27, 24] },\n    { name: \"February\", values: [100, 55, 41, 35, 30] },\n    { name: \"March\", values: [100, 71, 60, 55] },\n    { name: \"April\", values: [100, 58, 44] },\n    { name: \"May\", values: [100, 61] },\n  ]}\n/>"
    }
   ]
  },
@@ -1017,7 +1017,7 @@
   "examples": [
    {
     "name": "The code is SURF25",
-    "code": "import { DiscountCode, PriceCut } from \"@/components/ui/discount-code\"\n\n<div className=\"flex w-80 max-w-full flex-col gap-4\">\n  <div className=\"flex items-baseline justify-between text-body\">\n    <span>Five classes</span>\n    <PriceCut price={160} off={applied ? 40 : 0} />\n  </div>\n  <DiscountCode\n    applied={applied}\n    checking={checking}\n    failed={failed}\n    onApply={(code) => {\n      setChecking(true)\n      setFailed(false)\n      timer.current = window.setTimeout(() => {\n        setChecking(false)\n        if (code.trim().toUpperCase() === \"SURF25\") setApplied({ code: \"SURF25\", title: \"25% off\" })\n        else setFailed(true)\n      }, 700)\n    }}\n    onRemove={() => setApplied(null)}\n  />\n</div>"
+    "code": "import { DiscountCode, PriceCut } from \"@/components/ui/discount-code\"\n\n<div className=\"flex w-80 max-w-full flex-col gap-4\">\n  <div className=\"flex items-baseline justify-between text-body\">\n    <span>Five classes</span>\n    <PriceCut price={160} off={applied ? 0.25 : 0} />\n  </div>\n  <DiscountCode\n    applied={applied}\n    checking={checking}\n    failed={failed}\n    onApply={(code) => {\n      setChecking(true)\n      setFailed(false)\n      timer.current = window.setTimeout(() => {\n        setChecking(false)\n        if (code.trim().toUpperCase() === \"SURF25\") setApplied({ code: \"SURF25\", title: \"25% off\" })\n        else setFailed(true)\n      }, 700)\n    }}\n    onRemove={() => setApplied(null)}\n  />\n</div>"
    }
   ]
  },
@@ -2023,7 +2023,7 @@
   "examples": [
    {
     "name": "Beside a page",
-    "code": "import { PageLines } from \"@/components/ui/page-lines\"\n\n<div className=\"relative h-88 w-full max-w-160 overflow-hidden rounded-xl border\">\n  <div tabIndex={0} role=\"region\" aria-label=\"Before a class\" className=\"no-scrollbar h-full overflow-y-auto p-6 pr-20 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset\">\n    {parts.map(({ id, title, text }) => (\n      <section key={id} id={id} className=\"min-h-64\">\n        <h4 className=\"pb-2 text-section font-medium\">{title}</h4>\n        <p className=\"text-body text-muted-foreground\">{text}</p>\n      </section>\n    ))}\n  </div>\n  <PageLines className=\"absolute top-1/2 right-3 -translate-y-1/2\" parts={parts.map(({ id, title }) => ({ id, title }))} />\n</div>"
+    "code": "import { PageLines } from \"@/components/ui/page-lines\"\n\n<div className=\"relative h-88 w-full max-w-160 overflow-hidden rounded-xl border\">\n  <div tabIndex={0} role=\"region\" aria-label=\"Before a class\" className=\"no-scrollbar h-full overflow-y-auto p-6 pr-20 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset\">\n    {parts.map(({ id, title, text }) => (\n      <section key={id} id={id} className=\"min-h-64\">\n        <h4 className=\"pb-2 text-section font-medium\">{title}</h4>\n        <p className=\"text-body text-muted-foreground\">{text}</p>\n      </section>\n    ))}\n  </div>\n  <PageLines side=\"right\" className=\"absolute top-1/2 right-3 -translate-y-1/2\" parts={parts.map(({ id, title }) => ({ id, title }))} />\n</div>"
    }
   ]
  },
@@ -2636,7 +2636,7 @@
   "examples": [
    {
     "name": "A school in three answers",
-    "code": "import { BellIcon, CalendarIcon, SchoolIcon, UsersIcon } from \"@/components/icons\"\nimport { Input } from \"@/components/ui/input\"\nimport { Item, ItemContent, ItemMedia, ItemTitle } from \"@/components/ui/item\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\nimport { SetupPart, SetupView } from \"@/components/ui/setup-view\"\n\n<SetupView\n  key={round}\n  className=\"h-120 w-full @2xl/setup:h-96\"\n  onDone={() => setRound(round + 1)}\n  steps={[\n    { id: \"name\", question: \"What is it called?\", answer: <Input aria-label=\"Name of the school\" value={name} onChange={(event) => setName(event.target.value)} />, zoom: 1.7, at: \"0% 0%\" },\n    {\n      id: \"when\",\n      question: \"When do you teach?\",\n      answer: (\n        <SegmentedControl aria-label=\"When you teach\" value={when} onValueChange={(next) => setWhen(String(next))}>\n          <SegmentedControlItem value=\"morning\">Mornings</SegmentedControlItem>\n          <SegmentedControlItem value=\"evening\">Evenings</SegmentedControlItem>\n        </SegmentedControl>\n      ),\n      zoom: 1.4,\n      at: \"50% 60%\",\n    },\n    { id: \"all\", question: \"That is it\", answer: <p className=\"text-body text-muted-foreground\">You can change all of it later.</p> },\n  ]}\n>\n  <SetupPart step=\"name\" className=\"flex items-center gap-2 border-b p-4\">\n    <SchoolIcon className=\"size-4\" />\n    <span className=\"text-body font-medium\">{name || \"Your school\"}</span>\n  </SetupPart>\n  <SetupPart step=\"when\" className=\"flex flex-col p-2\">\n    {classes.map((time, i) => (\n      <Item key={time} size=\"sm\">\n        <ItemMedia>{[<UsersIcon key=\"a\" />, <CalendarIcon key=\"b\" />, <BellIcon key=\"c\" />][i]}</ItemMedia>\n        <ItemContent>\n          <ItemTitle>{[\"Beginners\", \"Every week\", \"One to one\"][i]}</ItemTitle>\n        </ItemContent>\n        <span className=\"text-sm text-muted-foreground tabular-nums\">{time}</span>\n      </Item>\n    ))}\n  </SetupPart>\n</SetupView>"
+    "code": "import { BellIcon, CalendarIcon, SchoolIcon, UsersIcon } from \"@/components/icons\"\nimport { Input } from \"@/components/ui/input\"\nimport { Item, ItemContent, ItemMedia, ItemTitle } from \"@/components/ui/item\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\nimport { SetupPart, SetupView } from \"@/components/ui/setup-view\"\n\n<SetupView\n  key={round}\n  className=\"h-120 w-full @2xl/setup:h-96\"\n  onDone={() => setRound(round + 1)}\n  steps={[\n    { id: \"name\", question: \"What is it called?\", answer: <Input aria-label=\"Name of the school\" value={name} onChange={(event) => setName(event.target.value)} />, zoom: 1.7, at: \"0% 0%\" },\n    {\n      id: \"when\",\n      question: \"When do you teach?\",\n      answer: (\n        <SegmentedControl aria-label=\"When you teach\" value={when} onValueChange={(next) => setWhen(String(next))}>\n          <SegmentedControlItem value=\"morning\">Mornings</SegmentedControlItem>\n          <SegmentedControlItem value=\"evening\">Evenings</SegmentedControlItem>\n        </SegmentedControl>\n      ),\n      zoom: 1.4,\n      at: \"0% 60%\",\n    },\n    { id: \"all\", question: \"That is it\", answer: <p className=\"text-body text-muted-foreground\">You can change all of it later.</p> },\n  ]}\n>\n  <SetupPart step=\"name\" className=\"flex items-center gap-2 border-b p-4\">\n    <SchoolIcon className=\"size-4\" />\n    <span className=\"text-body font-medium\">{name || \"Your school\"}</span>\n  </SetupPart>\n  <SetupPart step=\"when\" className=\"flex flex-col p-2\">\n    {classes.map((time, i) => (\n      <Item key={time} size=\"sm\">\n        <ItemMedia>{[<UsersIcon key=\"a\" />, <CalendarIcon key=\"b\" />, <BellIcon key=\"c\" />][i]}</ItemMedia>\n        <ItemContent>\n          <ItemTitle>{[\"Beginners\", \"Every week\", \"One to one\"][i]}</ItemTitle>\n        </ItemContent>\n        <span className=\"text-sm text-muted-foreground tabular-nums\">{time}</span>\n      </Item>\n    ))}\n  </SetupPart>\n</SetupView>"
    }
   ]
  },
@@ -2743,7 +2743,7 @@
   "examples": [
    {
     "name": "Scroll inside it",
-    "code": "import { Button } from \"@/components/ui/button\"\nimport { SkyHero, SkyWords } from \"@/components/ui/sky-hero\"\n\n<div tabIndex={0} role=\"region\" aria-label=\"The page\" className=\"no-scrollbar h-140 w-full overflow-y-auto rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50\">\n  <SkyHero picture={large(\"clouds\")} title=\"Go outside this week\" actions={<Button size=\"lg\">Find a class</Button>}>\n    <SkyWords className=\"mx-auto\">\n      We teach in Portuguese and in English, in winter and in summer, and mostly by standing next to you in cold water until something clicks.\n    </SkyWords>\n  </SkyHero>\n</div>"
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { SkyHero, SkyWords } from \"@/components/ui/sky-hero\"\n\n<div tabIndex={0} role=\"region\" aria-label=\"The page\" className=\"no-scrollbar h-140 w-full overflow-y-auto rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50\">\n  <SkyHero picture=\"/blocks/editorial/clouds-day.webp\" title=\"Go outside this week\" actions={<Button size=\"lg\">Find a class</Button>}>\n    <SkyWords className=\"mx-auto\">\n      We teach in Portuguese and in English, in winter and in summer, and mostly by standing next to you in cold water until something clicks.\n    </SkyWords>\n  </SkyHero>\n</div>"
    }
   ]
  },
@@ -3372,15 +3372,6 @@
    {
     "name": "Cut the start, for paths",
     "code": "\n\n<Lines items={paths} cut=\"start\" />"
-   }
-  ]
- },
- "turning-ribbon": {
-  "known": true,
-  "examples": [
-   {
-    "name": "Twelve pictures",
-    "code": "import { TurningRibbon } from \"@/components/ui/turning-ribbon\"\n\n<TurningRibbon pictures={pictures} />"
    }
   ]
  },
