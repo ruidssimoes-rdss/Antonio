@@ -782,6 +782,14 @@
     {
      "kind": "piece",
      "slug": "read-along-player"
+    },
+    {
+     "kind": "piece",
+     "slug": "chat-test"
+    },
+    {
+     "kind": "piece",
+     "slug": "chat-question"
     }
    ],
    "usedBy": [
@@ -1207,6 +1215,14 @@
    "composedOf": [],
    "usedIn": [
     {
+     "kind": "piece",
+     "slug": "chat-test"
+    },
+    {
+     "kind": "piece",
+     "slug": "chat-question"
+    },
+    {
      "kind": "block",
      "slug": "right-panels"
     },
@@ -1216,6 +1232,7 @@
     }
    ],
    "usedBy": [
+    "site/library",
     "site/patterns/review-agent-work"
    ],
    "requiresTokens": [],
@@ -1460,6 +1477,10 @@
      "slug": "word-tiles"
     },
     {
+     "kind": "piece",
+     "slug": "chat-test"
+    },
+    {
      "kind": "block",
      "slug": "starter-list"
     },
@@ -1582,6 +1603,10 @@
     {
      "kind": "block",
      "slug": "practice"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter-test"
     },
     {
      "kind": "block",
@@ -3960,6 +3985,10 @@
     {
      "kind": "block",
      "slug": "editorial-page"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter-test"
     }
    ],
    "usedBy": [
@@ -10621,6 +10650,10 @@
     },
     {
      "kind": "block",
+     "slug": "chapter-test"
+    },
+    {
+     "kind": "block",
      "slug": "exam"
     },
     {
@@ -10725,6 +10758,10 @@
      "slug": "reader"
     },
     {
+     "kind": "piece",
+     "slug": "chat-test"
+    },
+    {
      "kind": "block",
      "slug": "long-read"
     },
@@ -10739,6 +10776,10 @@
     {
      "kind": "block",
      "slug": "lesson"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter-test"
     },
     {
      "kind": "block",
@@ -10927,6 +10968,10 @@
      "slug": "word-tiles"
     },
     {
+     "kind": "piece",
+     "slug": "chat-test"
+    },
+    {
      "kind": "block",
      "slug": "practice"
     },
@@ -10951,7 +10996,7 @@
     "--text-lead",
     "--text-lead--line-height"
    ],
-   "size": 4478,
+   "size": 4514,
    "synonyms": [],
    "intents": [
     "quiz questions on one scrolling page",
@@ -11466,6 +11511,10 @@
      "slug": "word-tiles"
     },
     {
+     "kind": "piece",
+     "slug": "chat-question"
+    },
+    {
      "kind": "block",
      "slug": "practice"
     }
@@ -11527,6 +11576,10 @@
    ],
    "usedIn": [
     {
+     "kind": "piece",
+     "slug": "chat-question"
+    },
+    {
      "kind": "block",
      "slug": "chapter"
     },
@@ -11541,7 +11594,7 @@
    "requiresTokens": [
     "--secondary"
    ],
-   "size": 2542,
+   "size": 2785,
    "synonyms": [],
    "intents": [
     "play a short audio clip to listen and write",
@@ -11907,6 +11960,184 @@
    "added": {
     "date": "2026-12-12",
     "release": "3.21.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "chat-test",
+   "name": "Chat Test",
+   "line": "A test as one conversation: someone writes, each answer becomes the learner's own message, and the score comes in the same chat.",
+   "short": "A test as a conversation",
+   "path": "/library/chat-test",
+   "status": "experimental",
+   "job": "Forms",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/chat-test.tsx"
+   ],
+   "alternativeTo": [
+    "question"
+   ],
+   "pairsWith": [
+    "chat-question",
+    "intro-card",
+    "timer"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "avatar"
+    },
+    {
+     "kind": "piece",
+     "slug": "bubble"
+    },
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "chat-question"
+    },
+    {
+     "kind": "piece",
+     "slug": "intro-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "question"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "chapter-test"
+    }
+   ],
+   "usedBy": [
+    "site/library"
+   ],
+   "requiresTokens": [
+    "--text-body",
+    "--text-body--line-height",
+    "--text-copy",
+    "--text-copy--line-height",
+    "--text-lead",
+    "--text-lead--line-height",
+    "--text-opener",
+    "--text-opener--letter-spacing",
+    "--text-opener--line-height",
+    "--text-page-title",
+    "--text-page-title--letter-spacing",
+    "--text-page-title--line-height"
+   ],
+   "size": 6594,
+   "synonyms": [
+    "quiz",
+    "chat quiz",
+    "conversational form",
+    "conversation test",
+    "chatbot quiz"
+   ],
+   "intents": [
+    "a quiz that feels like texting someone",
+    "test someone in a chat, with the score at the end",
+    "turn a list of questions into a conversation"
+   ],
+   "notFor": [],
+   "a11y": "One main heading. Each question is a named group that takes the focus when it arrives, so it is read out; with a mouse the field takes it. Marks say right, almost or wrong in words. Enter sends. Reduced motion fades new messages in place and scrolls at once.",
+   "since": "6.12.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.12.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "chat-question",
+   "name": "Chat Question",
+   "line": "One question asked as a message, in ten kinds, with the answer as the learner's own message.",
+   "short": "A question as a message",
+   "path": "/library/chat-question",
+   "status": "experimental",
+   "job": "Forms",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/chat-question.tsx"
+   ],
+   "alternativeTo": [
+    "question"
+   ],
+   "pairsWith": [
+    "chat-test"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "answer-field"
+    },
+    {
+     "kind": "piece",
+     "slug": "avatar"
+    },
+    {
+     "kind": "piece",
+     "slug": "bubble"
+    },
+    {
+     "kind": "piece",
+     "slug": "listen-player"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "piece",
+     "slug": "chat-test"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter-test"
+    }
+   ],
+   "usedBy": [
+    "site/library"
+   ],
+   "requiresTokens": [
+    "--text-body",
+    "--text-body--line-height",
+    "--text-copy",
+    "--text-copy--line-height",
+    "--text-lead",
+    "--text-lead--line-height"
+   ],
+   "size": 5717,
+   "synonyms": [
+    "quick replies",
+    "message with choices",
+    "picture choice",
+    "true or false",
+    "match the words",
+    "find the mistake"
+   ],
+   "intents": [
+    "quick replies to pick from under a message",
+    "find the wrong word in a sentence",
+    "match words to their meanings",
+    "true or false inside a message"
+   ],
+   "notFor": [],
+   "a11y": "Choices are buttons with aria-pressed and their language set; pictures are named by their label. The sentence being written is announced as it changes. An answer is a button that says it can be changed.",
+   "since": "6.12.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.12.0"
    }
   },
   {
@@ -14985,6 +15216,68 @@
    "added": {
     "date": "2026-12-12",
     "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "block",
+   "slug": "chapter-test",
+   "name": "Chapter test",
+   "line": "The end of a chapter as a conversation, from its picture to the score.",
+   "short": "A test you chat through",
+   "path": "/blocks/chapter-test",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/chapter-test.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [
+    "chat-test",
+    "chapter"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "chat-question"
+    },
+    {
+     "kind": "piece",
+     "slug": "chat-test"
+    },
+    {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
+    {
+     "kind": "piece",
+     "slug": "intro-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "theme-toggle"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [],
+   "intents": [
+    "test at the end of a chapter as a conversation"
+   ],
+   "notFor": [],
+   "a11y": "Every state has one main heading. Focus follows the conversation from question to question, to Hand in and to the score.",
+   "since": "6.12.0",
+   "added": {
+    "date": "2026-12-27",
+    "release": "6.12.0"
    }
   },
   {

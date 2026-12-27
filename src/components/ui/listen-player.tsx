@@ -18,13 +18,16 @@ import { Toggle } from "@/components/ui/toggle"
 // that fills as it plays, and the time. Drag or press the waveform to move,
 // or use the arrow keys on it (with src, or with onSeek). peaks are the
 // recording's own levels, 0 to 1; without them it draws an even voice.
+// playsLeft is for a test, where a recording can be heard a set number of
+// times: the wave then says how many are left in place of the time, always
+// plays from the start and cannot be moved or paused.
 
 const time = (seconds: number) => {
   const s = Math.max(0, Math.round(seconds))
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`
 }
 
-const defaultLabels = { play: "Play", pause: "Pause", again: "Play again", slower: "Slower", played: "Played", seek: "Place in the recording" }
+const defaultLabels = { play: "Play", pause: "Pause", again: "Play again", slower: "Slower", played: "Played", seek: "Place in the recording", left: "{n} left" }
 
 // An even voice: phrases that swell and fall.
 const voice = Array.from({ length: 46 }, (_, at) => 0.22 + 0.68 * Math.abs(Math.sin(at * 1.7) * Math.cos(at * 0.43 + 0.6)))
@@ -42,6 +45,7 @@ function ListenPlayer({
   look = "row",
   peaks,
   onSeek,
+  playsLeft,
   labels: labelsProp,
   className,
 }: {
@@ -60,6 +64,8 @@ function ListenPlayer({
   peaks?: number[]
   // The waveform was moved, 0 to 100.
   onSeek?: (value: number) => void
+  // How many times it may still be played (look wave). The app counts, on onPlay.
+  playsLeft?: number
   labels?: Partial<typeof defaultLabels>
   className?: string
 }) {
@@ -114,11 +120,12 @@ function ListenPlayer({
   if (look === "wave") {
     const bars = peaks ?? voice
     const now = time((value / 100) * total)
+    const counted = playsLeft !== undefined
     return (
       <div data-slot="listen-player" data-look="wave" className={cn("flex items-center gap-3.5 rounded-4xl bg-(--listen-ground,var(--secondary)) p-2.5 pe-4.5 md:p-3 md:pe-5.5", className)}>
         {sound}
-        <Button className="size-11.5 shrink-0 rounded-full p-0 [&_svg]:size-5" aria-label={playing ? labels.pause : labels.play} onClick={() => (playing ? pause() : play())}>
-          {playing ? <PauseIcon /> : <PlayIcon />}
+        <Button className="size-11.5 shrink-0 rounded-full p-0 [&_svg]:size-5" aria-label={playing && !counted ? labels.pause : labels.play} disabled={counted && (playing || playsLeft < 1)} onClick={() => (counted ? play(true) : playing ? pause() : play())}>
+          {playing && !counted ? <PauseIcon /> : <PlayIcon />}
         </Button>
         <div className="relative flex h-11 min-w-0 flex-1 items-center rounded-lg has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
           <div aria-hidden="true" className="flex h-8 w-full items-center justify-between gap-px overflow-hidden">
@@ -130,7 +137,7 @@ function ListenPlayer({
               />
             ))}
           </div>
-          {src || onSeek ? (
+          {(src || onSeek) && !counted ? (
             <input
               type="range"
               min={0}
@@ -144,7 +151,7 @@ function ListenPlayer({
             />
           ) : null}
         </div>
-        {total > 0 && <span className="text-sm whitespace-nowrap text-foreground tabular-nums">{value > 0 ? now : time(total)}</span>}
+        {counted ? <span className="text-sm whitespace-nowrap text-muted-foreground tabular-nums">{labels.left.replace("{n}", String(playsLeft))}</span> : total > 0 && <span className="text-sm whitespace-nowrap text-foreground tabular-nums">{value > 0 ? now : time(total)}</span>}
       </div>
     )
   }

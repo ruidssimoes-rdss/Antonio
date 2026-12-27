@@ -107,6 +107,8 @@ import {
   MegaphoneIcon,
   ModalIcon,
   NarratorIcon,
+  ChatQuestionIcon,
+  ChatTestIcon,
   NavigationMenuIcon,
   NumberFieldIcon,
   NumberFormatIcon,
@@ -260,6 +262,7 @@ import { SkeletonDemo } from "./demos/skeleton"
 import { SliderDemo } from "./demos/slider"
 import { OrbDemo } from "./demos/orb"
 import { NarratorDemo } from "./demos/narrator"
+import { ChatQuestionDemo, ChatTestDemo } from "./demos/chat-test"
 import { PulseDemo } from "./demos/pulse"
 import { SpinnerDemo } from "./demos/spinner"
 import { StatCardDemo } from "./demos/stat-card"
@@ -2354,6 +2357,76 @@ import { Question, QuestionChoice, QuestionFeedback, QuestionList, QuestionPromp
       "QuestionChoice is choose one: framed rows `48px` tall with keys A to D (number keys pick too). Checked, the right row fills green with a tick and a wrong pick red with a cross. QuestionFeedback is the tinted box that says why.",
       "`upcoming=\"shown\"` (default) shows the questions to come dimmed and inert, so the page can be read ahead; `\"folded\"` keeps them to one line, for exams.",
       "Any answer piece goes inside an open question: Radio Group cards, Input, or QuestionGap for fill the gap."
+    ],
+  },
+  {
+    slug: "chat-test",
+    name: "Chat Test",
+    group: "Inputs",
+    icon: ChatTestIcon,
+    description: "A test as one conversation: someone writes, each answer becomes the learner's own message, and the score comes in the same chat.",
+    Demo: ChatTestDemo,
+    code: `import { Avatar, AvatarImage } from "@/components/ui/avatar"
+import { ChatTest } from "@/components/ui/chat-test"
+import type { ChatItem } from "@/components/ui/chat-question"
+
+const items: ChatItem[] = [
+  { id: "wake", kind: "choice", look: "replies", say: "A que horas acordas?", hint: "You wake up at seven.", options: ["Acorda às sete.", "Acordo às sete."], answer: "Acordo às sete." },
+  { id: "board", kind: "write", say: "Já estou na praia.", hint: "Ask her: where is the board?", answer: "Onde está a prancha?" },
+]
+
+<ChatTest
+  title="Reading the waves"
+  media={<img src="/media/surf.jpg" alt="" />}
+  from={{ name: "Marta", face: <AvatarImage src="/marta.jpg" alt="" /> }}
+  items={items}
+  pass={2}
+  letters="áàâãçéêíóôõú"
+  lang="pt-PT"
+  progress={saved}
+  onProgressChange={save}
+  onHandIn={(result) => finish(result)}
+  onClose={leave}
+/>`,
+    use: [
+      "A whole screen: it is as tall as the window and scrolls inside itself. From `1024px` its picture stands beside the chat.",
+      "Nothing is marked before Hand in. The step before it names what is still blank, and any message can be pressed and changed.",
+      "`onProgressChange` gives the answers, the place and the plays used. Save them and pass them back as `progress` to pick a test up again, or with `handedIn` to show its result.",
+      "A slip of an accent counts as right and is pointed out. A `note` is never scored.",
+      "It reads best when the questions follow one another as a real chat would. Questions drawn at random need messages that stand alone.",
+      "Every word is in `labels` and `questionLabels`. For questions that are marked as they go, use Question.",
+    ],
+  },
+  {
+    slug: "chat-question",
+    name: "Chat Question",
+    group: "Inputs",
+    icon: ChatQuestionIcon,
+    description: "One question asked as a message, in ten kinds, with the answer as the learner's own message.",
+    Demo: ChatQuestionDemo,
+    code: `import { ChatQuestion } from "@/components/ui/chat-question"
+
+<ChatQuestion
+  item={{
+    id: "wake",
+    kind: "choice",
+    look: "replies",
+    say: "A que horas acordas?",
+    hint: "You wake up at seven.",
+    options: ["Acorda às sete.", "Acordo às sete."],
+    answer: "Acordo às sete.",
+  }}
+  value={value}
+  onValueChange={setValue}
+  state="open"
+  lang="pt-PT"
+/>`,
+    use: [
+      "Answered in the chat: `choice` (rows, or `look` `replies` or `pair`), `pictures`, `mistake` and `match`.",
+      "Answered from a pad the screen brings: `gap`, `build`, `voice`, `write` and `note`. Chat Test has the pad.",
+      "`state` is `open`, `answered` (the choices fold away, the answer can be pressed) or `marked` (right, almost or wrong in words, with what it should have been).",
+      "ChatTicket is something to read inside a message: a ticket, a timetable, a tide table. Pass it as `detail` with the question as `ask`.",
+      "`markChat` gives the mark of an answer, for a score of your own.",
     ],
   },
   {

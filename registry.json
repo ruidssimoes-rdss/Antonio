@@ -644,6 +644,55 @@
       ]
     },
     {
+      "name": "chat-question",
+      "type": "registry:ui",
+      "title": "Chat Question",
+      "description": "One question asked as a message, in ten kinds, with the answer as the learner's own message.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/answer-field",
+        "@antonio/antonio-icons",
+        "@antonio/avatar",
+        "@antonio/bubble",
+        "@antonio/listen-player"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/chat-question.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chat-question.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-test",
+      "type": "registry:ui",
+      "title": "Chat Test",
+      "description": "A test as one conversation: someone writes, each answer becomes the learner's own message, and the score comes in the same chat.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/avatar",
+        "@antonio/bubble",
+        "@antonio/button",
+        "@antonio/chat-question",
+        "@antonio/intro-card",
+        "@antonio/question",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/chat-test.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chat-test.tsx"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -4338,6 +4387,28 @@
       ]
     },
     {
+      "name": "chapter-test",
+      "type": "registry:block",
+      "title": "Chapter test",
+      "description": "The end of a chapter as a conversation, from its picture to the score.",
+      "registryDependencies": [
+        "@antonio/antonio-faces",
+        "@antonio/button",
+        "@antonio/chat-question",
+        "@antonio/chat-test",
+        "@antonio/course-frame",
+        "@antonio/intro-card",
+        "@antonio/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/chapter-test.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/chapter-test.tsx"
+        }
+      ]
+    },
+    {
       "name": "exam",
       "type": "registry:block",
       "title": "Exam",
@@ -4782,6 +4853,8 @@
         "@antonio/card",
         "@antonio/carousel",
         "@antonio/chart",
+        "@antonio/chat-question",
+        "@antonio/chat-test",
         "@antonio/checkbox",
         "@antonio/code-block",
         "@antonio/collapsible",
@@ -4937,6 +5010,9 @@
         "@antonio/antonio-theme",
         "@antonio/answer-field",
         "@antonio/chapter",
+        "@antonio/chapter-test",
+        "@antonio/chat-question",
+        "@antonio/chat-test",
         "@antonio/course-frame",
         "@antonio/course-outline",
         "@antonio/exam",

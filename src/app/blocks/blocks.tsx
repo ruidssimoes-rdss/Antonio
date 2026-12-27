@@ -12,6 +12,7 @@ import {
   type IconComponent,
   LibraryIcon,
   ListViewIcon,
+  MessagesIcon,
   PencilIcon,
   ReceiptIcon,
   SettingsIcon,
@@ -62,6 +63,7 @@ import { TodayBlock } from "@/components/blocks/today"
 import { ChapterBlock } from "@/components/blocks/chapter"
 import { ReadAlongLessonBlock } from "@/components/blocks/read-along-lesson"
 import { PracticeBlock } from "@/components/blocks/practice"
+import { ChapterTestBlock } from "@/components/blocks/chapter-test"
 import { ExamBlock } from "@/components/blocks/exam"
 import { ResultsBlock } from "@/components/blocks/results"
 import { VerbFormsBlock } from "@/components/blocks/verb-forms"
@@ -631,6 +633,30 @@ const blocks: Block[] = [
       "Parts: Course Frame, a Course Heading at task size, a Question List with one dash per question in its sticky row: answered questions folded with a disc, the open one with Question Choice rows and its tinted feedback, the ones to come dimmed. No toolbar.",
       "The Language state shows a language course's kinds: write it (Answer Field), reply to a line (Answer Scene and Answer Field), listen and write (Listen Player) and build the sentence (Word Tiles).",
       "Practice after a lesson, a quiz, a check for understanding."
+    ],
+  },
+  {
+    slug: "chapter-test",
+    brand: true,
+    group: "App",
+    name: "Chapter test",
+    icon: MessagesIcon,
+    description: "The end of a chapter as a conversation, from its picture to the score.",
+    file: "src/components/blocks/chapter-test.tsx",
+    Block: ChapterTestBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "start", label: "Start" },
+      { value: "choices", label: "Something to read" },
+      { value: "words", label: "Build a sentence" },
+      { value: "match", label: "Match" },
+      { value: "hand-in", label: "Hand in" },
+      { value: "result", label: "Result" }
+    ],
+    use: [
+      "Parts: Course Frame with an Intro Card that opens it, then Chat Test with twelve questions of ten kinds, a Chat Ticket as a tide table and Theme Toggle at the end of the top row.",
+      "Every state can be played from where it opens to the result.",
+      "The voice message has no recording here: its bar runs for 3 seconds. Pass `src` to play a file.",
+      "A test at the end of a chapter, where nothing is marked until it is handed in. For a timed test in parts with a text to read, use Exam."
     ],
   },
   {

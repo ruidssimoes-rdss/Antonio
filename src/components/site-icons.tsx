@@ -200,6 +200,25 @@ function CarouselIcon(props: IconProps) {
   )
 }
 
+function ChatQuestionIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4.25 2.25h7.5a2 2 0 0 1 2 2v5.5a2 2 0 0 1-2 2H7l-3.25 2.5V11.7a2 2 0 0 1-1.5-1.95v-5.5a2 2 0 0 1 2-2" />
+      <path d="M5.25 5.5h5.5m-5.5 3h3" />
+    </Icon>
+  )
+}
+
+function ChatTestIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3.75 1.75h4.5a2 2 0 0 1 2 2v1.5a2 2 0 0 1-2 2h-6.5v-3.5a2 2 0 0 1 2-2" />
+      <path d="M7.75 9.25h4.5a2 2 0 0 1 2 2v3.5h-6.5a2 2 0 0 1-2-2v-1.5a2 2 0 0 1 2-2" />
+      <path d="M8.5 11.9 9.6 13l2-2.1" />
+    </Icon>
+  )
+}
+
 function CheckboxCheckedIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1770,6 +1789,8 @@ export {
   CalendarRangeIcon,
   CardIcon,
   CarouselIcon,
+  ChatQuestionIcon,
+  ChatTestIcon,
   CheckboxCheckedIcon,
   CheckboxGroupIcon,
   CodeIcon,
