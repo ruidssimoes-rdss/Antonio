@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slide-to-confirm",
+  "title": "Slide to Confirm",
+  "description": "A knob to drag all the way across, for the thing on a phone that cannot be taken back.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/use-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/slide-to-confirm.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { ArrowRightIcon } from \"@/components/icons\"\nimport { Spring, clamp, prefersReducedMotion, useDrag, useFrame } from \"@/components/ui/use-motion\"\n\n// Slide to Confirm: Hold to Confirm for a phone, for the thing that cannot be\n// taken back: a call, a payment, a door. The knob is dragged the whole way;\n// let go early and it slides home and nothing has happened. Keyboard and\n// switch control: hold Enter or Space for a second, as Hold to Confirm.\n// Once done it says so and stays done; give it a new key to use it again.\n\nconst knob = 56\nconst pad = 4\n\nfunction SlideToConfirm({\n  children,\n  doneLabel,\n  onConfirm,\n  disabled = false,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  // What it does, in a few words: \"Slide to call the beach\".\n  children: React.ReactNode\n  doneLabel: React.ReactNode\n  onConfirm?: () => void\n  disabled?: boolean\n}) {\n  const [done, setDone] = React.useState(false)\n  const spring = React.useRef(new Spring(0, 320, 30))\n  const track = React.useRef<HTMLDivElement>(null)\n  const handle = React.useRef<HTMLSpanElement>(null)\n  const words = React.useRef<HTMLSpanElement>(null)\n  const held = React.useRef(false)\n  const timer = React.useRef<number | undefined>(undefined)\n  React.useEffect(() => () => window.clearTimeout(timer.current), [])\n  const room = () => (track.current?.clientWidth ?? 300) - knob - pad * 2\n\n  useFrame(track, (dt) => {\n    const max = room()\n    if (done) spring.current.to = max\n    if (!held.current) {\n      if (prefersReducedMotion(track.current)) spring.current.jump(spring.current.to)\n      spring.current.step(dt)\n    }\n    const x = clamp(spring.current.x, 0, max)\n    if (handle.current) handle.current.style.width = `${knob + x}px`\n    if (words.current) {\n      words.current.style.opacity = String(clamp(1 - (x / max) * 1.6, 0, 1))\n      words.current.style.transform = `translateX(${x * 0.25}px)`\n    }\n  })\n\n  function finish() {\n    held.current = false\n    setDone(true)\n    onConfirm?.()\n  }\n  const drag = useDrag({\n    down: ({ x }) => {\n      held.current = !done && !disabled && x < knob + 24\n    },\n    move: ({ tx }) => {\n      if (held.current) spring.current.x = clamp(tx, 0, room())\n    },\n    up: ({ tx }) => {\n      if (!held.current) return\n      held.current = false\n      spring.current.v = 0\n      if (tx > room() * 0.85) finish()\n      else spring.current.to = 0\n    },\n  })\n  const stop = () => {\n    window.clearTimeout(timer.current)\n    if (!done) spring.current.to = 0\n  }\n  return (\n    <div\n      ref={track}\n      data-slot=\"slide-to-confirm\"\n      data-done={done || undefined}\n      role=\"button\"\n      tabIndex={disabled ? -1 : 0}\n      aria-disabled={disabled || done || undefined}\n      onKeyDown={(event) => {\n        if ((event.key !== \"Enter\" && event.key !== \" \") || disabled || done) return\n        event.preventDefault()\n        if (event.repeat) return\n        spring.current.to = room()\n        timer.current = window.setTimeout(finish, 1000)\n      }}\n      onKeyUp={stop}\n      onBlur={stop}\n      {...drag}\n      className={cn(\"relative h-16 w-full touch-pan-y overflow-hidden rounded-full bg-secondary text-body outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50\", disabled ? \"opacity-50\" : \"cursor-grab active:cursor-grabbing\", className)}\n      {...props}\n    >\n      <span ref={words} aria-hidden={done} className={cn(\"absolute inset-0 flex items-center justify-center pr-4 pl-16 text-center\", done && \"invisible\")}>\n        {children}\n      </span>\n      <span ref={handle} className=\"absolute inset-y-1 left-1 flex w-14 items-center justify-end overflow-hidden rounded-full bg-foreground text-background\">\n        {done ? (\n          <span className=\"absolute inset-0 flex items-center justify-center gap-2 whitespace-nowrap animate-in fade-in-0 duration-move motion-reduce:animate-none [&_svg]:size-4\">{doneLabel}</span>\n        ) : (\n          <span aria-hidden=\"true\" className=\"flex size-14 shrink-0 items-center justify-center\">\n            <ArrowRightIcon className=\"size-5\" />\n          </span>\n        )}\n      </span>\n      <span role=\"status\" className=\"sr-only\">\n        {done ? doneLabel : \"\"}\n      </span>\n    </div>\n  )\n}\n\nexport { SlideToConfirm }\n",
+      "type": "registry:ui",
+      "target": "@ui/slide-to-confirm.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.14.0",
+    "changes": [
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "Breaking",
+        "text": "No longer a piece. Use Hold to Confirm in apps."
+      }
+    ]
+  }
+}

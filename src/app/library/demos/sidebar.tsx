@@ -39,6 +39,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar"
 
+import { AccountCardExample } from "./relatives"
 import { Row } from "./row"
 
 const navItems = [
@@ -258,6 +259,7 @@ function SidebarDemo() {
         </SidebarProvider>
       </div>
     </Row>
+      <AccountCardExample />
     </>
   )
 }

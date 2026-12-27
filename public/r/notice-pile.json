@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notice-pile",
+  "title": "notice-pile",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/button"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/notice-pile.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { ChevronDownIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\n\n// Notice Pile: the notices that came while someone was away, as one pile on a\n// page. It drops open one by one, the first first, and folds from the bottom.\n// Toast is for what happens now; this is for what already did.\n// Reduced motion: the pile opens and folds at once.\n\ntype Notice = { id: string; media?: React.ReactNode; title: React.ReactNode; line?: React.ReactNode; time?: React.ReactNode }\n\nconst row = 68\nconst noticePileLabels = { show: \"Show {count}\", fold: \"Fold\" }\n\nfunction NoticePile({\n  notices,\n  open: given,\n  onOpenChange,\n  labels: words,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  // The newest first.\n  notices: Notice[]\n  open?: boolean\n  onOpenChange?: (open: boolean) => void\n  labels?: Partial<typeof noticePileLabels>\n}) {\n  const labels = { ...noticePileLabels, ...words }\n  const [inner, setInner] = React.useState(false)\n  const open = given ?? inner\n  const list = React.useId()\n  const toggle = () => {\n    setInner(!open)\n    onOpenChange?.(!open)\n  }\n  return (\n    <div data-slot=\"notice-pile\" className={cn(\"flex w-full flex-col items-center\", className)} {...props}>\n      <ul\n        id={list}\n        onClick={open ? undefined : toggle}\n        style={{ height: open ? notices.length * row : row + Math.min(notices.length - 1, 2) * 8 }}\n        className={cn(\"relative w-full transition-[height] duration-theme ease-drum motion-reduce:transition-none\", !open && \"cursor-pointer\")}\n      >\n        {notices.map((notice, i) => {\n          const back = Math.min(i, 2)\n          return (\n            <li\n              key={notice.id}\n              inert={!open && i > 0}\n              style={{\n                zIndex: notices.length - i,\n                transform: open ? `translateY(${i * row}px)` : `translateY(${back * 8}px) scale(${1 - back * 0.05})`,\n                transitionDelay: `${(open ? i : notices.length - 1 - i) * 45}ms`,\n              }}\n              className={cn(\n                \"absolute inset-x-0 top-0 flex h-16 origin-bottom items-center gap-3 rounded-xl bg-card px-4 text-sm ring-1 ring-(--raised-edge) transition-[transform,opacity] duration-theme ease-spring motion-reduce:transition-none\",\n                !open && i > 2 && \"opacity-0\"\n              )}\n            >\n              <span className={cn(\"contents *:transition-opacity *:duration-quick\", !open && i > 0 && \"*:opacity-0\")}>\n                {notice.media}\n                <span className=\"min-w-0 flex-1 leading-5\">\n                  <span className=\"block truncate font-medium\">{notice.title}</span>\n                  {notice.line && <span className=\"block truncate text-muted-foreground\">{notice.line}</span>}\n                </span>\n                {notice.time && <span className=\"shrink-0 text-xs text-muted-foreground\">{notice.time}</span>}\n              </span>\n            </li>\n          )\n        })}\n      </ul>\n      {notices.length > 1 && (\n        <Button variant=\"ghost\" aria-expanded={open} aria-controls={list} onClick={toggle} className=\"mt-2\">\n          {open ? labels.fold : labels.show.replace(\"{count}\", String(notices.length))}\n          <ChevronDownIcon className={cn(\"transition-transform duration-move ease-even motion-reduce:transition-none\", open && \"rotate-180\")} />\n        </Button>\n      )}\n    </div>\n  )\n}\n\nexport { NoticePile, noticePileLabels }\nexport type { Notice }\n",
+      "type": "registry:ui",
+      "target": "@ui/notice-pile.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.14.0"
+  }
+}

@@ -8,6 +8,7 @@
     "@antonio/activity-calendar",
     "@antonio/corner-fold",
     "@antonio/long-read",
+    "@antonio/page-lines",
     "@antonio/page-strip",
     "@antonio/prose",
     "@antonio/reader",
@@ -15,6 +16,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.13.0"
+    "release": "6.14.0"
   }
 }

@@ -9,8 +9,8 @@ import { useReplay } from "./stage"
 import { path, playDrag } from "./stages"
 
 // The Slide to Confirm study: the Slider's rubber spring on a thumb that
-// confirms at the end of its track. Not in the kit: Hold to Confirm is the
-// pick for confirming a risky action.
+// confirms at the end of its track, small enough for a desktop. The kit's own
+// Slide to Confirm is the large one, for a thumb.
 function SlideToConfirmStage() {
   const [round, setRound] = React.useState(0)
   const [cancelled, setCancelled] = React.useState(false)

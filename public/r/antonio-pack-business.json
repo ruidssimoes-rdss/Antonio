@@ -7,6 +7,7 @@
     "@antonio/antonio-theme",
     "@antonio/billing-usage",
     "@antonio/density-strip",
+    "@antonio/discount-code",
     "@antonio/document-viewer",
     "@antonio/inspector",
     "@antonio/invoice",
@@ -16,8 +17,10 @@
     "@antonio/number-field",
     "@antonio/paper",
     "@antonio/period-picker",
+    "@antonio/price-builder",
     "@antonio/reconciliation",
     "@antonio/schedule",
+    "@antonio/spending-limit",
     "@antonio/swatch-picker",
     "@antonio/team-permissions",
     "@antonio/totals",
@@ -25,6 +28,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.13.0"
+    "release": "6.14.0"
   }
 }

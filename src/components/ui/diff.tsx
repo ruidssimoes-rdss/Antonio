@@ -147,7 +147,9 @@ function DiffValue({ from, to, className }: { from: React.ReactNode; to: React.R
 // or two between them are one change, so a rewritten sentence is one answer
 // and not six. Nothing floats over the words being judged. by says who
 // rewrote it. The last button takes the text as it stands and ends the
-// review (action). Once answered a change is plain text again.
+// review (action). Once answered a change is plain text again and the next
+// one opens by itself; for five seconds the foot offers to take the answer
+// back.
 type Edit = { id: number; from: string; to: string }
 type Piece = string | Edit
 
@@ -202,6 +204,9 @@ const diffReviewLabels = {
   one: "1 change",
   count: "{at} of {total}",
   again: "Show changes",
+  kept: "Kept",
+  undone: "Undone",
+  back: "Take back",
   becomes: "{from} becomes {to}",
   nothing: "nothing",
 }
@@ -244,12 +249,19 @@ function DiffReview({
   const [answers, setAnswers] = React.useState<Record<number, Answer>>({})
   const [current, setCurrent] = React.useState<number | null>(null)
   const last = React.useRef<HTMLButtonElement>(null)
+  const [recent, setRecent] = React.useState<{ id: number; value: Answer } | null>(null)
+  React.useEffect(() => {
+    if (!recent) return
+    const timer = window.setTimeout(() => setRecent(null), 5000)
+    return () => window.clearTimeout(timer)
+  }, [recent])
   // Another text starts again.
   const [from, setFrom] = React.useState(pieces)
   if (from !== pieces) {
     setFrom(pieces)
     setAnswers({})
     setCurrent(null)
+    setRecent(null)
   }
   const open = edits.filter(({ id }) => !answers[id])
   const lit = open.find(({ id }) => id === current)
@@ -260,9 +272,19 @@ function DiffReview({
     const next = { ...answers, [lit.id]: value }
     const rest = open.filter(({ id }) => id !== lit.id)
     setAnswers(next)
+    setRecent({ id: lit.id, value })
     // Undo and Keep leave with the last change, so focus goes to what is left.
     if (!rest.length) last.current?.focus({ preventScroll: true })
     setCurrent((rest.find(({ id }) => id > lit.id) ?? rest[0])?.id ?? null)
+    onAnswer?.(textOf(next))
+  }
+
+  function takeBack() {
+    if (!recent) return
+    const next = Object.fromEntries(Object.entries(answers).filter(([id]) => Number(id) !== recent.id)) as Record<number, Answer>
+    setAnswers(next)
+    setCurrent(recent.id)
+    setRecent(null)
     onAnswer?.(textOf(next))
   }
 
@@ -334,6 +356,14 @@ function DiffReview({
           >
             {labels.again}
           </Button>
+        )}
+        {recent && (
+          <span key={recent.id} className="flex items-center gap-1 ps-2 text-sm text-muted-foreground animate-in fade-in-0 duration-quick motion-reduce:animate-none">
+            <span className="@max-sm/diff-review:hidden">{recent.value === "kept" ? labels.kept : labels.undone}</span>
+            <Button variant="ghost" onClick={takeBack}>
+              {labels.back}
+            </Button>
+          </span>
         )}
         <Button ref={last} className="ms-auto" onClick={() => onAction?.(textOf(answers))}>
           {open.length ? actionAll : action}

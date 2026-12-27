@@ -21,6 +21,37 @@
    "also": "AccordionPrimitive.Panel.Props"
   }
  ],
+ "account-card": [
+  {
+   "name": "AccountCard",
+   "props": [
+    {
+     "name": "media",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The face: an Avatar."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": "The field's name in a submitted form."
+    },
+    {
+     "name": "detail",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "AccountCardItem",
+   "props": [],
+   "also": "<button>"
+  }
+ ],
  "action-bar": [
   {
    "name": "ActionBar",
@@ -175,6 +206,44 @@
     }
    ],
    "also": ""
+  }
+ ],
+ "activity-strip": [
+  {
+   "name": "ActivityStrip",
+   "props": [
+    {
+     "name": "steps",
+     "type": "ActivityStep[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "current",
+     "type": "number",
+     "required": true,
+     "description": "The step at work; as many as there are steps when all are done."
+    },
+    {
+     "name": "doneLabel",
+     "type": "string",
+     "required": true,
+     "description": "Said once all of it is done."
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "description": "Whether it is open, to control it. Pair it with onOpenChange."
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "description": "Called with the new open state."
+    }
+   ],
+   "also": "ComponentProps<\"button\"> (without children)"
   }
  ],
  "alert-dialog": [
@@ -795,6 +864,39 @@
    "also": ""
   }
  ],
+ "ask-screen": [
+  {
+   "name": "AskScreen",
+   "props": [
+    {
+     "name": "title",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The question over the composer, while nothing is asked."
+    },
+    {
+     "name": "suggestions",
+     "type": "string[]",
+     "required": false,
+     "description": "Things to ask, in the words a person would use.",
+     "default": "[]"
+    },
+    {
+     "name": "onSuggest",
+     "type": "(text: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "composer",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The Prompt Box."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without title)"
+  }
+ ],
  "aspect-ratio": [
   {
    "name": "AspectRatio",
@@ -1048,6 +1150,81 @@
    "name": "BannerAction",
    "props": [],
    "also": "ComponentProps<typeof Button>"
+  }
+ ],
+ "bay-window": [
+  {
+   "name": "BayWindow",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "The words on the window."
+    },
+    {
+     "name": "inLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Step through\""
+    },
+    {
+     "name": "outLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Step back\""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without title)"
+  }
+ ],
+ "bending-compare": [
+  {
+   "name": "BendingCompare",
+   "props": [
+    {
+     "name": "before",
+     "type": "Picture",
+     "required": true,
+     "description": "On the left, and on the right."
+    },
+    {
+     "name": "after",
+     "type": "Picture",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"Before and after\""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "book-shelf": [
+  {
+   "name": "BookShelf",
+   "props": [
+    {
+     "name": "books",
+     "type": "ShelfBook[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onOpen",
+     "type": "(index: number) => void",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
   }
  ],
  "brand-mark": [
@@ -1323,6 +1500,88 @@
     }
    ],
    "also": "ComponentProps<typeof DayButton>"
+  }
+ ],
+ "call-card": [
+  {
+   "name": "CallCard",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "The title."
+    },
+    {
+     "name": "seconds",
+     "type": "number",
+     "required": true,
+     "description": "How long it has been on."
+    },
+    {
+     "name": "people",
+     "type": "Caller[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "talking",
+     "type": "string",
+     "required": false,
+     "description": "The id of whoever is talking."
+    },
+    {
+     "name": "joined",
+     "type": "boolean",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onJoinedChange",
+     "type": "(joined: boolean) => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "muted",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "onMutedChange",
+     "type": "(muted: boolean) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "camera",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "onCameraChange",
+     "type": "(camera: boolean) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onShare",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof callCardLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"section\"> (without title, children)"
   }
  ],
  "card": [
@@ -2127,6 +2386,44 @@
    "also": "ComponentProps<\"span\"> (without children)"
   }
  ],
+ "coast-walk": [
+  {
+   "name": "CoastWalk",
+   "props": [
+    {
+     "name": "stops",
+     "type": "CoastStop[]",
+     "required": true,
+     "description": "From north to south, each near the road."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  },
+  {
+   "name": "Stamp",
+   "props": [
+    {
+     "name": "picture",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": "The field's name in a submitted form."
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    }
+   ],
+   "also": "ComponentProps<\"span\"> (without children)"
+  }
+ ],
  "code-block": [
   {
    "name": "CodeBlock",
@@ -2765,6 +3062,44 @@
    "also": ""
   }
  ],
+ "copy-menu": [
+  {
+   "name": "CopyMenu",
+   "props": [
+    {
+     "name": "text",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "pictures",
+     "type": "string[]",
+     "required": true,
+     "description": "The addresses of the pictures, in the order they are shown."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof copyMenuLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "CopyMenuPart",
+   "props": [
+    {
+     "name": "part",
+     "type": "\"words\" | \"pictures\"",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": "<div>"
+  }
+ ],
  "corner-fold": [
   {
    "name": "CornerFold",
@@ -3054,6 +3389,27 @@
     }
    ],
    "also": "ComponentProps<\"ol\"> (without children)"
+  }
+ ],
+ "curved-wall": [
+  {
+   "name": "CurvedWall",
+   "props": [
+    {
+     "name": "pictures",
+     "type": "Picture[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"A wall of pictures\""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
   }
  ],
  "data-table": [
@@ -3470,6 +3826,57 @@
    "also": ""
   }
  ],
+ "day-planner": [
+  {
+   "name": "DayPlanner",
+   "props": [
+    {
+     "name": "plans",
+     "type": "Plan[]",
+     "required": true,
+     "description": "In any order; time as 24 hours, \"09:30\"."
+    },
+    {
+     "name": "onDoneChange",
+     "type": "(id: string, done: boolean) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "recording",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "onRecord",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onStop",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "level",
+     "type": "() => number",
+     "required": false,
+     "description": "How loud the voice is now, from 0 to 1."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof dayPlannerLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
  "density-strip": [
   {
    "name": "DensityStrip",
@@ -3781,6 +4188,85 @@
    "also": "ComponentProps<\"section\"> (without title, children, onChange)"
   }
  ],
+ "discount-code": [
+  {
+   "name": "DiscountCode",
+   "props": [
+    {
+     "name": "applied",
+     "type": "Discount | null",
+     "required": true,
+     "description": "The code that is on, with what it gives: \"25% off\"."
+    },
+    {
+     "name": "checking",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "failed",
+     "type": "boolean",
+     "required": false,
+     "description": "The last code did not work.",
+     "default": "false"
+    },
+    {
+     "name": "onApply",
+     "type": "(code: string) => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onRemove",
+     "type": "() => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof discountCodeLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  },
+  {
+   "name": "PriceCut",
+   "props": [
+    {
+     "name": "price",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "off",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "0"
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"EUR\""
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"en-GB\""
+    }
+   ],
+   "also": "ComponentProps<\"span\"> (without children)"
+  }
+ ],
  "document-viewer": [
   {
    "name": "DocumentViewer",
@@ -3914,6 +4400,40 @@
    "name": "DrawerDescription",
    "props": [],
    "also": "DrawerPrimitive.Description.Props"
+  }
+ ],
+ "drawn-squares": [
+  {
+   "name": "DrawnSquares",
+   "props": [
+    {
+     "name": "squares",
+     "type": "{ title: string; drawing: SquareDrawing }[]",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "drop-note": [
+  {
+   "name": "DropNote",
+   "props": [
+    {
+     "name": "onSend",
+     "type": "(text: string) => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof dropNoteLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
   }
  ],
  "dropdown-menu": [
@@ -4063,6 +4583,27 @@
    "name": "DropdownMenuShortcut",
    "props": [],
    "also": "<span>"
+  }
+ ],
+ "dropped-prints": [
+  {
+   "name": "DroppedPrints",
+   "props": [
+    {
+     "name": "pictures",
+     "type": "Picture[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"Next print\""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
   }
  ],
  "empty": [
@@ -4270,6 +4811,107 @@
      "type": "string",
      "required": false,
      "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "face-ring": [
+  {
+   "name": "FaceRing",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "required": true,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "total",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "\"2 of 4 done today\""
+    }
+   ],
+   "also": "<span>"
+  }
+ ],
+ "falling-pictures": [
+  {
+   "name": "FallingPictures",
+   "props": [
+    {
+     "name": "pictures",
+     "type": "Picture[]",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": "<div>"
+  }
+ ],
+ "feature-shows": [
+  {
+   "name": "FeatureShows",
+   "props": [],
+   "also": "<ul>"
+  },
+  {
+   "name": "FeatureShow",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "The title."
+    }
+   ],
+   "also": "<li>"
+  },
+  {
+   "name": "ShowQueue",
+   "props": [
+    {
+     "name": "people",
+     "type": "{ name: string; media: React.ReactNode }[]",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "ShowLevel",
+   "props": [
+    {
+     "name": "levels",
+     "type": "number[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "unit",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "ShowFill",
+   "props": [
+    {
+     "name": "weeks",
+     "type": "number[][]",
+     "required": true,
+     "description": ""
     }
    ],
    "also": ""
@@ -4695,6 +5337,21 @@
    "also": ""
   }
  ],
+ "five-suns": [
+  {
+   "name": "FiveSuns",
+   "props": [
+    {
+     "name": "againLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Play again\""
+    }
+   ],
+   "also": "<div>"
+  }
+ ],
  "flashcard": [
   {
    "name": "Flashcard",
@@ -4764,6 +5421,34 @@
     }
    ],
    "also": ""
+  }
+ ],
+ "flip-dots": [
+  {
+   "name": "FlipDots",
+   "props": [
+    {
+     "name": "children",
+     "type": "string",
+     "required": true,
+     "description": "The content."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "folder-stack": [
+  {
+   "name": "FolderStack",
+   "props": [
+    {
+     "name": "folders",
+     "type": "StackFolder[]",
+     "required": true,
+     "description": "colour is the card the folder is cut from: a light one, its text is dark."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
   }
  ],
  "form": [
@@ -4912,6 +5597,47 @@
      "required": false,
      "description": "1 is the slow drift; 0 holds it still.",
      "default": "1"
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "hand-fan": [
+  {
+   "name": "HandFan",
+   "props": [
+    {
+     "name": "pictures",
+     "type": "Picture[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onPick",
+     "type": "(index: number | null) => void",
+     "required": false,
+     "description": "Told which one is lifted, or null."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "hanging-cloth": [
+  {
+   "name": "HangingCloth",
+   "props": [
+    {
+     "name": "pictures",
+     "type": "Picture[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"Next picture\""
     }
    ],
    "also": "ComponentProps<\"div\"> (without children)"
@@ -6049,6 +6775,63 @@
    "also": "<div>"
   }
  ],
+ "job-tree": [
+  {
+   "name": "JobTree",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "JobTreeRoot",
+   "props": [
+    {
+     "name": "icon",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "action",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "Job",
+   "props": [
+    {
+     "name": "name",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The field's name in a submitted form."
+    },
+    {
+     "name": "state",
+     "type": "JobState",
+     "required": false,
+     "description": "",
+     "default": "\"waiting\""
+    },
+    {
+     "name": "progress",
+     "type": "number",
+     "required": false,
+     "description": "From 0 to 100.",
+     "default": "0"
+    },
+    {
+     "name": "note",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Said on the right: how far it is, what came of it, or that it waits."
+    }
+   ],
+   "also": "<div>"
+  }
+ ],
  "kbd": [
   {
    "name": "Kbd",
@@ -6061,11 +6844,72 @@
    "also": "<div>"
   }
  ],
+ "keycap": [
+  {
+   "name": "Keycap",
+   "props": [
+    {
+     "name": "code",
+     "type": "string",
+     "required": false,
+     "description": "The key it stands for, as KeyboardEvent.key gives it: \"n\", \"Shift\"."
+    },
+    {
+     "name": "onPress",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"button\"> (without onClick)"
+  }
+ ],
  "label": [
   {
    "name": "Label",
    "props": [],
    "also": "<label>"
+  }
+ ],
+ "lamp-table": [
+  {
+   "name": "LampTable",
+   "props": [
+    {
+     "name": "pictures",
+     "type": "Picture[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"A table of pictures\""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "letter-name": [
+  {
+   "name": "LetterName",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": "The field's name in a submitted form."
+    },
+    {
+     "name": "words",
+     "type": "string",
+     "required": true,
+     "description": "The words the letters are taken from, with spaces between them."
+    }
+   ],
+   "also": "ComponentProps<\"canvas\"> (without children)"
   }
  ],
  "lightbox": [
@@ -6098,6 +6942,32 @@
     }
    ],
    "also": "<button>"
+  }
+ ],
+ "like-button": [
+  {
+   "name": "LikeButton",
+   "props": [
+    {
+     "name": "count",
+     "type": "number",
+     "required": true,
+     "description": "How many like it, this person left out."
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": "TogglePrimitive.Props (without children, className)"
   }
  ],
  "link": [
@@ -6233,6 +7103,47 @@
     }
    ],
    "also": ""
+  }
+ ],
+ "mail-envelope": [
+  {
+   "name": "MailEnvelope",
+   "props": [
+    {
+     "name": "state",
+     "type": "MailEnvelopeState",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"svg\"> (without children)"
+  }
+ ],
+ "mark-on-chain": [
+  {
+   "name": "MarkOnChain",
+   "props": [
+    {
+     "name": "path",
+     "type": "string",
+     "required": true,
+     "description": "The mark, as the d of an SVG path centred on 0 0."
+    },
+    {
+     "name": "size",
+     "type": "number",
+     "required": false,
+     "description": "The side of the box the path was drawn in.",
+     "default": "192"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The visible label."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
   }
  ],
  "marker": [
@@ -6566,6 +7477,53 @@
    "also": "MeterPrimitive.Root.Props (without children), | { look?: \"bar\"; blocks?: never } | { look: \"blocks\"; blocks?: number }"
   }
  ],
+ "month-cards": [
+  {
+   "name": "MonthCards",
+   "props": [
+    {
+     "name": "month",
+     "type": "Date",
+     "required": true,
+     "description": "Any date in the month."
+    },
+    {
+     "name": "events",
+     "type": "MonthEvent[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "today",
+     "type": "number",
+     "required": false,
+     "description": "The number of today, when it is in this month."
+    },
+    {
+     "name": "weekStart",
+     "type": "number",
+     "required": false,
+     "description": "0 for Sunday, 1 for Monday.",
+     "default": "1"
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"en-GB\""
+    },
+    {
+     "name": "closeLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Close\""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
  "narrator": [
   {
    "name": "Narrator",
@@ -6760,6 +7718,38 @@
    "also": "ComponentProps<\"div\"> (without title)"
   }
  ],
+ "notice-pile": [
+  {
+   "name": "NoticePile",
+   "props": [
+    {
+     "name": "notices",
+     "type": "Notice[]",
+     "required": true,
+     "description": "The newest first."
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "description": "Whether it is open, to control it. Pair it with onOpenChange."
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "description": "Called with the new open state."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof noticePileLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
  "notification-inbox": [
   {
    "name": "NotificationList",
@@ -6781,6 +7771,18 @@
      "type": "(notification: Notification, action: string) => void",
      "required": false,
      "description": ""
+    },
+    {
+     "name": "onReply",
+     "type": "(notification: Notification, text: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onSettled",
+     "type": "(notification: Notification) => void",
+     "required": false,
+     "description": "The row has said what came of it and closed: take it off the list."
     },
     {
      "name": "now",
@@ -6829,6 +7831,18 @@
      "type": "(notification: Notification, action: string) => void",
      "required": false,
      "description": ""
+    },
+    {
+     "name": "onReply",
+     "type": "(notification: Notification, text: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onSettled",
+     "type": "(notification: Notification) => void",
+     "required": false,
+     "description": "The row has said what came of it and closed: take it off the list."
     },
     {
      "name": "now",
@@ -6953,6 +7967,80 @@
    "also": "NumberFieldPrimitive.Root.Props"
   }
  ],
+ "open-shelf": [
+  {
+   "name": "OpenShelf",
+   "props": [
+    {
+     "name": "items",
+     "type": "ShelfItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "open",
+     "type": "string | null",
+     "required": false,
+     "description": "Whether it is open, to control it. Pair it with onOpenChange."
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(id: string | null) => void",
+     "required": false,
+     "description": "Called with the new open state."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "opening-bar": [
+  {
+   "name": "OpeningBar",
+   "props": [
+    {
+     "name": "links",
+     "type": "OpeningBarLink[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "aside",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "At the other end of the bar: a place and its time, a phone number."
+    },
+    {
+     "name": "openLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Menu\""
+    },
+    {
+     "name": "closeLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Close\""
+    }
+   ],
+   "also": "ComponentProps<\"nav\"> (without children)"
+  }
+ ],
+ "opening-columns": [
+  {
+   "name": "OpeningColumns",
+   "props": [
+    {
+     "name": "columns",
+     "type": "OpeningColumn[]",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
  "orb": [
   {
    "name": "Orb",
@@ -7049,6 +8137,27 @@
    "name": "PageActions",
    "props": [],
    "also": "<div>"
+  }
+ ],
+ "page-fold": [
+  {
+   "name": "PageFold",
+   "props": [
+    {
+     "name": "pages",
+     "type": "Picture[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"Next page\""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
   }
  ],
  "page-grid": [
@@ -7252,6 +8361,34 @@
     }
    ],
    "also": ""
+  }
+ ],
+ "page-lines": [
+  {
+   "name": "PageLines",
+   "props": [
+    {
+     "name": "parts",
+     "type": "PagePart[]",
+     "required": true,
+     "description": "The id of each part's element on the page, in order."
+    },
+    {
+     "name": "side",
+     "type": "\"left\" | \"right\"",
+     "required": false,
+     "description": "The side of the page it stands on.",
+     "default": "\"left\""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"On this page\""
+    }
+   ],
+   "also": "ComponentProps<\"nav\"> (without children)"
   }
  ],
  "page-strip": [
@@ -7606,6 +8743,21 @@
    "also": "<span>"
   }
  ],
+ "paper-swallow": [
+  {
+   "name": "PaperSwallow",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"A paper swallow\""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
  "paper": [
   {
    "name": "Paper",
@@ -7725,6 +8877,45 @@
    "also": "ComponentProps<\"div\"> (without title)"
   }
  ],
+ "people-chart": [
+  {
+   "name": "PeopleChart",
+   "props": [
+    {
+     "name": "people",
+     "type": "PeopleChartPerson[]",
+     "required": true,
+     "description": "Values from 0 to 100, one for each period so far."
+    },
+    {
+     "name": "periods",
+     "type": "string[]",
+     "required": true,
+     "description": "The name of every period, the ones still to come too."
+    },
+    {
+     "name": "pace",
+     "type": "boolean",
+     "required": false,
+     "description": "The dotted line from nothing at the start to everything at the end.",
+     "default": "true"
+    },
+    {
+     "name": "selected",
+     "type": "string | null",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onSelectedChange",
+     "type": "(id: string | null) => void",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
  "period-picker": [
   {
    "name": "PeriodPicker",
@@ -7788,6 +8979,114 @@
    "also": ""
   }
  ],
+ "picture-ball": [
+  {
+   "name": "PictureBall",
+   "props": [
+    {
+     "name": "pictures",
+     "type": "Picture[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"A ball of pictures\""
+    },
+    {
+     "name": "onFrontChange",
+     "type": "(index: number) => void",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "picture-questions": [
+  {
+   "name": "PictureQuestions",
+   "props": [
+    {
+     "name": "questions",
+     "type": "PictureQuestion[]",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "picture-row": [
+  {
+   "name": "PictureRow",
+   "props": [
+    {
+     "name": "pictures",
+     "type": "Picture[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "defaultOpen",
+     "type": "number",
+     "required": false,
+     "description": "Whether it starts open, when you do not control it.",
+     "default": "0"
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "picture-zoom": [
+  {
+   "name": "PictureZoom",
+   "props": [
+    {
+     "name": "pictures",
+     "type": "Picture[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "words",
+     "type": "Partial<typeof labels>",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "pocket-magazine": [
+  {
+   "name": "PocketMagazine",
+   "props": [
+    {
+     "name": "pieces",
+     "type": "MagazinePiece[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof magazineLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "onChange",
+     "type": "(index: number) => void",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"article\"> (without children, onChange)"
+  }
+ ],
  "popover": [
   {
    "name": "Popover",
@@ -7825,6 +9124,107 @@
    "name": "PopoverDescription",
    "props": [],
    "also": "PopoverPrimitive.Description.Props"
+  }
+ ],
+ "preview-menu": [
+  {
+   "name": "PreviewMenu",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "What the picture is, for a screen reader."
+    },
+    {
+     "name": "actions",
+     "type": "PreviewAction[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "string[]",
+     "required": true,
+     "description": "The ids of the actions that are on."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string[]) => void",
+     "required": true,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "children",
+     "type": "(shown: string[]) => React.ReactNode",
+     "required": true,
+     "description": "The content."
+    }
+   ],
+   "also": "ComponentProps<\"button\"> (without children, value)"
+  }
+ ],
+ "price-builder": [
+  {
+   "name": "PriceBuilder",
+   "props": [
+    {
+     "name": "periods",
+     "type": "{ id: string; label: string; note: string }[]",
+     "required": true,
+     "description": "note stands after the price: \"a month\"."
+    },
+    {
+     "name": "amount",
+     "type": "{ label: string; min: number; max: number; step?: number }",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "extras",
+     "type": "{ id: string; label: string }[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "defaultChoice",
+     "type": "PriceChoice",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "price",
+     "type": "(choice: PriceChoice) => number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "says",
+     "type": "(choice: PriceChoice) => string",
+     "required": true,
+     "description": "What the choice buys: \"A day for the whole office\"."
+    },
+    {
+     "name": "onSend",
+     "type": "(choice: PriceChoice & { email: string }) => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"EUR\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof priceBuilderLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
   }
  ],
  "progress": [
@@ -8350,6 +9750,93 @@
    "also": "ComponentProps<typeof QuestionnairePrimitive.Submit>, Pick<React.ComponentProps<typeof Button>, \"size\" | \"variant\">"
   }
  ],
+ "quick-question": [
+  {
+   "name": "QuickQuestion",
+   "props": [
+    {
+     "name": "question",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "answers",
+     "type": "string[]",
+     "required": true,
+     "description": "Two or three, in order."
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "description": "Whether it is open, to control it. Pair it with onOpenChange.",
+     "default": "true"
+    },
+    {
+     "name": "onAnswer",
+     "type": "(answer: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "description": "Called with false once it has left, answered or not."
+    },
+    {
+     "name": "thanks",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Thanks, noted\""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "radio-dial": [
+  {
+   "name": "RadioDial",
+   "props": [
+    {
+     "name": "places",
+     "type": "Picture[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"Choose a place\""
+    },
+    {
+     "name": "goLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Go in\""
+    },
+    {
+     "name": "backLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Back to the radio\""
+    },
+    {
+     "name": "onEnter",
+     "type": "(index: number | null) => void",
+     "required": false,
+     "description": "Told which place was gone into, or null on the way back."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
  "radio-group": [
   {
    "name": "RadioGroup",
@@ -8378,6 +9865,47 @@
     }
    ],
    "also": "RadioPrimitive.Root.Props"
+  }
+ ],
+ "rating-bar": [
+  {
+   "name": "RatingBar",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "defaultValue",
+     "type": "number",
+     "required": false,
+     "description": "The value it starts with, when you do not control it.",
+     "default": "0"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: number) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "labels",
+     "type": "string[]",
+     "required": false,
+     "description": "The words: the first asks, then one for each step.",
+     "default": "words"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": "Turns the control off: it cannot be focused or changed.",
+     "default": "false"
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children, defaultValue)"
   }
  ],
  "rating": [
@@ -9005,6 +10533,44 @@
    "also": ""
   }
  ],
+ "record-player": [
+  {
+   "name": "RecordPlayer",
+   "props": [
+    {
+     "name": "src",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "cover",
+     "type": "string",
+     "required": true,
+     "description": "The picture on the record's label."
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "The title."
+    },
+    {
+     "name": "by",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof defaultLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without title, children)"
+  }
+ ],
  "resizable": [
   {
    "name": "ResizablePanelGroup",
@@ -9027,6 +10593,59 @@
     }
    ],
    "also": "ResizablePrimitive.SeparatorProps"
+  }
+ ],
+ "return-chart": [
+  {
+   "name": "ReturnChart",
+   "props": [
+    {
+     "name": "groups",
+     "type": "ReturnGroup[]",
+     "required": true,
+     "description": "Values from 0 to 100, the first always 100: everyone was there."
+    },
+    {
+     "name": "title",
+     "type": "(cell: ReturnCell | null) => string",
+     "required": true,
+     "description": "What the chart says: at rest with nothing, else about one number."
+    },
+    {
+     "name": "marked",
+     "type": "string",
+     "required": false,
+     "description": "The name of the group whose line is dark at rest."
+    },
+    {
+     "name": "after",
+     "type": "(n: number) => string",
+     "required": false,
+     "description": "How a column is read aloud.",
+     "default": "(n) => `after ${n}`"
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without title, children)"
+  }
+ ],
+ "rising-lines": [
+  {
+   "name": "RisingLines",
+   "props": [
+    {
+     "name": "text",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Under it, once the last line is up: who said it."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
   }
  ],
  "rolling-counter": [
@@ -9054,6 +10673,27 @@
     }
    ],
    "also": "ComponentProps<\"span\"> (without children)"
+  }
+ ],
+ "sand-words": [
+  {
+   "name": "SandWords",
+   "props": [
+    {
+     "name": "lines",
+     "type": "string[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"Next line\""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
   }
  ],
  "scene": [
@@ -9863,6 +11503,77 @@
    "also": "SeparatorPrimitive.Props"
   }
  ],
+ "setup-view": [
+  {
+   "name": "SetupView",
+   "props": [
+    {
+     "name": "steps",
+     "type": "SetupStep[]",
+     "required": true,
+     "description": "at is where to look, as a CSS place (\"0% 0%\"), and zoom how close."
+    },
+    {
+     "name": "onDone",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof setupViewLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "SetupPart",
+   "props": [
+    {
+     "name": "step",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": "<div>"
+  }
+ ],
+ "share-drip": [
+  {
+   "name": "ShareDrip",
+   "props": [
+    {
+     "name": "picture",
+     "type": "Picture",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "ways",
+     "type": "ShareWay[]",
+     "required": true,
+     "description": "Three or four."
+    },
+    {
+     "name": "onShare",
+     "type": "(id: string) => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "shareLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Share\""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
  "sheet": [
   {
    "name": "Sheet",
@@ -9952,6 +11663,122 @@
    "name": "SheetDescription",
    "props": [],
    "also": "SheetPrimitive.Description.Props"
+  }
+ ],
+ "shelf-search": [
+  {
+   "name": "ShelfSearch",
+   "props": [
+    {
+     "name": "shelves",
+     "type": "Shelf[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onPick",
+     "type": "(shelf: Shelf) => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onSearch",
+     "type": "(text: string) => void",
+     "required": false,
+     "description": "Enter with no shelf chosen: search for the words themselves."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof shelfSearchLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"search\"> (without children)"
+  }
+ ],
+ "shop-bar": [
+  {
+   "name": "ShopBar",
+   "props": [
+    {
+     "name": "logo",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "menus",
+     "type": "ShopMenu[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "bag",
+     "type": "BagItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onCountChange",
+     "type": "(id: string, count: number) => void",
+     "required": true,
+     "description": "0 takes it out."
+    },
+    {
+     "name": "onPay",
+     "type": "() => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"EUR\""
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"en-GB\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof shopBarLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "<div>"
+  }
+ ],
+ "short-steps": [
+  {
+   "name": "ShortSteps",
+   "props": [
+    {
+     "name": "steps",
+     "type": "ShortStep[]",
+     "required": true,
+     "description": "ready is false while a step cannot be left."
+    },
+    {
+     "name": "onDone",
+     "type": "() => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof shortStepsLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"form\"> (without children, onSubmit)"
   }
  ],
  "shortcut-sheet": [
@@ -10318,6 +12145,64 @@
    "also": "<div>"
   }
  ],
+ "site-fill": [
+  {
+   "name": "SiteFill",
+   "props": [
+    {
+     "name": "fields",
+     "type": "{ key: string; label: string }[]",
+     "required": true,
+     "description": "The fields, in order: the key the app fills and the word people read."
+    },
+    {
+     "name": "found",
+     "type": "SiteFound",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "reading",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "defaultAddress",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"\""
+    },
+    {
+     "name": "onRead",
+     "type": "(address: string) => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onClear",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onColoursChange",
+     "type": "(colours: string[]) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof siteFillLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
  "site-grid": [
   {
    "name": "SiteGrid",
@@ -10514,6 +12399,111 @@
    "also": "<div>"
   }
  ],
+ "sky-hero": [
+  {
+   "name": "SkyHero",
+   "props": [
+    {
+     "name": "picture",
+     "type": "string",
+     "required": true,
+     "description": "A light picture: the title on it is dark."
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "The title."
+    },
+    {
+     "name": "actions",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "What stands on the sheet."
+    }
+   ],
+   "also": "ComponentProps<\"section\"> (without title)"
+  },
+  {
+   "name": "SkyWords",
+   "props": [
+    {
+     "name": "children",
+     "type": "string",
+     "required": true,
+     "description": "The content."
+    }
+   ],
+   "also": "ComponentProps<\"p\"> (without children)"
+  }
+ ],
+ "sky-orb": [
+  {
+   "name": "SkyOrb",
+   "props": [
+    {
+     "name": "state",
+     "type": "SkyOrbState",
+     "required": false,
+     "description": "",
+     "default": "\"quiet\""
+    },
+    {
+     "name": "level",
+     "type": "number | (() => number)",
+     "required": false,
+     "description": "How loud the voice is now, 0 to 1, or a function that says so."
+    },
+    {
+     "name": "size",
+     "type": "number",
+     "required": false,
+     "description": "In px.",
+     "default": "224"
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "slide-to-confirm": [
+  {
+   "name": "SlideToConfirm",
+   "props": [
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "What it does, in a few words: \"Slide to call the beach\"."
+    },
+    {
+     "name": "doneLabel",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onConfirm",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": "Turns the control off: it cannot be focused or changed.",
+     "default": "false"
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
  "slider": [
   {
    "name": "Slider",
@@ -10555,6 +12545,20 @@
    "also": "SliderPrimitive.Root.Props (without format)"
   }
  ],
+ "soaked-quotes": [
+  {
+   "name": "SoakedQuotes",
+   "props": [
+    {
+     "name": "quotes",
+     "type": "SoakedQuote[]",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
  "sound-toggle": [
   {
    "name": "SoundToggle",
@@ -10568,6 +12572,124 @@
     }
    ],
    "also": "ComponentProps<typeof Button> (without children, variant)"
+  }
+ ],
+ "sound-wheel": [
+  {
+   "name": "SoundWheel",
+   "props": [
+    {
+     "name": "value",
+     "type": "SoundName",
+     "required": true,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(name: SoundName) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "names",
+     "type": "SoundName[]",
+     "required": false,
+     "description": "",
+     "default": "every"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"Sound\""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "spending-limit": [
+  {
+   "name": "SpendingLimit",
+   "props": [
+    {
+     "name": "title",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The title."
+    },
+    {
+     "name": "status",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Said on the right of the title: when it stops, or that it has."
+    },
+    {
+     "name": "spenders",
+     "type": "Spender[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "limit",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": true,
+     "description": "Where the scale ends."
+    },
+    {
+     "name": "step",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "0.25"
+    },
+    {
+     "name": "running",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"EUR\""
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"en-GB\""
+    },
+    {
+     "name": "onLimitChange",
+     "type": "(limit: number) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onRunningChange",
+     "type": "(running: boolean) => void",
+     "required": false,
+     "description": "Without it there is no Pause."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof spendingLimitLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"section\"> (without title, children)"
   }
  ],
  "spinner": [
@@ -10709,6 +12831,33 @@
    "name": "SplitViewDetail",
    "props": [],
    "also": "ComponentProps<typeof ResizablePanel>"
+  }
+ ],
+ "spring-wheel": [
+  {
+   "name": "SpringWheel",
+   "props": [
+    {
+     "name": "pictures",
+     "type": "Picture[]",
+     "required": true,
+     "description": "Nine or more, so the rim is never empty."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"Pictures\""
+    },
+    {
+     "name": "onChange",
+     "type": "(index: number) => void",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children, onChange)"
   }
  ],
  "stat-card": [
@@ -10868,6 +13017,26 @@
     }
    ],
    "also": "ComponentProps<\"li\"> (without title)"
+  }
+ ],
+ "sticker-foot": [
+  {
+   "name": "StickerFoot",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": "The field's name in a submitted form."
+    },
+    {
+     "name": "stickers",
+     "type": "Sticker[]",
+     "required": true,
+     "description": "x and y are per cent of the box, turn is in degrees."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
   }
  ],
  "swatch-picker": [
@@ -11080,7 +13249,7 @@
    "props": [
     {
      "name": "variant",
-     "type": "\"default\" | \"line\"",
+     "type": "\"default\" | \"line\" | \"edges\"",
      "required": false,
      "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
@@ -11247,6 +13416,13 @@
   {
    "name": "ThemeToggle",
    "props": [
+    {
+     "name": "look",
+     "type": "\"plain\" | \"dusk\"",
+     "required": false,
+     "description": "",
+     "default": "\"plain\""
+    },
     {
      "name": "className",
      "type": "string",
@@ -12143,6 +14319,47 @@
     }
    ],
    "also": ""
+  }
+ ],
+ "work-pile": [
+  {
+   "name": "WorkPile",
+   "props": [
+    {
+     "name": "cards",
+     "type": "WorkCard[]",
+     "required": true,
+     "description": "colour is the card itself: a light one, its text is dark."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"Next in the pile\""
+    },
+    {
+     "name": "onChange",
+     "type": "(index: number) => void",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children, onChange)"
+  }
+ ],
+ "working-line": [
+  {
+   "name": "WorkingLine",
+   "props": [
+    {
+     "name": "icon",
+     "type": "React.ComponentType<{ className?: string }>",
+     "required": true,
+     "description": "The icon of the work in hand."
+    }
+   ],
+   "also": "<span>"
   }
  ],
  "your-turn": [

@@ -120,6 +120,11 @@ function ListenPlayer({
     if (audio.current?.error) fail()
   }, [fail])
 
+  // The recording can be ready before the page is, and then nobody heard how long it is.
+  React.useEffect(() => {
+    if (audio.current?.readyState) audio.current.load()
+  }, [src])
+
   const play = (fromStart = false) => {
     const sound = audio.current
     if (!sound) return onPlay?.()

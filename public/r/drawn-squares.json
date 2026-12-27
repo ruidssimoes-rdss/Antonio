@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawn-squares",
+  "title": "Drawn Squares",
+  "description": "Four equal squares, each a promise with a small drawing that draws itself when you come to it.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/drawn-squares.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Drawn Squares: four equal squares, each a promise with a small drawing that\n// draws itself when you come to it. Four drawings come with it: tell, match,\n// pay and plan. One is always drawn, so the square never looks unfinished.\n// The names carry the meaning; the drawings are hidden from a screen reader.\n// Reduced motion: a drawing is there or not, with nothing in between.\n\ntype SquareDrawing = \"tell\" | \"match\" | \"pay\" | \"plan\"\n\nfunction DrawnSquares({ squares, className, ...props }: Omit<React.ComponentProps<\"div\">, \"children\"> & { squares: { title: string; drawing: SquareDrawing }[] }) {\n  const [on, setOn] = React.useState(0)\n  return (\n    <div data-slot=\"drawn-squares\" className={cn(\"grid aspect-square w-full max-w-120 grid-cols-2 gap-px overflow-hidden rounded-2xl bg-border ring-1 ring-border\", className)} {...props}>\n      {squares.map(({ title, drawing }, i) => (\n        <button\n          key={title}\n          type=\"button\"\n          aria-pressed={on === i}\n          onPointerEnter={() => setOn(i)}\n          onFocus={() => setOn(i)}\n          onClick={() => setOn(i)}\n          className=\"relative flex flex-col justify-end bg-card p-4 text-left text-body outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset\"\n        >\n          <svg viewBox=\"0 0 120 90\" fill=\"none\" strokeWidth=\"1.4\" strokeLinecap=\"round\" aria-hidden=\"true\" className=\"absolute inset-x-3 top-3 h-2/3 w-[calc(100%-1.5rem)]\">\n            <Drawing name={drawing} on={on === i} />\n          </svg>\n          {title}\n        </button>\n      ))}\n    </div>\n  )\n}\n\nconst ease = \"duration-theme ease-drum motion-reduce:transition-none\"\n\nfunction Drawing({ name, on }: { name: SquareDrawing; on: boolean }) {\n  const line = (d: string, turn = 0) => (\n    <React.Fragment key={d}>\n      <path d={d} className=\"stroke-control-edge\" />\n      <path d={d} pathLength={1} strokeDasharray=\"1\" strokeDashoffset={on ? 0 : 1} style={{ transitionDelay: on ? `${turn * 90}ms` : \"0ms\" }} className={cn(\"stroke-foreground transition-[stroke-dashoffset]\", ease, !on && \"opacity-0\")} />\n    </React.Fragment>\n  )\n  const lit = on ? \"fill-foreground\" : \"fill-secondary\"\n  if (name === \"tell\")\n    return (\n      <>\n        {[14, 34, 56, 76].map((y, k) => line(`M34 45C60 45 60 ${y} 88 ${y}`, k))}\n        <circle cx=\"24\" cy=\"45\" r=\"10\" className=\"fill-foreground\" />\n        {[14, 34, 56, 76].map((y, k) => (\n          <circle key={y} cx=\"95\" cy={y} r=\"6\" style={{ transitionDelay: on ? `${260 + k * 90}ms` : \"0ms\" }} className={cn(\"transition-[fill]\", ease, lit)} />\n        ))}\n      </>\n    )\n  if (name === \"match\")\n    return [-16, 12, -8].map((off, k) => (\n      <rect key={off} x=\"26\" y={14 + k * 24} width=\"68\" height=\"13\" rx=\"6.5\" style={{ translate: `${on ? 0 : off}px`, transitionDelay: `${k * 60}ms` }} className={cn(\"transition-[translate,fill]\", ease, lit)} />\n    ))\n  if (name === \"pay\")\n    return (\n      <>\n        <rect x=\"26\" y=\"20\" width=\"68\" height=\"46\" rx=\"6\" className=\"stroke-control-edge\" />\n        <path d=\"M26 34H94\" className=\"stroke-control-edge\" />\n        {line(\"M50 51L58 58L73 43\", 1)}\n      </>\n    )\n  return Array.from({ length: 20 }, (_, k) => {\n    const [x, y] = [k % 5, Math.floor(k / 5)]\n    return <rect key={k} x={22 + x * 16} y={12 + y * 18} width=\"12\" height=\"14\" rx=\"3\" style={{ transitionDelay: on ? `${(x + y) * 50}ms` : \"0ms\" }} className={cn(\"transition-[fill]\", ease, (k * 7) % 5 < 2 ? lit : \"fill-secondary\")} />\n  })\n}\n\nexport { DrawnSquares }\nexport type { SquareDrawing }\n",
+      "type": "registry:ui",
+      "target": "@ui/drawn-squares.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.14.0"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "preview-menu",
+  "title": "preview-menu",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/context-menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/preview-menu.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { CheckIcon } from \"@/components/icons\"\nimport { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from \"@/components/ui/context-menu\"\n\n// Preview Menu: a Context Menu on a picture that shows what an action will do\n// before it is done. Pointing at a row, or reaching it with the arrow keys,\n// does it to the picture; leaving puts it back; pressing keeps it. The app\n// draws the picture from the list of actions it is handed.\n// It opens by a right click, a long press, a click or Enter.\n\ntype PreviewAction = { id: string; label: string; icon?: React.ReactNode }\n\nfunction PreviewMenu({\n  label,\n  actions,\n  value,\n  onValueChange,\n  className,\n  children,\n  ...props\n}: Omit<React.ComponentProps<\"button\">, \"children\" | \"value\"> & {\n  // What the picture is, for a screen reader.\n  label: string\n  actions: PreviewAction[]\n  // The ids of the actions that are on.\n  value: string[]\n  onValueChange: (value: string[]) => void\n  children: (shown: string[]) => React.ReactNode\n}) {\n  const [at, setAt] = React.useState<string | null>(null)\n  const swap = (id: string) => (value.includes(id) ? value.filter((each) => each !== id) : [...value, id])\n  return (\n    <ContextMenu onOpenChange={(open) => !open && setAt(null)}>\n      <ContextMenuTrigger asChild>\n        <button\n          type=\"button\"\n          data-slot=\"preview-menu\"\n          aria-label={label}\n          aria-haspopup=\"menu\"\n          onClick={(event) => {\n            const box = event.currentTarget.getBoundingClientRect()\n            const byKey = event.detail === 0\n            event.currentTarget.dispatchEvent(\n              new MouseEvent(\"contextmenu\", { bubbles: true, cancelable: true, clientX: byKey ? box.left + box.width / 2 : event.clientX, clientY: byKey ? box.top + box.height / 2 : event.clientY })\n            )\n          }}\n          className={cn(\"block outline-none focus-visible:ring-3 focus-visible:ring-ring/50\", className)}\n          {...props}\n        >\n          {children(at === null ? value : swap(at))}\n        </button>\n      </ContextMenuTrigger>\n      <ContextMenuContent className=\"w-48\">\n        {actions.map(({ id, label: name, icon }) => (\n          <ContextMenuItem\n            key={id}\n            aria-label={value.includes(id) ? `${name}, on` : undefined}\n            closeOnClick={false}\n            onFocus={() => setAt(id)}\n            onBlur={() => setAt(null)}\n            onClick={() => {\n              onValueChange(swap(id))\n              setAt(null)\n            }}\n          >\n            {icon}\n            {name}\n            {value.includes(id) && <CheckIcon className=\"ml-auto\" />}\n          </ContextMenuItem>\n        ))}\n      </ContextMenuContent>\n    </ContextMenu>\n  )\n}\n\nexport { PreviewMenu }\nexport type { PreviewAction }\n",
+      "type": "registry:ui",
+      "target": "@ui/preview-menu.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.14.0"
+  }
+}

@@ -5,6 +5,7 @@ import { UnderlineIcon } from "@/components/site-icons"
 import { Toggle } from "@/components/ui/toggle"
 
 import { Board, BoardGroup } from "./board"
+import { LikeButtonExample } from "./relatives"
 import { Row } from "./row"
 
 function ToggleDemo() {
@@ -53,6 +54,7 @@ function ToggleDemo() {
         Save the spot
       </Toggle>
     </Row>
+      <LikeButtonExample />
     </>
   )
 }

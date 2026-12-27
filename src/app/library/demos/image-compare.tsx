@@ -2,6 +2,7 @@ import { useId } from "react"
 
 import { ImageCompare } from "@/components/ui/image-compare"
 
+import { BendingCompareExample } from "./relatives"
 import { Row } from "./row"
 
 // Ericeira at dawn, drawn in code from the theme's tokens: the same scene
@@ -63,6 +64,7 @@ function ImageCompareDemo() {
           className="max-w-xs"
         />
       </Row>
+      <BendingCompareExample />
     </>
   )
 }

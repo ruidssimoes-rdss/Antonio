@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { Toaster, toast } from "@/components/ui/toast"
 
+import { NoticePileExample } from "./relatives"
 import { Row } from "./row"
 
 function showWithAction() {
@@ -121,6 +122,7 @@ function ToastDemo() {
         Tag release
       </Button>
     </Row>
+      <NoticePileExample />
     </>
   )
 }

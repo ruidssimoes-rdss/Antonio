@@ -237,8 +237,12 @@ const blocks: Block[] = [
     description: "The top of a site: brand, four links and one action.",
     file: "src/components/blocks/site-nav.tsx",
     Block: SiteNavBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "bar", label: "Bar" },
+      { value: "picture", label: "On a picture" },
+    ],
     use: [
-      "Parts: The current link marked; on a phone the links fold into a Sheet.",
+      "Parts: The current link marked; on a phone the links fold into a Sheet. On a picture, an Opening Bar that opens into the menu.",
       "The first thing on every page of a product's site, the same on each.",
       "Four links at most and one action; anything more belongs in the Footer.",
     ],
@@ -254,9 +258,10 @@ const blocks: Block[] = [
     states: [
       { value: "monthly", label: "Monthly" },
       { value: "yearly", label: "Yearly" },
+      { value: "build", label: "Build a price" },
     ],
     use: [
-      "Parts: A Section header and three plain Cards, the popular one marked.",
+      "Parts: A Section header and three plain Cards, the popular one marked. Or a Price Builder, for what is priced by size.",
       "The prices page, or the part of a page that asks people to choose.",
       "Three plans, one marked as popular; each with three points and one action.",
     ],
@@ -525,9 +530,10 @@ const blocks: Block[] = [
     states: [
       { value: "waiting", label: "Waiting" },
       { value: "decided", label: "Decided" },
+      { value: "working", label: "Working" },
     ],
     use: [
-      "Parts: What it found in a trace, the answer in plain words, then one list: each change old beside new, and last the row that waits, with its answers in it.",
+      "Parts: What it found in a trace, the answer in plain words, then one list: each change old beside new, and last the row that waits, with its answers in it. While it works, a Job Tree with the branch that asks.",
       "Any work an assistant does that a person signs off: moving lessons, refunds, messages to customers.",
       "A Button for what can be undone; Hold to Confirm for what cannot, such as money going back.",
     ],

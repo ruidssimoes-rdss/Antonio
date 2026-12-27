@@ -8,6 +8,7 @@ import {
   AvatarGroupCount,
 } from "@/components/ui/avatar"
 
+import { FaceRingExample } from "./relatives"
 import { Row } from "./row"
 
 const avatarSizes = ["sm", "default", "lg"] as const
@@ -83,6 +84,7 @@ function AvatarDemo() {
         </AvatarGroupCount>
       </AvatarGroup>
     </Row>
+      <FaceRingExample />
     </>
   )
 }

@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { Rating, RatingDisplay } from "@/components/ui/rating"
 
+import { RatingBarExample } from "./relatives"
 import { Row } from "./row"
 
 function RatingDemo() {
@@ -40,6 +41,7 @@ function RatingDemo() {
       <Row label="Disabled">
         <Rating aria-label="Rate the Private lesson, disabled" defaultValue={4} disabled />
       </Row>
+      <RatingBarExample />
     </>
   )
 }

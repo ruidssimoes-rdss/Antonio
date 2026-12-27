@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bending-compare",
+  "title": "bending-compare",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/use-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/bending-compare.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { Spring, clamp, drawCover, loadPicture, prefersReducedMotion, toward, useDrag, usePaint, type Picture } from \"@/components/ui/use-motion\"\n\n// Bending Compare: two pictures of one thing on either side of a line that\n// gives as you pull it, like a cord, and springs straight when it stops. For\n// a page that shows off the change; Image Compare is for judging it.\n// The arrow keys move the line five hundredths, Home and End to an edge.\n// Reduced motion: the line stays straight.\n\nfunction BendingCompare({\n  before,\n  after,\n  label = \"Before and after\",\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  // On the left, and on the right.\n  before: Picture\n  after: Picture\n  label?: string\n}) {\n  const [value, setValue] = React.useState(50)\n  const canvas = React.useRef<HTMLCanvasElement>(null)\n  const line = React.useRef({ at: 0.5, to: 0.5, bow: new Spring(0, 260, 11) })\n  const move = (to: number) => {\n    line.current.to = clamp(to, 0.03, 0.97)\n    setValue(Math.round(line.current.to * 100))\n  }\n  const drag = useDrag({ down: ({ x, w }) => move(x / w), move: ({ x, w }) => move(x / w) })\n  usePaint(canvas, (c, w, h, dt) => {\n    const it = line.current\n    const still = prefersReducedMotion(c.canvas)\n    const was = it.at\n    it.at = toward(it.at, it.to, dt, 8)\n    it.bow.to = clamp(((was - it.at) / Math.max(dt, 0.004)) * w * 0.05, -w * 0.18, w * 0.18)\n    const bow = still ? 0 : it.bow.step(dt)\n    const x = it.at * w\n    const cord = () => {\n      c.moveTo(x, 0)\n      c.quadraticCurveTo(x + bow * 2, h / 2, x, h)\n    }\n    drawCover(c, loadPicture(before.src), 0, 0, w, h)\n    c.save()\n    c.beginPath()\n    cord()\n    c.lineTo(w, h)\n    c.lineTo(w, 0)\n    c.clip()\n    drawCover(c, loadPicture(after.src), 0, 0, w, h)\n    c.restore()\n    c.strokeStyle = c.fillStyle = \"#ffffff\"\n    c.lineWidth = 2\n    c.beginPath()\n    cord()\n    c.stroke()\n    c.beginPath()\n    c.arc(x + bow, h / 2, 17, 0, 7)\n    c.fill()\n    c.strokeStyle = \"#202020\"\n    c.lineWidth = 1.5\n    c.lineCap = c.lineJoin = \"round\"\n    c.beginPath()\n    for (const side of [-1, 1]) {\n      c.moveTo(x + bow + side * 4, h / 2 - 4)\n      c.lineTo(x + bow + side * 8, h / 2)\n      c.lineTo(x + bow + side * 4, h / 2 + 4)\n    }\n    c.stroke()\n  })\n  return (\n    <div\n      data-slot=\"bending-compare\"\n      role=\"slider\"\n      tabIndex={0}\n      aria-label={label}\n      aria-valuemin={0}\n      aria-valuemax={100}\n      aria-valuenow={value}\n      aria-valuetext={`${before.name} ${value}%, ${after.name} ${100 - value}%`}\n      onKeyDown={(event) => {\n        const to = { ArrowRight: line.current.to + 0.05, ArrowLeft: line.current.to - 0.05, Home: 0, End: 1 }[event.key]\n        if (to === undefined) return\n        event.preventDefault()\n        move(to)\n      }}\n      {...drag}\n      className={cn(\"aspect-square w-full max-w-96 cursor-ew-resize touch-pan-y overflow-hidden rounded-2xl bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50\", className)}\n      {...props}\n    >\n      <canvas ref={canvas} aria-hidden=\"true\" className=\"block size-full\" />\n    </div>\n  )\n}\n\nexport { BendingCompare }\n",
+      "type": "registry:ui",
+      "target": "@ui/bending-compare.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.14.0"
+  }
+}

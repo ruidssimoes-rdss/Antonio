@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "falling-pictures",
+  "title": "Falling Pictures",
+  "description": "A title that pictures fall out of as the pointer moves. They bounce once and are gone.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/use-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/falling-pictures.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { clamp, drawCover, loadPicture, prefersReducedMotion, usePaint, type Picture } from \"@/components/ui/use-motion\"\n\n// Falling Pictures: a title that pictures fall out of. They drop from the\n// pointer or the finger as it moves, bounce once on the floor and are gone.\n// The title stays readable and can be selected, because the pictures never\n// take a press. Once on a site.\n// Reduced motion: nothing falls, and the title is all there is.\n\nconst side = 92\nconst apart = 64\nconst most = 22\n\ntype Falling = { x: number; y: number; vx: number; vy: number; turn: number; spin: number; src: string; hit: boolean; age: number }\n\nfunction FallingPictures({ pictures, className, children, ...props }: React.ComponentProps<\"div\"> & { pictures: Picture[] }) {\n  const canvas = React.useRef<HTMLCanvasElement>(null)\n  const falling = React.useRef<Falling[]>([])\n  const last = React.useRef({ x: 0, y: 0, count: 0 })\n  const drop = (event: React.PointerEvent, always = false) => {\n    if (prefersReducedMotion(canvas.current)) return\n    const box = event.currentTarget.getBoundingClientRect()\n    const [x, y] = [event.clientX - box.left, event.clientY - box.top]\n    const [dx, dy] = [x - last.current.x, y - last.current.y]\n    const far = Math.hypot(dx, dy)\n    if (far < apart && !always) return\n    // A jump is a finger put down somewhere else, not a throw.\n    const thrown = far < 400\n    if (thrown || always)\n      falling.current.push({\n        x,\n        y,\n        vx: thrown ? clamp(dx * 2.4, -260, 260) : 0,\n        vy: (thrown ? clamp(dy * 2, -260, 120) : 0) - 160,\n        turn: 0,\n        spin: thrown ? clamp(dx * 0.012, -1.6, 1.6) : 0.4,\n        src: pictures[(last.current.count * 5) % pictures.length].src,\n        hit: false,\n        age: 0,\n      })\n    if (falling.current.length > most) falling.current.shift()\n    last.current = { x, y, count: last.current.count + 1 }\n  }\n  usePaint(canvas, (c, _, h, dt) => {\n    for (const it of falling.current) {\n      it.age += dt\n      it.vy += 1500 * dt\n      it.x += it.vx * dt\n      it.y += it.vy * dt\n      it.turn += it.spin * dt\n      if (!it.hit && it.y > h - side / 2) {\n        it.y = h - side / 2\n        it.vy *= -0.46\n        it.spin *= -1.4\n        it.hit = true\n      }\n      const size = 0.4 + 0.6 * Math.min(1, it.age / 0.16)\n      c.save()\n      c.translate(it.x, it.y)\n      c.rotate(it.turn)\n      c.scale(size, size)\n      c.beginPath()\n      c.roundRect(-side / 2, -side / 2, side, side, 8)\n      c.clip()\n      drawCover(c, loadPicture(it.src), -side / 2, -side / 2, side, side)\n      c.restore()\n    }\n    falling.current = falling.current.filter(({ y }) => y < h + side)\n  })\n  return (\n    <div data-slot=\"falling-pictures\" onPointerMove={drop} onPointerDown={(event) => drop(event, true)} className={cn(\"relative flex h-96 w-full touch-pan-y items-center justify-center overflow-hidden text-center\", className)} {...props}>\n      {children}\n      <canvas ref={canvas} aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0 size-full\" />\n    </div>\n  )\n}\n\nexport { FallingPictures }\n",
+      "type": "registry:ui",
+      "target": "@ui/falling-pictures.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.14.0"
+  }
+}

@@ -23,6 +23,7 @@ import {
   type EmptyKind,
 } from "@/components/ui/empty"
 
+import { MailEnvelopeExample } from "./relatives"
 import { Row } from "./row"
 
 // The six kinds, each with its own tile colour, at size card.
@@ -170,6 +171,7 @@ function EmptyDemo() {
         </EmptyHeader>
       </Empty>
     </Row>
+      <MailEnvelopeExample />
     </>
   )
 }
