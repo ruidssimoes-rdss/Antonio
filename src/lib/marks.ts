@@ -252,13 +252,17 @@ const interfaceSounds = (kind: MarkKind, pages: string[]): Mark[] =>
 const invoicing = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-26", release: "6.10.0" }))
 
-// 6.14.0, 27 Dec 2026: an app on a phone and on a tablet.
+// 6.15.0, 27 Dec 2026: an app on a phone and on a tablet.
 const touchApps = (kind: MarkKind, pages: string[]): Mark[] =>
-  pages.map((page) => ({ page, kind, date: "2026-12-27", release: "6.14.0" }))
+  pages.map((page) => ({ page, kind, date: "2026-12-27", release: "6.15.0" }))
 
 // 6.11.0, 27 Dec 2026: a chapter opens on its cover, with nothing laid over it.
 const covers = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-27", release: "6.11.0" }))
+
+// 6.14.0, 27 Dec 2026: pieces at work, showpieces, and a relative on older pages.
+const drawn = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-27", release: "6.14.0" }))
 
 // 6.12.0, 27 Dec 2026: a test as a conversation.
 const chatted = (kind: MarkKind, pages: string[]): Mark[] =>
@@ -469,7 +473,7 @@ const marks: Mark[] = [
   ...narrated("updated", ["library/read-along-player", "blocks/read-along-lesson"]),
   // 6.10.0: the invoicing pieces and screens, and a phone's foot and Back.
   ...invoicing("new", ["library/invoice", "library/invoice-lines", "library/paper", "library/totals", "blocks/invoices", "blocks/invoice-page"]),
-  // 6.14.0: a sheet over the sky, its bar of icons, and lines that fold.
+  // 6.15.0: a sheet over the sky, its bar of icons, and lines that fold.
   ...touchApps("new", ["library/day-line"]),
   ...touchApps("updated", ["library/app-shell", "library/data-table", "library/table", "library/toast", "library/stat-card", "library/item", "library/avatar", "library/checkbox", "library/description-list", "library/toggle-group", "library/button", "blocks/reconciliation", "blocks/starter-detail", "blocks/starter-overview", "blocks/starter-list", "blocks/messages", "blocks/week", "blocks/invoices"]),
   // 6.11.0: Intro Card, Scene and the screens they open.
@@ -478,6 +482,9 @@ const marks: Mark[] = [
   ...chatted("new", ["library/chat-test", "library/chat-question", "blocks/chapter-test"]),
   // 6.13.0: half points, mark as you go, the app's own marking, a docked bar, an opening that fills the window.
   ...marking("updated", ["library/listen-player", "library/answer-field", "library/word-tiles", "library/intro-card", "library/toolbar", "library/course-frame"]),
+  // 6.14.0: thirty-eight new pieces, and one more example on the pages of their relatives.
+  ...drawn("new", ["library/job-tree", "library/activity-strip", "library/spending-limit", "library/call-card", "library/site-fill", "library/setup-view", "library/picture-questions", "library/opening-bar", "library/page-lines", "library/quick-question", "library/drop-note", "library/slide-to-confirm", "library/discount-code", "library/price-builder", "library/share-drip", "library/hand-fan", "library/picture-row", "library/lamp-table", "library/bay-window", "library/picture-ball", "library/curved-wall", "library/hanging-cloth", "library/paper-swallow", "library/radio-dial", "library/book-shelf", "library/folder-stack", "library/soaked-quotes", "library/sand-words", "library/work-pile", "library/coast-walk", "library/five-suns", "library/dropped-prints", "library/falling-pictures", "library/sky-hero", "library/sticker-foot", "library/letter-name", "library/feature-shows", "library/drawn-squares"]),
+  ...drawn("updated", ["library/spinner", "library/prompt-box", "library/toast", "library/rating", "library/toggle", "library/copy-button", "library/kbd", "library/sounds", "library/narrator", "library/listen-player", "library/calendar", "library/timeline", "library/command", "library/stepper", "library/context-menu", "library/sidebar", "library/avatar", "library/chart", "library/empty", "library/media-slot", "library/navigation-menu", "library/lightbox", "library/image-compare", "library/corner-fold", "library/stat-row", "library/prose", "library/halftone-field", "library/glass-mark", "library/carousel", "library/reader", "library/tabs", "library/theme-toggle", "blocks/agent-approval", "blocks/pricing", "blocks/site-nav"]),
   ...pageColour("updated", ["get-started", "library/button", "library/bubble", "library/chart", "library/switch", "library/slider"]),
 ]
 

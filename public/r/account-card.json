@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "account-card",
+  "title": "account-card",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/account-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { ChevronUpIcon } from \"@/components/icons\"\n\n// Account Card: the person who is signed in, at the foot of a Sidebar. The\n// card itself grows up into its menu, so the menu never covers who you are.\n// Give it Account Card Items, or a label with a Switch in it.\n// Escape and a press outside fold it. Reduced motion: it opens at once.\n\nfunction AccountCard({\n  media,\n  name,\n  detail,\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"div\"> & {\n  // The face: an Avatar.\n  media: React.ReactNode\n  name: string\n  detail?: React.ReactNode\n}) {\n  const [open, setOpen] = React.useState(false)\n  const root = React.useRef<HTMLDivElement>(null)\n  const id = React.useId()\n  React.useEffect(() => {\n    if (!open) return\n    const outside = (event: PointerEvent) => !root.current?.contains(event.target as Node) && setOpen(false)\n    document.addEventListener(\"pointerdown\", outside)\n    return () => document.removeEventListener(\"pointerdown\", outside)\n  }, [open])\n  return (\n    <div\n      ref={root}\n      data-slot=\"account-card\"\n      onKeyDown={(event) => {\n        if (event.key !== \"Escape\" || !open) return\n        setOpen(false)\n        root.current?.querySelector<HTMLElement>(\"[aria-expanded]\")?.focus()\n      }}\n      className={cn(\"overflow-hidden rounded-xl text-sm transition-[background-color,box-shadow] duration-move ease-even\", open ? \"bg-popover shadow-paper\" : \"bg-secondary\", className)}\n      {...props}\n    >\n      <div id={id} inert={!open} className={cn(\"grid transition-[grid-template-rows,opacity] duration-move ease-drum motion-reduce:transition-none\", open ? \"grid-rows-[1fr]\" : \"grid-rows-[0fr] opacity-0\")}>\n        <div className=\"min-h-0 overflow-hidden\">\n          <div className=\"border-b p-1\">{children}</div>\n        </div>\n      </div>\n      <button\n        type=\"button\"\n        aria-expanded={open}\n        aria-controls={id}\n        onClick={() => setOpen(!open)}\n        className=\"flex h-14 w-full items-center gap-3 rounded-xl px-3 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset\"\n      >\n        {media}\n        <span className=\"min-w-0 flex-1\">\n          <span className=\"block truncate\">{name}</span>\n          {detail && <span className=\"block truncate text-muted-foreground\">{detail}</span>}\n        </span>\n        <ChevronUpIcon className={cn(\"size-4 shrink-0 transition-[rotate] duration-move ease-drum motion-reduce:transition-none\", open && \"rotate-180\")} />\n      </button>\n    </div>\n  )\n}\n\nconst row = \"flex min-h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left outline-none hover:bg-popover-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset pointer-coarse:min-h-11 [&_svg]:size-4 [&_svg]:shrink-0\"\nfunction AccountCardItem({ className, ...props }: React.ComponentProps<\"button\">) {\n  return <button type=\"button\" data-slot=\"account-card-item\" className={cn(row, className)} {...props} />\n}\n\nexport { AccountCard, AccountCardItem }\n",
+      "type": "registry:ui",
+      "target": "@ui/account-card.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.15.0"
+  }
+}

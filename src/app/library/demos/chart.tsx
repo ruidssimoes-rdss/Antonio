@@ -23,6 +23,7 @@ import {
   type ChartStripPart,
 } from "@/components/ui/chart"
 
+import { PeopleChartExample, ReturnChartExample } from "./relatives"
 import { Row } from "./row"
 
 const lessonsData = [
@@ -363,6 +364,8 @@ function ChartDemo() {
         </LineChart>
       </ChartContainer>
     </Row>
+      <PeopleChartExample />
+      <ReturnChartExample />
     </>
   )
 }

@@ -8,6 +8,7 @@ import { ReaderNext, ReaderSection, ReaderTable } from "@/components/ui/reader"
 
 import { useDemoTheme } from "./demo-theme"
 import { handbook } from "./reading-sample"
+import { PocketMagazineExample } from "./relatives"
 import { Row } from "./row"
 
 const popUp = handbook.find((each) => each.id === "pop-up")!
@@ -35,6 +36,7 @@ function ReaderDemo() {
           />
         </ReadingColumn>
       </Row>
+      <PocketMagazineExample />
     </>
   )
 }

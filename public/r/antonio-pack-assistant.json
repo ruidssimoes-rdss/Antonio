@@ -5,9 +5,11 @@
   "description": "Conversations with an assistant: messages, the composer, its state and the steps it took. Every piece and block in António's Assistant pack, with the theme.",
   "registryDependencies": [
     "@antonio/antonio-theme",
+    "@antonio/activity-strip",
     "@antonio/agent-approval",
     "@antonio/bubble",
     "@antonio/context-meter",
+    "@antonio/job-tree",
     "@antonio/marker",
     "@antonio/message",
     "@antonio/message-scroller",
@@ -17,6 +19,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.14.0"
+    "release": "6.15.0"
   }
 }

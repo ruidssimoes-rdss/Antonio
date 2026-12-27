@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spring-wheel",
+  "title": "spring-wheel",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/use-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/spring-wheel.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { Spring, clamp, prefersReducedMotion, toward, useDrag, useFrame, wrap, type Picture } from \"@/components/ui/use-motion\"\n\n// Spring Wheel: pictures on the rim of a large wheel, each joined to the next\n// by a spring: pull one and the others catch up in turn. It always rests with\n// one at the top, and its name over it. Carousel is for things to read.\n// The arrow keys and a press at either side turn it.\n// Reduced motion: the wheel turns as one piece.\n\nfunction SpringWheel({ pictures, label = \"Pictures\", onChange, className, ...props }: Omit<React.ComponentProps<\"div\">, \"children\" | \"onChange\"> & {\n  // Nine or more, so the rim is never empty.\n  pictures: Picture[]\n  label?: string\n  onChange?: (index: number) => void\n}) {\n  const count = pictures.length\n  const root = React.useRef<HTMLDivElement>(null)\n  const wheel = React.useRef({ at: 0, lead: 0, side: 1, held: false, springs: [] as Spring[] })\n  const [shown, setShown] = React.useState(0)\n  useFrame(root, (dt) => {\n    const it = wheel.current\n    while (it.springs.length < count) it.springs.push(new Spring(it.lead, 340, 24))\n    const still = prefersReducedMotion(root.current)\n    it.lead = it.held ? it.at : toward(it.lead, Math.round(it.at), dt, 7)\n    // From the side that is pulled, each follows the one before it.\n    let before = it.lead\n    for (let n = 0; n < count; n++) {\n      const spring = it.springs[it.side > 0 ? n : count - 1 - n]\n      spring.to = before\n      before = still ? spring.jump(it.lead) : spring.step(dt)\n    }\n    root.current?.querySelectorAll<HTMLElement>(\"[data-card]\").forEach((card, i) => {\n      const away = wrap(i - it.springs[i].x + count / 2, count) - count / 2\n      card.style.transform = `rotate(${away * 13}deg)`\n      card.style.opacity = Math.abs(away) > 4.4 ? \"0\" : \"1\"\n      card.style.zIndex = String(20 - Math.round(Math.abs(away) * 2))\n    })\n    const top = wrap(Math.round(it.lead), count)\n    if (top !== shown) {\n      setShown(top)\n      onChange?.(top)\n    }\n  })\n  const step = (by: number) => {\n    wheel.current.side = -by\n    wheel.current.at = Math.round(wheel.current.at) + by\n  }\n  const drag = useDrag({\n    down: () => {\n      wheel.current.held = true\n    },\n    move: ({ dx }) => {\n      if (dx) wheel.current.side = dx < 0 ? -1 : 1\n      wheel.current.at -= dx / 130\n    },\n    up: ({ x, w, vx }, moved) => {\n      wheel.current.held = false\n      if (moved) wheel.current.at = Math.round(wheel.current.at - clamp(vx / 900, -2, 2))\n      else if (Math.abs(x - w / 2) > 60) step(x > w / 2 ? 1 : -1)\n    },\n  })\n  return (\n    <div\n      ref={root}\n      data-slot=\"spring-wheel\"\n      role=\"slider\"\n      tabIndex={0}\n      aria-label={label}\n      aria-valuemin={1}\n      aria-valuemax={count}\n      aria-valuenow={shown + 1}\n      aria-valuetext={pictures[shown].name}\n      onKeyDown={(event) => {\n        const by = { ArrowRight: 1, ArrowLeft: -1 }[event.key]\n        if (!by) return\n        event.preventDefault()\n        step(by)\n      }}\n      {...drag}\n      className={cn(\"relative h-110 w-full cursor-grab touch-pan-y overflow-hidden rounded-xl outline-none active:cursor-grabbing focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset\", className)}\n      {...props}\n    >\n      <p key={shown} aria-hidden=\"true\" className=\"absolute inset-x-0 top-8 text-center text-heading font-(--weight-display) animate-in fade-in-0 duration-quick\">\n        {pictures[shown].name}\n      </p>\n      {pictures.map(({ src }, i) => (\n        <div key={src} data-card style={{ transformOrigin: \"50% 720px\" }} className=\"absolute top-[24%] left-1/2 -ml-19 h-50 w-38\">\n          {/* eslint-disable-next-line @next/next/no-img-element */}\n          <img src={src} alt=\"\" draggable={false} className=\"size-full rounded-xl object-cover\" />\n        </div>\n      ))}\n    </div>\n  )\n}\n\nexport { SpringWheel }\n",
+      "type": "registry:ui",
+      "target": "@ui/spring-wheel.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.15.0"
+  }
+}

@@ -29,17 +29,17 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "6.14.0",
+    "release": "6.15.0",
     "changes": [
       {
         "date": "2026-12-27",
-        "version": "6.14.0",
+        "version": "6.15.0",
         "kind": "Updated",
         "text": "on a phone each stands on the sky with its own figure. The Overview starter opens on the day; its report is the state `figures`. The Detail starter is one column, its details behind a button."
       },
       {
         "date": "2026-12-27",
-        "version": "6.14.0",
+        "version": "6.15.0",
         "kind": "Updated",
         "text": "the plus and the main buttons do their job, with Undo in the toast: book someone, write to them, move a lesson, add a student, mark a booking paid. Each screen has one main button."
       }

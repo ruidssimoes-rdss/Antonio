@@ -6,6 +6,7 @@ import { CornerFold, CornerFoldMark } from "@/components/ui/corner-fold"
 import { PageStrip } from "@/components/ui/page-strip"
 
 import { handbook } from "./reading-sample"
+import { PageFoldExample } from "./relatives"
 import { Row } from "./row"
 
 function PageStripDemo() {
@@ -63,6 +64,7 @@ function CornerFoldDemo() {
           <CornerFoldMark className="size-3.5" />
         </div>
       </Row>
+      <PageFoldExample />
     </>
   )
 }

@@ -8,6 +8,7 @@ import { BookmarkIcon } from "@/components/icons"
 import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon, BoxIcon, FileWarningIcon, UnderlineIcon } from "@/components/site-icons"
 import { Tile, TileIcon } from "@/components/tile"
 import { miniaturesLearning } from "./miniatures-learning"
+import { miniaturesShowpieces } from "./miniatures-showpieces"
 import { Prose } from "@/components/ui/prose"
 import { Inspector, InspectorItem } from "@/components/ui/inspector"
 import { SwatchPicker, swatchSets } from "@/components/ui/swatch-picker"
@@ -3335,6 +3336,7 @@ const miniatures: Record<string, Miniature> = {
   ...miniaturesE,
   ...miniaturesF,
   ...miniaturesLearning,
+  ...miniaturesShowpieces,
   badge: BadgeMini,
   button: ButtonMini,
   checkbox: CheckboxMini,

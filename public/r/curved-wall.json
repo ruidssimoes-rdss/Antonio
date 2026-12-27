@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "curved-wall",
+  "title": "Curved Wall",
+  "description": "Two rows of pictures on a wall that bends round you and goes past slowly.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/use-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/curved-wall.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { isReady, loadPicture, prefersReducedMotion, toward, useDrag, usePaint, wrap, type Picture } from \"@/components/ui/use-motion\"\n\n// Curved Wall: two rows of pictures on a wall that bends round you. It goes\n// past slowly by itself, and faster when it is thrown. A background or a band\n// across a page, not a gallery: nothing on it can be opened.\n// The arrow keys walk along it. Reduced motion: it only moves by hand.\n\nconst gap = 12\nconst round = 10\n\nfunction CurvedWall({ pictures, label = \"A wall of pictures\", className, ...props }: Omit<React.ComponentProps<\"div\">, \"children\"> & { pictures: Picture[]; label?: string }) {\n  const canvas = React.useRef<HTMLCanvasElement>(null)\n  const wall = React.useRef({ x: 0, v: 22, held: false })\n  const drag = useDrag({\n    down: () => Object.assign(wall.current, { held: true, v: 0 }),\n    move: ({ dx }) => {\n      wall.current.x -= dx\n    },\n    up: ({ vx }) => Object.assign(wall.current, { held: false, v: -vx }),\n  })\n  usePaint(canvas, (c, w, h, dt) => {\n    const it = wall.current\n    if (!it.held) {\n      it.v = toward(it.v, prefersReducedMotion(c.canvas) ? 0 : 22, dt, 1.6)\n      it.x += it.v * dt\n    }\n    const size = h * 0.44\n    const half = w / 2\n    // One thin upright strip at a time, each as far away as the wall is there.\n    const strip = 0.5\n    for (let at = 0; at < w; at += strip) {\n      const angle = ((at - half) / half) * 0.95\n      const near = 1 + (1 / Math.cos(angle) - 1) * 1.15\n      const along = it.x + Math.tan(angle) * half * 0.72\n      const column = Math.floor(along / (size + gap))\n      const off = along - column * (size + gap)\n      if (off > size) continue\n      const edge = Math.min(off, size - off)\n      const cut = edge < round ? round - Math.sqrt(round * round - (round - edge) ** 2) : 0\n      for (const row of [0, 1]) {\n        const picture = loadPicture(pictures[wrap(column * 3 + row * 11, pictures.length)].src)\n        if (!isReady(picture)) continue\n        const full = Math.min(picture.naturalWidth, picture.naturalHeight)\n        const tall = size * near\n        const top = row ? h / 2 + (gap / 2) * near : h / 2 - (gap / 2) * near - tall\n        c.drawImage(picture, (picture.naturalWidth - full) / 2 + (off / size) * full * 0.999, (cut / size) * full, Math.max(1, (full / size) * strip * 0.6), full * (1 - (2 * cut) / size), at, top + cut * near, strip + 0.3, tall - 2 * cut * near)\n      }\n    }\n  })\n  return (\n    <div\n      data-slot=\"curved-wall\"\n      role=\"img\"\n      aria-label={label}\n      tabIndex={0}\n      onKeyDown={(event) => {\n        const by = event.key === \"ArrowRight\" ? 1 : event.key === \"ArrowLeft\" ? -1 : 0\n        if (!by) return\n        event.preventDefault()\n        wall.current.v = by * 520\n      }}\n      {...drag}\n      className={cn(\"h-96 w-full cursor-grab touch-pan-y overflow-hidden outline-none active:cursor-grabbing focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset\", className)}\n      {...props}\n    >\n      <canvas ref={canvas} aria-hidden=\"true\" className=\"block size-full\" />\n    </div>\n  )\n}\n\nexport { CurvedWall }\n",
+      "type": "registry:ui",
+      "target": "@ui/curved-wall.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.15.0"
+  }
+}

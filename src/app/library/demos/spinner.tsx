@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { Spinner, type SpinnerVariant } from "@/components/ui/spinner"
 
+import { WorkingLineExample } from "./relatives"
 import { Row } from "./row"
 
 const looks: { variant: SpinnerVariant; name: string }[] = [
@@ -33,6 +34,7 @@ function SpinnerDemo() {
           <Spinner className="size-6" />
         </div>
       </Row>
+      <WorkingLineExample />
     </>
   )
 }

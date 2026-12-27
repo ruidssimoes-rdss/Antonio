@@ -14,6 +14,7 @@ import {
   PageHeaderTitle,
 } from "@/components/ui/page-header"
 import { PageSection, PageSections } from "@/components/ui/page-column"
+import { PriceBuilder } from "@/components/ui/price-builder"
 import { RollingCounter } from "@/components/ui/rolling-counter"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { SiteColumn } from "@/components/ui/site-column"
@@ -22,10 +23,11 @@ import { Text } from "@/components/ui/text"
 // Pricing: a Section header with a Segmented Control for monthly or yearly
 // billing, then three plans as Cards in the plain look, the popular one
 // marked with a Badge on its title row. Each has its price on a Rolling
-// Counter, a short list and one action. Two states, monthly and yearly; the
-// switch moves between them and tells onStateChange.
+// Counter, a short list and one action. Three states: monthly and yearly,
+// which the switch moves between and tells onStateChange, and build, for what
+// is priced by size: a Price Builder in place of the plans.
 
-type PricingState = "monthly" | "yearly"
+type PricingState = "monthly" | "yearly" | "build"
 
 const plans = [
   {
@@ -51,6 +53,44 @@ const plans = [
 
 const euros = { style: "currency", currency: "EUR", maximumFractionDigits: 0 } satisfies Intl.NumberFormatOptions
 
+const extras = [
+  { id: "lunch", label: "Lunch on the beach" },
+  { id: "photos", label: "Photographs" },
+  { id: "van", label: "The van from Lisbon" },
+]
+
+function PriceForACompany() {
+  return (
+    <SiteColumn>
+      <PageSections>
+        <PageSection className="gap-6">
+          <PageHeader align="center">
+            <PageHeaderContent>
+              <PageHeaderTitle level={2} size="heading">A day for your company</PageHeaderTitle>
+              <PageHeaderDescription>Gear, teachers and dry towels are in every price.</PageHeaderDescription>
+            </PageHeaderContent>
+          </PageHeader>
+          <PriceBuilder
+            className="mx-auto max-w-100"
+            periods={[
+              { id: "once", label: "Once", note: "for the day" },
+              { id: "monthly", label: "Every month", note: "a month" },
+            ]}
+            amount={{ label: "People", min: 8, max: 40, step: 2 }}
+            extras={extras}
+            defaultChoice={{ period: "once", amount: 16, extras: ["lunch"] }}
+            price={({ period, amount, extras: chosen }) =>
+              amount * (period === "once" ? 38 : 31) + (chosen.includes("lunch") ? amount * 9 : 0) + (chosen.includes("photos") ? 120 : 0) + (chosen.includes("van") ? 180 : 0)
+            }
+            says={({ amount }) => (amount > 24 ? "Two groups, four teachers, a whole beach" : amount > 12 ? "One group and two teachers" : "A small group and Marta")}
+            onSend={() => {}}
+          />
+        </PageSection>
+      </PageSections>
+    </SiteColumn>
+  )
+}
+
 function PricingBlock({
   state,
   onStateChange,
@@ -58,7 +98,8 @@ function PricingBlock({
   state?: PricingState
   onStateChange?: (state: PricingState) => void
 }) {
-  const [own, setOwn] = React.useState<PricingState>("monthly")
+  const [own, setOwn] = React.useState<"monthly" | "yearly">("monthly")
+  if (state === "build") return <PriceForACompany />
   const billing = state ?? own
 
   return (

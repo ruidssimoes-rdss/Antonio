@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "activity-strip",
+  "title": "Activity Strip",
+  "description": "What is running now, on a strip that hangs from the top edge and opens into every step so far.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/spinner"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/activity-strip.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { CheckIcon, CircleDashedIcon } from \"@/components/icons\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\n// Activity Strip: what is running, on a strip that hangs from the top edge of\n// a window or a page. It is as wide as its words, and the width follows them\n// from one step to the next. Pressed, it opens into every step so far, with\n// what came of each. Place it in a frame that is relative, or in the body.\n\ntype ActivityStep = { label: string; result?: React.ReactNode }\n\nfunction ActivityStrip({\n  steps,\n  current,\n  doneLabel,\n  open: given,\n  onOpenChange,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"button\">, \"children\"> & {\n  steps: ActivityStep[]\n  // The step at work; as many as there are steps when all are done.\n  current: number\n  // Said once all of it is done.\n  doneLabel: string\n  open?: boolean\n  onOpenChange?: (open: boolean) => void\n}) {\n  const [inner, setInner] = React.useState(false)\n  const open = given ?? inner\n  const line = React.useRef<HTMLSpanElement>(null)\n  const list = React.useRef<HTMLSpanElement>(null)\n  const [size, setSize] = React.useState({ line: 180, list: 0 })\n  const done = current >= steps.length\n  const words = done ? doneLabel : steps[current]?.label\n  React.useLayoutEffect(() => {\n    const read = () => setSize({ line: line.current?.offsetWidth ?? 180, list: list.current?.offsetHeight ?? 0 })\n    const watch = new ResizeObserver(read)\n    if (line.current) watch.observe(line.current)\n    if (list.current) watch.observe(list.current)\n    return () => watch.disconnect()\n  }, [words])\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"activity-strip\"\n      aria-expanded={open}\n      onClick={() => {\n        setInner(!open)\n        onOpenChange?.(!open)\n      }}\n      style={{ width: open ? 288 : size.line, height: open ? 40 + size.list : 40 }}\n      className={cn(\n        \"absolute top-0 left-1/2 z-10 max-w-[calc(100%-(--spacing(8)))] -translate-x-1/2 overflow-hidden rounded-b-2xl bg-foreground text-left text-sm text-background outline-none transition-[width,height] duration-theme ease-spring focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none\",\n        className\n      )}\n      {...props}\n    >\n      <span className=\"flex justify-center\">\n        <span ref={line} key={words} role=\"status\" className=\"flex h-10 shrink-0 items-center gap-2 px-5 whitespace-nowrap animate-in fade-in-0 slide-in-from-bottom-2 duration-move ease-drum motion-reduce:animate-none\">\n          {done ? <CheckIcon className=\"size-4\" /> : <Spinner aria-hidden=\"true\" />}\n          {words}\n        </span>\n      </span>\n      <span ref={list} className={cn(\"block w-72 max-w-full px-4 pb-2 transition-opacity duration-quick ease-even\", !open && \"opacity-0\")} aria-hidden={!open}>\n        {steps.map((step, i) => (\n          <span key={step.label} className={cn(\"flex min-h-9 items-center gap-2 border-t border-background/15 py-2\", i > current && \"opacity-50\")}>\n            {i < current ? <CheckIcon className=\"size-4 shrink-0\" /> : <CircleDashedIcon className=\"size-4 shrink-0\" />}\n            <span className=\"min-w-0 flex-1\">{step.label}</span>\n            {i < current && <span className=\"opacity-70\">{step.result}</span>}\n          </span>\n        ))}\n      </span>\n    </button>\n  )\n}\n\nexport { ActivityStrip }\nexport type { ActivityStep }\n",
+      "type": "registry:ui",
+      "target": "@ui/activity-strip.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.15.0"
+  }
+}

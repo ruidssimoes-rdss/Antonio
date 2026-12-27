@@ -54,6 +54,15 @@
    }
   ]
  },
+ "activity-strip": {
+  "known": true,
+  "examples": [
+   {
+    "name": "At the top of a window",
+    "code": "import { ActivityStrip } from \"@/components/ui/activity-strip\"\n\n<div className=\"relative h-60 w-full max-w-120 overflow-hidden rounded-xl bg-muted\">\n  <ActivityStrip steps={checks} current={current} doneLabel=\"The 9:30 class is ready\" />\n</div>"
+   }
+  ]
+ },
  "alert": {
   "known": true,
   "examples": [
@@ -227,6 +236,10 @@
    {
     "name": "Group with an icon count",
     "code": "import { PlusIcon, UserIcon } from \"@/components/icons\"\nimport { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from \"@/components/ui/avatar\"\n\n<AvatarGroup>\n  <Avatar>\n    <AvatarFallback>TA</AvatarFallback>\n  </Avatar>\n  <Avatar>\n    <AvatarFallback>\n      <UserIcon className=\"size-4\" />\n    </AvatarFallback>\n  </Avatar>\n  <AvatarGroupCount>\n    <PlusIcon />\n  </AvatarGroupCount>\n</AvatarGroup>"
+   },
+   {
+    "name": "A ring that means something",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { FaceRing } from \"@/components/ui/face-ring\"\n\n<div className=\"flex items-center gap-4\">\n  <FaceRing value={done} total={4} label={`${done} of 4 done today`}>\n    {face(\"Inês Carvalho\", \"lg\")}\n  </FaceRing>\n  <Button variant=\"secondary\" onClick={() => setDone(done === 4 ? 0 : done + 1)}>\n    {done === 4 ? \"Start the day again\" : \"Tick one off\"}\n  </Button>\n</div>"
    }
   ]
  },
@@ -253,6 +266,24 @@
    {
     "name": "Text only",
     "code": "import { Banner, BannerText } from \"@/components/ui/banner\"\n\n<Banner tone=\"info\">\n  <BannerText>Tide times now show in Lisbon time on every lesson.</BannerText>\n</Banner>"
+   }
+  ]
+ },
+ "bay-window": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Step through",
+    "code": "import { BayWindow } from \"@/components/ui/bay-window\"\n\n<BayWindow title=\"The bay at seven\">\n  <p className=\"text-section\">Water 17°, no wind, nobody out yet.</p>\n</BayWindow>"
+   }
+  ]
+ },
+ "book-shelf": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Nine books",
+    "code": "import { BookShelf } from \"@/components/ui/book-shelf\"\n\n<BookShelf books={books} />"
    }
   ]
  },
@@ -428,6 +459,19 @@
    {
     "name": "Disabled days, no weekend reviews",
     "code": "import { Calendar } from \"@/components/ui/calendar\"\nimport { Card, CardContent } from \"@/components/ui/card\"\n\n<Card className=\"w-fit p-0\">\n  <CardContent className=\"p-0\">\n    <Calendar\n      today={today}\n      mode=\"single\"\n      defaultMonth={december}\n      selected={review}\n      onSelect={setReview}\n      disabled={{ dayOfWeek: [0, 6] }}\n    />\n  </CardContent>\n</Card>"
+   },
+   {
+    "name": "A month to look forward to",
+    "code": "import { MonthCards } from \"@/components/ui/month-cards\"\n\n<MonthCards\n  className=\"w-92 max-w-full\"\n  month={new Date(2026, 7, 1)}\n  today={12}\n  events={[\n    { day: 5, title: \"Beginners' class\", time: \"9:30 to 11:00\", picture: large(\"clouds\"), children: <p>Small waves, high tide at 11:20.</p> },\n    { day: 13, title: \"Board check\", time: \"8:00 to 9:00\", picture: large(\"scratch\"), children: <p>24 boards, 2 to repair.</p> },\n    { day: 21, title: \"Sunset class\", time: \"19:00 to 20:30\", picture: large(\"lenticular\"), children: <p>Bring a jumper, it cools fast.</p> },\n    { day: 27, title: \"Beach clean\", time: \"All morning\", picture: large(\"wool\"), children: <p>Gloves are in the van.</p> },\n  ]}\n/>"
+   }
+  ]
+ },
+ "call-card": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Join and leave",
+    "code": "import { CallCard } from \"@/components/ui/call-card\"\n\n<CallCard\n  className=\"w-88 max-w-full\"\n  title=\"Monday, before the first class\"\n  seconds={seconds}\n  people={people.map((name) => ({ id: name, name, media: face(name) }))}\n  talking={people[Math.floor(seconds / 4) % people.length]}\n  joined={joined}\n  onJoinedChange={setJoined}\n  muted={muted}\n  onMutedChange={setMuted}\n  camera={camera}\n  onCameraChange={setCamera}\n  onShare={() => {}}\n/>"
    }
   ]
  },
@@ -486,6 +530,10 @@
    {
     "name": "Vertical",
     "code": "import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from \"@/components/ui/carousel\"\n\n<div className=\"max-w-full px-12 py-12\">\n  <Carousel orientation=\"vertical\" className=\"w-xs max-w-full\" opts={{ align: \"start\" }}>\n    <CarouselContent className=\"h-54\">\n      {schools.map((school) => (\n        <CarouselItem key={school.name} className=\"basis-1/2\">\n          <SchoolCard {...school} />\n        </CarouselItem>\n      ))}\n    </CarouselContent>\n    <CarouselPrevious />\n    <CarouselNext />\n  </Carousel>\n</div>"
+   },
+   {
+    "name": "Pictures on a wheel",
+    "code": "import { SpringWheel } from \"@/components/ui/spring-wheel\"\n\n<SpringWheel pictures={pictures.slice(0, 14).map(({ src, name }) => ({ src: src.replace(\".webp\", \"-l.webp\"), name }))} />"
    }
   ]
  },
@@ -543,6 +591,14 @@
    {
     "name": "Line, bookings per platform",
     "code": "import { CartesianGrid, Line, LineChart, XAxis } from \"recharts\"\nimport { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from \"@/components/ui/chart\"\n\n<ChartContainer config={bookingsConfig} className=\"h-64 w-full max-w-xl\">\n  <LineChart\n    accessibilityLayer\n    data={bookingsData}\n    margin={{ left: 12, right: 12 }}\n  >\n    <CartesianGrid vertical={false} />\n    <XAxis\n      dataKey=\"month\"\n      tickLine={false}\n      axisLine={false}\n      tickMargin={8}\n    />\n    <ChartTooltip cursor={false} content={<ChartTooltipContent />} />\n    <ChartLegend content={<ChartLegendContent />} />\n    <Line\n      dataKey=\"web\"\n      type=\"monotone\"\n      stroke=\"var(--color-web)\"\n      strokeWidth={2}\n      dot={false}\n      isAnimationActive={bookingsMove}\n    />\n    <Line\n      dataKey=\"ios\"\n      type=\"monotone\"\n      stroke=\"var(--color-ios)\"\n      strokeWidth={2}\n      dot={false}\n      isAnimationActive={bookingsMove}\n    />\n  </LineChart>\n</ChartContainer>"
+   },
+   {
+    "name": "People against the pace",
+    "code": "import { PeopleChart } from \"@/components/ui/people-chart\"\n\n<div className=\"w-full max-w-160\">\n  <p className=\"pb-4 text-section font-medium\">Inês is 26 points behind</p>\n  <PeopleChart\n    periods={[\"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\"]}\n    people={[\n      { id: \"marta\", name: \"Marta Silva\", media: face(\"Marta Silva\", \"sm\"), values: [18, 41, 62, 80] },\n      { id: \"miguel\", name: \"Miguel Costa\", media: face(\"Miguel Costa\", \"sm\"), values: [12, 30, 49, 66] },\n      { id: \"duarte\", name: \"Duarte Pereira\", media: face(\"Duarte Pereira\", \"sm\"), values: [20, 33, 52, 63] },\n      { id: \"ines\", name: \"Inês Carvalho\", media: face(\"Inês Carvalho\", \"sm\"), values: [9, 19, 30, 41] },\n    ]}\n  />\n</div>"
+   },
+   {
+    "name": "Who came back",
+    "code": "import { ReturnChart } from \"@/components/ui/return-chart\"\n\n<ReturnChart\n  className=\"w-full max-w-160\"\n  marked=\"March\"\n  title={(cell) => (cell ? `${cell.value}% of ${cell.group.name} came back after ${cell.after === 1 ? \"a month\" : `${cell.after} months`}` : \"March stays longest\")}\n  groups={[\n    { name: \"January\", values: [100, 52, 38, 31, 27, 24] },\n    { name: \"February\", values: [100, 55, 41, 35, 30] },\n    { name: \"March\", values: [100, 71, 60, 55] },\n    { name: \"April\", values: [100, 58, 44] },\n    { name: \"May\", values: [100, 61] },\n  ]}\n/>"
    }
   ]
  },
@@ -598,6 +654,19 @@
    {
     "name": "Mark alone, the row is the checkbox",
     "code": "\n\n<CheckboxRows />"
+   }
+  ]
+ },
+ "coast-walk": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Six stops",
+    "code": "import { CoastWalk } from \"@/components/ui/coast-walk\"\n\n<CoastWalk stops={coast} />"
+   },
+   {
+    "name": "Stamps on their own",
+    "code": "import { Stamp } from \"@/components/ui/coast-walk\"\n\n<Stamp picture={picture(\"lava\")} name=\"Lava\" value=\"45\" style={{ rotate: \"-3deg\" }} />\n<Stamp picture={picture(\"butterfly\")} name=\"Wing\" value=\"60\" style={{ rotate: \"2deg\" }} />"
    }
   ]
  },
@@ -682,6 +751,10 @@
    {
     "name": "In a dialog",
     "code": "import { Button } from \"@/components/ui/button\"\nimport { Command, CommandDialog } from \"@/components/ui/command\"\n\n<Button variant=\"outline\" onClick={() => setOpen(true)}>\n  Open command menu\n</Button>\n<CommandDialog\n  open={open}\n  onOpenChange={setOpen}\n  title=\"Command menu\"\n  description=\"Search bookings, schools and actions.\"\n>\n  <MareCommands />\n</CommandDialog>"
+   },
+   {
+    "name": "Search that opens onto shelves",
+    "code": "import { ShelfSearch } from \"@/components/ui/shelf-search\"\n\n<div className=\"h-88 w-full max-w-140\">\n  <ShelfSearch\n    shelves={[\n      { id: \"boards\", name: \"Boards\", picture: picture(\"scratch\"), count: 24 },\n      { id: \"suits\", name: \"Wetsuits\", picture: picture(\"goo\"), count: 61 },\n      { id: \"classes\", name: \"Classes\", picture: picture(\"clouds\"), count: 40 },\n      { id: \"prints\", name: \"Prints\", picture: picture(\"ceramic\"), count: 18 },\n      { id: \"wax\", name: \"Wax\", picture: picture(\"wool\"), count: 7 },\n      { id: \"towels\", name: \"Towels\", picture: picture(\"lenticular\"), count: 32 },\n      { id: \"books\", name: \"Books\", picture: picture(\"sketch\"), count: 12 },\n      { id: \"gifts\", name: \"Gifts\", picture: picture(\"gold-leaf\"), count: 9 },\n    ]}\n    onPick={() => {}}\n  />\n</div>"
    }
   ]
  },
@@ -708,6 +781,10 @@
    {
     "name": "Checkboxes, radio and submenu",
     "code": "import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuGroup, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger } from \"@/components/ui/context-menu\"\n\n<ContextMenu>\n  <BookingCard hint=\"Right click to change how it shows\" />\n  <ContextMenuContent className=\"w-48\">\n    <ContextMenuGroup>\n      <ContextMenuCheckboxItem defaultChecked>\n        Show on calendar\n      </ContextMenuCheckboxItem>\n      <ContextMenuCheckboxItem>Show tide times</ContextMenuCheckboxItem>\n    </ContextMenuGroup>\n    <ContextMenuSeparator />\n    <ContextMenuGroup>\n      <ContextMenuLabel>Lesson</ContextMenuLabel>\n      <ContextMenuRadioGroup defaultValue=\"private\">\n        <ContextMenuRadioItem value=\"private\">Private</ContextMenuRadioItem>\n        <ContextMenuRadioItem value=\"group\">Group</ContextMenuRadioItem>\n      </ContextMenuRadioGroup>\n    </ContextMenuGroup>\n    <ContextMenuSeparator />\n    <ContextMenuSub>\n      <ContextMenuSubTrigger>Copy as</ContextMenuSubTrigger>\n      <ContextMenuSubContent>\n        <ContextMenuGroup>\n          <ContextMenuItem>Booking link</ContextMenuItem>\n          <ContextMenuItem>Booking ID, MR-2041</ContextMenuItem>\n          <ContextMenuItem>Student email</ContextMenuItem>\n        </ContextMenuGroup>\n      </ContextMenuSubContent>\n    </ContextMenuSub>\n  </ContextMenuContent>\n</ContextMenu>"
+   },
+   {
+    "name": "Shows what each action does",
+    "code": "import { PreviewMenu } from \"@/components/ui/preview-menu\"\n\n<PreviewMenu\n  label=\"A print of the sea\"\n  value={value}\n  onValueChange={setValue}\n  actions={[\n    { id: \"round\", label: \"Round it\" },\n    { id: \"turn\", label: \"Turn it\" },\n    { id: \"close\", label: \"Come closer\" },\n  ]}\n  className=\"h-72 w-80 max-w-full\"\n>\n  {(shown) => (\n    <span\n      style={{ borderRadius: shown.includes(\"round\") ? \"50%\" : \"12px\", rotate: shown.includes(\"turn\") ? \"-8deg\" : \"0deg\" }}\n      className=\"mx-auto block size-52 overflow-hidden transition-[border-radius,rotate] duration-move ease-spring motion-reduce:transition-none\"\n    >\n      {/* eslint-disable-next-line @next/next/no-img-element */}\n      <img src={large(\"lava\")} alt=\"\" style={{ scale: shown.includes(\"close\") ? \"1.7\" : \"1\" }} className=\"size-full object-cover transition-[scale] duration-move ease-spring motion-reduce:transition-none\" />\n    </span>\n  )}\n</PreviewMenu>"
    }
   ]
  },
@@ -746,6 +823,10 @@
    {
     "name": "Snippet: a one line command",
     "code": "import { Snippet } from \"@/components/ui/copy-button\"\n\n<Snippet command=\"mare release 2.4 --tag\" />\n<Snippet command=\"mare tides sync && mare release 2.4 --check\" />"
+   },
+   {
+    "name": "Words, or words and pictures",
+    "code": "import { CopyMenu, CopyMenuPart } from \"@/components/ui/copy-menu\"\n\n<CopyMenu text={text} pictures={[large(\"clouds\"), large(\"relief\")]} className=\"w-100 max-w-full\">\n  <CopyMenuPart part=\"pictures\" className=\"grid grid-cols-2 gap-2\">\n    {[\"clouds\", \"relief\"].map((name) => (\n      // eslint-disable-next-line @next/next/no-img-element\n      <img key={name} src={`/landing/${name}-l.webp`} alt=\"\" className=\"aspect-square w-full rounded-lg object-cover\" />\n    ))}\n  </CopyMenuPart>\n  <CopyMenuPart part=\"words\">\n    <p className=\"text-body\">{text}</p>\n  </CopyMenuPart>\n</CopyMenu>"
    }
   ]
  },
@@ -759,6 +840,10 @@
    {
     "name": "The mark",
     "code": "import { CornerFoldMark } from \"@/components/ui/corner-fold\"\n\n<div className=\"flex items-center gap-3 text-sm\">\n  <CornerFoldMark className=\"size-2.5\" />\n  <CornerFoldMark />\n  <CornerFoldMark className=\"size-3.5\" />\n</div>"
+   },
+   {
+    "name": "Turn the whole page",
+    "code": "import { PageFold } from \"@/components/ui/page-fold\"\n\n<PageFold className=\"h-120 w-full\" pages={some(\"ceramic\", \"clouds\", \"flowers\", \"gold-leaf\")} />"
    }
   ]
  },
@@ -789,6 +874,15 @@
    {
     "name": "The route folded to where you are",
     "code": "import { CourseOutline } from \"@/components/ui/course-outline\"\n\n<Brand>\n  <CourseOutline look=\"route\" items={routeParts} fold={{ title: \"Where the peak breaks\", note: \"Part 3 of 4\" }} />\n</Brand>"
+   }
+  ]
+ },
+ "curved-wall": {
+  "known": true,
+  "examples": [
+   {
+    "name": "A band across a page",
+    "code": "import { CurvedWall } from \"@/components/ui/curved-wall\"\n\n<CurvedWall pictures={pictures} />"
    }
   ]
  },
@@ -943,6 +1037,15 @@
    }
   ]
  },
+ "discount-code": {
+  "known": true,
+  "examples": [
+   {
+    "name": "The code is SURF25",
+    "code": "import { DiscountCode, PriceCut } from \"@/components/ui/discount-code\"\n\n<div className=\"flex w-80 max-w-full flex-col gap-4\">\n  <div className=\"flex items-baseline justify-between text-body\">\n    <span>Five classes</span>\n    <PriceCut price={160} off={applied ? 0.25 : 0} />\n  </div>\n  <DiscountCode\n    applied={applied}\n    checking={checking}\n    failed={failed}\n    onApply={(code) => {\n      setChecking(true)\n      setFailed(false)\n      timer.current = window.setTimeout(() => {\n        setChecking(false)\n        if (code.trim().toUpperCase() === \"SURF25\") setApplied({ code: \"SURF25\", title: \"25% off\" })\n        else setFailed(true)\n      }, 700)\n    }}\n    onRemove={() => setApplied(null)}\n  />\n</div>"
+   }
+  ]
+ },
  "document-viewer": {
   "known": true,
   "examples": [
@@ -966,6 +1069,33 @@
    {
     "name": "Without the handle",
     "code": "\n\n<ReleaseDrawer showSwipeHandle={false} label=\"Open release\" />"
+   }
+  ]
+ },
+ "drawn-squares": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Four squares",
+    "code": "import { DrawnSquares } from \"@/components/ui/drawn-squares\"\n\n<DrawnSquares\n  squares={[\n    { title: \"Tell us when you can\", drawing: \"tell\" },\n    { title: \"We find your class\", drawing: \"match\" },\n    { title: \"Pay after the first\", drawing: \"pay\" },\n    { title: \"Your weeks, planned\", drawing: \"plan\" },\n  ]}\n/>"
+   }
+  ]
+ },
+ "drop-note": {
+  "known": true,
+  "examples": [
+   {
+    "name": "On a page",
+    "code": "import { DropNote } from \"@/components/ui/drop-note\"\n\n<div className=\"relative h-96 w-full max-w-160 overflow-hidden rounded-xl bg-muted\">\n  <DropNote onSend={() => {}} />\n</div>"
+   }
+  ]
+ },
+ "dropped-prints": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Five prints",
+    "code": "import { DroppedPrints } from \"@/components/ui/dropped-prints\"\n\n<DroppedPrints className=\"mx-auto my-6\" pictures={some(\"flowers\", \"clouds\", \"blown\", \"gold-leaf\", \"xray\")} />"
    }
   ]
  },
@@ -1003,6 +1133,10 @@
    {
     "name": "Text only",
     "code": "import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from \"@/components/ui/empty\"\n\n<Empty className=\"max-w-xl\">\n  <EmptyHeader>\n    <EmptyTitle>No refunds waiting</EmptyTitle>\n    <EmptyDescription>\n      Every refund request for November has been paid out.\n    </EmptyDescription>\n  </EmptyHeader>\n</Empty>"
+   },
+   {
+    "name": "An envelope that empties",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { Empty, EmptyContent, EmptyHeader, EmptyTitle } from \"@/components/ui/empty\"\nimport { MailEnvelope } from \"@/components/ui/mail-envelope\"\n\n<Empty className=\"w-88 max-w-full\">\n  <EmptyHeader>\n    <MailEnvelope state={state} />\n    <EmptyTitle>{words[state]}</EmptyTitle>\n  </EmptyHeader>\n  <EmptyContent>\n    <Button\n      variant=\"secondary\"\n      disabled={state === \"busy\"}\n      onClick={() => {\n        if (state === \"clear\") return setState(\"full\")\n        setState(\"busy\")\n        timer.current = window.setTimeout(() => setState(\"clear\"), 1600)\n      }}\n    >\n      {state === \"clear\" ? \"Fill it again\" : \"Answer them\"}\n    </Button>\n  </EmptyContent>\n</Empty>"
    }
   ]
  },
@@ -1037,6 +1171,24 @@
    {
     "name": "Done, current, locked",
     "code": "import { ExamPart } from \"@/components/ui/exam-part\"\n\n<Brand className=\"flex flex-col gap-10\">\n  <ExamPart n={1} of={3} title=\"Listening\" state=\"done\" line=\"Handed in · 10 of 10 answered\" />\n  <ExamPart\n    n={2}\n    of={3}\n    title=\"Reading\"\n    state=\"current\"\n    passage={{\n      title: \"The beach in winter\",\n      description: \"Read the text, then answer 1 to 6.\",\n      paragraphs: [\"At low tide a sand bar forms about eighty metres out, and the waves break there first before reforming closer in.\"],\n    }}\n  />\n  <ExamPart n={3} of={3} title=\"Writing\" state=\"locked\" line=\"2 tasks · opens when you hand in Reading\" />\n</Brand>"
+   }
+  ]
+ },
+ "falling-pictures": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Move over the title",
+    "code": "import { FallingPictures } from \"@/components/ui/falling-pictures\"\n\n<FallingPictures pictures={pictures}>\n  <h3 className=\"text-display-lg font-(--weight-display)\">Forty summers</h3>\n</FallingPictures>"
+   }
+  ]
+ },
+ "feature-shows": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Three scenes",
+    "code": "import { Face } from \"@/components/faces\"\nimport { Avatar } from \"@/components/ui/avatar\"\nimport { FeatureShow, FeatureShows, ShowFill, ShowLevel, ShowQueue } from \"@/components/ui/feature-shows\"\n\n<FeatureShows>\n  <FeatureShow title=\"Answers bookings\">\n    <ShowQueue\n      people={[\"Leonor Santos\", \"Miguel Costa\", \"Ana Vieira\"].map((name) => ({\n        name,\n        media: (\n          <Avatar size=\"sm\">\n            <Face name={name} />\n          </Avatar>\n        ),\n      }))}\n    />\n  </FeatureShow>\n  <FeatureShow title=\"Follows the tide\">\n    <ShowLevel levels={[1.2, 2.1, 3.4, 2.8, 1.6, 0.9]} unit=\"m\" />\n  </FeatureShow>\n  <FeatureShow title=\"Finds the full days\">\n    <ShowFill weeks={[[40, 60, 30, 85, 50], [50, 30, 90, 40, 60], [70, 40, 50, 60, 95]]} />\n  </FeatureShow>\n</FeatureShows>"
    }
   ]
  },
@@ -1111,12 +1263,30 @@
    }
   ]
  },
+ "five-suns": {
+  "known": true,
+  "examples": [
+   {
+    "name": "The first time in",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { FiveSuns } from \"@/components/ui/five-suns\"\n\n<FiveSuns>\n  <p className=\"text-heading font-(--weight-display)\">Good to have you, António</p>\n  <Button size=\"lg\">Set up the school</Button>\n</FiveSuns>"
+   }
+  ]
+ },
  "flashcard": {
   "known": true,
   "examples": [
    {
     "name": "Word, then meaning",
     "code": "import { Button } from \"@/components/ui/button\"\nimport { Flashcard } from \"@/components/ui/flashcard\"\n\n<Brand className=\"flex max-w-80 flex-col gap-8\">\n  <Flashcard\n    term=\"a maré\"\n    detail=\"noun, feminine\"\n    meaning=\"the tide\"\n    example={{ text: \"A maré está a subir.\", translation: \"The tide is coming in.\" }}\n    revealed={revealed}\n    onListen={() => {}}\n  />\n  <Button variant=\"outline\" onClick={() => setRevealed((v) => !v)}>{revealed ? \"Hide meaning\" : \"Show meaning\"}</Button>\n</Brand>"
+   }
+  ]
+ },
+ "folder-stack": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Four ways to come",
+    "code": "import { FolderStack } from \"@/components/ui/folder-stack\"\n\n<FolderStack folders={folders} />"
    }
   ]
  },
@@ -1151,6 +1321,10 @@
    {
     "name": "Still",
     "code": "import { GlassMark } from \"@/components/ui/glass-mark\"\n\n<GlassMark speed={0} interactive={false} className=\"size-48 rounded-xl border\" />"
+   },
+   {
+    "name": "In gold, on a chain",
+    "code": "import { markPath } from \"@/components/ui/glass-mark\"\nimport { MarkOnChain } from \"@/components/ui/mark-on-chain\"\n\n<MarkOnChain path={markPath} label=\"The António mark on a chain\" />"
    }
   ]
  },
@@ -1164,6 +1338,28 @@
    {
     "name": "Six seeds",
     "code": "import { HalftoneField } from \"@/components/ui/halftone-field\"\n\n<div className=\"grid w-full max-w-3xl grid-cols-3 gap-4\">\n  {[\"ericeira\", \"peniche\", \"sagres\", \"nazare\", \"carcavelos\", \"caparica\"].map((seed) => (\n    <HalftoneField key={seed} seed={seed} className=\"h-32 rounded-xl border\" />\n  ))}\n</div>"
+   },
+   {
+    "name": "A word on turning discs",
+    "code": "import { FlipDots } from \"@/components/ui/flip-dots\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\n\n<div className=\"flex w-full flex-col gap-3\">\n  <FlipDots>{word}</FlipDots>\n  <SegmentedControl aria-label=\"Which word\" value={word} onValueChange={(next) => setWord(String(next))}>\n    <SegmentedControlItem value=\"9:30\">9:30</SegmentedControlItem>\n    <SegmentedControlItem value=\"Maré\">Maré</SegmentedControlItem>\n    <SegmentedControlItem value=\"Full\">Full</SegmentedControlItem>\n  </SegmentedControl>\n</div>"
+   }
+  ]
+ },
+ "hand-fan": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Five pictures",
+    "code": "import { HandFan } from \"@/components/ui/hand-fan\"\n\n<HandFan pictures={some(\"clouds\", \"ceramic\", \"flowers\", \"xray\", \"gold-leaf\")} />"
+   }
+  ]
+ },
+ "hanging-cloth": {
+  "known": true,
+  "examples": [
+   {
+    "name": "On two pins",
+    "code": "import { HangingCloth } from \"@/components/ui/hanging-cloth\"\n\n<HangingCloth pictures={some(\"flowers\", \"clouds\", \"ceramic\", \"risograph\")} />"
    }
   ]
  },
@@ -1190,6 +1386,10 @@
    {
     "name": "Vertical",
     "code": "import { ImageCompare } from \"@/components/ui/image-compare\"\n\n<ImageCompare\n  aria-label=\"Ericeira lesson photo, raw and graded, top and bottom\"\n  orientation=\"vertical\"\n  beforeLabel=\"Raw\"\n  afterLabel=\"Graded\"\n  defaultPosition={40}\n  before={<Beach graded={false} />}\n  after={<Beach graded />}\n  className=\"max-w-xs\"\n/>"
+   },
+   {
+    "name": "A line that gives",
+    "code": "import { BendingCompare } from \"@/components/ui/bending-compare\"\n\n<BendingCompare className=\"h-96 w-full\" before={{ src: large(\"sketch\"), name: \"Before\" }} after={{ src: large(\"flowers\"), name: \"After\" }} />"
    }
   ]
  },
@@ -1415,6 +1615,15 @@
    }
   ]
  },
+ "job-tree": {
+  "known": true,
+  "examples": [
+   {
+    "name": "One waits for an answer",
+    "code": "import { CalendarIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { Job, JobTree, JobTreeRoot } from \"@/components/ui/job-tree\"\n\n<JobTree className=\"w-112 max-w-full\">\n  <JobTreeRoot icon={<CalendarIcon />}>Plan the August classes</JobTreeRoot>\n  <Job name=\"Reading last year\" state=\"done\" note=\"212 bookings\" />\n  <Job name=\"Matching teachers\" state={progress < 100 ? \"working\" : \"done\"} progress={progress} note={progress < 100 ? `${progress}%` : \"Nine teachers\"} />\n  {answer ? (\n    <Job name=\"Friday evenings\" state=\"done\" note={answer} />\n  ) : (\n    <Job name=\"Friday evenings\" state=\"asking\" note=\"Waits for you\">\n      <p className=\"text-sm\">Marta is away on the 14th. Move her class or ask Miguel?</p>\n      <div className=\"mt-3 flex gap-2\">\n        <Button onClick={() => setAnswer(\"Miguel takes it\")}>Ask Miguel</Button>\n        <Button variant=\"secondary\" onClick={() => setAnswer(\"Moved to the 15th\")}>\n          Move it\n        </Button>\n      </div>\n    </Job>\n  )}\n  <Job name=\"Writing to everyone\" note={answer ? \"Next\" : \"After Friday\"} />\n</JobTree>"
+   }
+  ]
+ },
  "kbd": {
   "known": true,
   "examples": [
@@ -1437,6 +1646,10 @@
    {
     "name": "In a tooltip",
     "code": "import { SaveIcon } from \"@/components/site-icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { Kbd } from \"@/components/ui/kbd\"\nimport { Tooltip, TooltipContent, TooltipTrigger } from \"@/components/ui/tooltip\"\n\n<Tooltip>\n  <TooltipTrigger render={<Button variant=\"outline\" size=\"icon-sm\" aria-label=\"Save booking\" />}>\n    <SaveIcon />\n  </TooltipTrigger>\n  <TooltipContent>\n    <div className=\"flex items-center gap-2\">\n      Save booking <Kbd>⌘S</Kbd>\n    </div>\n  </TooltipContent>\n</Tooltip>"
+   },
+   {
+    "name": "Keys to press",
+    "code": "import { Keycap } from \"@/components/ui/keycap\"\n\n<div className=\"flex items-center gap-3\">\n  <Keycap code=\"n\" onPress={() => setLast(\"New booking\")}>\n    N\n  </Keycap>\n  <span role=\"status\" className=\"text-body\">\n    {last}\n  </span>\n</div>"
    }
   ]
  },
@@ -1461,12 +1674,34 @@
    }
   ]
  },
+ "lamp-table": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Under the lamp",
+    "code": "import { LampTable } from \"@/components/ui/lamp-table\"\n\n<LampTable pictures={pictures} />"
+   }
+  ]
+ },
+ "letter-name": {
+  "known": true,
+  "examples": [
+   {
+    "name": "A name in letters",
+    "code": "import { LetterName } from \"@/components/ui/letter-name\"\n\n<LetterName name=\"Maré\" words=\"wave tide sand salt board wax foam swell\" className=\"h-72 w-full\" />"
+   }
+  ]
+ },
  "lightbox": {
   "known": true,
   "examples": [
    {
     "name": "Images and a PDF page",
     "code": "import { LightboxTrigger } from \"@/components/ui/lightbox\"\n\n{scenes.map((scene, index) => (\n  <LightboxTrigger key={items[index].id} index={index} aria-label={`Open ${items[index].title}`}>\n    <Plate scene={scene} className=\"w-40 rounded-none\" />\n  </LightboxTrigger>\n))}\n<LightboxTrigger index={3} aria-label=\"Open Release notes.pdf\">\n  <Page thumb />\n</LightboxTrigger>"
+   },
+   {
+    "name": "Grows where it stands",
+    "code": "import { PictureZoom } from \"@/components/ui/picture-zoom\"\n\n<PictureZoom className=\"h-120 w-full\" pictures={some(\"ceramic\", \"flowers\", \"xray\", \"blown\", \"lava\", \"gold-leaf\")} />"
    }
   ]
  },
@@ -1505,6 +1740,10 @@
    {
     "name": "A file that did not load",
     "code": "import { ListenPlayer } from \"@/components/ui/listen-player\"\n\n<Brand className=\"flex flex-col gap-4\">\n  <ListenPlayer look=\"wave\" src=\"data:audio/mpeg;base64,AA==\" />\n</Brand>"
+   },
+   {
+    "name": "A record with a cover",
+    "code": "import { RecordPlayer } from \"@/components/ui/record-player\"\n\n<RecordPlayer className=\"w-80 max-w-full\" src=\"/blocks/read-along/waves-marta.mp3\" cover={picture(\"lenticular\")} title=\"How waves are made\" by=\"Marta Silva\" />"
    }
   ]
  },
@@ -1539,6 +1778,10 @@
    {
     "name": "Empty: square, 4:5 and 4:3",
     "code": "import { MediaSlot } from \"@/components/ui/media-slot\"\n\n<div className=\"grid w-full max-w-md grid-cols-3 items-start gap-2\">\n  <MediaSlot ratio=\"square\" />\n  <MediaSlot ratio=\"4:5\" />\n  <MediaSlot ratio=\"4:3\" />\n</div>"
+   },
+   {
+    "name": "A shelf where one opens",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { OpenShelf } from \"@/components/ui/open-shelf\"\n\n<OpenShelf\n  className=\"h-120 w-full\"\n  items={prints.map(({ id, name, price }) => ({\n    id,\n    name,\n    picture: large(id),\n    foot: (\n      <>\n        <span className=\"min-w-0 flex-1 truncate\">{name}</span>\n        <span className=\"tabular-nums\">€{price}</span>\n        <Button variant={kept.includes(id) ? \"secondary\" : \"default\"} onClick={() => setKept((all) => (all.includes(id) ? all.filter((each) => each !== id) : [...all, id]))}>\n          {kept.includes(id) ? \"In the bag\" : \"Take it\"}\n        </Button>\n      </>\n    ),\n  }))}\n/>"
    }
   ]
  },
@@ -1628,6 +1871,10 @@
    {
     "name": "Tones",
     "code": "import { Narrator, type NarratorTone } from \"@/components/ui/narrator\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\n\n<div className=\"flex flex-col items-center gap-6\">\n  <Narrator tone={tone} size={224} />\n  <SegmentedControl size=\"sm\" aria-label=\"Tone\" value={tone} onValueChange={(value) => value && setTone(value as NarratorTone)}>\n    {tones.map(([value, name]) => <SegmentedControlItem key={value} value={value}>{name}</SegmentedControlItem>)}\n  </SegmentedControl>\n</div>"
+   },
+   {
+    "name": "A piece of sky to talk with",
+    "code": "import { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\nimport { SkyOrb, type SkyOrbState } from \"@/components/ui/sky-orb\"\n\n<div className=\"flex w-full flex-col items-center gap-6 py-4\">\n  <SkyOrb state={state} level={state === \"listening\" || state === \"speaking\" ? level : 0} />\n  <SegmentedControl aria-label=\"What it is doing\" value={state} onValueChange={(next) => setState(next as SkyOrbState)}>\n    <SegmentedControlItem value=\"quiet\">Quiet</SegmentedControlItem>\n    <SegmentedControlItem value=\"listening\">Listens</SegmentedControlItem>\n    <SegmentedControlItem value=\"thinking\">Thinks</SegmentedControlItem>\n    <SegmentedControlItem value=\"speaking\">Speaks</SegmentedControlItem>\n  </SegmentedControl>\n</div>"
    }
   ]
  },
@@ -1654,6 +1901,10 @@
    {
     "name": "Menus, icons and a plain link",
     "code": "import { CircleCheckIcon, CircleDashedIcon, CircleDotIcon } from \"@/components/icons\"\nimport { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle } from \"@/components/ui/navigation-menu\"\n\n<NavigationMenu>\n  <NavigationMenuList className=\"flex-wrap\">\n    <NavigationMenuItem>\n      <NavigationMenuTrigger>Lessons</NavigationMenuTrigger>\n      <NavigationMenuContent>\n        <ul className=\"w-96\">\n          <ListItem title=\"Beginner\">\n            First time on a board, in white water, with a soft top.\n          </ListItem>\n          <ListItem title=\"Improver\">\n            Green waves, turning and reading the line-up.\n          </ListItem>\n          <ListItem title=\"Private\">\n            One instructor, one student, any level.\n          </ListItem>\n        </ul>\n      </NavigationMenuContent>\n    </NavigationMenuItem>\n    <NavigationMenuItem>\n      <NavigationMenuTrigger>Schools</NavigationMenuTrigger>\n      <NavigationMenuContent>\n        <ul className=\"grid w-96 gap-2 md:w-125 md:grid-cols-2\">\n          {pieces.map((piece) => (\n            <ListItem key={piece.title} title={piece.title}>\n              {piece.description}\n            </ListItem>\n          ))}\n        </ul>\n      </NavigationMenuContent>\n    </NavigationMenuItem>\n    <NavigationMenuItem>\n      <NavigationMenuTrigger>Maré 2.4</NavigationMenuTrigger>\n      <NavigationMenuContent>\n        <ul className=\"grid w-48\">\n          <li>\n            <NavigationMenuLink href=\"#\">\n              <CircleDashedIcon />\n              To do\n            </NavigationMenuLink>\n            <NavigationMenuLink href=\"#\">\n              <CircleDotIcon />\n              In review\n            </NavigationMenuLink>\n            <NavigationMenuLink href=\"#\">\n              <CircleCheckIcon />\n              Done\n            </NavigationMenuLink>\n          </li>\n        </ul>\n      </NavigationMenuContent>\n    </NavigationMenuItem>\n    <NavigationMenuItem>\n      <NavigationMenuLink href=\"#\" className={navigationMenuTriggerStyle()}>\n        Changelog\n      </NavigationMenuLink>\n    </NavigationMenuItem>\n  </NavigationMenuList>\n</NavigationMenu>"
+   },
+   {
+    "name": "A shop, with its bag",
+    "code": "import { ShopBar } from \"@/components/ui/shop-bar\"\n\n<ShopBar\n  className=\"h-120 w-full overflow-hidden rounded-xl bg-muted\"\n  logo=\"Maré\"\n  menus={[\n    { label: \"Prints\", links: [{ label: \"Sky\", href: \"#sky\", picture: picture(\"clouds\") }, { label: \"Sea\", href: \"#sea\", picture: picture(\"xray\") }, { label: \"Garden\", href: \"#garden\", picture: picture(\"flowers\") }] },\n    { label: \"Objects\", links: [{ label: \"Tiles\", href: \"#tiles\", picture: picture(\"ceramic\") }, { label: \"Glass\", href: \"#glass\", picture: picture(\"blown\") }, { label: \"Wool\", href: \"#wool\", picture: picture(\"wool\") }] },\n  ]}\n  bag={bag}\n  onCountChange={(id, next) => count(id, () => next)}\n  onPay={() => setBag([])}\n>\n  <Goods onTake={(id) => count(id, (now) => now + 1)} />\n</ShopBar>"
    }
   ]
  },
@@ -1724,6 +1975,15 @@
    }
   ]
  },
+ "opening-bar": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Over a picture",
+    "code": "import { OpeningBar } from \"@/components/ui/opening-bar\"\n\n<div className=\"relative h-120 w-full overflow-hidden rounded-xl\">\n  {/* eslint-disable-next-line @next/next/no-img-element */}\n  <img src={large(\"clouds\")} alt=\"\" className=\"absolute inset-0 size-full object-cover\" />\n  <OpeningBar\n    className=\"absolute inset-x-3 top-3\"\n    links={[\"Classes\", \"The team\", \"Prints\", \"Find us\"].map((label) => ({ label, href: `#${label.toLowerCase().replace(\" \", \"-\")}` }))}\n    aside=\"Ericeira, 17°\"\n  />\n</div>"
+   }
+  ]
+ },
  "orb": {
   "known": true,
   "examples": [
@@ -1787,6 +2047,15 @@
    }
   ]
  },
+ "page-lines": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Beside a page",
+    "code": "import { PageLines } from \"@/components/ui/page-lines\"\n\n<div className=\"relative h-88 w-full max-w-160 overflow-hidden rounded-xl border\">\n  <div tabIndex={0} role=\"region\" aria-label=\"Before a class\" className=\"no-scrollbar h-full overflow-y-auto p-6 pr-20 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset\">\n    {parts.map(({ id, title, text }) => (\n      <section key={id} id={id} className=\"min-h-64\">\n        <h4 className=\"pb-2 text-section font-medium\">{title}</h4>\n        <p className=\"text-body text-muted-foreground\">{text}</p>\n      </section>\n    ))}\n  </div>\n  <PageLines side=\"right\" className=\"absolute top-1/2 right-3 -translate-y-1/2\" parts={parts.map(({ id, title }) => ({ id, title }))} />\n</div>"
+   }
+  ]
+ },
  "page-strip": {
   "known": true,
   "examples": [
@@ -1831,6 +2100,15 @@
    {
     "name": "A table over two pages",
     "code": "import { Paper } from \"@/components/ui/paper\"\nimport { Text } from \"@/components/ui/text\"\n\n<Paper\n  label=\"Board count\"\n  lead={\n    <div className=\"flex flex-col gap-1 pb-8\">\n      <Text variant=\"figure\" size=\"display\">\n        Board count\n      </Text>\n      <Text variant=\"muted\">Maré, 26 December 2026</Text>\n    </div>\n  }\n  columns={[{ label: \"Board\" }, { label: \"Beach\" }, { label: \"Dings\", align: \"end\" }]}\n  rows={rows}\n  end={\n    <div className=\"border-t border-border pt-4\">\n      <Text>Counted by Miguel Costa</Text>\n    </div>\n  }\n/>"
+   }
+  ]
+ },
+ "paper-swallow": {
+  "known": true,
+  "examples": [
+   {
+    "name": "In a quiet corner",
+    "code": "import { PaperSwallow } from \"@/components/ui/paper-swallow\"\n\n<PaperSwallow />"
    }
   ]
  },
@@ -1881,6 +2159,33 @@
    }
   ]
  },
+ "picture-ball": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Many pictures",
+    "code": "import { PictureBall } from \"@/components/ui/picture-ball\"\n\n<PictureBall pictures={pictures} />"
+   }
+  ]
+ },
+ "picture-questions": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Before you book",
+    "code": "import { PictureQuestions } from \"@/components/ui/picture-questions\"\n\n<PictureQuestions\n  className=\"w-full\"\n  questions={[\n    { question: \"Do I need my own board?\", answer: \"No. A board and a wetsuit are part of every class.\", picture: large(\"scratch\") },\n    { question: \"What if it rains?\", answer: \"We go in the rain. If the sea is unsafe we move your class for free.\", picture: large(\"clouds\") },\n    { question: \"Can I bring my kids?\", answer: \"Yes, from the age of seven. Under twelve, one of you stays on the beach.\", picture: large(\"flowers\") },\n    { question: \"How do I cancel?\", answer: \"From your booking, up to a day before. The money is back within three days.\", picture: large(\"light\") },\n  ]}\n/>"
+   }
+  ]
+ },
+ "picture-row": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Six pictures",
+    "code": "import { PictureRow } from \"@/components/ui/picture-row\"\n\n<PictureRow pictures={some(\"clouds\", \"ceramic\", \"flowers\", \"blown\", \"lava\", \"stars\")} defaultOpen={1} />"
+   }
+  ]
+ },
  "popover": {
   "known": true,
   "examples": [
@@ -1902,6 +2207,15 @@
    }
   ]
  },
+ "price-builder": {
+  "known": true,
+  "examples": [
+   {
+    "name": "A day for a company",
+    "code": "import { PriceBuilder } from \"@/components/ui/price-builder\"\n\n<PriceBuilder\n  className=\"w-100 max-w-full\"\n  periods={[\n    { id: \"once\", label: \"Once\", note: \"for the day\" },\n    { id: \"monthly\", label: \"Every month\", note: \"a month\" },\n  ]}\n  amount={{ label: \"People\", min: 8, max: 40, step: 2 }}\n  extras={[\n    { id: \"lunch\", label: \"Lunch on the beach\" },\n    { id: \"photos\", label: \"Photographs\" },\n    { id: \"van\", label: \"The van from Lisbon\" },\n  ]}\n  defaultChoice={{ period: \"monthly\", amount: 16, extras: [\"lunch\"] }}\n  price={({ period, amount, extras }) => amount * (period === \"once\" ? 38 : 31) + (extras.includes(\"lunch\") ? amount * 9 : 0) + (extras.includes(\"photos\") ? 120 : 0) + (extras.includes(\"van\") ? 180 : 0)}\n  says={({ amount }) => (amount > 24 ? \"Two groups, four teachers, a whole beach\" : amount > 12 ? \"One group, two teachers, dry towels\" : \"A small group and Marta\")}\n  onSend={() => {}}\n/>"
+   }
+  ]
+ },
  "progress": {
   "known": true,
   "examples": [
@@ -1919,6 +2233,19 @@
    }
   ]
  },
+ "prompt-box": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Default",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { PaperclipIcon } from \"@/components/icons\"\nimport { InlineSelect, InlineSelectContent, InlineSelectItem, InlineSelectTrigger, InlineSelectValue } from \"@/components/ui/inline-select\"\nimport { PromptBox } from \"@/components/ui/prompt-box\"\n\n<div className=\"flex h-96 w-lg max-w-full flex-col justify-end gap-4\">\n  <div className=\"flex flex-col gap-3 text-sm\">\n    {question && <p className=\"ml-auto max-w-[80%] rounded-xl bg-secondary px-3 py-2\">{question}</p>}\n    {reply && <p className=\"max-w-[90%] animate-in fade-in-0 duration-quick ease-drum\">{reply}</p>}\n  </div>\n  <div className=\"pt-24\">\n    <PromptBox\n      aria-label=\"Message the Maré assistant\"\n      placeholder=\"Ask about bookings, lessons or payouts\"\n      running={running}\n      steps={steps}\n      onSend={run}\n      onStop={stop}\n      attach={\n        <Button variant=\"ghost\" size=\"icon\" aria-label=\"Attach files\">\n          <PaperclipIcon />\n        </Button>\n      }\n      model={\n        <InlineSelect value={model} onValueChange={(value) => value && setModel(value)}>\n          <InlineSelectTrigger aria-label={`Model, ${model}`} className=\"mx-0 text-muted-foreground\">\n            <InlineSelectValue />\n          </InlineSelectTrigger>\n          <InlineSelectContent>\n            <InlineSelectItem value=\"Quick\">Quick</InlineSelectItem>\n            <InlineSelectItem value=\"Thorough\">Thorough</InlineSelectItem>\n          </InlineSelectContent>\n        </InlineSelect>\n      }\n    />\n  </div>\n  <p className=\"text-xs text-muted-foreground\">Try: Which Saturday lessons should move?</p>\n</div>"
+   },
+   {
+    "name": "Where a conversation begins",
+    "code": "import { AskScreen } from \"@/components/ui/ask-screen\"\nimport { Bubble, BubbleContent } from \"@/components/ui/bubble\"\nimport { Button } from \"@/components/ui/button\"\nimport { PromptBox } from \"@/components/ui/prompt-box\"\n\n<div className=\"relative h-120 w-full overflow-hidden rounded-xl border\">\n  <AskScreen\n    title=\"What would you like to know?\"\n    suggestions={[\"Who is free on Friday?\", \"Which boards need work?\", \"Write to the 9:30 class\"]}\n    onSuggest={setAsked}\n    composer={\n      <PromptBox aria-label=\"Your question\" placeholder=\"Ask about the school\" onSend={setAsked} />\n    }\n  >\n    {asked && (\n      <div className=\"flex flex-col items-end gap-2\">\n        <Bubble align=\"end\">\n          <BubbleContent>{asked}</BubbleContent>\n        </Bubble>\n        <Button variant=\"ghost\" onClick={() => setAsked(null)}>\n          Start again\n        </Button>\n      </div>\n    )}\n  </AskScreen>\n</div>"
+   }
+  ]
+ },
  "prose": {
   "known": true,
   "examples": [
@@ -1933,6 +2260,10 @@
    {
     "name": "Small, for a comment",
     "code": "import { Prose } from \"@/components/ui/prose\"\n\n<Prose size=\"sm\" className=\"max-w-sm\">\n  <p>\n    Moved the <strong>15:00</strong> to Sunday. Ana is fine with it, Rita still has to confirm.\n  </p>\n  <ul>\n    <li>Refund only if Sunday fails too</li>\n    <li>\n      See <code>hold_21c</code>\n    </li>\n  </ul>\n</Prose>"
+   },
+   {
+    "name": "One sentence, line by line",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { RisingLines } from \"@/components/ui/rising-lines\"\n\n<div className=\"flex w-full flex-col items-start gap-6\">\n  <RisingLines key={round} text=\"We run the school so you can be in the water. Forty classes a week, nine people, and a van that starts most mornings.\">\n    Tomás Amaro\n  </RisingLines>\n  <Button variant=\"secondary\" onClick={() => setRound(round + 1)}>\n    Again\n  </Button>\n</div>"
    }
   ]
  },
@@ -1971,6 +2302,24 @@
    {
     "name": "Exam: upcoming folded",
     "code": "import { Question, QuestionList } from \"@/components/ui/question\"\n\n<Brand>\n  <QuestionList title=\"Reading\" value={50} count=\"3 of 6\" upcoming=\"folded\" sticky={false}>\n    <Question n={1} kind=\"Choose\" state=\"answered\" result=\"right\" prompt=\"Which way does the beach face?\" answer=\"South west\" />\n    <Question n={2} kind=\"True or false\" state=\"answered\" result=\"wrong\" prompt=\"The bar forms at high tide.\" answer=\"True\" />\n    <Question n={3} kind=\"Write it\" state=\"answered\" result=\"almost\" prompt=\"The tide is rising.\" answer=\"A mare está a subir.\" />\n    <Question n={4} kind=\"Choose\" state=\"waiting\" />\n  </QuestionList>\n</Brand>"
+   }
+  ]
+ },
+ "quick-question": {
+  "known": true,
+  "examples": [
+   {
+    "name": "From the top of a page",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { QuickQuestion } from \"@/components/ui/quick-question\"\n\n<div className=\"relative flex h-60 w-full max-w-160 items-end justify-center overflow-hidden rounded-xl bg-muted p-6\">\n  <QuickQuestion key={round} open={open} onOpenChange={setOpen} question=\"Was booking easy?\" answers={[\"Yes\", \"Almost\", \"No\"]} />\n  {!open && (\n    <Button\n      variant=\"secondary\"\n      onClick={() => {\n        setRound(round + 1)\n        setOpen(true)\n      }}\n    >\n      Ask again\n    </Button>\n  )}\n</div>"
+   }
+  ]
+ },
+ "radio-dial": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Four places",
+    "code": "import { RadioDial } from \"@/components/ui/radio-dial\"\n\n<RadioDial places={[{ src: large(\"clouds\"), name: \"The bay\" }, { src: large(\"ceramic\"), name: \"The workshop\" }, { src: large(\"flowers\"), name: \"The garden\" }, { src: large(\"stars\"), name: \"The night\" }]} />"
    }
   ]
  },
@@ -2021,6 +2370,10 @@
    {
     "name": "Disabled",
     "code": "import { Rating } from \"@/components/ui/rating\"\n\n<Rating aria-label=\"Rate the Private lesson, disabled\" defaultValue={4} disabled />"
+   },
+   {
+    "name": "A bar for a phone",
+    "code": "import { RatingBar } from \"@/components/ui/rating-bar\"\n\n<RatingBar className=\"w-80 max-w-full\" aria-label=\"How was the class\" value={value} onValueChange={setValue} />"
    }
   ]
  },
@@ -2064,6 +2417,10 @@
    {
     "name": "What comes next",
     "code": "import { cn } from \"cn\"\nimport { Button } from \"@/components/ui/button\"\nimport { ReadingColumn } from \"@/components/ui/page-column\"\nimport { ReaderNext } from \"@/components/ui/reader\"\n\n<ReadingColumn bare className={cn(\"brand-sample text-foreground\", themeClass)}>\n  <ReaderNext\n    actions={<><Button>Practise this chapter</Button><Button variant=\"outline\">Listen again</Button></>}\n    title=\"Next in this handbook\"\n    items={[\n      { title: \"Safety in the water\", meta: \"Chapter 3 · 12 min\" },\n      { title: \"Rips and currents\", meta: \"Chapter 3 · 8 min\" },\n    ]}\n  />\n</ReadingColumn>"
+   },
+   {
+    "name": "Short pieces, one after another",
+    "code": "import { PocketMagazine } from \"@/components/ui/pocket-magazine\"\n\n<PocketMagazine\n  className=\"mx-auto\"\n  pieces={[\n    {\n      title: [\"Low\", \"Tide\"],\n      by: \"Ana Vieira\",\n      media: face(\"Ana Vieira\", \"sm\"),\n      picture: large(\"flowers\"),\n      minutes: 3,\n      text: [\n        \"The garden behind the fort floods twice a year. Nobody planted it for that, but the flowers seem to know.\",\n        \"We went at six in the morning with a flask and stayed until the water was at our knees.\",\n        \"On the way back we stopped for bread. It is the kind of place that writes its hours on a stone and then moves the stone.\",\n        \"That is all of it. See you on the sand.\",\n      ],\n    },\n    {\n      title: [\"Blue\", \"Hands\"],\n      by: \"Tomás Amaro\",\n      media: face(\"Tomás Amaro\", \"sm\"),\n      picture: large(\"ceramic\"),\n      minutes: 4,\n      text: [\n        \"It takes four days to make one tile and about a second to drop it.\",\n        \"In the workshop on the hill they do both most weeks. The blue does not wash off until Sunday.\",\n        \"Nobody there wears gloves. You cannot feel the glaze through them, and the glaze is the whole of the work.\",\n      ],\n    },\n  ]}\n/>"
    }
   ]
  },
@@ -2106,6 +2463,15 @@
    {
     "name": "Percent, in body text",
     "code": "import { Button } from \"@/components/ui/button\"\nimport { RollingCounter } from \"@/components/ui/rolling-counter\"\n\n<div className=\"flex flex-wrap items-center gap-4\">\n  <RollingCounter value={filled} format={percent} className=\"text-sm\" />\n  <span className=\"text-sm text-muted-foreground\">of Saturday&apos;s places booked</span>\n  <Button variant=\"ghost\" onClick={() => setFilled((n) => Math.min(1, Math.round((n + 0.09) * 100) / 100))}>\n    Fill more\n  </Button>\n</div>"
+   }
+  ]
+ },
+ "sand-words": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Three lines",
+    "code": "import { SandWords } from \"@/components/ui/sand-words\"\n\n<SandWords lines={[\"Nothing here is urgent.\", \"The sea will be there tomorrow.\", \"Come when you can.\"]} />"
    }
   ]
  },
@@ -2294,6 +2660,24 @@
    }
   ]
  },
+ "setup-view": {
+  "known": true,
+  "examples": [
+   {
+    "name": "A school in three answers",
+    "code": "import { BellIcon, CalendarIcon, SchoolIcon, UsersIcon } from \"@/components/icons\"\nimport { Input } from \"@/components/ui/input\"\nimport { Item, ItemContent, ItemMedia, ItemTitle } from \"@/components/ui/item\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\nimport { SetupPart, SetupView } from \"@/components/ui/setup-view\"\n\n<SetupView\n  key={round}\n  className=\"h-120 w-full @2xl/setup:h-96\"\n  onDone={() => setRound(round + 1)}\n  steps={[\n    { id: \"name\", question: \"What is it called?\", answer: <Input aria-label=\"Name of the school\" value={name} onChange={(event) => setName(event.target.value)} />, zoom: 1.7, at: \"0% 0%\" },\n    {\n      id: \"when\",\n      question: \"When do you teach?\",\n      answer: (\n        <SegmentedControl aria-label=\"When you teach\" value={when} onValueChange={(next) => setWhen(String(next))}>\n          <SegmentedControlItem value=\"morning\">Mornings</SegmentedControlItem>\n          <SegmentedControlItem value=\"evening\">Evenings</SegmentedControlItem>\n        </SegmentedControl>\n      ),\n      zoom: 1.4,\n      at: \"0% 60%\",\n    },\n    { id: \"all\", question: \"That is it\", answer: <p className=\"text-body text-muted-foreground\">You can change all of it later.</p> },\n  ]}\n>\n  <SetupPart step=\"name\" className=\"flex items-center gap-2 border-b p-4\">\n    <SchoolIcon className=\"size-4\" />\n    <span className=\"text-body font-medium\">{name || \"Your school\"}</span>\n  </SetupPart>\n  <SetupPart step=\"when\" className=\"flex flex-col p-2\">\n    {classes.map((time, i) => (\n      <Item key={time} size=\"sm\">\n        <ItemMedia>{[<UsersIcon key=\"a\" />, <CalendarIcon key=\"b\" />, <BellIcon key=\"c\" />][i]}</ItemMedia>\n        <ItemContent>\n          <ItemTitle>{[\"Beginners\", \"Every week\", \"One to one\"][i]}</ItemTitle>\n        </ItemContent>\n        <span className=\"text-sm text-muted-foreground tabular-nums\">{time}</span>\n      </Item>\n    ))}\n  </SetupPart>\n</SetupView>"
+   }
+  ]
+ },
+ "share-drip": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Share a picture",
+    "code": "import { CopyIcon, LinkIcon, MailIcon, MessageIcon } from \"@/components/icons\"\nimport { ShareDrip } from \"@/components/ui/share-drip\"\n\n<ShareDrip\n  picture={{ src: large(\"lenticular\"), name: \"Blinds\" }}\n  ways={[\n    { id: \"link\", label: \"Copy the link\", icon: <LinkIcon /> },\n    { id: \"mail\", label: \"Send by mail\", icon: <MailIcon /> },\n    { id: \"message\", label: \"Send a message\", icon: <MessageIcon /> },\n    { id: \"copy\", label: \"Copy the picture\", icon: <CopyIcon /> },\n  ]}\n  onShare={() => {}}\n/>"
+   }
+  ]
+ },
  "sheet": {
   "known": true,
   "examples": [
@@ -2338,6 +2722,19 @@
    {
     "name": "Folds to icons (Cmd B or the toggle)",
     "code": "import { ChevronDownIcon, WavesIcon } from \"@/components/icons\"\nimport { Avatar, AvatarFallback } from \"@/components/ui/avatar\"\nimport { BrandMark } from \"@/components/ui/brand-mark\"\nimport { Collapsible, CollapsibleContent, CollapsibleTrigger } from \"@/components/ui/collapsible\"\nimport { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger } from \"@/components/ui/sidebar\"\n\n<div className=\"relative h-120 w-160 max-w-full overflow-hidden rounded-lg border\">\n  <SidebarProvider className=\"h-full min-h-full\">\n    <Sidebar collapsible=\"icon\" className=\"absolute h-full\">\n      <SidebarHeader>\n        <SidebarMenuButton size=\"lg\" render={<div />}>\n          <BrandMark>\n            <WavesIcon />\n          </BrandMark>\n          <span className=\"flex flex-col\">\n            <span className=\"font-medium\">Maré</span>\n            <span className=\"text-xs text-muted-foreground\">Maré 2.4 in review</span>\n          </span>\n        </SidebarMenuButton>\n      </SidebarHeader>\n      <SidebarContent>\n        <SidebarGroup>\n          <SidebarGroupLabel>Workspace</SidebarGroupLabel>\n          <SidebarGroupContent>\n            <SidebarMenu>\n              {navItems.map((item) => (\n                <SidebarMenuItem key={item.title}>\n                  <SidebarMenuButton isActive={item.isActive} tooltip={item.title}>\n                    <item.icon />\n                    <span>{item.title}</span>\n                  </SidebarMenuButton>\n                  {item.count && <SidebarMenuBadge>{item.count}</SidebarMenuBadge>}\n                </SidebarMenuItem>\n              ))}\n            </SidebarMenu>\n          </SidebarGroupContent>\n        </SidebarGroup>\n        {foldGroups.slice(0, 2).map((group) => (\n          <Collapsible key={group.title} defaultOpen={group.open}>\n            <SidebarGroup>\n              <SidebarGroupLabel render={<CollapsibleTrigger />}>\n                {group.title}\n                <ChevronDownIcon className=\"ml-auto size-3.5\" />\n              </SidebarGroupLabel>\n              <CollapsibleContent>\n                <SidebarGroupContent>\n                  <SidebarMenu>\n                    {group.items.map((item) => (\n                      <SidebarMenuItem key={item.title}>\n                        <SidebarMenuButton tooltip={item.title}>\n                          <item.icon />\n                          <span>{item.title}</span>\n                        </SidebarMenuButton>\n                      </SidebarMenuItem>\n                    ))}\n                  </SidebarMenu>\n                </SidebarGroupContent>\n              </CollapsibleContent>\n            </SidebarGroup>\n          </Collapsible>\n        ))}\n      </SidebarContent>\n      <SidebarFooter>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton size=\"lg\" tooltip=\"António Ferreira\">\n              <Avatar>\n                <AvatarFallback>AF</AvatarFallback>\n              </Avatar>\n              <span className=\"flex flex-col\">\n                <span className=\"font-medium\">António Ferreira</span>\n                <span className=\"text-xs text-muted-foreground\">Head of Product</span>\n              </span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarFooter>\n      <SidebarRail />\n    </Sidebar>\n    <div className=\"flex min-w-0 flex-1 flex-col\">\n      <header className=\"flex h-12 shrink-0 items-center gap-2 border-b px-4\">\n        <SidebarTrigger className=\"-ml-1\" />\n        <span className=\"text-sm font-medium\">Overview</span>\n      </header>\n      <div className=\"flex flex-1 flex-col gap-2 p-4 text-sm text-muted-foreground\">\n        <p>128 bookings this week. Maré 2.4 tag due Fri 4 Dec.</p>\n      </div>\n    </div>\n  </SidebarProvider>\n</div>"
+   },
+   {
+    "name": "The person at its foot",
+    "code": "import { LogOutIcon, MoonIcon, SettingsIcon } from \"@/components/icons\"\nimport { AccountCard, AccountCardItem } from \"@/components/ui/account-card\"\nimport { Switch } from \"@/components/ui/switch\"\n\n<div className=\"flex h-80 w-64 items-end rounded-xl bg-sidebar p-2\">\n  <AccountCard media={face(\"António Ferreira\")} name=\"António Ferreira\" detail=\"Head of Product\" className=\"w-full\">\n    <AccountCardItem>\n      <SettingsIcon />\n      Settings\n    </AccountCardItem>\n    <label className=\"flex h-9 items-center gap-2 px-2 text-sm pointer-coarse:h-11\">\n      <MoonIcon className=\"size-4\" />\n      Quiet until nine\n      <Switch checked={quiet} onCheckedChange={setQuiet} className=\"ml-auto\" />\n    </label>\n    <AccountCardItem>\n      <LogOutIcon />\n      Sign out\n    </AccountCardItem>\n  </AccountCard>\n</div>"
+   }
+  ]
+ },
+ "site-fill": {
+  "known": true,
+  "examples": [
+   {
+    "name": "From an address",
+    "code": "import { SiteFill } from \"@/components/ui/site-fill\"\n\n<SiteFill\n  className=\"w-100 max-w-full\"\n  defaultAddress=\"mare.example\"\n  fields={[\n    { key: \"name\", label: \"Name\" },\n    { key: \"what\", label: \"What it is\" },\n    { key: \"phone\", label: \"Phone\" },\n    { key: \"hours\", label: \"Hours\" },\n    { key: \"tax\", label: \"Tax number\" },\n  ]}\n  found={found}\n  reading={reading}\n  onRead={() => {\n    setReading(true)\n    timer.current = window.setTimeout(() => {\n      setReading(false)\n      setFound(school)\n    }, 1400)\n  }}\n  onClear={() => setFound(undefined)}\n/>"
    }
   ]
  },
@@ -2367,6 +2764,28 @@
    {
     "name": "Table",
     "code": "import { Skeleton } from \"@/components/ui/skeleton\"\n\n<div className=\"flex w-full max-w-md flex-col gap-2\">\n  {[0, 1, 2].map((row) => (\n    <div key={row} className=\"flex gap-4\">\n      <Skeleton className=\"h-4 flex-1\" />\n      <Skeleton className=\"h-4 w-24\" />\n      <Skeleton className=\"h-4 w-20\" />\n    </div>\n  ))}\n</div>"
+   }
+  ]
+ },
+ "sky-hero": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Scroll inside it",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { SkyHero, SkyWords } from \"@/components/ui/sky-hero\"\n\n<div tabIndex={0} role=\"region\" aria-label=\"The page\" className=\"no-scrollbar h-140 w-full overflow-y-auto rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50\">\n  <SkyHero picture=\"/blocks/editorial/clouds-day.webp\" title=\"Go outside this week\" actions={<Button size=\"lg\">Find a class</Button>}>\n    <SkyWords className=\"mx-auto\">\n      We teach in Portuguese and in English, in winter and in summer, and mostly by standing next to you in cold water until something clicks.\n    </SkyWords>\n  </SkyHero>\n</div>"
+   }
+  ]
+ },
+ "slide-to-confirm": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Slide it across",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { SlideToConfirm } from \"@/components/ui/slide-to-confirm\"\n\n<div className=\"flex w-80 max-w-full flex-col items-center gap-3\">\n  <SlideToConfirm key={round} className=\"w-full\" doneLabel=\"Calling the beach\">\n    Slide to call the beach\n  </SlideToConfirm>\n  <Button variant=\"ghost\" onClick={() => setRound(round + 1)}>\n    Start again\n  </Button>\n</div>"
+   },
+   {
+    "name": "Disabled",
+    "code": "import { SlideToConfirm } from \"@/components/ui/slide-to-confirm\"\n\n<SlideToConfirm disabled className=\"w-80 max-w-full\" doneLabel=\"Paid\">\n  Slide to pay\n</SlideToConfirm>"
    }
   ]
  },
@@ -2407,6 +2826,15 @@
    }
   ]
  },
+ "soaked-quotes": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Three people",
+    "code": "import { Face } from \"@/components/faces\"\nimport { Avatar } from \"@/components/ui/avatar\"\nimport { SoakedQuotes } from \"@/components/ui/soaked-quotes\"\n\n<SoakedQuotes\n  className=\"mx-auto max-w-200\"\n  quotes={quotes.map((quote) => ({\n    ...quote,\n    media: (\n      <Avatar size=\"sm\">\n        <Face name={quote.name} />\n      </Avatar>\n    ),\n  }))}\n/>"
+   }
+  ]
+ },
  "sounds": {
   "known": true,
   "examples": [
@@ -2425,6 +2853,19 @@
    {
     "name": "An answer, right or not",
     "code": "import { Button } from \"@/components/ui/button\"\nimport { SoundToggle } from \"@/components/ui/sound-toggle\"\nimport { playSound } from \"@/components/ui/use-sounds\"\n\n<div className=\"flex w-96 max-w-full flex-col gap-4\">\n  <div className=\"flex items-center justify-between gap-4\">\n    <p className=\"text-sm font-medium\">Which wave suits a first lesson?</p>\n    <SoundToggle />\n  </div>\n  <div className=\"grid grid-cols-2 gap-2\">\n    {waves.map((wave) => (\n      <Button\n        key={wave.name}\n        variant=\"outline\"\n        onClick={() => {\n          setPicked(wave)\n          playSound(wave.right ? \"success\" : \"miss\")\n        }}\n      >\n        {wave.name}\n      </Button>\n    ))}\n  </div>\n  <p aria-live=\"polite\" className=\"min-h-4 text-sm\">\n    {picked?.says}\n  </p>\n</div>"
+   },
+   {
+    "name": "A wheel to pick one",
+    "code": "import { SoundWheel } from \"@/components/ui/sound-wheel\"\n\n<SoundWheel className=\"w-80 max-w-full\" value={sound} onValueChange={setSound} />"
+   }
+  ]
+ },
+ "spending-limit": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Three helpers and a limit",
+    "code": "import { SpendingLimit } from \"@/components/ui/spending-limit\"\n\n<SpendingLimit\n  className=\"w-100 max-w-full\"\n  title=\"Assistant, August\"\n  status={running ? \"Resets on the 1st\" : \"Paused\"}\n  spenders={[\n    { label: \"Bookings\", amount: 4.2 },\n    { label: \"Messages\", amount: 2.35 },\n    { label: \"Weather\", amount: 0.9 },\n  ]}\n  limit={limit}\n  max={20}\n  running={running}\n  onLimitChange={setLimit}\n  onRunningChange={setRunning}\n/>"
    }
   ]
  },
@@ -2438,6 +2879,10 @@
    {
     "name": "Sizes",
     "code": "import { Spinner } from \"@/components/ui/spinner\"\n\n<div className=\"flex items-center gap-6\">\n  <Spinner className=\"size-3\" />\n  <Spinner />\n  <Spinner className=\"size-6\" />\n</div>"
+   },
+   {
+    "name": "Says what it is doing",
+    "code": "import { WorkingLine } from \"@/components/ui/working-line\"\n\n<WorkingLine icon={jobs[at].icon}>{jobs[at].words}</WorkingLine>"
    }
   ]
  },
@@ -2481,6 +2926,10 @@
    {
     "name": "Framed",
     "code": "import { StatRow } from \"@/components/ui/stat-row\"\n\n<Brand><StatRow look=\"framed\" items={[{ value: \"75%\", label: \"right\" }, { value: \"4 min\", label: \"taken\" }, { value: \"3\", label: \"words learnt\" }, { value: \"4 days\", label: \"in a row\" }]} /></Brand>"
+   },
+   {
+    "name": "Numbers that open",
+    "code": "import { OpeningColumns } from \"@/components/ui/opening-columns\"\n\n<OpeningColumns\n  className=\"h-100 w-full\"\n  columns={[\n    { value: \"40\", label: \"classes a week\", text: \"Most start before nine, while the sea is still.\", picture: large(\"clouds\") },\n    { value: \"9\", label: \"teachers\", text: \"Four of them learnt here as children.\", picture: large(\"wool\") },\n    { value: \"24\", label: \"boards\", text: \"Shaped in Ericeira, mended in the yard.\", picture: large(\"scratch\") },\n    { value: \"1\", label: \"van\", text: \"It starts most mornings.\", picture: large(\"lenticular\") },\n  ]}\n/>"
    }
   ]
  },
@@ -2523,6 +2972,19 @@
    {
     "name": "Vertical, with descriptions",
     "code": "import { Stepper, StepperItem } from \"@/components/ui/stepper\"\n\n<Stepper orientation=\"vertical\" aria-label=\"Setup steps\" className=\"w-80\">\n  <StepperItem status=\"done\" title=\"Add the school\" description=\"Ericeira, added by Beatriz Lopes.\" />\n  <StepperItem status=\"done\" title=\"Add instructors\" description=\"Miguel Costa and two others.\" />\n  <StepperItem status=\"error\" title=\"Connect payouts\" description=\"The bank did not answer. Try again.\" />\n  <StepperItem status=\"current\" title=\"Add lessons\" description=\"8 of 12 on the timetable.\" />\n  <StepperItem status=\"upcoming\" title=\"Open bookings\" description=\"From Sat 5 Dec.\" />\n</Stepper>"
+   },
+   {
+    "name": "A question at a time",
+    "code": "import { Field, FieldLabel } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\nimport { ShortSteps } from \"@/components/ui/short-steps\"\n\n<ShortSteps\n  key={round}\n  className=\"w-88 max-w-full\"\n  onDone={() => {\n    setName(\"\")\n    setRound(round + 1)\n  }}\n  steps={[\n    {\n      label: \"Name\",\n      ready: Boolean(name.trim()),\n      content: (\n        <Field>\n          <FieldLabel htmlFor=\"short-name\">Name of the class</FieldLabel>\n          <Input id=\"short-name\" value={name} onChange={(event) => setName(event.target.value)} placeholder=\"Sunset class\" />\n        </Field>\n      ),\n    },\n    {\n      label: \"Time\",\n      content: (\n        <Field>\n          <FieldLabel htmlFor=\"short-time\">When it starts</FieldLabel>\n          <Input id=\"short-time\" type=\"time\" defaultValue=\"18:30\" />\n        </Field>\n      ),\n    },\n    {\n      label: \"Places\",\n      content: (\n        <Field>\n          <FieldLabel htmlFor=\"short-places\">How many can come</FieldLabel>\n          <Input id=\"short-places\" type=\"number\" defaultValue={8} />\n        </Field>\n      ),\n    },\n  ]}\n/>"
+   }
+  ]
+ },
+ "sticker-foot": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Five stickers",
+    "code": "import { StickerFoot } from \"@/components/ui/sticker-foot\"\n\n<StickerFoot name=\"Maré\" stickers={stickers} className=\"rounded-xl\" />"
    }
   ]
  },
@@ -2578,6 +3040,19 @@
    {
     "name": "Totals: a figure that does not add up",
     "code": "\n\n<PayoutTable paid=\"€1,092.00\" />"
+   }
+  ]
+ },
+ "tabs": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Default",
+    "code": "import { Tabs, TabsContent, TabsList, TabsTrigger } from \"@/components/ui/tabs\"\n\n{/* A set width, so the bar and panel stay put when the panel's text changes. */}\n<Tabs defaultValue=\"overview\" className=\"w-96 max-w-full\">\n  <TabsList>\n    <TabsTrigger value=\"overview\">Overview</TabsTrigger>\n    <TabsTrigger value=\"lessons\">Lessons</TabsTrigger>\n    <TabsTrigger value=\"kit\">Kit</TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"overview\" className=\"text-muted-foreground\">\n    Seven schools on the coast, from Nazaré to Sagres.\n  </TabsContent>\n  <TabsContent value=\"lessons\" className=\"text-muted-foreground\">\n    Beginner, Improver and Private, in Ericeira, Peniche, Costa da\n    Caparica, Carcavelos, Nazaré and Sagres.\n  </TabsContent>\n  <TabsContent value=\"kit\" className=\"text-muted-foreground\">\n    Every lesson includes a board and a wetsuit in the right size.\n  </TabsContent>\n</Tabs>"
+   },
+   {
+    "name": "Edges that follow",
+    "code": "import { Tabs, TabsContent, TabsList, TabsTrigger } from \"@/components/ui/tabs\"\n\n<Tabs defaultValue=\"water\" className=\"w-96 max-w-full\">\n  <TabsList variant=\"edges\">\n    <TabsTrigger value=\"water\">In the water</TabsTrigger>\n    <TabsTrigger value=\"sand\">On the sand</TabsTrigger>\n    <TabsTrigger value=\"after\">After</TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"water\">Eight people and two teachers, for ninety minutes.</TabsContent>\n  <TabsContent value=\"sand\">Twenty minutes of standing up on nothing.</TabsContent>\n  <TabsContent value=\"after\">Something hot, and your photographs.</TabsContent>\n</Tabs>"
    }
   ]
  },
@@ -2670,6 +3145,10 @@
    {
     "name": "On its own",
     "code": "import { ThemeToggle } from \"@/components/ui/theme-toggle\"\n\n<ThemeToggle />"
+   },
+   {
+    "name": "A sky that turns",
+    "code": "import { ThemeToggle } from \"@/components/ui/theme-toggle\"\n\n<ThemeToggle look=\"dusk\" />"
    }
   ]
  },
@@ -2710,6 +3189,19 @@
    }
   ]
  },
+ "timeline": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Default",
+    "code": "import { StatusDot } from \"@/components/ui/status-dot\"\nimport { Timeline, TimelineContent, TimelineGroup, TimelineItem, TimelineMark, TimelineTime, TimelineTitle } from \"@/components/ui/timeline\"\n\n<Timeline className=\"w-112 max-w-full\">\n  <TimelineGroup label=\"Today\">\n    <TimelineItem>\n      <Person initials=\"TA\" />\n      <TimelineContent>\n        <TimelineTitle>\n          <strong>Tomás Amaro</strong> booked a Beginner lesson in Ericeira\n        </TimelineTitle>\n        <TimelineTime dateTime=\"2026-11-28T16:40\">16:40</TimelineTime>\n      </TimelineContent>\n    </TimelineItem>\n    <TimelineItem>\n      <TimelineMark>\n        <StatusDot tone=\"success\" />\n      </TimelineMark>\n      <TimelineContent>\n        <TimelineTitle>\n          <strong>Booking MR-4820</strong> moved from Pending to Confirmed\n        </TimelineTitle>\n        <TimelineTime dateTime=\"2026-11-28T15:05\">15:05</TimelineTime>\n      </TimelineContent>\n    </TimelineItem>\n    <TimelineItem>\n      <TimelineMark>\n        <StatusDot tone=\"warning\" />\n      </TimelineMark>\n      <TimelineContent>\n        <TimelineTitle>\n          <strong>Peniche</strong> lessons moved to a weather hold\n        </TimelineTitle>\n        <TimelineTime dateTime=\"2026-11-28T11:30\">11:30</TimelineTime>\n      </TimelineContent>\n    </TimelineItem>\n    <TimelineItem>\n      <Person initials=\"IC\" />\n      <TimelineContent>\n        <TimelineTitle>\n          <strong>Inês Carvalho</strong> commented on the booking screen\n        </TimelineTitle>\n        <TimelineTime dateTime=\"2026-11-28T09:12\">09:12</TimelineTime>\n      </TimelineContent>\n    </TimelineItem>\n  </TimelineGroup>\n  <TimelineGroup label=\"Yesterday\">\n    <TimelineItem>\n      <TimelineMark>\n        <StatusDot tone=\"destructive\" />\n      </TimelineMark>\n      <TimelineContent>\n        <TimelineTitle>\n          <strong>Payout 212</strong> to Sagres failed at the bank\n        </TimelineTitle>\n        <TimelineTime dateTime=\"2026-11-27T18:02\">18:02</TimelineTime>\n      </TimelineContent>\n    </TimelineItem>\n    <TimelineItem>\n      <TimelineMark>\n        <StatusDot tone=\"info\" />\n      </TimelineMark>\n      <TimelineContent>\n        <TimelineTitle>\n          <strong>Maré 2.4</strong> scheduled for Fri 4 Dec\n        </TimelineTitle>\n        <TimelineTime dateTime=\"2026-11-27T14:45\">14:45</TimelineTime>\n      </TimelineContent>\n    </TimelineItem>\n    <TimelineItem>\n      <Person initials=\"BL\" />\n      <TimelineContent>\n        <TimelineTitle>\n          <strong>Beatriz Lopes</strong> added Sagres to the schools\n        </TimelineTitle>\n        <TimelineTime dateTime=\"2026-11-27T10:20\">10:20</TimelineTime>\n      </TimelineContent>\n    </TimelineItem>\n  </TimelineGroup>\n</Timeline>"
+   },
+   {
+    "name": "Today, with a voice",
+    "code": "import { DayPlanner } from \"@/components/ui/day-planner\"\n\n<DayPlanner\n  className=\"w-88 max-w-full\"\n  plans={plans}\n  onDoneChange={(id, done) => setPlans((all) => all.map((plan) => (plan.id === id ? { ...plan, done } : plan)))}\n  recording={recording}\n  level={level}\n  onRecord={() => setRecording(true)}\n  onStop={() => {\n    setRecording(false)\n    setPlans((all) => (all.some(({ id }) => id === \"e\") ? all : [...all, { id: \"e\", time: \"14:30\", title: \"Call the wetsuit people\" }]))\n  }}\n/>"
+   }
+  ]
+ },
  "timer": {
   "known": true,
   "examples": [
@@ -2745,6 +3237,10 @@
    {
     "name": "Loading, then done",
     "code": "import { Button } from \"@/components/ui/button\"\n\n<Button variant=\"outline\" onClick={showPromise}>\n  Tag release\n</Button>"
+   },
+   {
+    "name": "What came while you were away",
+    "code": "import { NoticePile } from \"@/components/ui/notice-pile\"\n\n<NoticePile\n  className=\"w-100 max-w-full\"\n  notices={[\n    { id: \"a\", media: face(\"Leonor Santos\"), title: \"Leonor Santos\", line: \"Is there still room at 9:30?\", time: \"14 min\" },\n    { id: \"b\", media: face(\"Duarte Pereira\"), title: \"Duarte Pereira\", line: \"All 24 boards are fine\", time: \"1 h\" },\n    { id: \"c\", media: face(\"Marta Silva\"), title: \"Marta Silva\", line: \"Can I have Friday off?\", time: \"2 h\" },\n    { id: \"d\", media: face(\"Vasco Reis\"), title: \"Vasco Reis\", line: \"The van is back\", time: \"4 h\" },\n  ]}\n/>"
    }
   ]
  },
@@ -2758,6 +3254,10 @@
    {
     "name": "With icon and text",
     "code": "import { BookmarkIcon } from \"@/components/icons\"\nimport { Toggle } from \"@/components/ui/toggle\"\n\n<Toggle defaultPressed>\n  <BookmarkIcon />\n  Save the spot\n</Toggle>\n<Toggle variant=\"outline\">\n  <BookmarkIcon />\n  Save the spot\n</Toggle>"
+   },
+   {
+    "name": "With a count",
+    "code": "import { LikeButton } from \"@/components/ui/like-button\"\n\n<LikeButton count={128} aria-label=\"Like the print\" />\n<LikeButton count={999} defaultPressed aria-label=\"Like the class\" />"
    }
   ]
  },
@@ -2936,6 +3436,15 @@
    {
     "name": "Build the sentence",
     "code": "import { WordTiles } from \"@/components/ui/word-tiles\"\n\n<Brand>\n  <WordTiles tiles={[\"O\", \"Natal\", \"é\", \"em\", \"dezembro\"]} distractors={[\"no\", \"está\"]} lang=\"pt-PT\" why=\"Months take em: em dezembro.\" />\n</Brand>"
+   }
+  ]
+ },
+ "work-pile": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Four pieces of work",
+    "code": "import { WorkPile } from \"@/components/ui/work-pile\"\n\n<WorkPile cards={work} />"
    }
   ]
  },

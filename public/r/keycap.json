@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "keycap",
+  "title": "keycap",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/keycap.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Keycap: a key big enough to press, for showing a shortcut on a site or in a\n// first tour. It goes down under the pointer and with the real key on the\n// keyboard, and comes back up on its own. Kbd is the one for a line of text.\n// Reduced motion: it changes shade and does not travel.\n\nfunction Keycap({\n  code,\n  onPress,\n  className,\n  children,\n  ...props\n}: Omit<React.ComponentProps<\"button\">, \"onClick\"> & {\n  // The key it stands for, as KeyboardEvent.key gives it: \"n\", \"Shift\".\n  // Left out, it only answers the pointer.\n  code?: string\n  onPress?: () => void\n}) {\n  const [down, setDown] = React.useState(false)\n  const root = React.useRef<HTMLButtonElement>(null)\n  const press = React.useRef(onPress)\n  React.useEffect(() => {\n    press.current = onPress\n  })\n  React.useEffect(() => {\n    if (!code) return\n    const element = root.current\n    let seen = false\n    const watch = new IntersectionObserver(([entry]) => {\n      seen = entry?.isIntersecting ?? false\n    })\n    if (element) watch.observe(element)\n    const same = (event: KeyboardEvent) => event.key.toLowerCase() === code.toLowerCase()\n    const onDown = (event: KeyboardEvent) => {\n      const target = event.target as HTMLElement\n      if (!seen || !same(event) || event.repeat || event.metaKey || event.ctrlKey || target.closest(\"input, textarea, select, [contenteditable=true]\")) return\n      setDown(true)\n      press.current?.()\n    }\n    const onUp = (event: KeyboardEvent) => same(event) && setDown(false)\n    const onBlur = () => setDown(false)\n    window.addEventListener(\"keydown\", onDown)\n    window.addEventListener(\"keyup\", onUp)\n    window.addEventListener(\"blur\", onBlur)\n    return () => {\n      watch.disconnect()\n      window.removeEventListener(\"keydown\", onDown)\n      window.removeEventListener(\"keyup\", onUp)\n      window.removeEventListener(\"blur\", onBlur)\n    }\n  }, [code])\n  return (\n    <button\n      ref={root}\n      type=\"button\"\n      data-slot=\"keycap\"\n      data-down={down || undefined}\n      onPointerDown={() => setDown(true)}\n      onPointerUp={() => setDown(false)}\n      onPointerLeave={() => setDown(false)}\n      onPointerCancel={() => setDown(false)}\n      onClick={onPress}\n      className={cn(\"group/key relative h-20 min-w-20 rounded-2xl bg-control-edge pb-2 text-[length:var(--text-lead)] leading-(--text-lead--line-height) text-foreground outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50\", className)}\n      {...props}\n    >\n      <span className=\"flex h-full items-start rounded-2xl bg-card p-3 ring-1 ring-control-edge transition-transform duration-move ease-spring ring-inset group-data-down/key:translate-y-1.5 group-data-down/key:bg-muted group-data-down/key:duration-overlay group-data-down/key:ease-even motion-reduce:transform-none\">{children}</span>\n    </button>\n  )\n}\n\nexport { Keycap }\n",
+      "type": "registry:ui",
+      "target": "@ui/keycap.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.15.0"
+  }
+}

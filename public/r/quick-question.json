@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quick-question",
+  "title": "Quick Question",
+  "description": "One question with two or three plain words for an answer. It thanks and leaves on its own.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/quick-question.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { CheckIcon } from \"@/components/icons\"\n\n// Quick Question: one question with two or three plain words for an answer.\n// It drops from the top edge of the page or a window, opens when it is\n// pointed at or pressed, takes the answer, thanks and leaves on its own.\n// Escape sends it away unanswered. Ask once, and never again about the same\n// thing. Place it in a frame that is relative.\n// Reduced motion: it fades in and out where it stands.\n\nfunction QuickQuestion({\n  question,\n  answers,\n  open = true,\n  onAnswer,\n  onOpenChange,\n  thanks = \"Thanks, noted\",\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  question: string\n  // Two or three, in order.\n  answers: string[]\n  open?: boolean\n  onAnswer?: (answer: string) => void\n  // Called with false once it has left, answered or not.\n  onOpenChange?: (open: boolean) => void\n  thanks?: string\n}) {\n  const [wide, setWide] = React.useState(false)\n  const [picked, setPicked] = React.useState<string | null>(null)\n  const [thanked, setThanked] = React.useState(false)\n  const timers = React.useRef<number[]>([])\n  React.useEffect(() => () => timers.current.forEach(window.clearTimeout), [])\n  const later = (run: () => void, ms: number) => timers.current.push(window.setTimeout(run, ms))\n  const leave = () => {\n    onOpenChange?.(false)\n    later(() => {\n      setWide(false)\n      setPicked(null)\n      setThanked(false)\n    }, 400)\n  }\n  const pick = (answer: string) => {\n    if (picked) return\n    setPicked(answer)\n    onAnswer?.(answer)\n    later(() => setThanked(true), 300)\n    later(leave, 2000)\n  }\n  const expanded = wide && !thanked\n  return (\n    <div\n      data-slot=\"quick-question\"\n      role=\"group\"\n      aria-label={question}\n      inert={!open}\n      onPointerEnter={(event) => event.pointerType === \"mouse\" && setWide(true)}\n      onPointerLeave={(event) => event.pointerType === \"mouse\" && !picked && setWide(false)}\n      onKeyDown={(event) => event.key === \"Escape\" && leave()}\n      className={cn(\n        \"absolute top-0 left-1/2 z-10 grid -translate-x-1/2 overflow-hidden rounded-b-2xl bg-foreground text-sm text-background transition-[grid-template-columns,translate,opacity] duration-theme ease-spring motion-reduce:transition-opacity\",\n        !open && \"-translate-y-full opacity-0 motion-reduce:translate-y-0\",\n        className\n      )}\n      {...props}\n    >\n      <button\n        type=\"button\"\n        aria-expanded={expanded}\n        onClick={() => setWide(true)}\n        className=\"flex h-11 items-center justify-center gap-2 px-6 whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset\"\n      >\n        <span key={thanked ? \"thanks\" : \"question\"} aria-live=\"polite\" className=\"flex items-center gap-2 animate-in fade-in-0 duration-quick motion-reduce:animate-none\">\n          {thanked && <CheckIcon className=\"size-4\" />}\n          {thanked ? thanks : question}\n        </span>\n      </button>\n      <div inert={!expanded} className={cn(\"grid transition-[grid-template-rows,opacity] duration-theme ease-spring motion-reduce:transition-none\", expanded ? \"grid-rows-[1fr]\" : \"grid-rows-[0fr] opacity-0\")}>\n        <div className=\"min-h-0 overflow-hidden\">\n          <div className=\"flex w-72 max-w-full gap-2 px-3 pb-3\">\n            {answers.map((answer) => (\n              <button\n                key={answer}\n                type=\"button\"\n                aria-pressed={picked === answer}\n                onClick={() => pick(answer)}\n                className=\"h-11 flex-1 rounded-xl bg-background/15 outline-none transition-colors duration-quick hover:bg-background/25 focus-visible:ring-3 focus-visible:ring-background/50 aria-pressed:bg-background aria-pressed:text-foreground\"\n              >\n                {answer}\n              </button>\n            ))}\n          </div>\n        </div>\n      </div>\n    </div>\n  )\n}\n\nexport { QuickQuestion }\n",
+      "type": "registry:ui",
+      "target": "@ui/quick-question.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.15.0"
+  }
+}

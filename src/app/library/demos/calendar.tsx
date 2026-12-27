@@ -6,6 +6,7 @@ import type { DateRange } from "react-day-picker"
 import { Calendar } from "@/components/ui/calendar"
 import { Card, CardContent } from "@/components/ui/card"
 
+import { MonthCardsExample } from "./relatives"
 import { Row } from "./row"
 
 const december = new Date(2026, 11, 1)
@@ -98,6 +99,7 @@ function CalendarDemo() {
         </CardContent>
       </Card>
     </Row>
+      <MonthCardsExample />
     </>
   )
 }

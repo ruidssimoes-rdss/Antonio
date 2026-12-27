@@ -19,11 +19,11 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "6.14.0",
+    "release": "6.15.0",
     "changes": [
       {
         "date": "2026-12-27",
-        "version": "6.14.0",
+        "version": "6.15.0",
         "kind": "Updated",
         "text": "`folds` for more columns than a phone has room for. Under `576px` of its own width, heads and cells with `fold` leave and `TableFold` shows what they held inside another cell."
       },

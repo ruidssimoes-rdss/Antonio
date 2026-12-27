@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Narrator, voiceLevels, type NarratorState, type NarratorTone } from "@/components/ui/narrator"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 
+import { SkyOrbExample } from "./relatives"
 import { Row } from "./row"
 
 const states: [NarratorState, string][] = [["speaking", "Speaking"], ["waiting", "Waiting"], ["quiet", "Quiet"]]
@@ -58,6 +59,7 @@ function NarratorDemo() {
           </SegmentedControl>
         </div>
       </Row>
+      <SkyOrbExample />
     </>
   )
 }

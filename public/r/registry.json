@@ -172,6 +172,24 @@
       ]
     },
     {
+      "name": "account-card",
+      "type": "registry:ui",
+      "title": "account-card",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/account-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/account-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "action-bar",
       "type": "registry:ui",
       "title": "Action Bar",
@@ -209,6 +227,26 @@
           "path": "src/components/ui/activity-calendar.tsx",
           "type": "registry:ui",
           "target": "@ui/activity-calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "activity-strip",
+      "type": "registry:ui",
+      "title": "Activity Strip",
+      "description": "What is running now, on a strip that hangs from the top edge and opens into every step so far.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/spinner"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/activity-strip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/activity-strip.tsx"
         }
       ]
     },
@@ -343,6 +381,24 @@
       ]
     },
     {
+      "name": "ask-screen",
+      "type": "registry:ui",
+      "title": "ask-screen",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/ask-screen.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ask-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "aspect-ratio",
       "type": "registry:ui",
       "title": "Aspect Ratio",
@@ -458,6 +514,62 @@
           "path": "src/components/ui/banner.tsx",
           "type": "registry:ui",
           "target": "@ui/banner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bay-window",
+      "type": "registry:ui",
+      "title": "Bay Window",
+      "description": "A card with a real distance in it: a bay at dusk that you can lean into and step through.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/bay-window.tsx",
+          "type": "registry:ui",
+          "target": "@ui/bay-window.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bending-compare",
+      "type": "registry:ui",
+      "title": "bending-compare",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/bending-compare.tsx",
+          "type": "registry:ui",
+          "target": "@ui/bending-compare.tsx"
+        }
+      ]
+    },
+    {
+      "name": "book-shelf",
+      "type": "registry:ui",
+      "title": "Book Shelf",
+      "description": "Cloth bound books on a shelf. Press a spine and it slides out; press again and it opens on a page.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/book-shelf.tsx",
+          "type": "registry:ui",
+          "target": "@ui/book-shelf.tsx"
         }
       ]
     },
@@ -598,6 +710,25 @@
       ]
     },
     {
+      "name": "call-card",
+      "type": "registry:ui",
+      "title": "Call Card",
+      "description": "A call that is on: who is in it, who is talking and for how long, with a button to join.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/call-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/call-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -721,6 +852,25 @@
           "path": "src/components/ui/checkbox.tsx",
           "type": "registry:ui",
           "target": "@ui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "coast-walk",
+      "type": "registry:ui",
+      "title": "Coast Walk",
+      "description": "A road down the Portuguese coast, drawn as you scroll, with a stamp put down at every stop.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/coast-walk.tsx",
+          "type": "registry:ui",
+          "target": "@ui/coast-walk.tsx"
         }
       ]
     },
@@ -903,6 +1053,27 @@
       ]
     },
     {
+      "name": "copy-menu",
+      "type": "registry:ui",
+      "title": "copy-menu",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/animated-icon",
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/copy-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/copy-menu.tsx"
+        }
+      ]
+    },
+    {
       "name": "corner-fold",
       "type": "registry:ui",
       "title": "Corner Fold",
@@ -964,6 +1135,25 @@
           "path": "src/components/ui/course-outline.tsx",
           "type": "registry:ui",
           "target": "@ui/course-outline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "curved-wall",
+      "type": "registry:ui",
+      "title": "Curved Wall",
+      "description": "Two rows of pictures on a wall that bends round you and goes past slowly.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/curved-wall.tsx",
+          "type": "registry:ui",
+          "target": "@ui/curved-wall.tsx"
         }
       ]
     },
@@ -1036,6 +1226,25 @@
           "path": "src/components/ui/day-line.tsx",
           "type": "registry:ui",
           "target": "@ui/day-line.tsx"
+        }
+      ]
+    },
+    {
+      "name": "day-planner",
+      "type": "registry:ui",
+      "title": "day-planner",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/day-planner.tsx",
+          "type": "registry:ui",
+          "target": "@ui/day-planner.tsx"
         }
       ]
     },
@@ -1131,6 +1340,28 @@
       ]
     },
     {
+      "name": "discount-code",
+      "type": "registry:ui",
+      "title": "Discount Code",
+      "description": "The field where a code goes at the till. When it works it turns over into a ticket, and the price rolls.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/rolling-counter",
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/discount-code.tsx",
+          "type": "registry:ui",
+          "target": "@ui/discount-code.tsx"
+        }
+      ]
+    },
+    {
       "name": "document-viewer",
       "type": "registry:ui",
       "title": "Document Viewer",
@@ -1175,6 +1406,43 @@
       ]
     },
     {
+      "name": "drawn-squares",
+      "type": "registry:ui",
+      "title": "Drawn Squares",
+      "description": "Four equal squares, each a promise with a small drawing that draws itself when you come to it.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/drawn-squares.tsx",
+          "type": "registry:ui",
+          "target": "@ui/drawn-squares.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drop-note",
+      "type": "registry:ui",
+      "title": "Drop Note",
+      "description": "A way to write to the people behind a page: a drop that lands at its foot and opens into a note.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/drop-note.tsx",
+          "type": "registry:ui",
+          "target": "@ui/drop-note.tsx"
+        }
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Menu",
@@ -1196,6 +1464,25 @@
           "path": "src/components/ui/dropdown-menu.tsx",
           "type": "registry:ui",
           "target": "@ui/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropped-prints",
+      "type": "registry:ui",
+      "title": "Dropped Prints",
+      "description": "A few photo prints on a desk, a little crooked. Let the top one drop to see the next.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dropped-prints.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dropped-prints.tsx"
         }
       ]
     },
@@ -1254,6 +1541,61 @@
           "path": "src/components/ui/exam-part.tsx",
           "type": "registry:ui",
           "target": "@ui/exam-part.tsx"
+        }
+      ]
+    },
+    {
+      "name": "face-ring",
+      "type": "registry:ui",
+      "title": "face-ring",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/face-ring.tsx",
+          "type": "registry:ui",
+          "target": "@ui/face-ring.tsx"
+        }
+      ]
+    },
+    {
+      "name": "falling-pictures",
+      "type": "registry:ui",
+      "title": "Falling Pictures",
+      "description": "A title that pictures fall out of as the pointer moves. They bounce once and are gone.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/falling-pictures.tsx",
+          "type": "registry:ui",
+          "target": "@ui/falling-pictures.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-shows",
+      "type": "registry:ui",
+      "title": "Feature Shows",
+      "description": "What a product does, each thing shown doing it in a small box over its name.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/rolling-counter",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/feature-shows.tsx",
+          "type": "registry:ui",
+          "target": "@ui/feature-shows.tsx"
         }
       ]
     },
@@ -1326,6 +1668,25 @@
       ]
     },
     {
+      "name": "five-suns",
+      "type": "registry:ui",
+      "title": "Five Suns",
+      "description": "A welcome: five suns come in low, ride round once and settle, and the words come up under them.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/five-suns.tsx",
+          "type": "registry:ui",
+          "target": "@ui/five-suns.tsx"
+        }
+      ]
+    },
+    {
       "name": "flashcard",
       "type": "registry:ui",
       "title": "Flashcard",
@@ -1342,6 +1703,43 @@
           "path": "src/components/ui/flashcard.tsx",
           "type": "registry:ui",
           "target": "@ui/flashcard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flip-dots",
+      "type": "registry:ui",
+      "title": "flip-dots",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/flip-dots.tsx",
+          "type": "registry:ui",
+          "target": "@ui/flip-dots.tsx"
+        }
+      ]
+    },
+    {
+      "name": "folder-stack",
+      "type": "registry:ui",
+      "title": "Folder Stack",
+      "description": "Folders that slide up over each other as you scroll, each tab always in sight.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/folder-stack.tsx",
+          "type": "registry:ui",
+          "target": "@ui/folder-stack.tsx"
         }
       ]
     },
@@ -1418,6 +1816,45 @@
           "path": "src/components/ui/halftone-field.tsx",
           "type": "registry:ui",
           "target": "@ui/halftone-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hand-fan",
+      "type": "registry:ui",
+      "title": "Hand Fan",
+      "description": "A few pictures held like a hand of cards. Press one and it is lifted out.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/hand-fan.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hand-fan.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hanging-cloth",
+      "type": "registry:ui",
+      "title": "Hanging Cloth",
+      "description": "A picture printed on cloth that hangs from two pins, sways, and can be pulled by any thread.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/lit-mesh",
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/hanging-cloth.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hanging-cloth.tsx"
         }
       ]
     },
@@ -1735,6 +2172,25 @@
       ]
     },
     {
+      "name": "job-tree",
+      "type": "registry:ui",
+      "title": "Job Tree",
+      "description": "One job split between helpers, each saying how far it is, where the one that needs an answer asks for it.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/job-tree.tsx",
+          "type": "registry:ui",
+          "target": "@ui/job-tree.tsx"
+        }
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
@@ -1751,6 +2207,21 @@
       ]
     },
     {
+      "name": "keycap",
+      "type": "registry:ui",
+      "title": "keycap",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/keycap.tsx",
+          "type": "registry:ui",
+          "target": "@ui/keycap.tsx"
+        }
+      ]
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
@@ -1763,6 +2234,44 @@
           "path": "src/components/ui/label.tsx",
           "type": "registry:ui",
           "target": "@ui/label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lamp-table",
+      "type": "registry:ui",
+      "title": "Lamp Table",
+      "description": "Pictures on a dark table that never ends, under one lamp that follows the pointer.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/lamp-table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/lamp-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "letter-name",
+      "type": "registry:ui",
+      "title": "Letter Name",
+      "description": "A name set large in small letters that part under the pointer.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/letter-name.tsx",
+          "type": "registry:ui",
+          "target": "@ui/letter-name.tsx"
         }
       ]
     },
@@ -1785,6 +2294,26 @@
           "path": "src/components/ui/lightbox.tsx",
           "type": "registry:ui",
           "target": "@ui/lightbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "like-button",
+      "type": "registry:ui",
+      "title": "like-button",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/rolling-counter"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/like-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/like-button.tsx"
         }
       ]
     },
@@ -1827,6 +2356,54 @@
           "path": "src/components/ui/listen-player.tsx",
           "type": "registry:ui",
           "target": "@ui/listen-player.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lit-mesh",
+      "type": "registry:lib",
+      "title": "lit-mesh",
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/lit-mesh.ts",
+          "type": "registry:lib",
+          "target": "@ui/lit-mesh.ts"
+        }
+      ]
+    },
+    {
+      "name": "mail-envelope",
+      "type": "registry:ui",
+      "title": "mail-envelope",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/mail-envelope.tsx",
+          "type": "registry:ui",
+          "target": "@ui/mail-envelope.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mark-on-chain",
+      "type": "registry:ui",
+      "title": "mark-on-chain",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/mark-on-chain.tsx",
+          "type": "registry:ui",
+          "target": "@ui/mark-on-chain.tsx"
         }
       ]
     },
@@ -1944,6 +2521,26 @@
       ]
     },
     {
+      "name": "month-cards",
+      "type": "registry:ui",
+      "title": "month-cards",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/month-cards.tsx",
+          "type": "registry:ui",
+          "target": "@ui/month-cards.tsx"
+        }
+      ]
+    },
+    {
       "name": "narrator",
       "type": "registry:ui",
       "title": "Narrator",
@@ -2045,6 +2642,25 @@
       ]
     },
     {
+      "name": "notice-pile",
+      "type": "registry:ui",
+      "title": "notice-pile",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/notice-pile.tsx",
+          "type": "registry:ui",
+          "target": "@ui/notice-pile.tsx"
+        }
+      ]
+    },
+    {
       "name": "notification-inbox",
       "type": "registry:ui",
       "title": "Notification Inbox",
@@ -2056,8 +2672,10 @@
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/button",
+        "@antonio/input",
         "@antonio/popover",
-        "@antonio/scroll-area"
+        "@antonio/scroll-area",
+        "@antonio/use-reduced-motion"
       ],
       "files": [
         {
@@ -2086,6 +2704,55 @@
           "path": "src/components/ui/number-field.tsx",
           "type": "registry:ui",
           "target": "@ui/number-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "open-shelf",
+      "type": "registry:ui",
+      "title": "open-shelf",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/open-shelf.tsx",
+          "type": "registry:ui",
+          "target": "@ui/open-shelf.tsx"
+        }
+      ]
+    },
+    {
+      "name": "opening-bar",
+      "type": "registry:ui",
+      "title": "Opening Bar",
+      "description": "A small bar over a site's picture that opens downward into the whole menu, in large type.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/opening-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/opening-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "opening-columns",
+      "type": "registry:ui",
+      "title": "opening-columns",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/opening-columns.tsx",
+          "type": "registry:ui",
+          "target": "@ui/opening-columns.tsx"
         }
       ]
     },
@@ -2121,6 +2788,25 @@
           "path": "src/components/ui/page-column.tsx",
           "type": "registry:ui",
           "target": "@ui/page-column.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-fold",
+      "type": "registry:ui",
+      "title": "page-fold",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/lit-mesh",
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/page-fold.tsx",
+          "type": "registry:ui",
+          "target": "@ui/page-fold.tsx"
         }
       ]
     },
@@ -2163,6 +2849,25 @@
           "path": "src/components/ui/page-header.tsx",
           "type": "registry:ui",
           "target": "@ui/page-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-lines",
+      "type": "registry:ui",
+      "title": "Page Lines",
+      "description": "A line for each part of a long page, which fills as it is read and takes you there.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/page-lines.tsx",
+          "type": "registry:ui",
+          "target": "@ui/page-lines.tsx"
         }
       ]
     },
@@ -2232,6 +2937,25 @@
       ]
     },
     {
+      "name": "paper-swallow",
+      "type": "registry:ui",
+      "title": "Paper Swallow",
+      "description": "The swallow from Portuguese walls, folded from one sheet, beating its wings in a quiet corner.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/paper-swallow.tsx",
+          "type": "registry:ui",
+          "target": "@ui/paper-swallow.tsx"
+        }
+      ]
+    },
+    {
       "name": "paper",
       "type": "registry:ui",
       "title": "Paper",
@@ -2285,6 +3009,24 @@
       ]
     },
     {
+      "name": "people-chart",
+      "type": "registry:ui",
+      "title": "people-chart",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/people-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/people-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "period-picker",
       "type": "registry:ui",
       "title": "Period Picker",
@@ -2310,6 +3052,98 @@
       ]
     },
     {
+      "name": "picture-ball",
+      "type": "registry:ui",
+      "title": "Picture Ball",
+      "description": "Many pictures on a ball you can flick, which always rests with one in front.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/picture-ball.tsx",
+          "type": "registry:ui",
+          "target": "@ui/picture-ball.tsx"
+        }
+      ]
+    },
+    {
+      "name": "picture-questions",
+      "type": "registry:ui",
+      "title": "Picture Questions",
+      "description": "The questions people ask before they book, each with a picture that comes into focus with its answer.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/picture-questions.tsx",
+          "type": "registry:ui",
+          "target": "@ui/picture-questions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "picture-row",
+      "type": "registry:ui",
+      "title": "Picture Row",
+      "description": "A few pictures side by side in one frame, where the one you point at has the room.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/picture-row.tsx",
+          "type": "registry:ui",
+          "target": "@ui/picture-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "picture-zoom",
+      "type": "registry:ui",
+      "title": "picture-zoom",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/picture-zoom.tsx",
+          "type": "registry:ui",
+          "target": "@ui/picture-zoom.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pocket-magazine",
+      "type": "registry:ui",
+      "title": "pocket-magazine",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/pocket-magazine.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pocket-magazine.tsx"
+        }
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
@@ -2329,6 +3163,49 @@
           "path": "src/components/ui/popover.tsx",
           "type": "registry:ui",
           "target": "@ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "preview-menu",
+      "type": "registry:ui",
+      "title": "preview-menu",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/context-menu"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/preview-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/preview-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "price-builder",
+      "type": "registry:ui",
+      "title": "Price Builder",
+      "description": "For something with no fixed price: how often, how many and what else, with the price rolling to match.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/input",
+        "@antonio/rolling-counter",
+        "@antonio/segmented-control",
+        "@antonio/slider"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/price-builder.tsx",
+          "type": "registry:ui",
+          "target": "@ui/price-builder.tsx"
         }
       ]
     },
@@ -2429,6 +3306,46 @@
       ]
     },
     {
+      "name": "quick-question",
+      "type": "registry:ui",
+      "title": "Quick Question",
+      "description": "One question with two or three plain words for an answer. It thanks and leaves on its own.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/quick-question.tsx",
+          "type": "registry:ui",
+          "target": "@ui/quick-question.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-dial",
+      "type": "registry:ui",
+      "title": "Radio Dial",
+      "description": "A radio for the front of a small site: the dial tunes between a few places, and its middle goes in.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/radio-dial.tsx",
+          "type": "registry:ui",
+          "target": "@ui/radio-dial.tsx"
+        }
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio Group",
@@ -2442,6 +3359,25 @@
           "path": "src/components/ui/radio-group.tsx",
           "type": "registry:ui",
           "target": "@ui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rating-bar",
+      "type": "registry:ui",
+      "title": "rating-bar",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/rating-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/rating-bar.tsx"
         }
       ]
     },
@@ -2538,6 +3474,26 @@
       ]
     },
     {
+      "name": "record-player",
+      "type": "registry:ui",
+      "title": "record-player",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/record-player.tsx",
+          "type": "registry:ui",
+          "target": "@ui/record-player.tsx"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
@@ -2551,6 +3507,42 @@
           "path": "src/components/ui/resizable.tsx",
           "type": "registry:ui",
           "target": "@ui/resizable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "return-chart",
+      "type": "registry:ui",
+      "title": "return-chart",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/return-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/return-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rising-lines",
+      "type": "registry:ui",
+      "title": "rising-lines",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/rising-lines.tsx",
+          "type": "registry:ui",
+          "target": "@ui/rising-lines.tsx"
         }
       ]
     },
@@ -2570,6 +3562,25 @@
           "path": "src/components/ui/rolling-counter.tsx",
           "type": "registry:ui",
           "target": "@ui/rolling-counter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sand-words",
+      "type": "registry:ui",
+      "title": "Sand Words",
+      "description": "A line of large type that the wind takes away grain by grain, with the next one coming together behind it.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sand-words.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sand-words.tsx"
         }
       ]
     },
@@ -2769,6 +3780,45 @@
       ]
     },
     {
+      "name": "setup-view",
+      "type": "registry:ui",
+      "title": "Setup View",
+      "description": "A question on one side and the app itself on the other, moving in on the part the answer changes.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/setup-view.tsx",
+          "type": "registry:ui",
+          "target": "@ui/setup-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "share-drip",
+      "type": "registry:ui",
+      "title": "Share Drip",
+      "description": "A picture whose foot melts into the ways to share it, in the picture's own colour.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/share-drip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/share-drip.tsx"
+        }
+      ]
+    },
+    {
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
@@ -2788,6 +3838,64 @@
           "path": "src/components/ui/sheet.tsx",
           "type": "registry:ui",
           "target": "@ui/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shelf-search",
+      "type": "registry:ui",
+      "title": "shelf-search",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/shelf-search.tsx",
+          "type": "registry:ui",
+          "target": "@ui/shelf-search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shop-bar",
+      "type": "registry:ui",
+      "title": "shop-bar",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/rolling-counter",
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/shop-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/shop-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "short-steps",
+      "type": "registry:ui",
+      "title": "short-steps",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/short-steps.tsx",
+          "type": "registry:ui",
+          "target": "@ui/short-steps.tsx"
         }
       ]
     },
@@ -2859,6 +3967,26 @@
       ]
     },
     {
+      "name": "site-fill",
+      "type": "registry:ui",
+      "title": "Site Fill",
+      "description": "A form that fills itself from a website, field by field, and says what the site did not.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/site-fill.tsx",
+          "type": "registry:ui",
+          "target": "@ui/site-fill.tsx"
+        }
+      ]
+    },
+    {
       "name": "site-grid",
       "type": "registry:ui",
       "title": "site-grid",
@@ -2908,6 +4036,63 @@
       ]
     },
     {
+      "name": "sky-hero",
+      "type": "registry:ui",
+      "title": "Sky Hero",
+      "description": "A picture the height of the screen with the title in it, and the page as a sheet that slides up over it.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sky-hero.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sky-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sky-orb",
+      "type": "registry:ui",
+      "title": "sky-orb",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sky-orb.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sky-orb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-to-confirm",
+      "type": "registry:ui",
+      "title": "Slide to Confirm",
+      "description": "A knob to drag all the way across, for the thing on a phone that cannot be taken back.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/slide-to-confirm.tsx",
+          "type": "registry:ui",
+          "target": "@ui/slide-to-confirm.tsx"
+        }
+      ]
+    },
+    {
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
@@ -2925,6 +4110,44 @@
           "path": "src/components/ui/slider.tsx",
           "type": "registry:ui",
           "target": "@ui/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "soaked-quotes",
+      "type": "registry:ui",
+      "title": "Soaked Quotes",
+      "description": "What people said, on cards where colour soaks into the paper from where you touch.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/soaked-quotes.tsx",
+          "type": "registry:ui",
+          "target": "@ui/soaked-quotes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sound-wheel",
+      "type": "registry:ui",
+      "title": "sound-wheel",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/sounds",
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sound-wheel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sound-wheel.tsx"
         }
       ]
     },
@@ -2952,6 +4175,28 @@
           "path": "src/components/ui/sound-toggle.tsx",
           "type": "registry:ui",
           "target": "@ui/sound-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spending-limit",
+      "type": "registry:ui",
+      "title": "Spending Limit",
+      "description": "What has been spent and by whom, as a field of dots, with a line to drag to say where it stops.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/button",
+        "@antonio/rolling-counter",
+        "@antonio/use-motion",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/spending-limit.tsx",
+          "type": "registry:ui",
+          "target": "@ui/spending-limit.tsx"
         }
       ]
     },
@@ -3003,6 +4248,24 @@
           "path": "src/components/ui/split-view.tsx",
           "type": "registry:ui",
           "target": "@ui/split-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spring-wheel",
+      "type": "registry:ui",
+      "title": "spring-wheel",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/spring-wheel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/spring-wheel.tsx"
         }
       ]
     },
@@ -3093,6 +4356,25 @@
           "path": "src/components/ui/stepper.tsx",
           "type": "registry:ui",
           "target": "@ui/stepper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sticker-foot",
+      "type": "registry:ui",
+      "title": "Sticker Foot",
+      "description": "The foot of a site as a box lid: the name large across it and stickers that can be peeled off.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sticker-foot.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sticker-foot.tsx"
         }
       ]
     },
@@ -3547,6 +4829,21 @@
       ]
     },
     {
+      "name": "use-motion",
+      "type": "registry:hook",
+      "title": "use-motion",
+      "registryDependencies": [
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/use-motion.ts",
+          "type": "registry:hook",
+          "target": "@ui/use-motion.ts"
+        }
+      ]
+    },
+    {
       "name": "use-reduced-motion",
       "type": "registry:hook",
       "title": "use-reduced-motion",
@@ -3615,6 +4912,43 @@
           "path": "src/components/ui/word-tiles.tsx",
           "type": "registry:ui",
           "target": "@ui/word-tiles.tsx"
+        }
+      ]
+    },
+    {
+      "name": "work-pile",
+      "type": "registry:ui",
+      "title": "Work Pile",
+      "description": "A few pieces of work as a pile of cards. Throw the top one and it comes back at the bottom.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/work-pile.tsx",
+          "type": "registry:ui",
+          "target": "@ui/work-pile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "working-line",
+      "type": "registry:ui",
+      "title": "working-line",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/working-line.tsx",
+          "type": "registry:ui",
+          "target": "@ui/working-line.tsx"
         }
       ]
     },
@@ -3820,8 +5154,10 @@
         "@antonio/button",
         "@antonio/nav-item",
         "@antonio/navigation-menu",
+        "@antonio/opening-bar",
         "@antonio/sheet",
         "@antonio/site-grid",
+        "@antonio/sky-hero",
         "@antonio/text"
       ],
       "files": [
@@ -3844,6 +5180,7 @@
         "@antonio/card",
         "@antonio/page-column",
         "@antonio/page-header",
+        "@antonio/price-builder",
         "@antonio/rolling-counter",
         "@antonio/segmented-control",
         "@antonio/site-column",
@@ -4285,6 +5622,7 @@
         "@antonio/diff",
         "@antonio/hold-to-confirm",
         "@antonio/item",
+        "@antonio/job-tree",
         "@antonio/message",
         "@antonio/prompt-box",
         "@antonio/text",
@@ -4869,6 +6207,7 @@
         "@antonio/accordion",
         "@antonio/action-bar",
         "@antonio/activity-calendar",
+        "@antonio/activity-strip",
         "@antonio/alert",
         "@antonio/alert-dialog",
         "@antonio/animated-icon",
@@ -4879,6 +6218,8 @@
         "@antonio/avatar",
         "@antonio/badge",
         "@antonio/banner",
+        "@antonio/bay-window",
+        "@antonio/book-shelf",
         "@antonio/brand-mark",
         "@antonio/brand-sphere",
         "@antonio/breadcrumb",
@@ -4886,12 +6227,14 @@
         "@antonio/button",
         "@antonio/button-group",
         "@antonio/calendar",
+        "@antonio/call-card",
         "@antonio/card",
         "@antonio/carousel",
         "@antonio/chart",
         "@antonio/chat-question",
         "@antonio/chat-test",
         "@antonio/checkbox",
+        "@antonio/coast-walk",
         "@antonio/code-block",
         "@antonio/collapsible",
         "@antonio/combobox",
@@ -4903,6 +6246,7 @@
         "@antonio/corner-fold",
         "@antonio/course-frame",
         "@antonio/course-outline",
+        "@antonio/curved-wall",
         "@antonio/data-table",
         "@antonio/date-picker",
         "@antonio/day-line",
@@ -4910,20 +6254,30 @@
         "@antonio/description-list",
         "@antonio/dialog",
         "@antonio/diff",
+        "@antonio/discount-code",
         "@antonio/document-viewer",
         "@antonio/drawer",
+        "@antonio/drawn-squares",
+        "@antonio/drop-note",
         "@antonio/dropdown-menu",
+        "@antonio/dropped-prints",
         "@antonio/empty",
         "@antonio/error-state",
         "@antonio/exam-part",
+        "@antonio/falling-pictures",
+        "@antonio/feature-shows",
         "@antonio/field",
         "@antonio/file-upload",
         "@antonio/filter-bar",
+        "@antonio/five-suns",
         "@antonio/flashcard",
+        "@antonio/folder-stack",
         "@antonio/form",
         "@antonio/forms-table",
         "@antonio/glass-mark",
         "@antonio/halftone-field",
+        "@antonio/hand-fan",
+        "@antonio/hanging-cloth",
         "@antonio/hover-card",
         "@antonio/image-compare",
         "@antonio/inbox",
@@ -4936,8 +6290,11 @@
         "@antonio/invoice",
         "@antonio/invoice-lines",
         "@antonio/item",
+        "@antonio/job-tree",
         "@antonio/kbd",
         "@antonio/label",
+        "@antonio/lamp-table",
+        "@antonio/letter-name",
         "@antonio/lightbox",
         "@antonio/link",
         "@antonio/listen-player",
@@ -4952,21 +6309,30 @@
         "@antonio/note",
         "@antonio/notification-inbox",
         "@antonio/number-field",
+        "@antonio/opening-bar",
         "@antonio/orb",
         "@antonio/page-column",
         "@antonio/page-header",
+        "@antonio/page-lines",
         "@antonio/page-strip",
         "@antonio/pagination",
         "@antonio/paper",
+        "@antonio/paper-swallow",
         "@antonio/password-input",
         "@antonio/peek-card",
         "@antonio/period-picker",
+        "@antonio/picture-ball",
+        "@antonio/picture-questions",
+        "@antonio/picture-row",
         "@antonio/popover",
+        "@antonio/price-builder",
         "@antonio/progress",
         "@antonio/prompt-box",
         "@antonio/prose",
         "@antonio/pulse",
         "@antonio/question",
+        "@antonio/quick-question",
+        "@antonio/radio-dial",
         "@antonio/radio-group",
         "@antonio/rating",
         "@antonio/read-along",
@@ -4974,6 +6340,7 @@
         "@antonio/reader",
         "@antonio/resizable",
         "@antonio/rolling-counter",
+        "@antonio/sand-words",
         "@antonio/scene",
         "@antonio/schedule",
         "@antonio/screen-stage",
@@ -4983,18 +6350,26 @@
         "@antonio/segmented-control",
         "@antonio/select",
         "@antonio/separator",
+        "@antonio/setup-view",
+        "@antonio/share-drip",
         "@antonio/sheet",
         "@antonio/shortcut-sheet",
         "@antonio/sidebar",
+        "@antonio/site-fill",
         "@antonio/skeleton",
+        "@antonio/sky-hero",
+        "@antonio/slide-to-confirm",
         "@antonio/slider",
+        "@antonio/soaked-quotes",
         "@antonio/sounds",
+        "@antonio/spending-limit",
         "@antonio/spinner",
         "@antonio/split-layout",
         "@antonio/stat-card",
         "@antonio/stat-row",
         "@antonio/status-dot",
         "@antonio/stepper",
+        "@antonio/sticker-foot",
         "@antonio/swatch-picker",
         "@antonio/switch",
         "@antonio/table",
@@ -5019,6 +6394,7 @@
         "@antonio/word-card",
         "@antonio/word-list",
         "@antonio/word-tiles",
+        "@antonio/work-pile",
         "@antonio/your-turn"
       ]
     },
@@ -5032,6 +6408,7 @@
         "@antonio/activity-calendar",
         "@antonio/corner-fold",
         "@antonio/long-read",
+        "@antonio/page-lines",
         "@antonio/page-strip",
         "@antonio/prose",
         "@antonio/reader",
@@ -5090,6 +6467,7 @@
         "@antonio/billing-usage",
         "@antonio/day-line",
         "@antonio/density-strip",
+        "@antonio/discount-code",
         "@antonio/document-viewer",
         "@antonio/inspector",
         "@antonio/invoice",
@@ -5099,8 +6477,10 @@
         "@antonio/number-field",
         "@antonio/paper",
         "@antonio/period-picker",
+        "@antonio/price-builder",
         "@antonio/reconciliation",
         "@antonio/schedule",
+        "@antonio/spending-limit",
         "@antonio/swatch-picker",
         "@antonio/team-permissions",
         "@antonio/totals",
@@ -5114,9 +6494,11 @@
       "description": "Conversations with an assistant: messages, the composer, its state and the steps it took. Every piece and block in António's Assistant pack, with the theme.",
       "registryDependencies": [
         "@antonio/antonio-theme",
+        "@antonio/activity-strip",
         "@antonio/agent-approval",
         "@antonio/bubble",
         "@antonio/context-meter",
+        "@antonio/job-tree",
         "@antonio/marker",
         "@antonio/message",
         "@antonio/message-scroller",
@@ -5133,9 +6515,13 @@
       "registryDependencies": [
         "@antonio/antonio-theme",
         "@antonio/brand-sphere",
+        "@antonio/drawn-squares",
         "@antonio/editorial-page",
+        "@antonio/feature-shows",
         "@antonio/media-slot",
+        "@antonio/opening-bar",
         "@antonio/peek-card",
+        "@antonio/picture-questions",
         "@antonio/pricing",
         "@antonio/screen-stage",
         "@antonio/site-nav"
@@ -5152,6 +6538,37 @@
         "@antonio/halftone-field",
         "@antonio/orb",
         "@antonio/rolling-counter"
+      ]
+    },
+    {
+      "name": "antonio-pack-showpieces",
+      "type": "registry:item",
+      "title": "Showpieces pack",
+      "description": "Pictures and pages that move: one on a site, where people should stop and look. Every piece and block in António's Showpieces pack, with the theme.",
+      "registryDependencies": [
+        "@antonio/antonio-theme",
+        "@antonio/bay-window",
+        "@antonio/book-shelf",
+        "@antonio/coast-walk",
+        "@antonio/curved-wall",
+        "@antonio/dropped-prints",
+        "@antonio/falling-pictures",
+        "@antonio/five-suns",
+        "@antonio/folder-stack",
+        "@antonio/hand-fan",
+        "@antonio/hanging-cloth",
+        "@antonio/lamp-table",
+        "@antonio/letter-name",
+        "@antonio/paper-swallow",
+        "@antonio/picture-ball",
+        "@antonio/picture-row",
+        "@antonio/radio-dial",
+        "@antonio/sand-words",
+        "@antonio/share-drip",
+        "@antonio/sky-hero",
+        "@antonio/soaked-quotes",
+        "@antonio/sticker-foot",
+        "@antonio/work-pile"
       ]
     },
     {

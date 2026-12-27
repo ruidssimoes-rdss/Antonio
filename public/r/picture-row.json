@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "picture-row",
+  "title": "Picture Row",
+  "description": "A few pictures side by side in one frame, where the one you point at has the room.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/use-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/picture-row.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { clamp, useDrag, type Picture } from \"@/components/ui/use-motion\"\n\n// Picture Row: a few pictures side by side in one frame. The open one has the\n// room and its name; a finger drawn along the row, or a mouse over it, gives\n// the room to the next. The pictures never squeeze: only more or less of\n// each shows. Reduced motion: the row changes at once.\n\nfunction PictureRow({ pictures, defaultOpen = 0, className, ...props }: Omit<React.ComponentProps<\"div\">, \"children\"> & { pictures: Picture[]; defaultOpen?: number }) {\n  const [open, setOpen] = React.useState(defaultOpen)\n  const drag = useDrag({ move: ({ x, w }) => setOpen(clamp(Math.floor((x / w) * pictures.length), 0, pictures.length - 1)) })\n  return (\n    <div data-slot=\"picture-row\" {...drag} className={cn(\"flex h-80 w-full touch-pan-y gap-1.5 sm:gap-2\", className)} {...props}>\n      {pictures.map(({ src, name }, i) => (\n        <button\n          key={src}\n          type=\"button\"\n          aria-pressed={open === i}\n          aria-label={name}\n          onPointerEnter={(event) => event.pointerType === \"mouse\" && setOpen(i)}\n          onFocus={() => setOpen(i)}\n          onClick={() => setOpen(i)}\n          style={{ flexGrow: open === i ? 6 : 1 }}\n          className=\"group/picture relative min-w-0 basis-0 overflow-hidden rounded-xl outline-none transition-[flex-grow] duration-theme ease-drum motion-reduce:transition-none\"\n        >\n          {/* eslint-disable-next-line @next/next/no-img-element */}\n          <img src={src} alt=\"\" draggable={false} className=\"absolute top-0 left-1/2 h-full w-auto max-w-none min-w-full -translate-x-1/2 object-cover\" />\n          <span aria-hidden=\"true\" className={cn(\"absolute inset-x-0 bottom-0 bg-linear-to-t from-scrim to-transparent p-3 pt-10 text-left text-[length:var(--text-body)] leading-(--text-body--line-height) whitespace-nowrap text-on-scrim transition-opacity duration-move\", open !== i && \"opacity-0\")}>\n            {name}\n          </span>\n          <span aria-hidden=\"true\" className=\"absolute inset-0 rounded-xl ring-ring ring-inset group-focus-visible/picture:ring-3\" />\n        </button>\n      ))}\n    </div>\n  )\n}\n\nexport { PictureRow }\n",
+      "type": "registry:ui",
+      "target": "@ui/picture-row.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.15.0"
+  }
+}

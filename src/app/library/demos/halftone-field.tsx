@@ -1,5 +1,6 @@
 import { HalftoneField } from "@/components/ui/halftone-field"
 
+import { FlipDotsExample } from "./relatives"
 import { Row } from "./row"
 
 // Behind a header: the field fills the box, the words sit on it. Then the
@@ -23,6 +24,7 @@ function HalftoneFieldDemo() {
           ))}
         </div>
       </Row>
+      <FlipDotsExample />
     </>
   )
 }

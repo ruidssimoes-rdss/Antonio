@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flip-dots",
+  "title": "flip-dots",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/use-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/flip-dots.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { clamp, prefersReducedMotion, usePaint } from \"@/components/ui/use-motion\"\n\n// Flip Dots: a word on a board of discs that turn over, black to yellow, from\n// the middle out, as the boards at old bus stops did. Give it another word\n// and only the discs that differ turn. For a time, a place or a word of up to\n// nine letters, large. Halftone Field is for pictures.\n// It is the word itself to a screen reader. Reduced motion: it changes at once.\n\ntype Board = { columns: number; rows: number; on: Uint8Array; turn: Float32Array; wait: Float32Array; key: string; time: number }\n\nfunction FlipDots({ children, className, ...props }: Omit<React.ComponentProps<\"div\">, \"children\"> & { children: string }) {\n  const canvas = React.useRef<HTMLCanvasElement>(null)\n  const board = React.useRef<Board | null>(null)\n  usePaint(canvas, (c, w, h, dt) => {\n    const step = Math.max(6, Math.round(w / 66))\n    const columns = Math.floor(w / step)\n    const rows = Math.floor(h / step)\n    const count = columns * rows\n    let it = board.current\n    if (it?.columns !== columns || it.rows !== rows) it = board.current = { columns, rows, on: new Uint8Array(count), turn: new Float32Array(count), wait: new Float32Array(count), key: \"\", time: 0 }\n    const key = `${children} ${document.fonts.status}`\n    if (it.key !== key) {\n      it.key = key\n      it.time = 0\n      it.on = spell(children, getComputedStyle(c.canvas).fontFamily, columns, rows)\n      it.wait = it.wait.map((_, i) => Math.hypot((i % columns) - columns / 2, (Math.floor(i / columns) - rows / 2) * 1.6) * 0.016)\n    }\n    it.time += dt\n    const still = prefersReducedMotion(c.canvas)\n    const [left, top] = [(w - columns * step) / 2, (h - rows * step) / 2]\n    for (let i = 0; i < count; i++) {\n      if (still) it.turn[i] = it.on[i]\n      else if (it.time > it.wait[i]) it.turn[i] = clamp(it.turn[i] + (it.on[i] ? 1 : -1) * dt * 5.5, 0, 1)\n      const turn = it.turn[i]\n      c.fillStyle = turn > 0.5 ? \"#e9d94c\" : \"#2b2b29\"\n      c.save()\n      c.translate(left + (i % columns) * step + step / 2, top + Math.floor(i / columns) * step + step / 2)\n      c.rotate(-0.78)\n      c.scale(1, Math.max(0.08, Math.abs(Math.cos(turn * Math.PI))))\n      c.beginPath()\n      c.arc(0, 0, step * 0.42, 0, 7)\n      c.fill()\n      c.restore()\n    }\n  })\n  return (\n    <div data-slot=\"flip-dots\" role=\"img\" aria-label={children} className={cn(\"h-64 w-full rounded-xl bg-[#171716] p-3\", className)} {...props}>\n      <canvas ref={canvas} aria-hidden=\"true\" className=\"block size-full\" />\n    </div>\n  )\n}\n\n// Which discs the word covers.\nfunction spell(word: string, face: string, columns: number, rows: number) {\n  const canvas = document.createElement(\"canvas\")\n  canvas.width = columns\n  canvas.height = rows\n  const c = canvas.getContext(\"2d\", { willReadFrequently: true })\n  if (!c || !columns || !rows) return new Uint8Array(columns * rows)\n  let size = rows * 0.8\n  c.font = `600 ${size}px ${face}`\n  size = Math.min(size, (size * (columns - 4)) / Math.max(1, c.measureText(word).width))\n  c.font = `600 ${size}px ${face}`\n  c.textAlign = \"center\"\n  c.fillText(word, columns / 2, rows / 2 + size * 0.34)\n  const { data } = c.getImageData(0, 0, columns, rows)\n  return Uint8Array.from({ length: columns * rows }, (_, i) => Number(data[i * 4 + 3] > 110))\n}\n\nexport { FlipDots }\n",
+      "type": "registry:ui",
+      "target": "@ui/flip-dots.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.15.0"
+  }
+}

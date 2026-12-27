@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "picture-questions",
+  "title": "Picture Questions",
+  "description": "The questions people ask before they book, each with a picture that comes into focus with its answer.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/picture-questions.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Picture Questions: the questions people ask before they book, each with a\n// picture that comes into focus with its answer. One is always open, so the\n// picture always has something to say. For six or more questions, or none\n// with a picture of its own, use Accordion.\n// Reduced motion: pictures cross over with no blur.\n\ntype PictureQuestion = { question: string; answer: React.ReactNode; picture: string; alt?: string }\n\nfunction PictureQuestions({ questions, className, ...props }: Omit<React.ComponentProps<\"div\">, \"children\"> & { questions: PictureQuestion[] }) {\n  const [open, setOpen] = React.useState(0)\n  const id = React.useId()\n  return (\n    <div data-slot=\"picture-questions\" className={cn(\"@container/questions w-full\", className)} {...props}>\n      <div className=\"flex flex-col-reverse gap-6 @2xl/questions:grid @2xl/questions:grid-cols-2 @2xl/questions:gap-10\">\n        <div className=\"flex flex-col justify-center\">\n          {questions.map(({ question, answer }, i) => (\n            <div key={question}>\n              <h3>\n                <button\n                  type=\"button\"\n                  aria-expanded={open === i}\n                  aria-controls={`${id}${i}`}\n                  onClick={() => setOpen(i)}\n                  className={cn(\"min-h-11 w-full rounded-sm text-left text-[length:var(--text-lead)] leading-(--text-lead--line-height) outline-none transition-colors duration-move focus-visible:ring-3 focus-visible:ring-ring/50\", open !== i && \"text-muted-foreground hover:text-foreground\")}\n                >\n                  {question}\n                </button>\n              </h3>\n              <div id={`${id}${i}`} inert={open !== i} className={cn(\"grid transition-[grid-template-rows,opacity] duration-move ease-drum motion-reduce:transition-none\", open === i ? \"grid-rows-[1fr]\" : \"grid-rows-[0fr] opacity-0\")}>\n                <div className=\"min-h-0 overflow-hidden\">\n                  <div className=\"pb-4 text-body text-muted-foreground\">{answer}</div>\n                </div>\n              </div>\n            </div>\n          ))}\n        </div>\n        <div className=\"relative aspect-3/2 overflow-hidden rounded-xl bg-muted @2xl/questions:aspect-4/5\">\n          {questions.map(({ picture, alt = \"\" }, i) => (\n            // eslint-disable-next-line @next/next/no-img-element\n            <img\n              key={picture}\n              src={picture}\n              alt={open === i ? alt : \"\"}\n              className={cn(\"absolute inset-0 size-full object-cover transition-[opacity,filter,scale] duration-1000 ease-drum motion-reduce:scale-100 motion-reduce:blur-none motion-reduce:duration-quick\", open !== i && \"scale-110 opacity-0 blur-xl\")}\n            />\n          ))}\n        </div>\n      </div>\n    </div>\n  )\n}\n\nexport { PictureQuestions }\nexport type { PictureQuestion }\n",
+      "type": "registry:ui",
+      "target": "@ui/picture-questions.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.15.0"
+  }
+}

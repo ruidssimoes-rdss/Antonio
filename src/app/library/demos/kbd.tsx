@@ -10,6 +10,7 @@ import {
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
+import { KeycapExample } from "./relatives"
 import { Row } from "./row"
 
 function KbdDemo() {
@@ -66,6 +67,7 @@ function KbdDemo() {
           </TooltipContent>
         </Tooltip>
       </Row>
+      <KeycapExample />
     </>
   )
 }

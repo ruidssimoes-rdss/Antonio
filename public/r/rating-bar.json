@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating-bar",
+  "title": "rating-bar",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/use-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/rating-bar.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { StarIcon } from \"@/components/icons\"\nimport { Spring, clamp, prefersReducedMotion, useDrag, useFrame } from \"@/components/ui/use-motion\"\n\n// Rating Bar: the Rating for a phone. One bar to slide a finger across; the\n// ink follows the finger, deepens as it goes, and a word says what each step\n// means, so nobody has to guess what three stars are. Let go and it settles\n// on a whole step. A slider: the arrow keys move it one step.\n\nconst words = [\"Slide to rate\", \"Not for me\", \"It was all right\", \"Good\", \"Really good\", \"Loved it\"]\n\nfunction RatingBar({\n  value,\n  defaultValue = 0,\n  onValueChange,\n  labels = words,\n  disabled = false,\n  className,\n  \"aria-label\": ariaLabel = \"Rating\",\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"children\" | \"defaultValue\"> & {\n  value?: number\n  defaultValue?: number\n  onValueChange?: (value: number) => void\n  // The words: the first asks, then one for each step.\n  labels?: string[]\n  disabled?: boolean\n}) {\n  const steps = labels.length - 1\n  const [inner, setInner] = React.useState(defaultValue)\n  const [held, setHeld] = React.useState<number | null>(null)\n  const settled = value ?? inner\n  const shown = held === null ? settled : Math.ceil(held)\n  const fill = React.useRef<HTMLSpanElement>(null)\n  const spring = React.useRef(new Spring(settled, 260, 26))\n  const set = (next: number) => {\n    setInner(next)\n    onValueChange?.(next)\n  }\n  useFrame(fill, (dt) => {\n    spring.current.to = held ?? settled\n    if (prefersReducedMotion(fill.current)) spring.current.jump(spring.current.to)\n    if (fill.current) fill.current.style.width = `${(clamp(spring.current.step(dt), 0, steps) / steps) * 100}%`\n  })\n  const at = ({ x, w }: { x: number; w: number }) => clamp((x / w) * steps, 0.4, steps)\n  const drag = useDrag({\n    down: (it) => setHeld(at(it)),\n    move: (it) => setHeld(at(it)),\n    up: (it) => {\n      setHeld(null)\n      set(Math.ceil(at(it)))\n    },\n  })\n  return (\n    <div data-slot=\"rating-bar\" className={cn(\"flex w-full flex-col items-center gap-4\", disabled && \"opacity-50\", className)} {...props}>\n      <p key={shown} aria-hidden=\"true\" className=\"text-heading font-(--weight-display) animate-in fade-in-0 duration-quick motion-reduce:animate-none\">\n        {labels[shown]}\n      </p>\n      <div\n        role=\"slider\"\n        tabIndex={disabled ? -1 : 0}\n        aria-label={ariaLabel}\n        aria-disabled={disabled || undefined}\n        aria-valuemin={0}\n        aria-valuemax={steps}\n        aria-valuenow={shown}\n        aria-valuetext={labels[shown]}\n        onKeyDown={(event) => {\n          const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key]\n          if (!by || disabled) return\n          event.preventDefault()\n          set(clamp(settled + by, 0, steps))\n        }}\n        {...(disabled ? {} : drag)}\n        className={cn(\"relative h-13 w-full touch-pan-y overflow-hidden rounded-2xl bg-secondary outline-none focus-visible:ring-3 focus-visible:ring-ring/50\", !disabled && \"cursor-pointer\")}\n      >\n        <span ref={fill} aria-hidden=\"true\" style={{ width: `${(settled / steps) * 100}%`, opacity: 0.6 + (shown / steps) * 0.4 }} className=\"absolute inset-y-0 left-0 rounded-2xl bg-foreground transition-opacity duration-move\" />\n        <span aria-hidden=\"true\" className=\"absolute inset-0 flex\">\n          {labels.slice(1).map((label, i) => (\n            <span key={label} className={cn(\"flex flex-1 items-center justify-center transition-[scale,color] duration-move ease-spring motion-reduce:transition-none\", i < shown ? \"scale-120 text-background\" : \"text-quiet-foreground\")}>\n              <StarIcon className=\"size-5\" fill={i < shown ? \"currentColor\" : \"none\"} />\n            </span>\n          ))}\n        </span>\n      </div>\n    </div>\n  )\n}\n\nexport { RatingBar }\n",
+      "type": "registry:ui",
+      "target": "@ui/rating-bar.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.15.0"
+  }
+}

@@ -53,9 +53,35 @@ import ts from "typescript"
 const root = join(fileURLToPath(import.meta.url), "..", "..")
 const tokensFile = "src/app/globals.css"
 
+// Pieces that draw an object: its materials are a picture, not interface, so
+// they have colours and measures of their own.
+const drawn = [
+  ["bay-window", ["colour"], "light through glass, drawn on a canvas"],
+  ["bending-compare", ["colour"], "the bend's shading, drawn on a canvas"],
+  ["book-shelf", ["colour", "arbitrary", "size"], "paper, cloth and gilt of the books"],
+  ["coast-walk", ["colour", "arbitrary"], "a printed map and its stamps"],
+  ["discount-code", ["size"], "the ticket's bitten edge, a mask"],
+  ["drawn-squares", ["size"], "centres inside its own drawing"],
+  ["dropped-prints", ["arbitrary"], "the fall of a print, a physical thing"],
+  ["five-suns", ["colour"], "the five suns' paint"],
+  ["flip-dots", ["colour", "arbitrary"], "the board and its discs"],
+  ["lamp-table", ["colour"], "the lamp's light on a canvas"],
+  ["mail-envelope", ["size"], "centres inside its own drawing"],
+  ["mark-on-chain", ["colour"], "gold, lit and in shadow"],
+  ["opening-columns", ["size"], "where its picture opens from"],
+  ["page-fold", ["colour"], "the shade of folded paper"],
+  ["paper-swallow", ["colour"], "paper, drawn on a canvas"],
+  ["radio-dial", ["colour", "arbitrary"], "the radio's body, dial and lamp"],
+  ["record-player", ["colour", "arbitrary", "size"], "the record and its arm"],
+  ["share-drip", ["colour"], "a mask that lets the drops run together"],
+  ["sticker-foot", ["colour"], "the stickers' own print"],
+  ["theme-toggle", ["colour"], "the sun and moon in the dusk look"],
+].flatMap(([name, rules, why]) => rules.map((rule) => ({ file: `src/components/ui/${name}.tsx`, text: "", rule, why: `The object it draws: ${why}.` })))
+
 // { file, text, rule, why }: a break of `rule` on a line of `file` that
 // contains `text` is allowed.
 const allow = [
+  ...drawn,
   // colour
   { file: "src/components/ui/chart.tsx", text: "#", rule: "colour", why: "Stock: selectors for the colours the chart library draws with by default, so they can be replaced by tokens." },
   { file: "src/app/library/pieces.tsx", text: "#1F6F8", rule: "colour", why: "Example text: a token value typed into a field, not a colour in use." },
@@ -72,6 +98,11 @@ const allow = [
   { file: "src/app/get-started/page.tsx", text: "#5fb8ac", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
   { file: "src/app/get-started/page.tsx", text: "#111111", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
   { file: "src/app/llms.txt/llms.ts", text: "#efefef", rule: "colour", why: "Example text: the Night ceiling stated in the agent rules, not a colour in use." },
+  { file: "src/app/library/demos/showpieces.tsx", text: "#", rule: "colour", why: "Example content: the cloth of a book, the card of a folder and the paint of a quote, handed over as the site's own colours." },
+  { file: "src/app/library/demos/at-work.tsx", text: "colours: [", rule: "colour", why: "Example content: the colours found on a website, shown as swatches." },
+  { file: "src/app/library/pieces.tsx", text: 'cloth: "#', rule: "colour", why: "Example text: a site's own colour in a code sample, for the thing it is on." },
+  { file: "src/app/library/pieces.tsx", text: 'colour: "#', rule: "colour", why: "Example text: a site's own colour in a code sample, for the thing it is on." },
+  { file: "src/app/library/pieces.tsx", text: 'colours: ["#', rule: "colour", why: "Example text: a site's own colour in a code sample, for the thing it is on." },
   // motion
   { file: "src/components/ui/switch.tsx", text: "duration-[320ms", rule: "arbitrary", why: "The Switch's squish, a physical control; 320 is part of its feel." },
   { file: "src/components/ui/drawer.tsx", text: "400ms", rule: "arbitrary", why: "Stock: the drawer's swipe-scaled close." },
@@ -81,6 +112,9 @@ const allow = [
   { file: "src/app/motion/motion.tsx", text: "duration-700", rule: "duration", why: "The landing drum's code sample." },
   { file: "src/components/ui/input-otp.tsx", text: "duration-1000", rule: "duration", why: "Stock: the caret blink." },
   { file: "src/app/library/miniatures.tsx", text: "duration-1000", rule: "duration", why: "Stock: the caret blink, in the Input OTP miniature." },
+  { file: "src/components/ui/picture-questions.tsx", text: "duration-1000", rule: "duration", why: "A picture coming into focus, once per question." },
+  { file: "src/components/ui/setup-view.tsx", text: "duration-1000", rule: "duration", why: "The view moving in on the part a step is about, once per step." },
+  { file: "src/components/ui/rising-lines.tsx", text: "duration-1000", rule: "duration", why: "A sentence that comes up once on a page." },
   // shadow
   { file: "src/components/ui/sidebar.tsx", text: "shadow-[0_0_0_1px_var(", rule: "arbitrary", why: "Stock: the sidebar's outline variant, a 1px ring in token colours." },
   // faces
@@ -118,8 +152,13 @@ const allow = [
   { file: "src/components/ui/prose.tsx", text: "[&_table]:text-base", rule: "ladder", why: "Prose size=\"book\": a size asked for by name; without it Prose takes the page's mood." },
   { file: "src/components/ui/answer-field.tsx", text: "h-12 rounded-xl px-4 text-base", rule: "ladder", why: "Stock: a field's text is 16 on a phone, so the phone does not zoom in on focus; the page's body step from md." },
   { file: "src/components/landing/word-drum.tsx", text: "text-2xl", rule: "ladder", why: "The landing drum stays as it is." },
+  { file: "src/components/ui/discount-code.tsx", text: "text-base", rule: "ladder", why: "A field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md, as Input." },
+  { file: "src/components/ui/drop-note.tsx", text: "text-base", rule: "ladder", why: "A field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md, as Input." },
+  { file: "src/components/ui/shelf-search.tsx", text: "text-base", rule: "ladder", why: "A field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md, as Input." },
+  { file: "src/components/ui/site-fill.tsx", text: "text-base", rule: "ladder", why: "A field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md, as Input." },
   // mood
   { file: "src/components/ui/prose.tsx", text: "text-book", rule: "mood", why: "Prose size=\"book\": a size asked for by name; without it Prose takes the page's mood." },
+  { file: "src/components/blocks/pricing.tsx", text: "max-w-100", rule: "mood", why: "A Price Builder is a card you hold in one look, 400, centred under its title." },
   { file: "src/components/blocks/agent-approval.tsx", text: "max-w-140", rule: "mood", why: "A conversation in an app keeps a line of its own, 560, the width its composer has too." },
   // signal
   { file: "src/app/library/miniatures.tsx", text: "border-tooltip-border/80", rule: "signal", why: "The glass tooltip in its miniature: the bordered tooltip is its look, its shadow only in Day." },

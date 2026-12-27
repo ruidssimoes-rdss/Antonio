@@ -2,7 +2,7 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
-## 6.14.0
+## 6.15.0
 
 27 December 2026
 
@@ -36,6 +36,33 @@ What changed in António, one entry per release, newest first. Small fixes and c
 ### Fixed
 
 - **Command, Combobox, Tags Input, Filter Bar, Inline Edit**: their fields are `16px` on a phone, so it does not zoom in when one is tapped.
+
+## 6.14.0
+
+27 December 2026
+
+### New
+
+- **Showpieces**, a pack of 22 for a site or a first page, one to a page. They rest until they are touched, and with reduced motion they hold still. `npx antonio-ui add pack showpieces` brings them all.
+  - Pictures: **Picture Row**, **Picture Ball**, **Curved Wall**, **Hand Fan**, **Lamp Table**, **Hanging Cloth**, **Dropped Prints**, **Falling Pictures** and **Share Drip**.
+  - Things you hold: **Radio Dial**, **Book Shelf**, **Folder Stack**, **Work Pile**, **Bay Window** and **Paper Swallow**.
+  - Words: **Sand Words**, **Letter Name**, **Soaked Quotes** and **Sticker Foot**.
+  - Whole openings: **Sky Hero**, **Coast Walk** and **Five Suns**.
+- **For an assistant**: **Job Tree** shows a job and its branches, with the question on the branch that waits. **Activity Strip** says what is going on at the top of a window. **Spending Limit** is what it has used and where it stops, on one bar you can drag. **Site Fill** fills a form from an address.
+- **For an app**: **Setup View** asks one thing at a time beside a picture of what it changes. **Call Card**, **Quick Question**, **Drop Note**, **Slide to Confirm** for a thumb, and **Discount Code** with a price that comes down.
+- **For a site**: **Opening Bar**, a bar that opens into its menu. **Page Lines**, a line for each part of a long page. **Price Builder**, **Picture Questions**, **Feature Shows** and **Drawn Squares**.
+
+### Updated
+
+- **One more way to do it**, on the pages of 32 pieces, each installed on its own:
+  - Conversation and feedback: Working Line (Spinner), Ask Screen (Prompt Box), Notice Pile (Toast), Rating Bar (Rating), Like Button (Toggle), Copy Menu (Copy Button), Mail Envelope (Empty).
+  - Sound: Sound Wheel (Sounds), Sky Orb (Narrator), Record Player (Listen Player).
+  - Time and data: Month Cards (Calendar), Day Planner (Timeline), People Chart and Return Chart (Chart), Opening Columns (Stat Row).
+  - Getting around: Shelf Search (Command), Short Steps (Stepper), Preview Menu (Context Menu), Account Card (Sidebar), Face Ring (Avatar), Shop Bar (Navigation Menu), Keycap (Kbd).
+  - Pictures and reading: Open Shelf (Media Slot), Picture Zoom (Lightbox), Bending Compare (Image Compare), Page Fold (Corner Fold), Spring Wheel (Carousel), Pocket Magazine (Reader), Rising Lines (Prose), Flip Dots (Halftone Field), Mark On Chain (Glass Mark).
+- **Tabs**: `variant="edges"`, where the edges follow the tab you choose. **Theme Toggle**: `look="dusk"`.
+- **Agent approval**: a Working state with a Job Tree. **Pricing**: build a price. **Site nav**: an Opening Bar on a picture.
+- **Listen Player**: the length shows even when the recording is ready before the page.
 
 ## 6.13.0
 

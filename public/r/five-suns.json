@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "five-suns",
+  "title": "Five Suns",
+  "description": "A welcome: five suns come in low, ride round once and settle, and the words come up under them.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/use-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/five-suns.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { clamp, lerp, prefersReducedMotion, usePaint } from \"@/components/ui/use-motion\"\n\n// Five Suns: a welcome. Five suns come in low, ride round once and settle\n// together, and what stands in children comes up under them. Once, the first\n// time someone comes in; press the suns to see it again.\n// Reduced motion: the suns are already together.\n\nconst suns = [\n  [\"#f7d08a\", \"#e8843f\"],\n  [\"#f6b8a0\", \"#c9506a\"],\n  [\"#fbe7b2\", \"#d9a441\"],\n  [\"#bcd8ee\", \"#4f83b8\"],\n  [\"#cfe0c0\", \"#5f9270\"],\n]\nconst settles = 1.9\nconst ends = 3.2\n\nfunction FiveSuns({ againLabel = \"Play again\", className, children, ...props }: React.ComponentProps<\"div\"> & { againLabel?: string }) {\n  const canvas = React.useRef<HTMLCanvasElement>(null)\n  const time = React.useRef(0)\n  const [ready, setReady] = React.useState(false)\n  usePaint(canvas, (c, w, h, dt) => {\n    time.current += dt\n    const now = prefersReducedMotion(c.canvas) ? 9 : time.current\n    if (now > ends - 0.6) setReady(true)\n    const [mx, my] = [w / 2, h / 2]\n    const start = -Math.PI * 0.75\n    const settled = 1 - (1 - clamp((now - settles) / (ends - settles), 0, 1)) ** 3\n    suns.forEach(([light, deep], i) => {\n      const age = now - i * 0.24\n      if (age < 0) return\n      const inn = clamp(age / 0.5, 0, 1)\n      const radius = lerp(116, 52, settled)\n      const riding = start - (age - 0.5) * 3.4\n      // Its place among the five, which keep turning a little.\n      const slot = start - (settles - 0.12) * 3.4 - (now - settles) * lerp(3.4, 0.35, settled) + i * ((Math.PI * 2) / 5)\n      const whole = Math.PI * 2\n      const angle = now < settles ? riding : lerp(riding, slot + Math.round((riding - slot) / whole) * whole, settled)\n      let [x, y] = [mx + Math.cos(-angle) * radius, my + Math.sin(-angle) * radius]\n      if (inn < 1) {\n        const [ex, ey] = [mx + Math.cos(Math.PI * 0.75) * 116, my + Math.sin(Math.PI * 0.75) * 116]\n        x = lerp(ex - 120, ex, inn)\n        y = lerp(ey + 90, ey, inn)\n      }\n      const paint = c.createLinearGradient(x, y - 21, x, y + 21)\n      paint.addColorStop(0, light)\n      paint.addColorStop(1, deep)\n      c.globalAlpha = inn\n      c.fillStyle = paint\n      c.beginPath()\n      c.arc(x, y, 21, 0, 7)\n      c.fill()\n    })\n    c.globalAlpha = 1\n  })\n  return (\n    <div data-slot=\"five-suns\" className={cn(\"flex w-full flex-col items-center\", className)} {...props}>\n      <button\n        type=\"button\"\n        aria-label={againLabel}\n        onClick={() => {\n          time.current = 0\n          setReady(false)\n        }}\n        className=\"size-72 rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50\"\n      >\n        <canvas ref={canvas} aria-hidden=\"true\" className=\"block size-full\" />\n      </button>\n      <div inert={!ready} className={cn(\"flex flex-col items-center gap-4 text-center transition-[opacity,translate] duration-move ease-drum motion-reduce:transition-none\", !ready && \"translate-y-2 opacity-0\")}>\n        {children}\n      </div>\n    </div>\n  )\n}\n\nexport { FiveSuns }\n",
+      "type": "registry:ui",
+      "target": "@ui/five-suns.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.15.0"
+  }
+}

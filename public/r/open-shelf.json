@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "open-shelf",
+  "title": "open-shelf",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/use-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/open-shelf.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { useSize } from \"@/components/ui/use-motion\"\n\n// Open Shelf: a grid of pictures where the one you press grows in its place\n// and the others make room, so nothing covers anything and you never lose\n// where it was. Its foot, with the price and the button, comes with it.\n// Press it again, or press Escape, to fold it back. Up to nine pictures.\n// Reduced motion: the grid changes at once.\n\ntype ShelfItem = { id: string; name: string; picture: string; foot?: React.ReactNode }\n\nfunction OpenShelf({\n  items,\n  open: controlled,\n  onOpenChange,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  items: ShelfItem[]\n  open?: string | null\n  onOpenChange?: (id: string | null) => void\n}) {\n  const [own, setOwn] = React.useState<string | null>(null)\n  const open = controlled === undefined ? own : controlled\n  const setOpen = (id: string | null) => {\n    setOwn(id)\n    onOpenChange?.(id)\n  }\n  const [ref, { width }] = useSize<HTMLDivElement>()\n  const columns = width && width < 480 ? 2 : 3\n  const rows = Math.ceil(items.length / columns)\n  const at = items.findIndex(({ id }) => id === open)\n  const tracks = (count: number, here: number, large: string, small: string) =>\n    Array.from({ length: count }, (_, i) => `minmax(0, ${at < 0 ? \"1fr\" : i === here ? large : small})`).join(\" \")\n  return (\n    <div\n      ref={ref}\n      data-slot=\"open-shelf\"\n      onKeyDown={(event) => event.key === \"Escape\" && open && setOpen(null)}\n      style={{ gridTemplateColumns: tracks(columns, at % columns, \"3.2fr\", \".6fr\"), gridTemplateRows: tracks(rows, Math.floor(at / columns), \"4fr\", \".7fr\") }}\n      className={cn(\"grid h-120 w-full gap-2 transition-[grid-template-columns,grid-template-rows] duration-theme ease-drum motion-reduce:transition-none\", className)}\n      {...props}\n    >\n      {items.map(({ id, name, picture, foot }) => {\n        const on = open === id\n        return (\n          <div key={id} className=\"relative overflow-hidden rounded-xl\">\n            <button type=\"button\" aria-expanded={on} aria-label={name} onClick={() => setOpen(on ? null : id)} className=\"absolute inset-0 outline-none\">\n              {/* eslint-disable-next-line @next/next/no-img-element */}\n              <img src={picture} alt=\"\" draggable={false} className=\"size-full object-cover\" />\n            </button>\n            {/* The ring stands over the picture, which would cover it. */}\n            <span aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0 rounded-xl ring-ring ring-inset [button:focus-visible+&]:ring-3\" />\n            {foot && (\n              <div\n                inert={!on}\n                style={{ transitionDelay: on ? \"150ms\" : \"0ms\" }}\n                className={cn(\n                  \"absolute inset-x-2 bottom-2 flex items-center gap-2 rounded-lg bg-background p-1.5 pl-3 text-sm whitespace-nowrap transition-[opacity,translate] duration-move ease-drum motion-reduce:transition-none\",\n                  !on && \"translate-y-3 opacity-0\"\n                )}\n              >\n                {foot}\n              </div>\n            )}\n          </div>\n        )\n      })}\n    </div>\n  )\n}\n\nexport { OpenShelf }\nexport type { ShelfItem }\n",
+      "type": "registry:ui",
+      "target": "@ui/open-shelf.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.15.0"
+  }
+}

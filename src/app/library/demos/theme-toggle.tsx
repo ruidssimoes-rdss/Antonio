@@ -1,5 +1,6 @@
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 
+import { DuskToggleExample } from "./relatives"
 import { Row } from "./row"
 
 const lessons = [
@@ -33,6 +34,7 @@ function ThemeToggleDemo() {
       <Row label="On its own">
         <ThemeToggle />
       </Row>
+      <DuskToggleExample />
     </>
   )
 }

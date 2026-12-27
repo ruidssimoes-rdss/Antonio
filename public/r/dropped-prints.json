@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropped-prints",
+  "title": "Dropped Prints",
+  "description": "A few photo prints on a desk, a little crooked. Let the top one drop to see the next.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/use-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/dropped-prints.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { prefersReducedMotion, useDrag, type Picture } from \"@/components/ui/use-motion\"\n\n// Dropped Prints: a few photo prints on a desk, a little crooked. Let the top\n// one drop and it goes to the back of the pile. Pull it off, press it or\n// press Enter. For a handful of pictures from one day.\n// Reduced motion: the pile changes at once.\n\nconst turns = [1.5, -5, 6, -3, 4, -6]\n\nfunction DroppedPrints({ pictures, label = \"Next print\", className, ...props }: Omit<React.ComponentProps<\"div\">, \"children\"> & { pictures: Picture[]; label?: string }) {\n  const [order, setOrder] = React.useState(() => pictures.map((_, i) => i))\n  const [falling, setFalling] = React.useState<number | null>(null)\n  const root = React.useRef<HTMLDivElement>(null)\n  const timer = React.useRef<number | undefined>(undefined)\n  React.useEffect(() => () => window.clearTimeout(timer.current), [])\n  const drop = () => {\n    if (falling !== null) return\n    const next = () => {\n      setOrder(([first, ...others]) => [...others, first])\n      setFalling(null)\n    }\n    if (prefersReducedMotion(root.current)) return next()\n    setFalling(order[0])\n    timer.current = window.setTimeout(next, 420)\n  }\n  const pull = (x: number, y: number) => {\n    root.current?.style.setProperty(\"--pull-x\", `${x}px`)\n    root.current?.style.setProperty(\"--pull-y\", `${y}px`)\n  }\n  const drag = useDrag({\n    move: ({ tx, ty }) => pull(tx * 0.5, Math.max(0, ty)),\n    up: ({ tx, ty, vy }, moved) => {\n      if (!moved || Math.hypot(tx, ty) > 60 || vy > 400) drop()\n      pull(0, 0)\n    },\n  })\n  return (\n    <div\n      ref={root}\n      data-slot=\"dropped-prints\"\n      role=\"button\"\n      tabIndex={0}\n      aria-label={`${pictures[order[0]].name}. ${label}`}\n      onKeyDown={(event) => {\n        if (event.key !== \"Enter\" && event.key !== \" \") return\n        event.preventDefault()\n        drop()\n      }}\n      {...drag}\n      className={cn(\"light relative h-76 w-60 cursor-grab touch-none rounded-sm text-foreground outline-none select-none active:cursor-grabbing focus-visible:ring-3 focus-visible:ring-ring/50\", className)}\n      {...props}\n    >\n      {pictures.map(({ src, name }, i) => {\n        const place = order.indexOf(i)\n        const turn = turns[i % turns.length]\n        const falls = falling === i\n        return (\n          <div\n            key={src}\n            style={{\n              zIndex: pictures.length - place,\n              transform: falls\n                ? `translate(30px, 460px) rotate(${turn + 26}deg)`\n                : place === 0\n                  ? `translate(var(--pull-x, 0px), var(--pull-y, 0px)) rotate(${turn * 0.4}deg)`\n                  : `translateY(${Math.min(place, 3) * -4}px) rotate(${place > 3 ? 0 : turn}deg) scale(${1 - Math.min(place, 4) * 0.02})`,\n            }}\n            className={cn(\n              \"absolute inset-0 flex flex-col gap-3 bg-background p-3 shadow-paper transition-[transform,opacity] duration-theme motion-reduce:transition-none\",\n              falls ? \"ease-[cubic-bezier(.5,0,.9,.6)]\" : \"ease-spring\",\n              place === pictures.length - 1 && place > 0 && !falls && \"opacity-0\"\n            )}\n          >\n            {/* eslint-disable-next-line @next/next/no-img-element */}\n            <img src={src} alt=\"\" draggable={false} className=\"min-h-0 w-full flex-1 object-cover\" />\n            <span className=\"text-body\">{name}</span>\n          </div>\n        )\n      })}\n    </div>\n  )\n}\n\nexport { DroppedPrints }\n",
+      "type": "registry:ui",
+      "target": "@ui/dropped-prints.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.15.0"
+  }
+}

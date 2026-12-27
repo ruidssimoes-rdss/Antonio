@@ -1,5 +1,6 @@
 import { GlassMark } from "@/components/ui/glass-mark"
 
+import { MarkOnChainExample } from "./relatives"
 import { Row } from "./row"
 
 // As a hero picture: the mark fills its share of a big box, the pointer
@@ -20,6 +21,7 @@ function GlassMarkDemo() {
       <Row label="Still">
         <GlassMark speed={0} interactive={false} className="size-48 rounded-xl border" />
       </Row>
+      <MarkOnChainExample />
     </>
   )
 }

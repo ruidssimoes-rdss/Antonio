@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "short-steps",
+  "title": "short-steps",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/button"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/short-steps.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { Button } from \"@/components/ui/button\"\n\n// Short Steps: one question at a time, for making something new in three to\n// five. The bar over it is the way back: every step already passed can be\n// pressed, and nothing typed is lost, because all of them stay in the page.\n// The next step comes in from the side it lies on. Stepper is for a flow\n// with pages of its own; this fits a Dialog or a card.\n// Reduced motion: the steps change at once.\n\ntype ShortStep = { label: string; content: React.ReactNode; ready?: boolean }\n\nconst shortStepsLabels = { next: \"Next\", done: \"Done\", kept: \"Kept as you go\" }\n\nfunction ShortSteps({\n  steps,\n  onDone,\n  labels: given,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"form\">, \"children\" | \"onSubmit\"> & {\n  // ready is false while a step cannot be left.\n  steps: ShortStep[]\n  onDone: () => void\n  labels?: Partial<typeof shortStepsLabels>\n}) {\n  const labels = { ...shortStepsLabels, ...given }\n  const [at, setAt] = React.useState(0)\n  const [from, setFrom] = React.useState(0)\n  const root = React.useRef<HTMLFormElement>(null)\n  const blocked = steps[at]?.ready === false\n  const go = (next: number) => {\n    setFrom(at)\n    setAt(next)\n    // Straight to the question, without moving the page.\n    requestAnimationFrame(() => root.current?.querySelector<HTMLElement>(\"[data-current] :is(input, textarea, select, button)\")?.focus({ preventScroll: true }))\n  }\n  return (\n    <form\n      ref={root}\n      data-slot=\"short-steps\"\n      onSubmit={(event) => {\n        event.preventDefault()\n        if (blocked) return\n        if (at < steps.length - 1) go(at + 1)\n        else onDone()\n      }}\n      className={cn(\"flex w-full flex-col text-sm\", className)}\n      {...props}\n    >\n      <ol className=\"flex gap-1.5\">\n        {steps.map(({ label }, i) => (\n          <li key={label} className=\"flex-1\">\n            <button\n              type=\"button\"\n              disabled={i > at}\n              aria-current={i === at ? \"step\" : undefined}\n              onClick={() => go(i)}\n              className={cn(\"w-full rounded-sm text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50\", i !== at && \"text-muted-foreground\")}\n            >\n              <span className=\"block h-0.5 overflow-hidden rounded-full bg-secondary\">\n                <span className={cn(\"block h-full origin-left bg-foreground transition-transform duration-move ease-drum motion-reduce:transition-none\", i > at && \"scale-x-0\")} />\n              </span>\n              <span className=\"flex h-9 items-center truncate\">{label}</span>\n            </button>\n          </li>\n        ))}\n      </ol>\n      <div className=\"grid flex-1 items-center py-6\">\n        {steps.map(({ label, content }, i) => (\n          <div\n            key={label}\n            role=\"group\"\n            aria-label={label}\n            data-current={i === at || undefined}\n            inert={i !== at}\n            className={cn(\"col-start-1 row-start-1 min-w-0\", i !== at ? \"invisible\" : cn(\"animate-in fade-in-0 duration-move ease-drum motion-reduce:animate-none\", at > from ? \"slide-in-from-right-6\" : at < from && \"slide-in-from-left-6\"))}\n          >\n            {content}\n          </div>\n        ))}\n      </div>\n      <div className=\"flex items-center justify-between gap-3\">\n        <span className=\"text-muted-foreground\">{labels.kept}</span>\n        <Button type=\"submit\" disabled={blocked}>\n          {at < steps.length - 1 ? labels.next : labels.done}\n        </Button>\n      </div>\n    </form>\n  )\n}\n\nexport { ShortSteps, shortStepsLabels }\nexport type { ShortStep }\n",
+      "type": "registry:ui",
+      "target": "@ui/short-steps.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.15.0"
+  }
+}

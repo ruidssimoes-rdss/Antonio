@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hand-fan",
+  "title": "Hand Fan",
+  "description": "A few pictures held like a hand of cards. Press one and it is lifted out.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/use-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/hand-fan.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { clamp, useSize, type Picture } from \"@/components/ui/use-motion\"\n\n// Hand Fan: a few pictures held like a hand of cards. A mouse over it, or a\n// first press, opens it; pressing one lifts it out and says its name. For\n// three to seven pictures of one thing.\n// Reduced motion: the cards change places at once.\n\nfunction HandFan({\n  pictures,\n  onPick,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  pictures: Picture[]\n  // Told which one is lifted, or null.\n  onPick?: (index: number | null) => void\n}) {\n  const [open, setOpen] = React.useState(false)\n  const [up, setUp] = React.useState<number | null>(null)\n  const [ref, { width }] = useSize<HTMLDivElement>()\n  const step = clamp(width / 70, 4.4, 8)\n  const pick = (index: number | null) => {\n    setUp(index)\n    onPick?.(index)\n  }\n  return (\n    <div\n      ref={ref}\n      data-slot=\"hand-fan\"\n      onPointerEnter={(event) => event.pointerType === \"mouse\" && setOpen(true)}\n      onPointerLeave={(event) => {\n        if (event.pointerType !== \"mouse\") return\n        setOpen(false)\n        pick(null)\n      }}\n      className={cn(\"relative h-64 w-full max-w-120\", className)}\n      {...props}\n    >\n      {pictures.map(({ src, name }, i) => {\n        const side = i - (pictures.length - 1) / 2\n        const on = up === i\n        return (\n          <button\n            key={src}\n            type=\"button\"\n            aria-label={name}\n            aria-pressed={on}\n            onFocus={(event) => event.currentTarget.matches(\":focus-visible\") && setOpen(true)}\n            onClick={() => {\n              if (!open) setOpen(true)\n              else pick(on ? null : i)\n            }}\n            style={{\n              zIndex: on ? 9 : 5 - Math.round(Math.abs(side)),\n              transform: `rotate(${side * (open ? step : 0.8)}deg) translateY(${on ? -26 : 0}px)`,\n              transformOrigin: \"50% 380%\",\n              transitionDelay: open ? `${Math.abs(side) * 45}ms` : \"0ms\",\n            }}\n            className=\"group/card absolute top-6 left-1/2 -ml-18 h-48 w-36 outline-none transition-transform duration-theme ease-spring motion-reduce:transition-none\"\n          >\n            {/* eslint-disable-next-line @next/next/no-img-element */}\n            <img src={src} alt=\"\" draggable={false} className=\"size-full rounded-xl object-cover ring-3 ring-background group-focus-visible/card:ring-ring\" />\n            <span aria-hidden=\"true\" className={cn(\"absolute inset-x-0 -top-7 text-center text-sm transition-opacity duration-quick\", !on && \"opacity-0\")}>\n              {name}\n            </span>\n          </button>\n        )\n      })}\n    </div>\n  )\n}\n\nexport { HandFan }\n",
+      "type": "registry:ui",
+      "target": "@ui/hand-fan.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.15.0"
+  }
+}

@@ -36,41 +36,41 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "6.14.0",
+    "release": "6.15.0",
     "changes": [
       {
         "date": "2026-12-27",
-        "version": "6.14.0",
+        "version": "6.15.0",
         "kind": "New",
         "text": "on a phone a page is a sheet on a picture of your own (`stage`), a Day one and a Night one, to pull up or let down with one large figure over it. Without a picture it is a plain sky, `--sky`. `stage.keep` leaves the picture over the page an app opens on, on a tablet too. A desktop has no picture."
       },
       {
         "date": "2026-12-27",
-        "version": "6.14.0",
+        "version": "6.15.0",
         "kind": "Updated",
         "text": "made for phones and tablets, in the list look with `list={{ icons: true }}` and an icon on every row. A bar of icons at the foot holds the first four pages, Menu and the page's action as a round button. A tablet has one page the width of the screen. From `1280px` it is the list, the bar and the page as before. `phoneLayout={{ layout: \"menu\" }}` keeps the button at the top."
       },
       {
         "date": "2026-12-27",
-        "version": "6.14.0",
+        "version": "6.15.0",
         "kind": "Updated",
         "text": "a record on a phone and a tablet has Back at the top and its main button at the foot, in the bar's place (`phoneLayout.footer`). `panel` takes `foot`, `control` and `showTitle`. A takeover rises from the foot of a phone."
       },
       {
         "date": "2026-12-27",
-        "version": "6.14.0",
+        "version": "6.15.0",
         "kind": "Updated",
         "text": "Back comes on its own on a phone wherever the step before leads somewhere. `phoneLayout={{ back: false }}` leaves it out."
       },
       {
         "date": "2026-12-27",
-        "version": "6.14.0",
+        "version": "6.15.0",
         "kind": "Updated",
         "text": "rows in the list are `44px` tall under a finger, `28px` with a mouse as before."
       },
       {
         "date": "2026-12-27",
-        "version": "6.14.0",
+        "version": "6.15.0",
         "kind": "Updated",
         "text": "the aside rises from the foot of a phone, as a takeover does."
       },

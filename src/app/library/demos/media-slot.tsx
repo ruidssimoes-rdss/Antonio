@@ -1,5 +1,6 @@
 import { MediaSlot } from "@/components/ui/media-slot"
 
+import { OpenShelfExample } from "./relatives"
 import { Row } from "./row"
 
 // A filled slot with its caption, as a page shows it; then the empty
@@ -23,6 +24,7 @@ function MediaSlotDemo() {
           <MediaSlot ratio="4:3" />
         </div>
       </Row>
+      <OpenShelfExample />
     </>
   )
 }

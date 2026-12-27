@@ -16,11 +16,11 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "6.14.0",
+    "release": "6.15.0",
     "changes": [
       {
         "date": "2026-12-27",
-        "version": "6.14.0",
+        "version": "6.15.0",
         "kind": "New",
         "text": "a day as one line that rises and falls, with people on it at their hour."
       }
