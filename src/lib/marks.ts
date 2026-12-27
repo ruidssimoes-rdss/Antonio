@@ -260,6 +260,10 @@ const covers = (kind: MarkKind, pages: string[]): Mark[] =>
 const chatted = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-27", release: "6.12.0" }))
 
+// 6.13.0, 27 Dec 2026: marking for higher levels and for practice.
+const marking = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-27", release: "6.13.0" }))
+
 const pageColour = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-25", release: "6.5.0" }))
 
@@ -466,7 +470,8 @@ const marks: Mark[] = [
   ...covers("updated", ["library/intro-card", "library/course-frame", "library/scene", "library/flashcard", "library/course-outline", "library/exam-part", "library/reader", "blocks/chapter", "blocks/long-read", "blocks/results", "blocks/flashcards", "blocks/today"]),
   // 6.12.0: Chat Test and the screen on it.
   ...chatted("new", ["library/chat-test", "library/chat-question", "blocks/chapter-test"]),
-  ...chatted("updated", ["library/listen-player"]),
+  // 6.13.0: half points, mark as you go, the app's own marking, a docked bar, an opening that fills the window.
+  ...marking("updated", ["library/listen-player", "library/answer-field", "library/word-tiles", "library/intro-card", "library/toolbar", "library/course-frame"]),
   ...pageColour("updated", ["get-started", "library/button", "library/bubble", "library/chart", "library/switch", "library/slider"]),
 ]
 

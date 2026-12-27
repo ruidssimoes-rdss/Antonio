@@ -7,7 +7,7 @@ import { ArrowLeftIcon, ChevronUpIcon, CloseIcon } from "@/components/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
 import { Button } from "@/components/ui/button"
-import { ChatQuestion, chatAnswered, chatTiles, markChat, type ChatItem, type ChatMark, type ChatQuestionLabels, type ChatValue } from "@/components/ui/chat-question"
+import { ChatQuestion, chatAnswered, chatPoints, chatTiles, judgeChat, type ChatItem, type ChatMark, type ChatMarker, type ChatQuestionLabels, type ChatValue } from "@/components/ui/chat-question"
 import { IntroCardPicture } from "@/components/ui/intro-card"
 import { QuestionMarks } from "@/components/ui/question"
 import { useReducedMotion } from "@/components/ui/use-reduced-motion"
@@ -19,7 +19,12 @@ import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 // itself; what is written or built has a pad at the foot, with Send. Nothing
 // is marked until it is handed in: the last step names what is still blank,
 // then the score comes as a message, the ones to look at first and what each
-// should have been. A slip of an accent counts as right and is pointed out.
+// should have been. A slip of an accent counts as right and is pointed out;
+// accentCost makes it cost something (0.5 is half a point), so a score can
+// be 8.5. mark is the app's own marking. marking "each" is for practice:
+// each answer is marked as it is sent and cannot be changed after, a right
+// one moves on by itself, any other waits for Next so it can be read, and
+// the result follows the last one with nothing to hand in.
 // It is a screen of its own that scrolls inside itself, as tall as the
 // window; className gives it another height. From 1024 the cover stands
 // beside the chat. progress picks a test up where it was left, and
@@ -34,8 +39,11 @@ type ChatTestProgress = {
   // How many times each voice message was played.
   played: Record<string, number>
   handedIn: boolean
+  // The questions already marked, with marking "each".
+  checked?: string[]
 }
 
+// right counts in points, so with an accentCost it can be 8.5.
 type ChatTestResult = { right: number; of: number; passed?: boolean; marks: Record<string, ChatMark>; answers: Record<string, ChatValue> }
 
 type ChatTestWords = { title: string; say: string; hint?: string }
@@ -57,6 +65,10 @@ const defaultLabels = {
   change: "Press any of your messages to change it.",
   blanks: "Still blank. Press one to go back.",
   handIn: "Hand in",
+  next: "Next",
+  result: "See the result",
+  // Between a whole point and a half: "8.5".
+  decimal: ".",
   score: "{n} of {of},",
   leave: "Done",
   again: "Take it again",
@@ -81,6 +93,12 @@ function ChatTest({
   from,
   items,
   pass,
+  accentCost = 0,
+  marking = "end",
+  mark: marker,
+  rate,
+  onError,
+  link,
   progress: progressProp,
   onProgressChange,
   onHandIn,
@@ -103,8 +121,20 @@ function ChatTest({
   // Who asks: an Avatar's child as the face.
   from: { name: string; face?: React.ReactNode }
   items: ChatItem[]
-  // How many right answers pass it.
+  // How many points pass it, one for each right answer.
   pass?: number
+  // What a slip of an accent costs, 0 to 1.
+  accentCost?: number
+  // When answers are marked: all at the end, or each as it is sent.
+  marking?: "end" | "each"
+  // The app's own marking, as Chat Question takes it.
+  mark?: ChatMarker
+  // How fast voice messages play, 1 as recorded.
+  rate?: number
+  // A voice message's file did not load. That play is not counted.
+  onError?: (item: ChatItem) => void
+  // The element a question's link renders as: "a" or the app's link.
+  link?: React.ElementType
   // Where to start from: a test picked up again, or one already handed in.
   progress?: Partial<ChatTestProgress>
   onProgressChange?: (progress: ChatTestProgress) => void
@@ -130,9 +160,15 @@ function ChatTest({
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
   const still = useReducedMotion()
   const item = handedIn ? undefined : items[at]
+  const each = marking === "each"
+  const checked = progress.checked ?? []
+  const done = each && item !== undefined && checked.includes(item.id)
 
+  // A recording can start, and a pause can end, after the answers have moved on.
+  const latest = React.useRef(progress)
   const update = (next: Partial<ChatTestProgress>) => {
-    const all = { ...progress, ...next }
+    const all = { ...latest.current, ...next }
+    latest.current = all
     setProgress(all)
     onProgressChange?.(all)
   }
@@ -143,26 +179,53 @@ function ChatTest({
   // On to the furthest question, or the next one from there.
   const next = (given = answers) => {
     const last = reached === items.length - 1 && chatAnswered(items[reached], given[items[reached].id])
-    go(at < reached ? (last ? items.length : reached) : at + 1, { answers: given })
+    const to = at < reached ? (last ? items.length : reached) : at + 1
+    // Marked along the way, with none left blank: there is nothing to hand in.
+    if (each && to >= items.length && items.every((one) => chatAnswered(one, given[one.id]))) return handIn({ at: items.length, reached: items.length })
+    go(to, { answers: given })
+  }
+  // The next step is the result: every question is answered, and this is the last to look at.
+  const ends = reached >= items.length - 1 && items.every((one) => chatAnswered(one, answers[one.id]))
+  // With marking "each", the answer is marked where it stands. A right one moves on after it has been read out.
+  const check = (given = answers) => {
+    if (!item || !chatAnswered(item, given[item.id])) return next(given)
+    clearTimeout(timer.current)
+    update({ answers: given, checked: [...checked, item.id] })
+    const { mark } = judgeChat(item, given[item.id], marker)
+    const last = reached >= items.length - 1 && items.every((one) => chatAnswered(one, given[one.id]))
+    if ((mark === "right" || mark === "unscored") && !last) timer.current = setTimeout(() => next(given), 1300)
   }
   const answer = (value: ChatValue) => {
-    if (!item) return
+    if (!item || done) return
     const given = { ...answers, [item.id]: value }
     update({ answers: given })
     clearTimeout(timer.current)
     // A tap is the whole answer: it shows for a moment, then the next message comes.
-    if (inChat(item) || item.kind === "gap") timer.current = setTimeout(() => next(given), 450)
+    if (!inChat(item) && item.kind !== "gap") return
+    if (each) check(given)
+    else timer.current = setTimeout(() => next(given), 450)
   }
   React.useEffect(() => () => clearTimeout(timer.current), [])
 
   const scored = items.filter((one) => one.kind !== "note")
-  const marks = Object.fromEntries(items.map((one) => [one.id, markChat(one, answers[one.id])])) as Record<string, ChatMark>
-  const fine = (one: ChatItem) => marks[one.id] === "right" || marks[one.id] === "almost"
-  const right = scored.filter(fine).length
-  const passed = pass === undefined ? undefined : right >= pass
-  const handIn = () => {
-    update({ handedIn: true })
-    onHandIn?.({ right, of: scored.length, passed, marks, answers })
+  const judge = (given: Record<string, ChatValue>) => {
+    const verdicts = Object.fromEntries(items.map((one) => [one.id, judgeChat(one, given[one.id], marker)]))
+    const right = Math.round(scored.reduce((sum, one) => sum + chatPoints(verdicts[one.id], accentCost), 0) * 100) / 100
+    return { verdicts, right, passed: pass === undefined ? undefined : right >= pass }
+  }
+  const { verdicts, right, passed } = judge(answers)
+  const fine = (one: ChatItem) => chatPoints(verdicts[one.id], accentCost) >= 1
+  const handIn = (also?: Partial<ChatTestProgress>) => {
+    clearTimeout(timer.current)
+    update({ ...also, handedIn: true })
+    const given = latest.current.answers
+    const { verdicts, right, passed } = judge(given)
+    onHandIn?.({ right, of: scored.length, passed, marks: Object.fromEntries(items.map((one) => [one.id, verdicts[one.id].mark])), answers: given })
+  }
+
+  const count = (one: ChatItem, by: number) => {
+    const { played } = latest.current
+    update({ played: { ...played, [one.id]: Math.max(0, (played[one.id] ?? 0) + by) } })
   }
 
   // The question being answered stands just over the pad; one taller than the room starts at the top.
@@ -173,7 +236,7 @@ function ChatTest({
     const top = view.getBoundingClientRect().top + view.querySelector("header")!.offsetHeight + 8
     const end = view.getBoundingClientRect().top + view.clientHeight - pad.current.offsetHeight - 32
     const box = on.getBoundingClientRect()
-    view.scrollTo({ top: view.scrollTop + (box.height > end - top ? box.top - top : box.bottom - end), behavior: smooth ? "smooth" : "instant" })
+    view.scrollTo({ top: view.scrollTop + (box.height > end - top && !on.querySelector("[data-state=marked]") ? box.top - top : box.bottom - end), behavior: smooth ? "smooth" : "instant" })
   }, [])
   const first = React.useRef(true)
   React.useEffect(() => {
@@ -188,6 +251,12 @@ function ChatTest({
     target?.focus({ preventScroll: true })
   }, [at, handedIn, still, show])
   React.useEffect(() => show(false), [answers, show])
+  // Marked: the mark is in view, and a keyboard is on the way on.
+  React.useEffect(() => {
+    if (!done) return
+    show(!still)
+    pad.current?.querySelector<HTMLElement>("[data-next]")?.focus({ preventScroll: true })
+  }, [done, at, still, show])
 
   // A phone's keyboard: the screen gets shorter with it.
   React.useEffect(() => {
@@ -204,7 +273,7 @@ function ChatTest({
   const face = from.face && <Avatar size="lg">{from.face}</Avatar>
   const order = handedIn ? [...items].sort((a, b) => Number(fine(a) || a.kind === "note") - Number(fine(b) || b.kind === "note")) : items.slice(0, reached + 1)
   const verdict = right === scored.length ? labels.perfect : passed === false ? labels.failed : labels.passed
-  const score = <>{fill(labels.score, right, scored.length)}<span lang={lang} className="block text-on-scrim/62">{verdict.title}</span></>
+  const score = <>{labels.score.replace("{n}", String(right).replace(".", labels.decimal)).replace("{of}", String(scored.length))}<span lang={lang} className="block text-on-scrim/62">{verdict.title}</span></>
   const cover = (words: React.ReactNode, className: string) => (
     <IntroCardPicture media={media} className={className}>
       <div className="text-[length:var(--text-opener,var(--text-page-title))] leading-(--text-opener--line-height,var(--text-page-title--line-height)) font-medium tracking-(--text-opener--letter-spacing,var(--text-page-title--letter-spacing)) wrap-break-word">{words}</div>
@@ -236,8 +305,8 @@ function ChatTest({
               <QuestionMarks
                 className="*:h-1"
                 marks={items.map((one, n) => {
-                  const mark = marks[one.id]
-                  if (handedIn) return mark === "unscored" ? "answered" : mark === "blank" ? "wrong" : mark
+                  const { mark } = verdicts[one.id]
+                  if (handedIn || (each && checked.includes(one.id))) return mark === "unscored" ? "answered" : mark === "blank" ? "wrong" : mark
                   return n === at ? "open" : chatAnswered(one, answers[one.id]) ? "answered" : "todo"
                 })}
               />
@@ -272,10 +341,18 @@ function ChatTest({
                         item={one}
                         value={answers[one.id]}
                         onValueChange={answer}
-                        state={handedIn ? "marked" : on ? "open" : "answered"}
+                        state={handedIn || (each && checked.includes(one.id)) ? "marked" : on ? "open" : "answered"}
                         onChange={() => go(items.indexOf(one))}
+                        mark={marker}
+                        link={link}
+                        announce={each && !handedIn}
                         played={played[one.id]}
-                        onPlayed={() => update({ played: { ...played, [one.id]: (played[one.id] ?? 0) + 1 } })}
+                        onPlayed={() => count(one, 1)}
+                        rate={rate}
+                        onError={(started) => {
+                          if (started) count(one, -1)
+                          onError?.(one)
+                        }}
                         lang={lang}
                         labels={questionLabels}
                       />
@@ -286,16 +363,22 @@ function ChatTest({
             </div>
 
             <div ref={pad} className="sticky bottom-0 z-10 -mx-1.5 mt-auto pb-2 @4xl:pb-6">
-              <div data-slot="chat-pad" className={cn("flex flex-col gap-3 rounded-4xl bg-popover shadow-paper", handedIn || (item && (inChat(item) || item.kind === "match")) ? "p-2" : "p-3")}>
+              <div data-slot="chat-pad" className={cn("flex flex-col gap-3 rounded-4xl bg-popover shadow-paper", handedIn || done || (item && (inChat(item) || item.kind === "match")) ? "p-2" : "p-3")}>
                 {handedIn ? (
-                  <div className="flex items-center justify-between gap-2">
-                    <Button variant="secondary" className={big} onClick={() => update(start)}>{labels.again}</Button>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Button variant="secondary" className={big} onClick={() => update(each ? { ...start, checked: [] } : start)}>{labels.again}</Button>
                     {onLeave && <Button className={big} onClick={onLeave}>{labels.leave}</Button>}
                   </div>
+                ) : done ? (
+                  <div className="flex items-center justify-between gap-2">
+                    <Button variant="secondary" size="icon-xl" className="rounded-full" aria-label={labels.back} disabled={at === 0} onClick={() => go(at - 1)}><ChevronUpIcon /></Button>
+                    <span className="text-sm text-muted-foreground tabular-nums">{fill(labels.count, at + 1, items.length)}</span>
+                    <Button data-next className={big} onClick={() => next()}>{ends ? labels.result : labels.next}</Button>
+                  </div>
                 ) : item ? (
-                  <Pad key={item.id} item={item} value={answers[item.id]} onAnswer={answer} letters={letters} lang={lang} labels={labels} onSend={() => next()} onBack={at > 0 ? () => go(at - 1) : undefined} n={at + 1} of={items.length} />
+                  <Pad key={item.id} item={item} value={answers[item.id]} onAnswer={answer} letters={letters} lang={lang} labels={labels} onSend={() => (each ? check() : next())} each={each} onBack={at > 0 ? () => go(at - 1) : undefined} n={at + 1} of={items.length} />
                 ) : (
-                  <HandIn items={items} answers={answers} labels={labels} onGo={go} onHandIn={handIn} />
+                  <HandIn items={items} answers={answers} labels={labels} each={each} onGo={go} onHandIn={() => handIn()} />
                 )}
               </div>
             </div>
@@ -310,7 +393,7 @@ const big = "h-11 rounded-full px-5 text-[length:var(--text-copy)] leading-(--te
 const key = "h-11 rounded-xl bg-secondary text-[length:var(--text-body)] leading-(--text-body--line-height) font-normal text-foreground"
 
 // What the answer is made with, and the way on.
-function Pad({ item, value, onAnswer, letters, lang, labels, onSend, onBack, n, of }: { item: ChatItem; value?: ChatValue; onAnswer: (value: ChatValue) => void; letters: string; lang?: string; labels: ChatTestLabels; onSend: () => void; onBack?: () => void; n: number; of: number }) {
+function Pad({ item, value, onAnswer, letters, lang, labels, each, onSend, onBack, n, of }: { item: ChatItem; value?: ChatValue; onAnswer: (value: ChatValue) => void; letters: string; lang?: string; labels: ChatTestLabels; each: boolean; onSend: () => void; onBack?: () => void; n: number; of: number }) {
   const field = React.useRef<HTMLTextAreaElement>(null)
   const words = typeof value === "string" ? value : ""
   const built = Array.isArray(value) ? value : []
@@ -349,7 +432,8 @@ function Pad({ item, value, onAnswer, letters, lang, labels, onSend, onBack, n, 
             onKeyDown={(event) => {
               if (event.key !== "Enter" || event.nativeEvent.isComposing) return
               event.preventDefault()
-              onSend()
+              // One Enter too many is not a skip.
+              if (sent || !each) onSend()
             }}
             lang={lang}
             aria-label={labels.field}
@@ -380,13 +464,13 @@ function Pad({ item, value, onAnswer, letters, lang, labels, onSend, onBack, n, 
 }
 
 // Before it is marked: what is still blank, one press away.
-function HandIn({ items, answers, labels, onGo, onHandIn }: { items: ChatItem[]; answers: Record<string, ChatValue>; labels: ChatTestLabels; onGo: (at: number) => void; onHandIn: () => void }) {
+function HandIn({ items, answers, labels, each, onGo, onHandIn }: { items: ChatItem[]; answers: Record<string, ChatValue>; labels: ChatTestLabels; each: boolean; onGo: (at: number) => void; onHandIn: () => void }) {
   const blank = items.flatMap((item, at) => (chatAnswered(item, answers[item.id]) ? [] : [at]))
   return (
     <>
       <div data-focus tabIndex={-1} className="px-1.5 pt-1 outline-none">
         <h2 className="text-[length:var(--text-lead)] leading-(--text-lead--line-height) font-medium">{blank.length ? fill(labels.someBlank, items.length - blank.length, items.length) : labels.allAnswered}</h2>
-        <p className="text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-muted-foreground">{blank.length ? labels.blanks : labels.change}</p>
+        {(blank.length > 0 || !each) && <p className="text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-muted-foreground">{blank.length ? labels.blanks : labels.change}</p>}
       </div>
       {blank.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
@@ -395,7 +479,7 @@ function HandIn({ items, answers, labels, onGo, onHandIn }: { items: ChatItem[];
           ))}
         </div>
       )}
-      <Button className={big} onClick={onHandIn}>{labels.handIn}</Button>
+      <Button className={big} onClick={onHandIn}>{each ? labels.result : labels.handIn}</Button>
     </>
   )
 }

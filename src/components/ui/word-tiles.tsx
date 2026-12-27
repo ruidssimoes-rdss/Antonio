@@ -5,14 +5,14 @@ import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
 import { QuestionFeedback } from "@/components/ui/question"
-import { markAnswer, type AnswerMark } from "@/components/ui/answer-field"
+import { judgeAnswer, type AnswerMark, type AnswerMarker } from "@/components/ui/answer-field"
 
 // Word Tiles: build a sentence from words. The sentence sits in a framed
 // box (dashed while empty), the words to pick from in a muted tray under it,
 // with a few that do not belong. Tap a word to add it to the end, tap it in
 // the sentence to send it back; its place in the tray stays, so nothing
-// jumps. Check marks it like Answer Field (accents count as "almost"), and
-// the box takes the result's tint. Words come in sorted, so the order never
+// jumps. Check marks it like Answer Field (accents count as "almost", and
+// mark brings the app's own marking), and the box takes the result's tint. Words come in sorted, so the order never
 // gives the answer away.
 
 const defaultLabels = {
@@ -32,6 +32,7 @@ function WordTiles({
   distractors = [],
   answer,
   accept,
+  mark: marker,
   why,
   value: valueProp,
   defaultValue = [],
@@ -50,6 +51,8 @@ function WordTiles({
   // The sentence as it should read once the tiles are joined.
   answer?: string
   accept?: string[]
+  // The app's own marking: the sentence built and the right one.
+  mark?: AnswerMarker
   why?: React.ReactNode
   // The sentence so far, as indexes into the sorted words.
   value?: number[]
@@ -74,7 +77,8 @@ function WordTiles({
   const checked = checkedProp ?? checkedState
   const target = answer ?? tiles.join(" ")
   const sentence = built.map((at) => words[at]).join(" ")
-  const mark = checked ? markAnswer(sentence, target, accept) : undefined
+  const verdict = checked ? judgeAnswer(sentence, target, accept, marker) : undefined
+  const mark = verdict?.mark
 
   const setBuilt = (next: number[]) => {
     if (valueProp === undefined) setValueState(next)
@@ -84,7 +88,7 @@ function WordTiles({
     if (!built.length || checked) return
     if (checkedProp === undefined) setCheckedState(true)
     onCheckedChange?.(true)
-    onResult?.(markAnswer(sentence, target, accept), sentence)
+    onResult?.(judgeAnswer(sentence, target, accept, marker).mark, sentence)
   }
 
   return (
@@ -135,7 +139,7 @@ function WordTiles({
       )}
       {mark && (
         <QuestionFeedback result={mark} title={labels[mark]}>
-          {mark === "right" ? why : <>{labels.answerIs} <span lang={lang} className="font-medium">{target}</span>{why && <span className="text-muted-foreground"> {why}</span>}</>}
+          {mark === "right" ? <>{verdict?.note}{verdict?.note && why ? " " : null}{why}</> : <>{labels.answerIs} <span lang={lang} className="font-medium">{target}</span>{verdict?.note && <> {verdict.note}</>}{why && <span className="text-muted-foreground"> {why}</span>}</>}
         </QuestionFeedback>
       )}
     </div>

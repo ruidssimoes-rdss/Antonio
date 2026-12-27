@@ -18,7 +18,11 @@ import { StatRow, type StatRowItem } from "@/components/ui/stat-row"
 // (actions, frosted, the width of a phone and at the end of the row above
 // it). back is a round button at the picture's top, eyebrow a dark tag
 // beside it. The lead, the facts as grey tags, aside and the key points
-// follow under it. media false leaves the picture out, and so does an aside
+// follow under it. fill makes that opening as tall as the window: the
+// picture takes the height that is left, so the way on and the facts are in
+// view on a phone without scrolling; aside and the points come after it. The
+// room around it (24, or what Course Frame leaves) is --opener-less.
+// media false leaves the picture out, and so does an aside
 // (a score) without media: then the words lead, in the same two tones, with
 // the aside beside them.
 // IntroCardPicture is the picture with words at its foot on its own, for
@@ -74,7 +78,7 @@ function IntroCardPicture({
       )}
       {...props}
     >
-      <div className={cn("absolute inset-x-0 top-0 -z-10 mask-b-from-75% mask-b-to-92% *:size-full *:object-cover", size === "page" ? "h-6/7 md:h-full" : "h-full")}>{media}</div>
+      <div className={cn("absolute inset-x-0 top-0 -z-10 mask-b-from-75% mask-b-to-92% *:size-full *:object-(--opener-focus,center) *:object-cover", size === "page" ? "h-6/7 md:h-full" : "h-full")}>{media}</div>
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/2 mask-t-from-40% mask-t-to-100% backdrop-blur-lg" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-picture-foot from-30% via-picture-foot/70 via-65% to-transparent" />
       {top && <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-3">{top}</div>}
@@ -108,6 +112,8 @@ function IntroCard({
   points,
   actions,
   look = "page",
+  fill = false,
+  mediaFocus,
   breakout = false,
   titleAs: Title = "h1",
   titleLang,
@@ -132,6 +138,10 @@ function IntroCard({
   points?: IntroCardPoint[]
   actions?: React.ReactNode
   look?: "page" | "card"
+  // As tall as the window, the picture growing to fit (page look, with a picture).
+  fill?: boolean
+  // What to keep in view where the picture is cut, as "40% 50%".
+  mediaFocus?: string
   breakout?: boolean
   titleAs?: "h1" | "h2" | "h3"
   titleLang?: string
@@ -160,11 +170,13 @@ function IntroCard({
         )}
       </Title>
     )
-    return (
-      <div data-slot="intro-card" data-look="page" className={cn("flex flex-col", className)} {...rest}>
+    const filled = fill && pictured
+    const opening = (
+      <>
         {pictured ? (
           <IntroCardPicture
-            className={run}
+            className={cn(run, filled && "min-h-70 flex-1 md:min-h-70 lg:in-data-[width=open]:min-h-70")}
+            style={mediaFocus ? ({ "--opener-focus": mediaFocus } as React.CSSProperties) : undefined}
             media={own ? media : <Scene seed={drawn} />}
             top={
               (back || eyebrow) && (
@@ -210,7 +222,12 @@ function IntroCard({
           </div>
         )}
         {pictured && description && <p className="mt-7 text-[length:var(--text-lead)] leading-(--text-lead--line-height) text-foreground">{description}</p>}
-        {facts && facts.length > 0 && <IntroCardFacts facts={facts} className="mt-6" />}
+        {facts && facts.length > 0 && <IntroCardFacts facts={facts} className={filled && !description ? "mt-4" : "mt-6"} />}
+      </>
+    )
+    return (
+      <div data-slot="intro-card" data-look="page" data-fill={filled || undefined} className={cn("flex flex-col", className)} {...rest}>
+        {filled ? <div className="flex min-h-[calc(100svh-var(--opener-less,--spacing(6))-env(safe-area-inset-bottom))] flex-col">{opening}</div> : opening}
         {own && aside && <div className={cn("mt-8", bare)}>{aside}</div>}
         {points && points.length > 0 && (
           <div className="mt-10 grid gap-x-8 gap-y-4 border-t pt-5 sm:grid-cols-2">

@@ -13,6 +13,10 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 // Put a ToolbarButton in a ToggleGroupItem's
 // place with render, and use a ToolbarButton as a menu's trigger.
 // variant="dock": the button under the pointer grows (see useDock).
+// docked is for a task's screen (a test, an exam part): below 640 the bar
+// runs the full width of the window at its bottom edge, clear of a phone's
+// home bar, with controls 44 tall spread along it; from 640 it is the bar it
+// always is. Leave room for it under the page's last line (pb-28).
 
 // Dock magnification. The button under the pointer grows to 1.2; each step
 // of one button further away keeps 40 percent of that (about 1.08, then
@@ -115,10 +119,15 @@ function useDock(root: React.RefObject<HTMLDivElement | null>, enabled: boolean)
 function Toolbar({
   className,
   variant = "default",
+  docked = false,
   children,
   ref,
   ...props
-}: ToolbarPrimitive.Root.Props & { variant?: "default" | "dock" }) {
+}: ToolbarPrimitive.Root.Props & {
+  variant?: "default" | "dock"
+  // Below 640: full width, on the bottom edge of the window.
+  docked?: boolean
+}) {
   const root = React.useRef<HTMLDivElement | null>(null)
   const dock = variant === "dock"
   useDock(root, dock)
@@ -131,6 +140,7 @@ function Toolbar({
       }}
       data-slot="toolbar"
       data-variant={variant}
+      data-docked={docked || undefined}
       className={cn(
         "flex w-fit items-center gap-1 rounded-lg p-1 data-[orientation=vertical]:flex-col",
         // Under a finger the bar stays as slim as it is, and each button
@@ -139,6 +149,8 @@ function Toolbar({
         // The dock draws its bar on a layer behind the buttons, so the bar
         // can widen while they grow.
         dock ? "relative isolate items-end" : "border bg-background",
+        docked &&
+          "max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:z-20 max-sm:w-full max-sm:max-w-none max-sm:justify-between max-sm:rounded-none max-sm:border-x-0 max-sm:border-b-0 max-sm:px-3 max-sm:pt-1.5 max-sm:pb-[calc(--spacing(1.5)+env(safe-area-inset-bottom))] max-sm:shadow-none max-sm:[--size-control:--spacing(11)] max-sm:*:data-[slot=toolbar-separator]:hidden",
         className
       )}
       {...props}
