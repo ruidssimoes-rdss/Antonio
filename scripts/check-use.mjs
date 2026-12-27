@@ -829,6 +829,50 @@ const journeys = [
       await shown(page.getByText("4 of 6,").filter({ visible: true }).first(), "The score")
     },
   },
+  // A made-up touch keyboard: the visible part of the window gets shorter and
+  // moves down, as Safari does it. A real one needs a device.
+  ...[
+    { where: "as the page itself", behind: 0 },
+    { where: "laid over a longer page", behind: 6000, fixed: true },
+    { where: "inside a longer page", behind: 6000, inside: true },
+  ].map(({ where, behind, fixed, inside }) => ({
+    screen: "chapter-test",
+    state: "practice",
+    does: `${where}, it makes room for a touch keyboard`,
+    run: async (page) => {
+      await page.evaluate(({ behind, fixed }) => {
+        const chat = document.querySelector("[data-slot=chat-test]")
+        if (fixed) Object.assign(chat.parentElement.style, { position: "fixed", inset: "0", zIndex: "50" })
+        if (behind) {
+          document.body.append(Object.assign(document.createElement("div"), { style: `height:${behind}px` }))
+          window.scrollTo({ top: fixed ? 2400 : 40, behavior: "instant" })
+        }
+        const whole = window.innerHeight
+        const now = { covered: 0, moved: 0 }
+        Object.defineProperties(window.visualViewport, { height: { get: () => whole - now.covered }, offsetTop: { get: () => now.moved } })
+        window.keyboard = (covered, moved) => {
+          Object.assign(now, { covered, moved })
+          for (const name of ["resize", "scroll"]) window.visualViewport.dispatchEvent(new Event(name))
+        }
+      }, { behind, fixed })
+      const read = () => page.evaluate(() => {
+        const view = window.visualViewport
+        const at = (slot) => document.querySelector(slot).getBoundingClientRect()
+        return { top: Math.round(at("[data-slot=chat-test]").top - view.offsetTop), gap: Math.round(view.height + view.offsetTop - at("[data-slot=chat-pad]").bottom), page: Math.round(window.scrollY) }
+      })
+      const start = await read()
+      const tall = await page.evaluate(() => Math.round(window.innerHeight * 0.4))
+      for (const [covered, moved] of [[tall, 0], [tall, Math.round(tall * 0.7)], [0, 0]]) {
+        await page.evaluate(([covered, moved]) => window.keyboard(covered, moved), [covered, moved])
+        const open = `with ${covered} covered and the view moved ${moved}`
+        // Inside a longer page it keeps its place there: only its height changes.
+        const want = inside ? start.top - moved : 0
+        await until(`${open} the top should be at ${want}`, async () => Math.abs((await read()).top - want) <= 1)
+        if (!inside) await until(`${open} the pad should stand on the keyboard`, async () => Math.abs((await read()).gap - start.gap) <= 1)
+        await until(`${open} the page should not move`, async () => (await read()).page === start.page)
+      }
+    },
+  })),
   {
     screen: "chapter-test",
     state: "cover",

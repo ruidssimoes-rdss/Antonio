@@ -2,6 +2,14 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.15.2
+
+28 December 2026
+
+### Fixed
+
+- **Chat Test**: laid over a longer page in a full window dialog, it stays in view when a touch keyboard opens, and the page behind keeps its place.
+
 ## 6.15.1
 
 27 December 2026
