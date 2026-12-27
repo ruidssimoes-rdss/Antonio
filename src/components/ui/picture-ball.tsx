@@ -12,6 +12,8 @@ import { clamp, drawCover, loadPicture, prefersReducedMotion, toward, useDrag, u
 
 type Point = [number, number, number]
 const count = 42
+// The name has the foot to itself, so no picture passes over it.
+const foot = 44
 // Spread evenly by the golden angle.
 const points = Array.from({ length: count }, (_, i): Point => {
   const y = 1 - (i / (count - 1)) * 2
@@ -44,12 +46,12 @@ function PictureBall({ pictures, label = "A ball of pictures", onFrontChange, cl
         Object.assign(it, { x: clamp(vx * 0.006, -9, 9), y: clamp(vy * 0.006, -9, 9) })
         return
       }
-      const size = Math.min(w, h) * 0.42
+      const size = Math.min(w, h - foot) * 0.42
       let high = 0
       points.forEach((point, i) => {
         const at = place(point)
         const k = near(at[2])
-        if (at[2] > high && Math.hypot(w / 2 + at[0] * size * k - x, h / 2 + at[1] * size * k - y) < 36 * k) {
+        if (at[2] > high && Math.hypot(w / 2 + at[0] * size * k - x, (h - foot) / 2 + at[1] * size * k - y) < 36 * k) {
           it.want = i
           high = at[2]
         }
@@ -107,8 +109,8 @@ function PictureBall({ pictures, label = "A ball of pictures", onFrontChange, cl
       className={cn("relative h-120 w-full cursor-grab touch-none rounded-xl outline-none active:cursor-grabbing focus-visible:ring-3 focus-visible:ring-ring/50", className)}
       {...props}
     >
-      <canvas ref={canvas} aria-hidden="true" className="block size-full" />
-      <p key={front} aria-live="polite" className="pointer-events-none absolute inset-x-0 bottom-4 text-center text-sm animate-in fade-in-0 duration-quick">
+      <canvas ref={canvas} aria-hidden="true" style={{ height: `calc(100% - ${foot}px)` }} className="block w-full" />
+      <p key={front} aria-live="polite" className="pointer-events-none absolute inset-x-0 bottom-3 text-center text-sm animate-in fade-in-0 duration-quick">
         {pictures[front % pictures.length].name}
       </p>
     </div>

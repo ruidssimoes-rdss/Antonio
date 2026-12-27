@@ -73,7 +73,7 @@ function StickerFoot({
     )
   const white = "drop-shadow(2px 0 0 white) drop-shadow(-2px 0 0 white) drop-shadow(0 2px 0 white) drop-shadow(0 -2px 0 white)"
   return (
-    <div ref={root} data-slot="sticker-foot" className={cn("@container relative h-96 w-full overflow-hidden bg-ticket text-on-ticket", className)} {...props}>
+    <div ref={root} data-slot="sticker-foot" className={cn("@container relative h-96 w-full overflow-hidden bg-ticket select-none text-on-ticket", className)} {...props}>
       <p style={{ fontSize: `min(${Math.round(160 / Math.max(3, name.length))}cqw, 18rem)`, lineHeight: 0.78, letterSpacing: "-0.06em" }} className="absolute inset-x-0 bottom-0 text-center">
         {name}
       </p>

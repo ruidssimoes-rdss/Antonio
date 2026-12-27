@@ -11,6 +11,9 @@ import { useSize } from "@/components/ui/use-motion"
 // whatever you touch in the table.
 // Every number can be reached with the keyboard and is named in full.
 
+// Room for the name of a group: the lines above start where it ends.
+const side = 68
+
 type ReturnGroup = { name: string; values: number[] }
 type ReturnCell = { group: ReturnGroup; after: number; value: number }
 
@@ -34,7 +37,7 @@ function ReturnChart({
   const [at, setAt] = React.useState<[number, number] | null>(null)
   const [ref, { width, height }] = useSize<HTMLDivElement>()
   const columns = Math.max(...groups.map(({ values }) => values.length))
-  const x = (i: number) => 36 + ((width - 36) / columns) * (i + 0.5)
+  const x = (i: number) => side + 2 + ((width - side - 2) / columns) * (i + 0.5)
   const y = (value: number) => 6 + (1 - value / 100) * (height - 12)
   const cell = at && { group: groups[at[0]], after: at[1], value: groups[at[0]].values[at[1]] }
   const move = (event: React.KeyboardEvent, row: number, column: number) => {
@@ -64,7 +67,7 @@ function ReturnChart({
           </svg>
         )}
       </div>
-      <div style={{ gridTemplateColumns: `34px repeat(${columns}, 1fr)` }} className="mt-2 grid gap-0.5 text-center text-xs tabular-nums">
+      <div style={{ gridTemplateColumns: `${side}px repeat(${columns}, 1fr)` }} className="mt-2 grid gap-0.5 text-center text-xs tabular-nums">
         {groups.map(({ name, values }, row) => (
           <div key={name} className="contents">
             <span className="flex items-center text-muted-foreground">{name}</span>

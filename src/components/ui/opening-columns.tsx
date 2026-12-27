@@ -24,7 +24,7 @@ function OpeningColumns({ columns, className, ...props }: Omit<React.ComponentPr
             onPointerEnter={(event) => event.pointerType === "mouse" && setOpen(i)}
             onFocus={() => setOpen(i)}
             onClick={() => setOpen(i)}
-            style={{ flexGrow: on ? 3.4 : 1 }}
+            style={{ flexGrow: on ? 2.6 : 1 }}
             className="group/column relative min-h-0 min-w-0 basis-0 overflow-hidden rounded-xl bg-card text-left outline-none transition-[flex-grow] duration-theme ease-drum motion-reduce:transition-none"
           >
             <span aria-hidden="true" className={cn("absolute inset-0 transition-opacity duration-theme ease-even", !on && "opacity-0")}>

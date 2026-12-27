@@ -15,12 +15,15 @@ type PagePart = { id: string; title: string }
 
 function PageLines({
   parts,
+  side = "left",
   label = "On this page",
   className,
   ...props
 }: Omit<React.ComponentProps<"nav">, "children"> & {
   // The id of each part's element on the page, in order.
   parts: PagePart[]
+  // The side of the page it stands on. The names open towards the text.
+  side?: "left" | "right"
   label?: string
 }) {
   const [at, setAt] = React.useState(0)
@@ -75,7 +78,7 @@ function PageLines({
         go(under(event))
         if (event.pointerType !== "mouse") setNear(-1)
       }}
-      className={cn("w-fit touch-none pr-3", className)}
+      className={cn("flex w-fit touch-none flex-col", className)}
       {...props}
     >
       {parts.map(({ id, title }, i) => (
@@ -87,7 +90,7 @@ function PageLines({
           onFocus={(event) => event.currentTarget.matches(":focus-visible") && setNear(i)}
           onBlur={() => setNear(-1)}
           onClick={(event) => event.detail === 0 && go(i)}
-          className="relative flex h-7 items-center rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:h-9"
+          className={cn("relative flex h-7 w-10 items-center rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:h-9", side === "right" && "justify-end")}
         >
           <span
             style={{ width: near >= 0 ? ([30, 22, 14, 10][Math.abs(near - i)] ?? 8) : at === i ? 28 : 12 }}
@@ -98,8 +101,9 @@ function PageLines({
           <span
             aria-hidden="true"
             className={cn(
-              "pointer-events-none absolute left-10 z-10 rounded-lg bg-popover px-2.5 py-1.5 text-sm whitespace-nowrap text-popover-foreground shadow-paper transition-[opacity,translate] duration-quick ease-drum motion-reduce:transition-none",
-              near === i ? "opacity-100" : "-translate-x-1 opacity-0"
+              side === "right" ? "right-10" : "left-10",
+              "pointer-events-none absolute z-10 rounded-lg bg-popover px-2.5 py-1.5 text-sm whitespace-nowrap text-popover-foreground shadow-paper transition-[opacity,translate] duration-quick ease-drum motion-reduce:transition-none",
+              near === i ? "opacity-100" : side === "right" ? "translate-x-1 opacity-0" : "-translate-x-1 opacity-0"
             )}
           >
             {title}

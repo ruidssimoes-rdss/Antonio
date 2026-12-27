@@ -105,7 +105,7 @@ function SoundWheel({
 
   return (
     <div data-slot="sound-wheel" {...drag} className={cn("relative flex h-96 w-full cursor-grab touch-none items-center overflow-hidden select-none active:cursor-grabbing", className)} {...props}>
-      <canvas ref={canvas} aria-hidden="true" className="absolute left-4 size-40 sm:size-56" />
+      <canvas ref={canvas} aria-hidden="true" className="absolute left-4 size-40" />
       <div
         ref={list}
         role="listbox"
@@ -120,7 +120,7 @@ function SoundWheel({
           }
           if (event.key === "Enter") play(last.current)
         }}
-        className="absolute top-1/2 left-1/2 h-10 w-40 -translate-y-1/2 rounded-lg pl-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="absolute top-1/2 left-46 h-10 w-32 -translate-y-1/2 rounded-lg pl-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         {names.map((name, i) => (
           <div key={name} id={`${id}${name}`} data-index={i} role="option" aria-selected={name === value} className="absolute top-0 flex h-10 origin-left items-center text-heading whitespace-nowrap capitalize">

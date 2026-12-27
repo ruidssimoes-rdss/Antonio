@@ -423,7 +423,7 @@ function ReturnChartExample() {
       <ReturnChart
         className="w-full max-w-160"
         marked="March"
-        title={(cell) => (cell ? `${cell.value}% of ${cell.group.name} came back after ${cell.after}` : "March stays longest")}
+        title={(cell) => (cell ? `${cell.value}% of ${cell.group.name} came back after ${cell.after === 1 ? "a month" : `${cell.after} months`}` : "March stays longest")}
         groups={[
           { name: "January", values: [100, 52, 38, 31, 27, 24] },
           { name: "February", values: [100, 55, 41, 35, 30] },

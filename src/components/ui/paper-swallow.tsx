@@ -75,7 +75,7 @@ function PaperSwallow({ label = "A paper swallow", className, ...props }: Omit<R
     it.pace = toward(it.pace, 1 + Math.max(-0.75, Math.sin(now * 0.5) * 0.9 - 0.2), dt, 1.4)
     if (!still) it.beat += dt * 7.5 * Math.max(0.12, it.pace)
     const lift = -Math.sin(it.beat - 0.4) * 0.05
-    const size = Math.min(w, h) * 0.27
+    const size = Math.min(w, h) * 0.24
     const [cy, sy, cx, sx] = [Math.cos(it.y), Math.sin(it.y), Math.cos(it.x), Math.sin(it.x)]
     const turn = ([x, y, z]: Point): Point => {
       const deep = -x * sy + z * cy

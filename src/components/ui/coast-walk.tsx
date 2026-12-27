@@ -14,7 +14,7 @@ type CoastStop = { name: string; picture: string; lon: number; lat: number; valu
 
 const place = ([lon, lat]: number[]) => [(lon + 9.9) * 520, (39.62 - lat) * 640]
 // Longitudes and latitudes along the shore, north to south.
-const shore = [-9.02, 39.62, -9.1, 39.52, -9.22, 39.42, -9.34, 39.38, -9.41, 39.36, -9.35, 39.33, -9.34, 39.25, -9.36, 39.13, -9.41, 39.03, -9.42, 38.95, -9.44, 38.87, -9.5, 38.78, -9.48, 38.71, -9.42, 38.69, -9.33, 38.68, -9.22, 38.69, -9.13, 38.71, -9.17, 38.67, -9.24, 38.66, -9.21, 38.58, -9.18, 38.5, -9.22, 38.41, -9.1, 38.44, -8.98, 38.48, -8.9, 38.51, -8.88, 38.46, -8.81, 38.38, -8.78, 38.25, -8.8, 38.1, -8.87, 37.96, -8.8, 37.86, -8.8, 37.72, -8.8, 37.55, -8.8, 37.44, -8.86, 37.32, -8.9, 37.2, -8.97, 37.08, -9.0, 37.02, -8.95, 37.0, -8.86, 37.05, -8.72, 37.08, -8.62, 37.12, -8.3, 37.08]
+const shore = [-8.86, 40.25, -8.9, 40.05, -8.98, 39.83, -9.05, 39.7, -9.08, 39.6, -9.1, 39.52, -9.22, 39.42, -9.34, 39.38, -9.41, 39.36, -9.35, 39.33, -9.34, 39.25, -9.36, 39.13, -9.41, 39.03, -9.42, 38.95, -9.44, 38.87, -9.5, 38.78, -9.48, 38.71, -9.42, 38.69, -9.33, 38.68, -9.22, 38.69, -9.13, 38.71, -9.17, 38.67, -9.24, 38.66, -9.21, 38.58, -9.18, 38.5, -9.22, 38.41, -9.1, 38.44, -8.98, 38.48, -8.9, 38.51, -8.88, 38.46, -8.81, 38.38, -8.78, 38.25, -8.8, 38.1, -8.87, 37.96, -8.8, 37.86, -8.8, 37.72, -8.8, 37.55, -8.8, 37.44, -8.86, 37.32, -8.9, 37.2, -8.97, 37.08, -9.0, 37.02, -8.95, 37.0, -8.86, 37.05, -8.72, 37.08, -8.62, 37.12, -8.3, 37.08]
 const road = [-9.36, 39.355, -9.28, 39.25, -9.33, 39.08, -9.4, 38.96, -9.41, 38.84, -9.39, 38.74, -9.32, 38.69, -9.2, 38.72, -9.1, 38.62, -8.98, 38.55, -8.8, 38.5, -8.75, 38.37, -8.72, 38.2, -8.78, 38.0, -8.72, 37.85, -8.74, 37.6, -8.77, 37.42, -8.82, 37.25, -8.9, 37.1, -8.94, 37.02]
 
 // A smooth line through every point.
@@ -91,14 +91,14 @@ function CoastWalk({ stops, className, ...props }: Omit<React.ComponentProps<"di
             {[44, 30, 18, 9].map((deep, i) => (
               <path key={deep} d={land} stroke="currentColor" strokeOpacity={0.05 + i * 0.04} strokeWidth={deep * 2} strokeLinejoin="round" />
             ))}
-            <path d={`${land}L1600 1626L1600 -400L457 -400Z`} className="fill-[#f3ecdc] dark:fill-[#2b2924]" />
+            <path d={`${land}L1600 1626L1600 -403Z`} className="fill-[#f3ecdc] dark:fill-[#2b2924]" />
             <path d={land} stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
             <path d={way} stroke="currentColor" strokeOpacity=".4" strokeWidth="1.6" strokeDasharray="1 7" strokeLinecap="round" />
             <path ref={line} d={way} pathLength={1} stroke="#d8582f" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="1" strokeDashoffset="1" />
             {stops.map(({ name, lon, lat }, i) => (
               <g key={name} transform={`translate(${place([lon, lat]).join(" ")})`}>
                 <circle r="4.5" strokeWidth="2" stroke={passed > i ? "#d8582f" : "currentColor"} className="fill-[#f3ecdc] dark:fill-[#2b2924]" />
-                <text x="14" y="5" fontSize="15" className="fill-current">
+                <text x="14" y="5" fontSize="15" paintOrder="stroke" strokeWidth="5" strokeLinejoin="round" className="fill-current stroke-[#f3ecdc] dark:stroke-[#2b2924]">
                   {name}
                 </text>
               </g>

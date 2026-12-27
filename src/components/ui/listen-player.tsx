@@ -84,6 +84,11 @@ function ListenPlayer({
     if (audio.current) audio.current.playbackRate = slower ? slowRate : 1
   }, [slower, slowRate])
 
+  // The recording can be ready before the page is, and then nobody heard how long it is.
+  React.useEffect(() => {
+    if (audio.current?.readyState) audio.current.load()
+  }, [src])
+
   const play = (fromStart = false) => {
     if (audio.current) {
       if (fromStart) audio.current.currentTime = 0

@@ -43,6 +43,11 @@ function RecordPlayer({
   const [at, setAt] = React.useState(0)
   const [length, setLength] = React.useState(0)
 
+  // The recording can be ready before the page is, and then nobody heard how long it is.
+  React.useEffect(() => {
+    if (audio.current?.readyState) audio.current.load()
+  }, [src])
+
   const seek = (seconds: number) => {
     if (!audio.current || !length) return
     audio.current.currentTime = clamp(seconds, 0, length - 0.05)

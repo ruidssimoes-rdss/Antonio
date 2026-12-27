@@ -245,7 +245,7 @@ function DiscountCodeDemo() {
       <div className="flex w-80 max-w-full flex-col gap-4">
         <div className="flex items-baseline justify-between text-body">
           <span>Five classes</span>
-          <PriceCut price={160} off={applied ? 40 : 0} />
+          <PriceCut price={160} off={applied ? 0.25 : 0} />
         </div>
         <DiscountCode
           applied={applied}
@@ -314,7 +314,7 @@ function SetupViewDemo() {
               </SegmentedControl>
             ),
             zoom: 1.4,
-            at: "50% 60%",
+            at: "0% 60%",
           },
           { id: "all", question: "That is it", answer: <p className="text-body text-muted-foreground">You can change all of it later.</p> },
         ]}
@@ -390,7 +390,7 @@ function PageLinesDemo() {
             </section>
           ))}
         </div>
-        <PageLines className="absolute top-1/2 right-3 -translate-y-1/2" parts={parts.map(({ id, title }) => ({ id, title }))} />
+        <PageLines side="right" className="absolute top-1/2 right-3 -translate-y-1/2" parts={parts.map(({ id, title }) => ({ id, title }))} />
       </div>
     </Row>
   )

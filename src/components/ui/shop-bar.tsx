@@ -119,7 +119,7 @@ function ShopBar({
         <button type="button" aria-label={labels.close} tabIndex={-1} onClick={() => show(null)} className={cn("absolute inset-0 bg-background/70 transition-opacity duration-move ease-even", !open && "pointer-events-none opacity-0")} />
         <div
           onPointerLeave={(event) => event.pointerType === "mouse" && open !== bagView && show(null)}
-          style={{ height: `calc(--spacing(12) + ${open ? tall : 0}px)` }}
+          style={{ height: `calc(var(--spacing) * 12 + ${open ? tall : 0}px)` }}
           className="absolute inset-x-3 top-3 z-10 overflow-hidden rounded-2xl bg-card text-sm ring-1 ring-(--raised-edge) transition-[height] duration-theme ease-drum motion-reduce:transition-none"
         >
           <div className="flex h-12 items-center gap-1 px-3">

@@ -98,7 +98,7 @@ function PictureZoom({ pictures, words, className, ...props }: Omit<React.Compon
           </button>
         ))}
       </div>
-      <div aria-hidden="true" style={{ opacity: big ? 0.96 - fall * 0.7 : 0 }} className="pointer-events-none absolute inset-0 bg-(--picture-zoom-ground,var(--background)) transition-opacity duration-move" />
+      <div aria-hidden="true" style={{ opacity: big ? 1 - fall * 0.7 : 0 }} className="pointer-events-none absolute inset-0 bg-(--picture-zoom-ground,var(--background)) transition-opacity duration-move" />
       {shown && at !== null && (
         <div role="dialog" aria-label={shown.name}>
           <div

@@ -5580,6 +5580,7 @@ import { Job, JobTree, JobTreeRoot } from "@/components/ui/job-tree"
     code: `import { PageLines } from "@/components/ui/page-lines"
 
 <PageLines
+  side="right"
   className="fixed top-1/2 right-3 -translate-y-1/2"
   parts={[{ id: "arrive", title: "When to arrive" }, { id: "bring", title: "What to bring" }]}
 />`,
@@ -5650,7 +5651,7 @@ import { Job, JobTree, JobTreeRoot } from "@/components/ui/job-tree"
     Demo: DiscountCodeDemo,
     code: `import { DiscountCode, PriceCut } from "@/components/ui/discount-code"
 
-<PriceCut price={160} off={applied ? 40 : 0} />
+<PriceCut price={160} off={applied ? 0.25 : 0} />
 <DiscountCode applied={applied} failed={failed} onApply={check} onRemove={() => setApplied(null)} />`,
     use: [
       "The app checks the code: `checking` while it does, `failed` when it does not work.",

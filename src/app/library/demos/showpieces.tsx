@@ -272,7 +272,7 @@ function SkyHeroDemo() {
   return (
     <Row label="Scroll inside it">
       <div tabIndex={0} role="region" aria-label="The page" className="no-scrollbar h-140 w-full overflow-y-auto rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-        <SkyHero picture={large("clouds")} title="Go outside this week" actions={<Button size="lg">Find a class</Button>}>
+        <SkyHero picture="/blocks/editorial/clouds-day.webp" title="Go outside this week" actions={<Button size="lg">Find a class</Button>}>
           <SkyWords className="mx-auto">
             We teach in Portuguese and in English, in winter and in summer, and mostly by standing next to you in cold water until something clicks.
           </SkyWords>
