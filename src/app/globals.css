@@ -130,6 +130,7 @@
   --color-range: var(--range);
   --color-scrim: var(--scrim);
   --color-on-scrim: var(--on-scrim);
+  --color-picture-foot: var(--picture-foot);
   --color-bubble-tint: var(--bubble-tint);
   --color-bubble-tint-hover: var(--bubble-tint-hover);
   --color-antonio-990: var(--antonio-990);
@@ -711,6 +712,12 @@
   --title-weight: var(--weight-display);
   --title-wrap: normal;
   --title-gap: 16px;
+  /* A title on a picture (Intro Card), and a story read line by line. */
+  --text-opener: 2rem;
+  --text-opener--line-height: 2.25rem;
+  --text-opener--letter-spacing: -0.032em;
+  --text-story: 1.0625rem;
+  --text-story--line-height: 1.75rem;
   --text-subtitle: 1.25rem;
   --text-subtitle--line-height: 2rem;
   --space-tight: 8px;
@@ -738,6 +745,18 @@
   [data-register="reading"] {
     --text-display: 2.75rem;
     --text-display--line-height: 3.25rem;
+    --text-opener: 2.5rem;
+    --text-opener--line-height: 2.75rem;
+    --text-story: 1.25rem;
+    --text-story--line-height: 2rem;
+  }
+}
+
+/* An open page (Reading Column's open width): the picture runs 1200 wide. */
+@media (width >= 68rem) {
+  [data-slot="reading-zone"][data-width="open"] > [data-register="reading"] {
+    --text-opener: 2.75rem;
+    --text-opener--line-height: 3rem;
   }
 }
 
@@ -1132,6 +1151,8 @@
   --scrim: rgb(0 0 0 / 40%);
   /* Words over a picture on a shade (Media Slot's caption): white in both themes. */
   --on-scrim: #ffffff;
+  /* The ground a picture fades into at its foot, under white words. */
+  --picture-foot: #231f1e;
   --bubble-tint: oklch(from var(--primary) 0.93 calc(c * 0.4) h);
   --bubble-tint-hover: oklch(from var(--primary) 0.88 calc(c * 0.5) h);
   /* Profile roles (3.5.0): sunken wells and what sits on them, the filled
@@ -1264,6 +1285,8 @@
   --range: #cccccc;
   --scrim: rgb(5 5 5 / 60%);
   --on-scrim: #ffffff;
+  /* The ground a picture fades into at its foot, under white words. */
+  --picture-foot: #2d2827;
   --bubble-tint: oklch(from var(--primary) 0.3 calc(c * 0.4) h);
   --bubble-tint-hover: oklch(from var(--primary) 0.35 calc(c * 0.5) h);
   --sunken: rgb(5 5 5 / 40%);

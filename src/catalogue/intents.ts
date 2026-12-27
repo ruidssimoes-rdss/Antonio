@@ -190,7 +190,6 @@ const intents: Record<string, Intents> = {
   "piece/kbd": { intents: ["show a keyboard shortcut", "keyboard key drawn"] },
   "piece/separator": { intents: ["divide content with a line", "thin line between things"] },
   "piece/truncate": { intents: ["cut long text with show more", "text cut off with three dots"] },
-  "piece/paged-reader": { intents: ["show a long read as pages", "book reader"] },
   "piece/document-viewer": { intents: ["show a scanned document", "view a PDF page"] },
   "piece/image-compare": { intents: ["compare before and after images", "before and after with a handle"] },
   "piece/carousel": { intents: ["show slides people swipe through", "pictures with arrows left and right"] },
@@ -218,7 +217,7 @@ const intents: Record<string, Intents> = {
 
   // Learning
   "piece/course-frame": { intents: ["frame for course screens with or without a sidebar"] },
-  "piece/intro-card": { intents: ["open a lesson or chapter with a wide cover card", "lesson intro card with key points"] },
+  "piece/intro-card": { intents: ["open a lesson or chapter on its picture", "lesson intro card with key points"] },
   "piece/stat-row": { intents: ["a few figures with labels in a row", "three numbers side by side", "row of boxes with totals"] },
   "piece/question": { intents: ["quiz questions on one scrolling page", "fill the gap question with word choices", "multiple choice question with lettered rows"] },
   "piece/exam-part": { intents: ["exam split into parts with a reading passage"] },
@@ -226,10 +225,10 @@ const intents: Record<string, Intents> = {
   "piece/word-card": { intents: ["vocabulary word with meaning and listen button"] },
   "piece/word-list": { intents: ["vocabulary list with learning status", "example sentences with translations"] },
   "piece/forms-table": { intents: ["verb conjugation table by tense"] },
-  "piece/course-outline": { intents: ["course outline of lessons with progress"] },
+  "piece/course-outline": { intents: ["course outline of lessons with progress", "parts of a chapter as stops on a line"] },
   "piece/flashcard": { intents: ["flashcard to recall a word"] },
   "piece/answer-field": { intents: ["type an answer and check it", "translate a sentence and mark it"] },
-  "piece/listen-player": { intents: ["play a short audio clip to listen and write"] },
+  "piece/listen-player": { intents: ["play a short audio clip to listen and write", "audio bar with a waveform"] },
   "piece/word-tiles": { intents: ["build a sentence from word tiles"] },
   "piece/read-along-player": { intents: ["control a lesson that is read aloud", "play, skip and change the speed of a long recording", "pick who reads the lesson", "a screen for just listening"] },
   "piece/read-along": { intents: ["highlight the words being said", "tap a sentence to hear it", "show the transcript of a recording"] },
@@ -240,7 +239,7 @@ const intents: Record<string, Intents> = {
     intents: ["good to know note in a lesson", "watch out note beside the text", "tinted callout in a read"],
     notFor: [{ when: "it reports a problem with the page or a form", signals: ["error", "failed", "problem", "form"], use: "alert" }],
   },
-  "piece/scene": { intents: ["a drawn cover picture in the brand colour", "placeholder picture for a lesson or chapter"] },
+  "piece/scene": { intents: ["a drawn cover in the brand colour", "fine wavy lines on a coloured cover", "placeholder picture for a lesson or chapter"] },
 
   // Conversation
   "piece/message": { intents: ["show a chat message", "one turn in a conversation", "speech bubbles back and forth"] },

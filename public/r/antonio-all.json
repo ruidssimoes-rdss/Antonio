@@ -90,10 +90,8 @@
     "@antonio/number-field",
     "@antonio/orb",
     "@antonio/page-column",
-    "@antonio/page-grid",
     "@antonio/page-header",
     "@antonio/page-strip",
-    "@antonio/paged-reader",
     "@antonio/pagination",
     "@antonio/paper",
     "@antonio/password-input",
@@ -161,6 +159,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.11.0"
+    "release": "6.12.0"
   }
 }

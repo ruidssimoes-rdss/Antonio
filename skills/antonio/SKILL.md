@@ -15,7 +15,7 @@ Core pieces, the ones every screen is built from: alert, alert-dialog, avatar, b
 - Frame: app-shell, collapsible, nav-item, page-header, resizable, split-layout, stepper, toolbar, starter-list, starter-detail, starter-settings, starter-overview.
 - Forms: action-bar, copy-button, file-upload, filter-bar, theme-toggle, inline-edit, inspector, password-input, period-picker, search-input, sign-in, unsaved-changes.
 - Data: accordion, activity-calendar, chart, data-table, description-list, diff, item, kbd, rolling-counter, stat-card, status-dot, timeline, truncate, reconciliation.
-- Content: code-block, corner-fold, document-viewer, screen-stage, lightbox, page-grid, page-strip, paged-reader, reader, long-read.
+- Content: code-block, corner-fold, document-viewer, screen-stage, lightbox, page-strip, reader, long-read.
 - Overlays: context-menu, hover-card, tour.
 - Feedback: error-state, empty-states.
 - Conversation: bubble, message, pulse, trace, agent-approval.

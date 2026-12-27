@@ -5,33 +5,26 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { cn } from "cn"
 
 import { Badge } from "@/components/ui/badge"
+import { IntroCardPicture } from "@/components/ui/intro-card"
 import { Scene } from "@/components/ui/scene"
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { Command, CommandInput, CommandList } from "@/components/ui/command"
 import { DialogOverlay, DialogPortal } from "@/components/ui/dialog"
 import { Separator } from "@/components/ui/separator"
 
-// Reader: the parts around and inside a long read in Paged Reader, so a
-// chapter, a lesson or an article reads like a book, not like a web page.
-// ReaderFrame is the box the reader fills: no app chrome, no bars (Paged
-// Reader's toolbar folio carries the controls), the paper ground (muted 60%
-// over the background) under pages, the background itself in a scroll and
-// in Night. ReaderSearch opens inside it.
-// The read itself, as one flow: ReaderOpener at the start (a cover band of
-// Scene in the brand, a mark over its lower edge, the title at the page's
-// heading step, a quiet
-// line, a meta row of icon and label pairs, outline Badge tags, a rule),
-// then ReaderSection after ReaderSection (a heading in ink, body text in
-// ink), ReaderTable for terms beside their details (a frame, thin rules,
-// the term in ink; as wide as the page's pictures on a reading page), and ReaderNext at the end (actions at
-// 44, a rule, what comes next as a list with small covers). Headings and
-// tables keep to one page where they can.
-// ReaderSearch is the contents and the search in one: a panel that opens
-// just above the toolbar, the search field at its foot (next to the button
-// that opened it), the app's Command groups above it (this chapter's
-// sections with the page each starts on, from Paged Reader's outline; the
-// other chapters), and an optional head over the list for scopes. Type to
-// filter; Enter goes there.
+// Reader: what stands inside a long read and at its end. ReaderSection is a
+// heading in ink with body text in ink; ReaderTable sets terms beside their
+// details (a frame, thin rules, the term in ink; as wide as the page's
+// pictures on a reading page); ReaderStory is a text in two languages, each
+// paragraph in ink with its translation a tone quieter under it; ReaderNext
+// closes it (actions at 44, a rule, what comes next as a list with small
+// covers, or with look "pictures" as two pictures side by side with their
+// two tone titles, no rule). Headings and tables keep to
+// one page where they can. The read's views and contents are Section
+// Reader's, and Intro Card opens it.
+// ReaderFrame, ReaderOpener and ReaderSearch are the earlier book frame, its
+// opener and its contents panel. They stay for apps already on them; a new
+// read opens with Intro Card and searches in a Command dialog.
 
 function ReaderFrame({
   view,
@@ -149,17 +142,74 @@ function ReaderTable({ rows, className }: { rows: [React.ReactNode, React.ReactN
   )
 }
 
+type ReaderStoryLine = { id?: string; text: React.ReactNode; translation?: React.ReactNode }
+
+function ReaderStory({ lines, lang = "pt-PT", className }: { lines: ReaderStoryLine[]; lang?: string; className?: string }) {
+  return (
+    <div data-slot="reader-story" className={cn("flex flex-col gap-6", className)}>
+      {lines.map((line, at) => (
+        <div key={line.id ?? at} className="flex flex-col gap-3">
+          <p id={line.id} lang={lang} className="text-[length:var(--text-story,var(--text-body))] leading-(--text-story--line-height,var(--text-body--line-height)) text-foreground">{line.text}</p>
+          {line.translation && <p className="text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-muted-foreground">{line.translation}</p>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+type ReaderNextItem = {
+  title: string
+  meta?: string
+  // look "pictures": the second tone, the picture and where it goes.
+  subtitle?: string
+  subtitleLang?: string
+  media?: React.ReactNode
+  href?: string
+}
+
 function ReaderNext({
   actions,
   title,
   items,
+  look = "list",
   className,
 }: {
   actions?: React.ReactNode
   title: string
-  items: { title: string; meta?: string }[]
+  items: ReaderNextItem[]
+  look?: "list" | "pictures"
   className?: string
 }) {
+  if (look === "pictures")
+    return (
+      <footer data-slot="reader-next" data-look="pictures" className={cn("flex flex-col gap-8", className)}>
+        {actions && <div className="flex flex-wrap gap-2 [&>[data-slot=button]]:h-11 [&>[data-slot=button]]:px-5 [&>[data-slot=button]]:text-copy">{actions}</div>}
+        <h2 className="sr-only">{title}</h2>
+        <ul className="mx-(--opener-out,var(--prose-out,0px)) grid w-(--opener-wide,var(--prose-wide,100%)) gap-3 sm:grid-cols-2 md:gap-5">
+          {items.map((each) => {
+            const Name = each.href ? "a" : "span"
+            return (
+              <li key={each.title} className="relative grid rounded-4xl has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
+                <IntroCardPicture size="small" media={each.media ?? <Scene seed={each.title} />}>
+                  <p className="text-[length:var(--text-section)] leading-7 font-medium tracking-(--text-opener--letter-spacing,var(--text-section--letter-spacing)) text-balance">
+                    <Name href={each.href} className="outline-none after:absolute after:inset-0">
+                      {each.title}
+                      {each.subtitle && (
+                        <>
+                          {" "}
+                          <span lang={each.subtitleLang} className="block text-on-scrim/62">{each.subtitle}</span>
+                        </>
+                      )}
+                    </Name>
+                  </p>
+                  {each.meta && <p className="shrink-0 text-sm text-on-scrim/80">{each.meta}</p>}
+                </IntroCardPicture>
+              </li>
+            )
+          })}
+        </ul>
+      </footer>
+    )
   return (
     <footer data-slot="reader-next" className={cn("mt-8 break-inside-avoid", className)}>
       {actions && <div className="flex flex-wrap gap-2 [&>[data-slot=button]]:h-11 [&>[data-slot=button]]:px-5 [&>[data-slot=button]]:text-copy">{actions}</div>}
@@ -235,4 +285,4 @@ function ReaderSearch({
   )
 }
 
-export { ReaderFrame, ReaderNext, ReaderOpener, ReaderSearch, ReaderSection, ReaderTable, readerSearchLabels }
+export { ReaderFrame, ReaderNext, ReaderStory, type ReaderNextItem, type ReaderStoryLine, ReaderOpener, ReaderSearch, ReaderSection, ReaderTable, readerSearchLabels }

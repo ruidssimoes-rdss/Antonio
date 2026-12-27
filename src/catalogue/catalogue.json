@@ -19,7 +19,7 @@
   {
    "slug": "reading",
    "name": "Reading",
-   "line": "Long reads, books and lessons: paged and scrolled, with their contents and progress."
+   "line": "Long reads, books and lessons, with their contents and progress."
   },
   {
    "slug": "learning",
@@ -928,10 +928,6 @@
     {
      "kind": "block",
      "slug": "course-home"
-    },
-    {
-     "kind": "block",
-     "slug": "chapter"
     }
    ],
    "usedBy": [
@@ -1885,15 +1881,7 @@
     },
     {
      "kind": "block",
-     "slug": "long-read"
-    },
-    {
-     "kind": "block",
      "slug": "course-home"
-    },
-    {
-     "kind": "block",
-     "slug": "chapter"
     },
     {
      "kind": "block",
@@ -1905,11 +1893,15 @@
     "finance-app/invoices",
     "finance-app/login",
     "finance-app/transactions",
+    "reading-app/aula",
     "reading-app/aula/[id]",
     "reading-app/aula/[id]/teste",
+    "reading-app/biblioteca",
+    "reading-app/biblioteca/conjugacoes/[verb]",
     "reading-app/definicoes",
     "reading-app/exames/[id]",
     "reading-app/exames/[id]/[part]",
+    "reading-app/guia",
     "reading-app/home",
     "site/blocks/compose",
     "site/library",
@@ -3910,10 +3902,12 @@
    "usedBy": [
     "reading-app/aula",
     "reading-app/aula/[id]",
+    "reading-app/aula/[id]/teste",
     "reading-app/biblioteca",
     "reading-app/biblioteca/conjugacoes/[verb]",
     "reading-app/definicoes",
     "reading-app/exames/[id]",
+    "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
     "site/blocks/compose",
@@ -6398,16 +6392,16 @@
   {
    "kind": "piece",
    "slug": "page-grid",
-   "name": "Page Grid",
-   "line": "The whole read as portrait thumbnails with their numbers and titles, to see it at once and jump to a page.",
-   "short": "Pages as thumbnails",
+   "name": "Page grid",
+   "line": "",
    "path": "/library/page-grid",
-   "status": "stable",
+   "status": "archived",
    "job": "Content",
    "tags": [],
    "pack": "reading",
    "layer": "composed",
    "aliases": [],
+   "supersededBy": "section-reader",
    "files": [
     "@ui/page-grid.tsx"
    ],
@@ -6431,10 +6425,6 @@
     {
      "kind": "piece",
      "slug": "paged-reader"
-    },
-    {
-     "kind": "block",
-     "slug": "today"
     }
    ],
    "usedBy": [
@@ -6454,11 +6444,7 @@
     "--grain",
     "--primary"
    ],
-   "size": 4104,
-   "synonyms": [],
-   "added": {
-    "date": "2026-12-06"
-   }
+   "synonyms": []
   },
   {
    "kind": "piece",
@@ -6534,6 +6520,7 @@
    ],
    "usedBy": [
     "reading-app/aula/[id]",
+    "site/library",
     "site/patterns/list",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
@@ -6544,7 +6531,7 @@
     "--space-part",
     "--space-section"
    ],
-   "size": 1479,
+   "size": 1501,
    "synonyms": [
     "reading column",
     "form layout",
@@ -6799,27 +6786,21 @@
   {
    "kind": "piece",
    "slug": "paged-reader",
-   "name": "Paged Reader",
-   "line": "A long read as numbered pages, calm like paper: two facing pages on one sheet, one page or one scroll, with a quiet folio to turn them.",
-   "short": "A long read as pages",
+   "name": "Paged reader",
+   "line": "",
    "path": "/library/paged-reader",
-   "status": "stable",
+   "status": "archived",
    "job": "Content",
    "tags": [],
    "pack": "reading",
    "layer": "composed",
    "aliases": [],
+   "supersededBy": "section-reader",
    "files": [
     "@ui/paged-reader.tsx"
    ],
-   "alternativeTo": [
-    "reader"
-   ],
-   "pairsWith": [
-    "page-strip",
-    "page-grid",
-    "corner-fold"
-   ],
+   "alternativeTo": [],
+   "pairsWith": [],
    "composedOf": [
     {
      "kind": "piece",
@@ -6850,12 +6831,7 @@
      "slug": "toolbar"
     }
    ],
-   "usedIn": [
-    {
-     "kind": "block",
-     "slug": "today"
-    }
-   ],
+   "usedIn": [],
    "usedBy": [
     "reading-app/aula",
     "reading-app/aula/[id]",
@@ -6875,22 +6851,13 @@
     "--foreground",
     "--muted"
    ],
-   "size": 12926,
-   "synonyms": [],
-   "intents": [
-    "show a long read as pages",
-    "book reader"
-   ],
-   "notFor": [],
-   "added": {
-    "date": "2026-12-06"
-   }
+   "synonyms": []
   },
   {
    "kind": "piece",
    "slug": "reader",
    "name": "Reader",
-   "line": "The parts around and inside a long read: an opener, sections, a quiet table, what comes next, and search with the contents.",
+   "line": "What stands inside a long read and at its end: sections, a quiet table, and what comes next.",
    "short": "The parts of a long read",
    "path": "/library/reader",
    "status": "stable",
@@ -6902,10 +6869,10 @@
    "files": [
     "@ui/reader.tsx"
    ],
-   "alternativeTo": [
-    "paged-reader"
+   "alternativeTo": [],
+   "pairsWith": [
+    "section-reader"
    ],
-   "pairsWith": [],
    "composedOf": [
     {
      "kind": "piece",
@@ -6918,6 +6885,10 @@
     {
      "kind": "piece",
      "slug": "dialog"
+    },
+    {
+     "kind": "piece",
+     "slug": "intro-card"
     },
     {
      "kind": "piece",
@@ -6972,16 +6943,21 @@
     "--prose-out",
     "--prose-wide",
     "--radius-xl",
+    "--text-body",
+    "--text-body--line-height",
     "--text-copy",
     "--text-copy--line-height",
     "--text-heading",
     "--text-heading--letter-spacing",
     "--text-heading--line-height",
+    "--text-opener--letter-spacing",
     "--text-section",
     "--text-section--letter-spacing",
-    "--text-section--line-height"
+    "--text-section--line-height",
+    "--text-story",
+    "--text-story--line-height"
    ],
-   "size": 3343,
+   "size": 3808,
    "synonyms": [],
    "added": {
     "date": "2026-12-10",
@@ -7305,10 +7281,6 @@
     },
     {
      "kind": "block",
-     "slug": "chapter"
-    },
-    {
-     "kind": "block",
      "slug": "flashcards"
     }
    ],
@@ -7322,7 +7294,14 @@
     "finance-app/transactions/[month]",
     "reading-app/aula",
     "reading-app/aula/[id]",
+    "reading-app/aula/[id]/teste",
+    "reading-app/biblioteca",
+    "reading-app/biblioteca/conjugacoes/[verb]",
+    "reading-app/definicoes",
+    "reading-app/exames/[id]",
+    "reading-app/exames/[id]/[part]",
     "reading-app/guia",
+    "reading-app/home",
     "site/blocks/compose",
     "site/library"
    ],
@@ -9637,10 +9616,6 @@
     },
     {
      "kind": "block",
-     "slug": "chapter"
-    },
-    {
-     "kind": "block",
      "slug": "read-along-lesson"
     },
     {
@@ -10673,6 +10648,8 @@
     "reading-app/aula/[id]"
    ],
    "requiresTokens": [
+    "--prose-out",
+    "--prose-wide",
     "--text-copy",
     "--text-copy--line-height",
     "--text-lead",
@@ -10685,13 +10662,13 @@
     "--text-section--line-height",
     "--title-weight"
    ],
-   "size": 2841,
+   "size": 4069,
    "synonyms": [],
    "intents": [
     "frame for course screens with or without a sidebar"
    ],
    "notFor": [],
-   "a11y": "A quiet top row with a back button and the tools; with a sidebar, App Shell's sidebar look. The foot Toolbar is labelled and every control in it is a real button.",
+   "a11y": "A quiet top row with a back button and the tools; with a sidebar, App Shell's sidebar look. The dock at the foot is inert until the opener has scrolled away. The foot Toolbar is labelled and every control in it is a real button.",
    "since": "3.19.0",
    "added": {
     "date": "2026-12-12",
@@ -10702,8 +10679,8 @@
    "kind": "piece",
    "slug": "intro-card",
    "name": "Intro Card",
-   "line": "The opening of a lesson, a chapter, a word or a result: the title at 44, a lead, a picture with a floating paper card, then key points or actions.",
-   "short": "A wide card to open a page",
+   "line": "The opening of a lesson, a chapter, a word or a result: a picture with the title in two tones and one way on.",
+   "short": "A picture to open a page",
    "path": "/library/intro-card",
    "status": "experimental",
    "job": "Content",
@@ -10744,6 +10721,10 @@
    ],
    "usedIn": [
     {
+     "kind": "piece",
+     "slug": "reader"
+    },
+    {
      "kind": "block",
      "slug": "long-read"
     },
@@ -10769,7 +10750,16 @@
     }
    ],
    "usedBy": [
+    "reading-app/aula",
     "reading-app/aula/[id]",
+    "reading-app/aula/[id]/teste",
+    "reading-app/biblioteca",
+    "reading-app/biblioteca/conjugacoes/[verb]",
+    "reading-app/definicoes",
+    "reading-app/exames/[id]",
+    "reading-app/exames/[id]/[part]",
+    "reading-app/guia",
+    "reading-app/home",
     "site/library"
    ],
    "requiresTokens": [
@@ -10779,6 +10769,8 @@
     "--primary",
     "--prose-out",
     "--prose-wide",
+    "--text-body",
+    "--text-body--line-height",
     "--text-copy",
     "--text-copy--line-height",
     "--text-figure",
@@ -10786,22 +10778,24 @@
     "--text-figure--line-height",
     "--text-lead",
     "--text-lead--line-height",
+    "--text-opener",
+    "--text-opener--letter-spacing",
+    "--text-opener--line-height",
     "--text-page-title",
     "--text-page-title--letter-spacing",
     "--text-page-title--line-height",
     "--text-section",
     "--text-section--letter-spacing",
-    "--text-section--line-height",
-    "--title-weight"
+    "--text-section--line-height"
    ],
-   "size": 2748,
+   "size": 4504,
    "synonyms": [],
    "intents": [
-    "open a lesson or chapter with a wide cover card",
+    "open a lesson or chapter on its picture",
     "lesson intro card with key points"
    ],
    "notFor": [],
-   "a11y": "The title is the page's heading (h1 unless titleAs says otherwise). The picture is decoration; the floating card's figures are a description list.",
+   "a11y": "The title is the page's heading (h1 unless titleAs says otherwise). The picture is decoration, its foot dark enough for white words on any photo; the back button is named; a score's figures are a description list.",
    "since": "3.19.0",
    "added": {
     "date": "2026-12-12",
@@ -10838,15 +10832,7 @@
     },
     {
      "kind": "block",
-     "slug": "long-read"
-    },
-    {
-     "kind": "block",
      "slug": "course-home"
-    },
-    {
-     "kind": "block",
-     "slug": "chapter"
     },
     {
      "kind": "block",
@@ -10854,7 +10840,16 @@
     }
    ],
    "usedBy": [
+    "reading-app/aula",
     "reading-app/aula/[id]",
+    "reading-app/aula/[id]/teste",
+    "reading-app/biblioteca",
+    "reading-app/biblioteca/conjugacoes/[verb]",
+    "reading-app/definicoes",
+    "reading-app/exames/[id]",
+    "reading-app/exames/[id]/[part]",
+    "reading-app/guia",
+    "reading-app/home",
     "site/library"
    ],
    "requiresTokens": [
@@ -11025,7 +11020,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 2174,
+   "size": 2154,
    "synonyms": [],
    "intents": [
     "exam split into parts with a reading passage"
@@ -11358,15 +11353,18 @@
    ],
    "requiresTokens": [
     "--text-body",
-    "--text-body--line-height"
+    "--text-body--line-height",
+    "--text-copy",
+    "--text-copy--line-height"
    ],
-   "size": 1270,
+   "size": 2394,
    "synonyms": [],
    "intents": [
-    "course outline of lessons with progress"
+    "course outline of lessons with progress",
+    "parts of a chapter as stops on a line"
    ],
    "notFor": [],
-   "a11y": "An ordered list; the current row carries aria-current, a done row's tick is named.",
+   "a11y": "An ordered list; the current row carries aria-current, a done row says so in words. A folded route opens from a button with aria-expanded.",
    "since": "3.19.0",
    "added": {
     "date": "2026-12-12",
@@ -11377,7 +11375,7 @@
    "kind": "piece",
    "slug": "flashcard",
    "name": "Flashcard",
-   "line": "A word to recall as a tall card on its pile, with the meaning and a sentence once it is shown.",
+   "line": "A word to recall on one plain card, with the meaning and a sentence once it is shown.",
    "short": "A card to recall a word",
    "path": "/library/flashcard",
    "status": "experimental",
@@ -11395,10 +11393,6 @@
     {
      "kind": "piece",
      "slug": "button"
-    },
-    {
-     "kind": "piece",
-     "slug": "scene"
     }
    ],
    "usedIn": [
@@ -11411,6 +11405,7 @@
     "site/library"
    ],
    "requiresTokens": [
+    "--raised-edge",
     "--text-copy",
     "--text-copy--line-height",
     "--text-figure",
@@ -11420,7 +11415,7 @@
     "--text-heading--letter-spacing",
     "--text-heading--line-height"
    ],
-   "size": 1175,
+   "size": 1207,
    "synonyms": [],
    "intents": [
     "flashcard to recall a word"
@@ -11502,7 +11497,7 @@
    "kind": "piece",
    "slug": "listen-player",
    "name": "Listen Player",
-   "line": "One short recording in a framed row: play, where it is, a slower take and play again.",
+   "line": "One recording: a framed row with a slower take, or a waveform for a longer listen.",
    "short": "A short recording to play",
    "path": "/library/listen-player",
    "status": "experimental",
@@ -11533,20 +11528,27 @@
    "usedIn": [
     {
      "kind": "block",
+     "slug": "chapter"
+    },
+    {
+     "kind": "block",
      "slug": "practice"
     }
    ],
    "usedBy": [
     "site/library"
    ],
-   "requiresTokens": [],
-   "size": 1555,
+   "requiresTokens": [
+    "--secondary"
+   ],
+   "size": 2542,
    "synonyms": [],
    "intents": [
-    "play a short audio clip to listen and write"
+    "play a short audio clip to listen and write",
+    "audio bar with a waveform"
    ],
    "notFor": [],
-   "a11y": "Play names itself Play or Pause, the slower take is a toggle with aria-pressed and the Progress line is labelled.",
+   "a11y": "Play names itself Play or Pause, the slower take is a toggle with aria-pressed and the Progress line is labelled. The waveform is a range that the arrow keys move and that says its time.",
    "since": "3.21.0",
    "added": {
     "date": "2026-12-12",
@@ -11750,6 +11752,10 @@
    ],
    "composedOf": [],
    "usedIn": [
+    {
+     "kind": "block",
+     "slug": "chapter"
+    },
     {
      "kind": "block",
      "slug": "read-along-lesson"
@@ -11973,19 +11979,11 @@
     },
     {
      "kind": "block",
-     "slug": "chapter"
-    },
-    {
-     "kind": "block",
      "slug": "read-along-lesson"
     },
     {
      "kind": "block",
      "slug": "lesson"
-    },
-    {
-     "kind": "block",
-     "slug": "results"
     },
     {
      "kind": "block",
@@ -12041,7 +12039,7 @@
    "kind": "piece",
    "slug": "scene",
    "name": "Scene",
-   "line": "A calm drawn picture in the brand colour, a sun over bands, for a cover with no photo.",
+   "line": "A drawn cover in the brand colour, a swell in fine lines, for where there is no picture yet.",
    "short": "A drawn picture in the brand",
    "path": "/library/scene",
    "status": "experimental",
@@ -12070,10 +12068,6 @@
     {
      "kind": "piece",
      "slug": "section-reader"
-    },
-    {
-     "kind": "piece",
-     "slug": "flashcard"
     }
    ],
    "usedBy": [
@@ -12091,16 +12085,18 @@
    ],
    "requiresTokens": [
     "--background",
+    "--foreground",
     "--primary"
    ],
-   "size": 1080,
+   "size": 1752,
    "synonyms": [
     "cover",
     "illustration",
     "placeholder picture"
    ],
    "intents": [
-    "a drawn cover picture in the brand colour",
+    "a drawn cover in the brand colour",
+    "fine wavy lines on a coloured cover",
     "placeholder picture for a lesson or chapter"
    ],
    "notFor": [],
@@ -14542,15 +14538,7 @@
     },
     {
      "kind": "piece",
-     "slug": "page-grid"
-    },
-    {
-     "kind": "piece",
      "slug": "page-strip"
-    },
-    {
-     "kind": "piece",
-     "slug": "paged-reader"
     },
     {
      "kind": "piece",
@@ -14598,10 +14586,6 @@
     },
     {
      "kind": "piece",
-     "slug": "card"
-    },
-    {
-     "kind": "piece",
      "slug": "command"
     },
     {
@@ -14627,10 +14611,6 @@
     {
      "kind": "piece",
      "slug": "section-reader"
-    },
-    {
-     "kind": "piece",
-     "slug": "stat-row"
     },
     {
      "kind": "piece",
@@ -14729,7 +14709,7 @@
    "kind": "block",
    "slug": "chapter",
    "name": "Chapter",
-   "line": "A chapter's page, or a course's first: what it covers and what is next.",
+   "line": "A chapter to read and hear, as a reader or an open page, and a course's home.",
    "short": "A chapter or a course home",
    "path": "/blocks/chapter",
    "status": "experimental",
@@ -14746,15 +14726,7 @@
    "composedOf": [
     {
      "kind": "piece",
-     "slug": "badge"
-    },
-    {
-     "kind": "piece",
      "slug": "button"
-    },
-    {
-     "kind": "piece",
-     "slug": "card"
     },
     {
      "kind": "piece",
@@ -14770,7 +14742,7 @@
     },
     {
      "kind": "piece",
-     "slug": "note"
+     "slug": "listen-player"
     },
     {
      "kind": "piece",
@@ -14778,7 +14750,7 @@
     },
     {
      "kind": "piece",
-     "slug": "progress"
+     "slug": "read-along"
     },
     {
      "kind": "piece",
@@ -14787,14 +14759,6 @@
     {
      "kind": "piece",
      "slug": "section-reader"
-    },
-    {
-     "kind": "piece",
-     "slug": "stat-row"
-    },
-    {
-     "kind": "piece",
-     "slug": "text"
     },
     {
      "kind": "piece",
@@ -15112,10 +15076,6 @@
     {
      "kind": "piece",
      "slug": "intro-card"
-    },
-    {
-     "kind": "piece",
-     "slug": "note"
     },
     {
      "kind": "piece",

@@ -252,9 +252,13 @@ const interfaceSounds = (kind: MarkKind, pages: string[]): Mark[] =>
 const invoicing = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-26", release: "6.10.0" }))
 
-// 6.11.0, 26 Dec 2026: an app on a phone and on a tablet.
+// 6.12.0, 27 Dec 2026: an app on a phone and on a tablet.
 const touchApps = (kind: MarkKind, pages: string[]): Mark[] =>
-  pages.map((page) => ({ page, kind, date: "2026-12-26", release: "6.11.0" }))
+  pages.map((page) => ({ page, kind, date: "2026-12-27", release: "6.12.0" }))
+
+// 6.11.0, 27 Dec 2026: a chapter opens on its cover, with nothing laid over it.
+const covers = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-27", release: "6.11.0" }))
 
 const pageColour = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-25", release: "6.5.0" }))
@@ -300,7 +304,7 @@ const marks: Mark[] = [
   // Today: Split Layout, Activity Calendar, Page Grid covers, the Today block.
   ...portfolio("new", ["library/split-layout", "library/activity-calendar", "blocks/today"]),
   // Paged reading: Paged Reader, Page Grid, Page Strip and Corner Fold.
-  ...portfolio("new", ["library/paged-reader", "library/page-grid", "library/page-strip", "library/corner-fold"]),
+  ...portfolio("new", ["library/page-strip", "library/corner-fold"]),
   ...portfolio("new", ["library/screen-stage"]),
   ...newBlocks("new", ["blocks/billing-usage", "blocks/team-permissions", "blocks/onboarding-checklist", "blocks/command-palette"]),
   ...newBlocks("updated", ["library/app-shell", "library/page-header", "library/stepper", "library/command"]),
@@ -376,10 +380,10 @@ const marks: Mark[] = [
   // The long read: Reader and its block; Paged Reader's paper look and flow,
   // Page Grid's paper thumbnails, Sheet floating, Separator dotted.
   ...longRead("new", ["library/reader", "blocks/long-read"]),
-  ...longRead("updated", ["library/paged-reader", "library/page-grid", "library/sheet", "library/separator"]),
+  ...longRead("updated", ["library/sheet", "library/separator"]),
   // 3.10.0: Page Strip's pill, Paged Reader's turn buttons on the page,
   // Activity Calendar left to right.
-  ...review310("updated", ["library/page-strip", "library/paged-reader", "library/activity-calendar"]),
+  ...review310("updated", ["library/page-strip", "library/activity-calendar"]),
   // 3.11.0: one Catalogue for pieces and blocks, filtered by job, pack and
   // status; packs with one install each.
   ...filing("new", ["catalogue", "packs"]),
@@ -414,7 +418,7 @@ const marks: Mark[] = [
   // 3.24.0: Editorial page grows a product home and How it works; Media
   // Slot and Screen Stage load lazily, Screen Stage has an empty window.
   ...productSite("updated", ["blocks/editorial-page", "library/media-slot", "library/screen-stage"]),
-  ...sitePass("updated", ["library/rating", "library/calendar", "library/date-picker", "library/error-state", "library/chart", "library/paged-reader", "library/label", "library/menu"]),
+  ...sitePass("updated", ["library/rating", "library/calendar", "library/date-picker", "library/error-state", "library/chart", "library/label", "library/menu"]),
   // 3.25.0: Editorial page grows a services site (Services home, What we
   // can do, a stepped enquiry); Media Slot takes a caption.
   ...servicesSite("updated", ["blocks/editorial-page", "library/media-slot", "library/segmented-control"]),
@@ -430,7 +434,7 @@ const marks: Mark[] = [
   ...newMark("updated", ["library/glass-mark"]),
   // 4.10.0: Button works, Data Table loads and fails, dialogs come from the
   // bottom on a phone, controls are 44 under a finger.
-  ...states("updated", ["library/button", "library/data-table", "library/table", "library/toast", "library/dialog", "library/alert-dialog", "library/select", "library/input"]),
+  ...states("updated", ["library/button", "library/data-table", "library/dialog", "library/alert-dialog", "library/select", "library/input"]),
   // 5.0.0: the surface and the kind of page decide how the pieces look.
   ...surfaces("new", ["library/page-column"]),
   ...surfaces("updated", ["library/card", "library/stat-card", "library/table", "library/data-table", "library/chart", "library/prose", "library/accordion", "library/page-header", "blocks/today", "blocks/agent-approval", "blocks/editorial-page"]),
@@ -457,8 +461,10 @@ const marks: Mark[] = [
   ...narrated("updated", ["library/read-along-player", "blocks/read-along-lesson"]),
   // 6.10.0: the invoicing pieces and screens, and a phone's foot and Back.
   ...invoicing("new", ["library/invoice", "library/invoice-lines", "library/paper", "library/totals", "blocks/invoices", "blocks/invoice-page"]),
-  // 6.11.0: a phone's bar of icons, a tablet's rail, and lines that fold.
-  ...touchApps("updated", ["library/app-shell", "library/data-table", "library/stat-card", "blocks/reconciliation", "blocks/starter-detail"]),
+  // 6.12.0: a phone's bar of icons, a tablet's rail, and lines that fold.
+  ...touchApps("updated", ["library/app-shell", "library/data-table", "library/table", "library/toast", "library/stat-card", "blocks/reconciliation", "blocks/starter-detail"]),
+  // 6.11.0: Intro Card, Scene and the screens they open.
+  ...covers("updated", ["library/intro-card", "library/listen-player", "library/course-frame", "library/scene", "library/flashcard", "library/course-outline", "library/exam-part", "library/reader", "blocks/chapter", "blocks/long-read", "blocks/results", "blocks/flashcards", "blocks/today"]),
   ...pageColour("updated", ["get-started", "library/button", "library/bubble", "library/chart", "library/switch", "library/slider"]),
 ]
 

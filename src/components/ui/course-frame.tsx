@@ -20,8 +20,13 @@ import { Toolbar } from "@/components/ui/toolbar"
 // in one column under it on the reading register, so every piece in it
 // takes a reading page's type, gaps and widths: words 560 wide with
 // pictures and tables running to 680 (text, as Reading Column), 680
-// throughout (wide) or 480 (narrow, for one card at a time), 24 from the
-// edges on a phone and 32 from 768. rail
+// throughout (wide), 480 (narrow, for one card at a time) or 1200 (open, for
+// a page led by its picture, with Course Columns under it), 24 from the
+// edges on a phone and 32 from 768. opener is for a page that opens on Intro
+// Card's picture, which carries its own way back: on a phone the top row
+// leaves and the picture starts 12 from the edges; from 768 the row stays.
+// dock is the page's actions again, floating at the foot, there only once
+// the opener's own have scrolled out of view. rail
 // puts a column 200 wide beside the text from 1024 (Section Reader
 // Contents, a course's places); below 1024 it is not shown. With sidebar,
 // the same content sits in App Shell's sidebar look: the brand, Search and
@@ -48,6 +53,9 @@ function CourseFrame({
   bar,
   barLabel = "Actions",
   width = "text",
+  opener = false,
+  dock,
+  dockLabel = "Page actions",
   rail,
   className,
   children,
@@ -59,19 +67,27 @@ function CourseFrame({
   tools?: React.ReactNode
   bar?: React.ReactNode
   barLabel?: string
-  width?: "text" | "wide" | "narrow"
+  width?: "text" | "wide" | "narrow" | "open"
+  // The page opens on Intro Card's picture.
+  opener?: boolean
+  // The opener's actions once they are out of view: an icon button, the main one, an icon button.
+  dock?: React.ReactNode
+  dockLabel?: string
   // Beside the text from 1024: contents, a course's places.
   rail?: React.ReactNode
   className?: string
   children: React.ReactNode
 }) {
+  const page = React.useRef<HTMLDivElement>(null)
   const zone = <ReadingColumn bare width={width}>{children}</ReadingColumn>
   const body = rail ? (
-    <div className="mx-auto flex w-full max-w-280 justify-center gap-12">
+    <div className="mx-auto flex w-full max-w-294 justify-center gap-12">
       <aside data-slot="course-frame-rail" className="w-50 shrink-0 max-lg:hidden">
-        <div className="sticky top-6 pt-18">{rail}</div>
+        <div className={cn("sticky", sidebar ? "top-2" : "top-16")}>{rail}</div>
       </aside>
       <div className="w-full max-w-170 min-w-0">{zone}</div>
+      {/* As wide as the rail, so the text stands in the middle of a wide window. */}
+      {!sidebar && <div aria-hidden="true" className="w-50 shrink-0 max-xl:hidden" />}
     </div>
   ) : (
     zone
@@ -96,13 +112,19 @@ function CourseFrame({
         breadcrumb={sidebar.trail}
         header={
           <PageHeader look="toprow">
-            <div className="flex flex-1 items-center justify-end gap-1 max-md:hidden">{tools}</div>
+            <div className="col-span-full flex items-center justify-end gap-1 max-md:hidden">{tools}</div>
           </PageHeader>
         }
-        floating={toolbar && <div className="absolute inset-x-0 bottom-3 flex justify-center px-3">{toolbar}</div>}
+        floating={
+          toolbar ? (
+            <div className="absolute inset-x-0 bottom-3 flex justify-center px-3">{toolbar}</div>
+          ) : (
+            dock && <CourseDock page={page} label={dockLabel} className="absolute">{dock}</CourseDock>
+          )
+        }
         className={className}
       >
-        <div data-slot="course-frame" className={cn("w-full", bar && "pb-20")}>
+        <div ref={page} data-slot="course-frame" className={cn("w-full", (bar || dock) && "pb-20")}>
           {body}
         </div>
       </AppShell>
@@ -110,8 +132,8 @@ function CourseFrame({
 
   const BackTag = back?.href ? "a" : "button"
   return (
-    <div data-slot="course-frame" className={cn("min-h-svh bg-background", bar ? "pb-28" : "pb-24", className)}>
-      <header className="flex h-14 items-center justify-between gap-2 px-4 md:px-6">
+    <div ref={page} data-slot="course-frame" className={cn("min-h-svh bg-background", bar || dock ? "pb-28" : "pb-24", className)}>
+      <header className={cn("flex h-14 items-center justify-between gap-2 px-4 md:px-6", opener && "max-md:hidden")}>
         {back ? (
           <Button variant="ghost" className="-ms-1 h-9 gap-1 px-2 text-sm" nativeButton={BackTag === "button"} render={<BackTag href={back.href} onClick={back.onClick} />}>
             <ChevronLeftIcon />
@@ -134,8 +156,57 @@ function CourseFrame({
           <ThemeToggle className="size-9" />
         </div>
       </header>
-      <main className="w-full px-6 pt-8 md:px-8 md:pt-16">{body}</main>
+      <main
+        className={cn(
+          "w-full",
+          opener ? "px-5 pt-3 max-md:[--opener-out:--spacing(-2)] max-md:[--opener-wide:calc(100%+--spacing(4))] md:px-8 md:pt-2" : "px-6 pt-8 md:px-8 md:pt-16"
+        )}
+      >
+        {body}
+      </main>
+      {!toolbar && dock && <CourseDock page={page} label={dockLabel} className="fixed z-20">{dock}</CourseDock>}
       {toolbar && <div className="fixed inset-x-0 bottom-4 z-20 flex justify-center px-3 md:bottom-6">{toolbar}</div>}
+    </div>
+  )
+}
+
+// The dock: it watches the opener's own actions and comes in once they have
+// gone up out of view.
+function CourseDock({ page, label, className, children }: { page: React.RefObject<HTMLDivElement | null>; label: string; className?: string; children: React.ReactNode }) {
+  const [shown, setShown] = React.useState(false)
+  React.useEffect(() => {
+    const actions = page.current?.querySelector("[data-slot=intro-card-actions]")
+    if (!actions) return
+    const watch = new IntersectionObserver(([entry]) => setShown(!entry.isIntersecting && entry.boundingClientRect.top < window.innerHeight / 2))
+    watch.observe(actions)
+    return () => watch.disconnect()
+  }, [page])
+  return (
+    <div
+      data-slot="course-dock"
+      role="group"
+      aria-label={label}
+      inert={!shown}
+      className={cn(
+        "pointer-events-none inset-x-0 bottom-0 flex justify-center gap-2.5 bg-linear-to-t from-background from-40% to-transparent px-5 pt-11 pb-5 transition duration-quick motion-reduce:transition-none",
+        "*:data-[slot=button]:pointer-events-auto *:data-[slot=button]:h-12.5 *:data-[slot=button]:min-w-12.5 *:data-[slot=button]:rounded-full *:data-[slot=button]:text-copy *:data-[slot=button]:not-data-[size^=icon]:px-6 *:data-[variant=surface]:bg-popover *:data-[variant=surface]:shadow-paper",
+        !shown && "invisible translate-y-3 opacity-0",
+        className
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+
+// CourseColumns: an open page's two columns from 768: what you act on
+// (start: the audio, the parts) beside what you read, which is the wider
+// one. On a phone they stack, start first.
+function CourseColumns({ start, className, children }: { start: React.ReactNode; className?: string; children: React.ReactNode }) {
+  return (
+    <div data-slot="course-columns" className={cn("grid gap-7 [--prose-out:0px] [--prose-wide:100%] md:grid-cols-[5fr_6fr] md:gap-11 lg:gap-18", className)}>
+      <div className="flex min-w-0 flex-col gap-2 md:gap-6">{start}</div>
+      <div className="flex min-w-0 flex-col gap-6">{children}</div>
     </div>
   )
 }
@@ -203,4 +274,4 @@ function CourseSection({
   )
 }
 
-export { CourseFrame, CourseHeading, CourseSection, type CourseFrameSidebar }
+export { CourseColumns, CourseFrame, CourseHeading, CourseSection, type CourseFrameSidebar }

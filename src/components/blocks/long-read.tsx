@@ -4,22 +4,20 @@ import * as React from "react"
 
 import { ArrowRightIcon, BookOpenIcon, CheckIcon, FileTextIcon, HomeIcon, LibraryIcon, PencilIcon, SearchIcon, TypeIcon, VolumeIcon, WavesIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
-import { CardContent } from "@/components/ui/card"
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@/components/ui/command"
 import { CourseFrame, type CourseFrameSidebar } from "@/components/ui/course-frame"
-import { IntroCard, IntroCardFloat } from "@/components/ui/intro-card"
+import { IntroCard } from "@/components/ui/intro-card"
 import { Note } from "@/components/ui/note"
 import { Prose } from "@/components/ui/prose"
 import { ReaderNext, ReaderSection, ReaderTable } from "@/components/ui/reader"
 import { SectionReader, SectionReaderContents, SectionReaderHead, type SectionReaderSection, type SectionReaderView } from "@/components/ui/section-reader"
-import { StatRow } from "@/components/ui/stat-row"
 import { WordCard } from "@/components/ui/word-card"
 
 // Long read: a lesson, a chapter, a handbook or an article, on a reading
 // page. Course Frame's quiet top row (back to the book; search and the
 // theme), the contents in a rail beside the text from 1024, the Intro
-// Card's page look to open it (the title, a lead, the picture with the
-// read's figures on a floating paper card, two key points), then Section
+// Card's page look to open it (the title, a lead, the read's figures as one
+// line, its cover beside them, two key points), then Section
 // Reader: sections numbered 01, 02, read three ways (Scroll, Pages, Grid)
 // from the sticky switch, with listen and text size beside it. Steps and
 // tables in Prose, ReaderTable, the Notes (Good to know, Watch out) and
@@ -186,16 +184,13 @@ const read: SectionReaderSection[] = sections.map((section) => ({
 function Intro() {
   return (
     <IntroCard
-      eyebrow="Instructor handbook · Chapter 2"
-      title="In the water"
-      description="The first hour with a new group: the sand, the pop up and the first waves."
-      aside={
-        <IntroCardFloat>
-          <CardContent>
-            <StatRow items={[{ value: "14 min", label: "to read" }, { value: "7", label: "sections" }, { value: "With", label: "audio" }, { value: "2 of 4", label: "chapters" }]} />
-          </CardContent>
-        </IntroCardFloat>
-      }
+      eyebrow="Chapter 2"
+      back={{ label: "Back to the instructor handbook", href: "#" }}
+      title="In the water,"
+      subtitle="the first hour with a new group."
+      media={<img src="/media/surf.jpg" alt="" />}
+      actions={<Button nativeButton={false} render={<a href={`#${id(sections[0].title)}`} />}>Start reading</Button>}
+      facts={["14 min", "7 sections", "With audio"]}
       points={[
         { title: "On land first", text: "Ten clean pop ups on the sand before anyone gets wet." },
         { title: "One thing at a time", text: "Give one fix after each wave, never three." },
@@ -228,7 +223,9 @@ function LongReadBlock({ state = "scroll", onStateChange }: { state?: string; on
   return (
     <CourseFrame
       sidebar={state === "sidebar" ? sidebar : undefined}
-      back={{ label: "Instructor handbook", href: "#" }}
+      brand={sidebar.brand}
+      opener={view === "scroll"}
+      back={view === "scroll" ? undefined : { label: "Instructor handbook", href: "#" }}
       rail={
         <SectionReaderContents
           title="In the water"

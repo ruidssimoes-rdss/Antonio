@@ -894,6 +894,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
+        "@antonio/antonio-icons",
         "@antonio/progress",
         "@antonio/question"
       ],
@@ -1251,14 +1252,13 @@
       "name": "flashcard",
       "type": "registry:ui",
       "title": "Flashcard",
-      "description": "A word to recall as a tall card on its pile, with the meaning and a sentence once it is shown.",
+      "description": "A word to recall on one plain card, with the meaning and a sentence once it is shown.",
       "dependencies": [
         "cn@^0.5.2"
       ],
       "registryDependencies": [
         "@antonio/antonio-icons",
-        "@antonio/button",
-        "@antonio/scene"
+        "@antonio/button"
       ],
       "files": [
         {
@@ -1556,7 +1556,7 @@
       "name": "intro-card",
       "type": "registry:ui",
       "title": "Intro Card",
-      "description": "The opening of a lesson, a chapter, a word or a result: the title at 44, a lead, a picture with a floating paper card, then key points or actions.",
+      "description": "The opening of a lesson, a chapter, a word or a result: a picture with the title in two tones and one way on.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -1735,7 +1735,7 @@
       "name": "listen-player",
       "type": "registry:ui",
       "title": "Listen Player",
-      "description": "One short recording in a framed row: play, where it is, a slower take and play again.",
+      "description": "One recording: a framed row with a slower take, or a waveform for a longer listen.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -2050,8 +2050,7 @@
     {
       "name": "page-grid",
       "type": "registry:ui",
-      "title": "Page Grid",
-      "description": "The whole read as portrait thumbnails with their numbers and titles, to see it at once and jump to a page.",
+      "title": "page-grid",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -2112,8 +2111,7 @@
     {
       "name": "paged-reader",
       "type": "registry:ui",
-      "title": "Paged Reader",
-      "description": "A long read as numbered pages, calm like paper: two facing pages on one sheet, one page or one scroll, with a quiet folio to turn them.",
+      "title": "paged-reader",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -2440,7 +2438,7 @@
       "name": "reader",
       "type": "registry:ui",
       "title": "Reader",
-      "description": "The parts around and inside a long read: an opener, sections, a quiet table, what comes next, and search with the contents.",
+      "description": "What stands inside a long read and at its end: sections, a quiet table, and what comes next.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
@@ -2449,6 +2447,7 @@
         "@antonio/badge",
         "@antonio/command",
         "@antonio/dialog",
+        "@antonio/intro-card",
         "@antonio/item",
         "@antonio/scene",
         "@antonio/separator"
@@ -2501,7 +2500,7 @@
       "name": "scene",
       "type": "registry:ui",
       "title": "Scene",
-      "description": "A calm drawn picture in the brand colour, a sun over bands, for a cover with no photo.",
+      "description": "A drawn cover in the brand colour, a swell in fine lines, for where there is no picture yet.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -4226,9 +4225,7 @@
         "@antonio/button",
         "@antonio/card",
         "@antonio/halftone-field",
-        "@antonio/page-grid",
         "@antonio/page-strip",
-        "@antonio/paged-reader",
         "@antonio/split-layout",
         "@antonio/text"
       ],
@@ -4248,7 +4245,6 @@
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/button",
-        "@antonio/card",
         "@antonio/command",
         "@antonio/course-frame",
         "@antonio/intro-card",
@@ -4256,7 +4252,6 @@
         "@antonio/prose",
         "@antonio/reader",
         "@antonio/section-reader",
-        "@antonio/stat-row",
         "@antonio/word-card"
       ],
       "files": [
@@ -4271,22 +4266,18 @@
       "name": "chapter",
       "type": "registry:block",
       "title": "Chapter",
-      "description": "A chapter's page, or a course's first: what it covers and what is next.",
+      "description": "A chapter to read and hear, as a reader or an open page, and a course's home.",
       "registryDependencies": [
         "@antonio/antonio-icons",
-        "@antonio/badge",
         "@antonio/button",
-        "@antonio/card",
         "@antonio/course-frame",
         "@antonio/course-outline",
         "@antonio/intro-card",
-        "@antonio/note",
+        "@antonio/listen-player",
         "@antonio/page-column",
-        "@antonio/progress",
+        "@antonio/read-along",
         "@antonio/reader",
         "@antonio/section-reader",
-        "@antonio/stat-row",
-        "@antonio/text",
         "@antonio/word-card"
       ],
       "files": [
@@ -4378,7 +4369,6 @@
         "@antonio/course-frame",
         "@antonio/exam-part",
         "@antonio/intro-card",
-        "@antonio/note",
         "@antonio/page-column",
         "@antonio/question"
       ],
@@ -4854,10 +4844,8 @@
         "@antonio/number-field",
         "@antonio/orb",
         "@antonio/page-column",
-        "@antonio/page-grid",
         "@antonio/page-header",
         "@antonio/page-strip",
-        "@antonio/paged-reader",
         "@antonio/pagination",
         "@antonio/paper",
         "@antonio/password-input",
@@ -4928,15 +4916,13 @@
       "name": "antonio-pack-reading",
       "type": "registry:item",
       "title": "Reading pack",
-      "description": "Long reads, books and lessons: paged and scrolled, with their contents and progress. Every piece and block in António's Reading pack, with the theme.",
+      "description": "Long reads, books and lessons, with their contents and progress. Every piece and block in António's Reading pack, with the theme.",
       "registryDependencies": [
         "@antonio/antonio-theme",
         "@antonio/activity-calendar",
         "@antonio/corner-fold",
         "@antonio/long-read",
-        "@antonio/page-grid",
         "@antonio/page-strip",
-        "@antonio/paged-reader",
         "@antonio/prose",
         "@antonio/reader",
         "@antonio/today"

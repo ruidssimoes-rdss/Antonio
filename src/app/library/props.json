@@ -2570,16 +2570,60 @@
     },
     {
      "name": "width",
-     "type": "\"text\" | \"wide\" | \"narrow\"",
+     "type": "\"text\" | \"wide\" | \"narrow\" | \"open\"",
      "required": false,
      "description": "",
      "default": "\"text\""
+    },
+    {
+     "name": "opener",
+     "type": "boolean",
+     "required": false,
+     "description": "The page opens on Intro Card's picture.",
+     "default": "false"
+    },
+    {
+     "name": "dock",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The opener's actions once they are out of view: an icon button, the main one, an icon button."
+    },
+    {
+     "name": "dockLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Page actions\""
     },
     {
      "name": "rail",
      "type": "React.ReactNode",
      "required": false,
      "description": "Beside the text from 1024px: contents, a course's places."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The content."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "CourseColumns",
+   "props": [
+    {
+     "name": "start",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": ""
     },
     {
      "name": "className",
@@ -2679,6 +2723,19 @@
      "type": "CourseOutlineItem[]",
      "required": true,
      "description": ""
+    },
+    {
+     "name": "look",
+     "type": "\"rows\" | \"route\"",
+     "required": false,
+     "description": "",
+     "default": "\"rows\""
+    },
+    {
+     "name": "fold",
+     "type": "CourseOutlineFold",
+     "required": false,
+     "description": "look \"route\": close the stops behind one row."
     },
     {
      "name": "doneLabel",
@@ -5217,6 +5274,49 @@
    "also": "ComponentProps<typeof Card>"
   },
   {
+   "name": "IntroCardPicture",
+   "props": [
+    {
+     "name": "media",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "An image or a drawing; it fills the picture."
+    },
+    {
+     "name": "top",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Over the picture's top edge: a back button, a tag."
+    },
+    {
+     "name": "size",
+     "type": "\"page\" | \"small\"",
+     "required": false,
+     "description": "page opens a page; small is one of two, side by side.",
+     "default": "\"page\""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "IntroCardFacts",
+   "props": [
+    {
+     "name": "facts",
+     "type": "string[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
    "name": "IntroCard",
    "props": [
     {
@@ -5226,10 +5326,28 @@
      "description": "The title."
     },
     {
+     "name": "subtitle",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The title's second line, a tone quieter: the same words in the other language, or what it is about."
+    },
+    {
+     "name": "subtitleLang",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
      "name": "eyebrow",
      "type": "React.ReactNode",
      "required": false,
      "description": ""
+    },
+    {
+     "name": "back",
+     "type": "{ label: string; href?: string; onClick?: () => void }",
+     "required": false,
+     "description": "A round button at the picture's top (page look)."
     },
     {
      "name": "description",
@@ -5260,6 +5378,12 @@
      "type": "string",
      "required": false,
      "description": ""
+    },
+    {
+     "name": "facts",
+     "type": "string[]",
+     "required": false,
+     "description": "Grey tags (page look): time, words, how far."
     },
     {
      "name": "points",
@@ -5742,6 +5866,25 @@
      "required": false,
      "description": "",
      "default": "0.75"
+    },
+    {
+     "name": "look",
+     "type": "\"row\" | \"wave\"",
+     "required": false,
+     "description": "",
+     "default": "\"row\""
+    },
+    {
+     "name": "peaks",
+     "type": "number[]",
+     "required": false,
+     "description": "The recording's levels for the waveform, 0 to 1, about 46 of them."
+    },
+    {
+     "name": "onSeek",
+     "type": "(value: number) => void",
+     "required": false,
+     "description": "The waveform was moved, 0 to 100."
     },
     {
      "name": "labels",
@@ -6533,9 +6676,9 @@
     },
     {
      "name": "width",
-     "type": "\"text\" | \"wide\" | \"narrow\"",
+     "type": "\"text\" | \"wide\" | \"narrow\" | \"open\"",
      "required": false,
-     "description": "With bare: words 560 and pictures 680 (text), 680 throughout (wide) or 480px (narrow).",
+     "description": "With bare: words 560 and pictures 680 (text), 680 throughout (wide), 480 (narrow) or 1200px (open).",
      "default": "\"text\""
     }
    ],
@@ -8425,6 +8568,31 @@
    "also": ""
   },
   {
+   "name": "ReaderStory",
+   "props": [
+    {
+     "name": "lines",
+     "type": "ReaderStoryLine[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "lang",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"pt-PT\""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
    "name": "ReaderNext",
    "props": [
     {
@@ -8441,9 +8609,16 @@
     },
     {
      "name": "items",
-     "type": "{ title: string; meta?: string }[]",
+     "type": "ReaderNextItem[]",
      "required": true,
      "description": ""
+    },
+    {
+     "name": "look",
+     "type": "\"list\" | \"pictures\"",
+     "required": false,
+     "description": "",
+     "default": "\"list\""
     },
     {
      "name": "className",
@@ -8558,6 +8733,13 @@
      "required": false,
      "description": "",
      "default": "\"scene\""
+    },
+    {
+     "name": "look",
+     "type": "\"solid\" | \"pale\"",
+     "required": false,
+     "description": "",
+     "default": "\"solid\""
     }
    ],
    "also": "<div>"

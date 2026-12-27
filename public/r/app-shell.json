@@ -36,23 +36,23 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "6.11.0",
+    "release": "6.12.0",
     "changes": [
       {
-        "date": "2026-12-26",
-        "version": "6.11.0",
+        "date": "2026-12-27",
+        "version": "6.12.0",
         "kind": "Updated",
         "text": "made for phones and tablets, in the list look with `list={{ icons: true }}` and an icon on every row. On a phone a floating bar of icons at the foot holds the first four pages and Menu, on every page, and the page's name takes the top. From `672px` the list is a rail `80px` wide: Menu, then the first six pages, each icon over its name. The whole list comes back at `896px` with a mouse and at `1024px` under a finger. `phoneLayout={{ layout: \"menu\" }}` keeps the button at the top."
       },
       {
-        "date": "2026-12-26",
-        "version": "6.11.0",
+        "date": "2026-12-27",
+        "version": "6.12.0",
         "kind": "Updated",
         "text": "Back comes on its own on a phone wherever the step before leads somewhere. `phoneLayout={{ back: false }}` leaves it out."
       },
       {
-        "date": "2026-12-26",
-        "version": "6.11.0",
+        "date": "2026-12-27",
+        "version": "6.12.0",
         "kind": "Updated",
         "text": "rows in the list are `44px` tall under a finger, `28px` with a mouse as before."
       },

@@ -1,45 +1,37 @@
 "use client"
 
-import * as React from "react"
-
 import { ArrowRightIcon, AsteriskIcon, BookOpenIcon, ChevronRightIcon, HomeIcon, SettingsIcon, WavesIcon } from "@/components/icons"
 import { ActivityCalendar } from "@/components/ui/activity-calendar"
 import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { HalftoneField } from "@/components/ui/halftone-field"
-import { PageGrid } from "@/components/ui/page-grid"
 import { PageStrip, type PagedPage } from "@/components/ui/page-strip"
-import { PagedReaderGridButton } from "@/components/ui/paged-reader"
 import { SplitLayout } from "@/components/ui/split-layout"
 import { Text } from "@/components/ui/text"
 
 // Today: a learner's first page, on Split Layout. Start, the days spent in
 // the water as an Activity Calendar under today's date, centred both ways
 // on its day columns; each day names its sessions on hover, focus or tap.
-// End, a picture with the greeting on it, the lesson to pick up, the pages
+// End, a picture with the greeting under it, the lesson to pick up, the pages
 // folded for later and what comes next. The foot is the level: its name,
-// the units as a Page Strip, the next level. The grid button in the top
-// strip swaps the two cards for every unit of the level as covers (Page
-// Grid's cover look), on the same frame and foot. On a phone the cards
+// the units as a Page Strip, the next level. On a phone the cards
 // stack with the lesson first. First day: the calendar is empty and says
 // so, and the end card offers the first lesson.
 
-type Unit = PagedPage & { pages: number; read?: number }
-
-const units: Unit[] = [
-  { id: "1.1", title: "Water safety", pages: 18, done: true },
-  { id: "1.2", title: "Your board and leash", pages: 14, done: true },
-  { id: "1.3", title: "Reading the waves", pages: 22, read: 9, marked: true },
-  { id: "1.4", title: "Paddling out", pages: 16 },
-  { id: "1.5", title: "The pop-up", pages: 20, marked: true },
-  { id: "1.6", title: "Riding white water", pages: 24 },
-  { id: "1.7", title: "Falling well", pages: 12 },
-  { id: "1.8", title: "Turning around", pages: 15 },
-  { id: "1.9", title: "Catching a green wave", pages: 26 },
-  { id: "1.10", title: "Right of way in the line-up", pages: 18 },
-  { id: "1.11", title: "Tides, wind and swell", pages: 21 },
-  { id: "1.12", title: "Level 1 water check", pages: 10 },
+const units: PagedPage[] = [
+  { id: "1.1", title: "Water safety", done: true },
+  { id: "1.2", title: "Your board and leash", done: true },
+  { id: "1.3", title: "Reading the waves", marked: true },
+  { id: "1.4", title: "Paddling out" },
+  { id: "1.5", title: "The pop-up", marked: true },
+  { id: "1.6", title: "Riding white water" },
+  { id: "1.7", title: "Falling well" },
+  { id: "1.8", title: "Turning around" },
+  { id: "1.9", title: "Catching a green wave" },
+  { id: "1.10", title: "Right of way in the line-up" },
+  { id: "1.11", title: "Tides, wind and swell" },
+  { id: "1.12", title: "Level 1 water check" },
 ]
 
 // The calendar's days: fixed, so the block reads the same on every visit.
@@ -115,18 +107,8 @@ function Folded() {
   )
 }
 
-// `state` when given ("today", "first-day" or "all"); the grid button and a
-// cover move it on and tell onStateChange.
-function TodayBlock({ state, onStateChange }: { state?: string; onStateChange?: (state: string) => void }) {
-  const [own, setOwn] = React.useState("today")
-  const shown = state ?? own
-  const show = (next: string) => {
-    setOwn(next)
-    onStateChange?.(next)
-  }
-  const first = shown === "first-day"
-  const all = shown === "all"
-  const [unit, setUnit] = React.useState("1.3")
+function TodayBlock({ state }: { state?: string }) {
+  const first = state === "first-day"
 
   const calendar = (
     <div className="flex w-full flex-col items-center gap-10">
@@ -145,49 +127,14 @@ function TodayBlock({ state, onStateChange }: { state?: string; onStateChange?: 
 
   const lesson = (
     <div className="flex w-full flex-col gap-6">
-      <div className="relative h-56 overflow-hidden">
-        <HalftoneField seed="mare-today" className="absolute inset-0" />
-        <Card look="paper" size="sm" className="absolute right-3 bottom-3 left-3 max-w-80">
-          <CardHeader>
-            <CardTitle>Hello, Inês.</CardTitle>
-            <CardDescription>
-              {first ? "Welcome to Maré. Start with the first unit." : "12 days in the water since 13 April. Today is day 3 in a row."}
-            </CardDescription>
-          </CardHeader>
-        </Card>
+      <HalftoneField seed="mare-today" className="h-40" />
+      <div className="flex flex-col gap-1">
+        <Text variant="strong">Hello, Inês.</Text>
+        <Text>{first ? "Welcome to Maré. Start with the first unit." : "12 days in the water since 13 April. Today is day 3 in a row."}</Text>
       </div>
       <Now first={first} />
       {!first && <Folded />}
       <Text variant="small">{first ? "The Level 1 water check is unit 1.12." : "Next: unit 1.4, Paddling out. The Level 1 water check is unit 1.12."}</Text>
-    </div>
-  )
-
-  const grid = (
-    <div className="flex min-h-0 flex-1 flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <Text variant="strong">Level 1 · Beginner</Text>
-        <Text>12 units, each with a short check · 2 passed</Text>
-      </div>
-      <PageGrid
-        look="cover"
-        pages={units}
-        page={unit}
-        onPageChange={(id) => {
-          setUnit(id)
-          show("today")
-        }}
-        renderMeta={(id) => {
-          const each = units.find((one) => one.id === id)!
-          return `${each.id} · ${each.pages} pages`
-        }}
-        renderStatus={(id) => {
-          const each = units.find((one) => one.id === id)!
-          if (each.done) return "Passed"
-          if (each.read) return `Now · page ${each.read}`
-          return "Not started"
-        }}
-        labels={{ grid: "Level 1 units", thumb: "Unit {title}" }}
-      />
     </div>
   )
 
@@ -200,15 +147,14 @@ function TodayBlock({ state, onStateChange }: { state?: string; onStateChange?: 
       nav={nav}
       settings={{ label: "Settings", icon: SettingsIcon }}
       contentAlign="fill"
-      stripActions={<PagedReaderGridButton label="All units" pressed={all} onPressedChange={(pressed) => show(pressed ? "all" : first ? "first-day" : "today")} />}
     >
       <SplitLayout
-        align={all ? "top" : { start: "center" }}
+        align={{ start: "center" }}
         stackOrder="end-first"
-        labels={all ? { start: "All units" } : { start: "Days in the water", end: "Your next lesson" }}
+        labels={{ start: "Days in the water", end: "Your next lesson" }}
         footLabel="Level 1"
-        start={all ? grid : calendar}
-        end={all ? undefined : lesson}
+        start={calendar}
+        end={lesson}
         foot={
           <div className="flex w-full flex-wrap items-center gap-3">
             <div className="flex min-w-min flex-1">
@@ -218,7 +164,7 @@ function TodayBlock({ state, onStateChange }: { state?: string; onStateChange?: 
             </div>
             <div className="flex items-center gap-3">
               <Text className="max-md:hidden">Unit 3 of 12 · 2 passed</Text>
-              <PageStrip pages={units} page={unit} />
+              <PageStrip pages={units} page="1.3" />
             </div>
             <div className="flex flex-1 justify-end">
               <Button variant="ghost">

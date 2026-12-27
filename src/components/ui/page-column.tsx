@@ -26,13 +26,13 @@ function ReadingColumn({
 }: React.ComponentProps<"div"> & {
   // For a frame of the app's own: the register and the widths alone, with no padding and no gaps.
   bare?: boolean
-  // With bare: words 560 and pictures 680 (text), 680 throughout (wide) or 480 (narrow).
-  width?: "text" | "wide" | "narrow"
+  // With bare: words 560 and pictures 680 (text), 680 throughout (wide), 480 (narrow) or 1200 (open).
+  width?: "text" | "wide" | "narrow" | "open"
 }) {
   // The zone is as wide as a picture may run; the words sit in the middle of it.
   if (bare)
     return (
-      <div data-slot="reading-zone" data-width={width} className={cn("@container mx-auto w-full min-w-0", width === "narrow" ? "max-w-120" : "max-w-170")}>
+      <div data-slot="reading-zone" data-width={width} className={cn("@container mx-auto w-full min-w-0", width === "narrow" ? "max-w-120" : width === "open" ? "max-w-300" : "max-w-170")}>
         <div data-slot="reading-column" data-register="reading" className={cn("mx-auto w-full", width === "text" && "max-w-140", className)} {...props} />
       </div>
     )

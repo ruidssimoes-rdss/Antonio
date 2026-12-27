@@ -2,27 +2,32 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "flashcard",
   "title": "Flashcard",
-  "description": "A word to recall as a tall card on its pile, with the meaning and a sentence once it is shown.",
+  "description": "A word to recall on one plain card, with the meaning and a sentence once it is shown.",
   "dependencies": [
     "cn@^0.5.2"
   ],
   "registryDependencies": [
     "@antonio/antonio-icons",
-    "@antonio/button",
-    "@antonio/scene"
+    "@antonio/button"
   ],
   "files": [
     {
       "path": "src/components/ui/flashcard.tsx",
-      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { VolumeIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { Scene } from \"@/components/ui/scene\"\n\n// Flashcard: one word to recall, as a picture (Scene in the brand by\n// default, or media) 4 by 5 on a phone and 5 by 4 from 640, corners 24,\n// with a paper card floating at its foot: the word at 32, a listen button\n// 40 and a quiet line. revealed adds the answer under a thin rule: the\n// meaning at 20, then a sentence with its translation. The app puts its own\n// buttons under it (Show meaning; Again, Hard, Got it). The answer is\n// announced when it shows.\n\nfunction Flashcard({\n  term,\n  detail,\n  meaning,\n  example,\n  revealed = false,\n  media,\n  onListen,\n  listenLabel = \"Listen to {term}\",\n  lang = \"pt-PT\",\n  className,\n}: {\n  term: string\n  detail?: React.ReactNode\n  meaning: React.ReactNode\n  example?: { text: string; translation: React.ReactNode }\n  revealed?: boolean\n  media?: React.ReactNode\n  onListen?: () => void\n  listenLabel?: string\n  lang?: string\n  className?: string\n}) {\n  return (\n    <div\n      data-slot=\"flashcard\"\n      data-revealed={revealed || undefined}\n      className={cn(\"relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-3xl p-4 sm:aspect-[5/4]\", className)}\n    >\n      {media ? <div className=\"absolute inset-0 [&>*]:size-full [&>*]:object-cover\">{media}</div> : <Scene seed={term} className=\"absolute inset-0\" />}\n      <div className=\"relative rounded-2xl border border-popover-border bg-popover p-5 shadow-paper\">\n        <div className=\"flex items-start justify-between gap-2\">\n          <div className=\"min-w-0\">\n            <p lang={lang} className=\"text-[length:var(--text-figure)] leading-(--text-figure--line-height) tracking-(--text-figure--letter-spacing) font-medium text-foreground\">{term}</p>\n            {detail && <p className=\"text-sm text-muted-foreground\">{detail}</p>}\n          </div>\n          {onListen && (\n            <Button variant=\"ghost\" size=\"icon\" className=\"size-10\" aria-label={listenLabel.replace(\"{term}\", term)} onClick={onListen}>\n              <VolumeIcon />\n            </Button>\n          )}\n        </div>\n        <div aria-live=\"polite\">\n          {revealed && (\n            <div className=\"mt-4 border-t pt-4\">\n              <p className=\"text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-(--text-heading--letter-spacing) font-medium text-foreground\">{meaning}</p>\n              {example && (\n                <p className=\"mt-1 text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-muted-foreground\">\n                  <span lang={lang} className=\"text-foreground\">{example.text}</span> {example.translation}\n                </p>\n              )}\n            </div>\n          )}\n        </div>\n      </div>\n    </div>\n  )\n}\n\nexport { Flashcard }\n",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { VolumeIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\n\n// Flashcard: one word to recall, on one plain card (320 tall at\n// least, 384 from 640; corners 24): the word at the figure step in the middle, a\n// quiet line under it, and a listen button 44 in the top corner. media, when\n// a picture helps, fills the top of the card, with the word under it and\n// never over it. revealed adds the answer under a thin rule: the meaning,\n// then a sentence with its translation; the card grows if it needs to. The\n// app puts its own buttons under it (Show meaning; Again, Hard, Got it). The\n// answer is announced when it shows.\n\nfunction Flashcard({\n  term,\n  detail,\n  meaning,\n  example,\n  revealed = false,\n  media,\n  onListen,\n  listenLabel = \"Listen to {term}\",\n  lang = \"pt-PT\",\n  className,\n}: {\n  term: string\n  detail?: React.ReactNode\n  meaning: React.ReactNode\n  example?: { text: string; translation: React.ReactNode }\n  revealed?: boolean\n  media?: React.ReactNode\n  onListen?: () => void\n  listenLabel?: string\n  lang?: string\n  className?: string\n}) {\n  return (\n    <div\n      data-slot=\"flashcard\"\n      data-revealed={revealed || undefined}\n      className={cn(\"relative flex min-h-80 flex-col overflow-hidden rounded-3xl border border-(--raised-edge) bg-card text-center sm:min-h-96\", className)}\n    >\n      {media && <div className=\"relative min-h-40 flex-1 *:absolute *:inset-0 *:size-full *:object-cover\">{media}</div>}\n      {onListen && (\n        <Button variant={media ? \"outline\" : \"ghost\"} size=\"icon-xl\" className=\"absolute end-3 top-3 z-10\" aria-label={listenLabel.replace(\"{term}\", term)} onClick={onListen}>\n          <VolumeIcon />\n        </Button>\n      )}\n      <div className={cn(\"flex flex-col justify-center gap-1 p-6\", !media && \"flex-1 pt-14\")}>\n        <p lang={lang} className=\"text-[length:var(--text-figure)] leading-(--text-figure--line-height) tracking-(--text-figure--letter-spacing) wrap-break-word weight-display text-foreground\">{term}</p>\n        {detail && <p className=\"text-sm text-muted-foreground\">{detail}</p>}\n      </div>\n      <div aria-live=\"polite\">\n        {revealed && (\n          <div className=\"mx-6 border-t py-6\">\n            <p className=\"text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-(--text-heading--letter-spacing) font-medium text-foreground\">{meaning}</p>\n            {example && (\n              <p className=\"mt-1 text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-muted-foreground\">\n                <span lang={lang} className=\"text-foreground\">{example.text}</span> {example.translation}\n              </p>\n            )}\n          </div>\n        )}\n      </div>\n    </div>\n  )\n}\n\nexport { Flashcard }\n",
       "type": "registry:ui",
       "target": "@ui/flashcard.tsx"
     }
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "6.11.0",
+    "release": "6.12.0",
     "changes": [
+      {
+        "date": "2026-12-27",
+        "version": "6.11.0",
+        "kind": "Updated",
+        "text": "the word alone on a plain card. `media` fills the top of the card when a picture helps."
+      },
       {
         "date": "2026-12-23",
         "version": "6.0.0",

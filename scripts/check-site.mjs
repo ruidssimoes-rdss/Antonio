@@ -239,20 +239,6 @@ async function interactions(browser) {
   await page.waitForTimeout(100)
   if (await page.evaluate(() => window.__menuClicks)) found.push("/motion/genie: Enter just after Escape ran a menu item")
 
-  // A Paged Reader page that scrolls fades its foot while more sits below,
-  // so a line cut by the edge never shows half (the reader lays out once it
-  // knows its width, so this waits for it).
-  await page.goto(`${base}/library/paged-reader`, { waitUntil: "load" })
-  await page.waitForSelector("[data-slot=paged-reader-page]", { timeout: 5000 }).catch(() => {})
-  await page.waitForTimeout(500)
-  const cut = await page.evaluate(() =>
-    [...document.querySelectorAll("[data-slot=paged-reader-page]")].some((section) => {
-      const body = [...section.children].find((child) => /auto|scroll/.test(getComputedStyle(child).overflowY))
-      return body && body.clientHeight > 0 && body.scrollHeight - body.scrollTop - body.clientHeight > 1 && !body.hasAttribute("data-more")
-    })
-  )
-  if (cut) found.push("/library/paged-reader: a page that scrolls cuts its last line at the foot (no fade)")
-
   // Four at a time: each one waits for its motion to play.
   const queue = (await routes()).filter((path) => path.startsWith("/motion/"))
   await Promise.all(
