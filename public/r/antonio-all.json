@@ -50,6 +50,7 @@
     "@antonio/curved-wall",
     "@antonio/data-table",
     "@antonio/date-picker",
+    "@antonio/day-line",
     "@antonio/density-strip",
     "@antonio/description-list",
     "@antonio/dialog",
@@ -199,6 +200,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.14.0"
+    "release": "6.15.0"
   }
 }

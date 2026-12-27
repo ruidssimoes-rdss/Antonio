@@ -3,18 +3,22 @@
 import * as React from "react"
 import { cn } from "cn"
 
-import { AsteriskIcon, DownloadIcon, FilterLinesIcon, LogOutIcon, MoonIcon, PlusIcon, SlidersIcon, SunIcon, UserIcon } from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { AsteriskIcon, CalendarIcon, MessagesIcon, DownloadIcon, FilterLinesIcon, HomeIcon, LogOutIcon, MoonIcon, PlusIcon, SlidersIcon, SunIcon, TicketIcon, UserIcon, UsersIcon } from "@/components/icons"
+import { Person, schoolSky } from "@/components/school"
+import { AppShell, AppShellFigure, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
+import { DayLine } from "@/components/ui/day-line"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
 import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldGroup } from "@/components/ui/field"
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
 import { FocusedColumn } from "@/components/ui/page-column"
+import { Text } from "@/components/ui/text"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 import { useDemoTheme } from "./demo-theme"
@@ -185,6 +189,61 @@ function ListDemo() {
   )
 }
 
+// On your own picture: the page an app opens on, with the tide over it.
+const tide = [
+  { at: "06:00", level: 0.82 },
+  { at: "13:32", level: 0.12 },
+  { at: "20:00", level: 0.9 },
+]
+
+function StageDemo() {
+  const [page, setPage] = React.useState("Today")
+  const today = bookings.slice(0, 5)
+  return (
+    <Row label="On your own picture" id="stage">
+      <div className="h-160 w-256 max-w-full overflow-hidden rounded-lg border">
+        <AppShell
+          id="mare-stage-demo"
+          look="list"
+          list={{ icons: true }}
+          mainAs="section"
+          brand={{ name: "Maré", logo: <AsteriskIcon /> }}
+          nav={[
+            { label: "Today", icon: HomeIcon },
+            { label: "Bookings", icon: TicketIcon },
+            { label: "Calendar", icon: CalendarIcon },
+            { label: "Messages", icon: MessagesIcon },
+            { label: "Students", icon: UsersIcon },
+          ].map((item) => ({ ...item, active: item.label === page, onSelect: () => setPage(item.label) }))}
+          stage={{
+            keep: true,
+            picture: schoolSky,
+            children: (
+              <AppShellFigure value="1.2 m" detail="Baleal, low tide 13:32">
+                <DayLine label="Tide, low at 13:32" points={tide} now="10:15" marks={[today[0], today[3]].map((booking) => ({ id: booking.id, at: booking.time, label: booking.student, media: <Person name={booking.student} /> }))} />
+              </AppShellFigure>
+            ),
+          }}
+          phoneLayout={{ action: { label: "New booking", icon: PlusIcon, onClick: () => setPage("Bookings") } }}
+        >
+          <ItemGroup className="gap-0">
+            {today.map((booking) => (
+              <Item key={booking.id} size="sm" className="flex-nowrap px-0">
+                <Person name={booking.student} />
+                <ItemContent className="gap-0">
+                  <ItemTitle>{booking.student}</ItemTitle>
+                  <ItemDescription>{booking.lesson}</ItemDescription>
+                </ItemContent>
+                <Text>{booking.time}</Text>
+              </Item>
+            ))}
+          </ItemGroup>
+        </AppShell>
+      </div>
+    </Row>
+  )
+}
+
 function BookingDetails({ booking }: { booking: Booking }) {
   const facts: [string, React.ReactNode][] = [
     ["Payment", <Payment key="payment" value={booking.payment} />],
@@ -243,4 +302,4 @@ function General() {
   )
 }
 
-export { ListDemo }
+export { ListDemo, StageDemo }

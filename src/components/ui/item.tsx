@@ -49,7 +49,7 @@ function ItemSeparator({
 }
 
 const itemVariants = cva(
-  "group/item flex w-full flex-wrap items-center rounded-lg border text-sm transition-colors duration-quick outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [a]:transition-colors [a]:hover:bg-accent",
+  "group/item flex w-full flex-wrap items-center rounded-lg border text-sm transition-colors duration-quick outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [a]:transition-colors [a]:hover:bg-accent [button]:cursor-pointer [button]:text-left [button]:hover:bg-accent",
   {
     variants: {
       variant: {
@@ -126,6 +126,17 @@ function ItemMedia({
       className={cn(itemMediaVariants({ variant, className }))}
       {...props}
     />
+  )
+}
+
+// How long until a row, or how many: a figure in the media's place, its unit
+// under it. current is the one that is now, in the accent.
+function ItemCount({ value, unit, current, className, ...props }: Omit<React.ComponentProps<"div">, "children"> & { value: React.ReactNode; unit?: React.ReactNode; current?: boolean }) {
+  return (
+    <div data-slot="item-count" className={cn("flex w-10 shrink-0 flex-col items-center", className)} {...props}>
+      <span className={cn("text-heading tabular-nums", current && "text-info-ink")}>{value}</span>
+      {unit && <span className="text-xs text-muted-foreground">{unit}</span>}
+    </div>
   )
 }
 
@@ -207,6 +218,7 @@ function ItemFooter({ className, ...props }: React.ComponentProps<"div">) {
 export {
   Item,
   ItemMedia,
+  ItemCount,
   ItemContent,
   ItemActions,
   ItemGroup,

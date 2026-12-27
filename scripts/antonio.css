@@ -132,6 +132,8 @@
   --color-popover-selected: var(--popover-selected);
   --color-range: var(--range);
   --color-scrim: var(--scrim);
+  --color-sky: var(--sky);
+  --color-sky-foreground: var(--sky-foreground);
   --color-on-scrim: var(--on-scrim);
   --color-ticket: var(--ticket);
   --color-on-ticket: var(--on-ticket);
@@ -141,6 +143,8 @@
   --color-antonio-990: var(--antonio-990);
   --shadow-paper: var(--paper-shadow);
   --shadow-thumb: var(--thumb-shadow);
+  /* A sheet pulled up over a picture, lit from above. */
+  --shadow-sheet: 0 -8px 40px rgb(0 0 0 / 12%);
   /* Data Table pinFirst: the thin rule at the pinned column's edge once the rest has scrolled under it. */
   --shadow-pinned-edge: inset -1px 0 0 var(--border);
   --shadow-glass-rim: inset 0 0 0 1px rgb(255 255 255 / 18%);
@@ -159,6 +163,8 @@
   /* The tile: an index card and a piece's stage. */
   --radius-tile: 20px;
   --radius-4xl: calc(var(--radius) * 4);
+  /* App Shell on its stage: the sheet and the panels over the sky. */
+  --radius-sheet: 28px;
   /* The site shell's panel: the value of --radius-lg. App Shell
      keeps its own corner. */
   --radius-panel: var(--radius);
@@ -277,6 +283,11 @@
   --text-hero: 3.5rem;
   --text-hero--line-height: 3.75rem;
   --text-hero--letter-spacing: -0.03em;
+  /* Stage step: the one figure over a picture, on a phone (34; App Shell
+     Figure takes the hero step from a tablet up). */
+  --text-stage: 2.125rem;
+  --text-stage--line-height: 2.5rem;
+  --text-stage--letter-spacing: -0.02em;
   --text-display-lg: 2.5rem;
   --text-display-lg--line-height: 1;
   /* Heading step: a title under an eyebrow, 20 on 28 (Page Header's title, size "heading"; 24 on 32 on a site). */
@@ -418,6 +429,13 @@
   --size-list-wide: 380px;
   --size-list-start-wide: 48px;
   --size-list-end-wide: 40px;
+  /* App Shell on its stage. The sheet on a phone at its three heights: low
+     shows the picture, tall covers it. float is the page an app opens on, on a
+     tablet, under its figure. A short window gives the page the room. */
+  --size-sheet-low: 12.75rem;
+  --size-sheet: max(100% - 13.5rem, min(100% - 1rem, 24rem));
+  --size-sheet-tall: calc(100% - 1rem);
+  --size-float: min(100% - 2rem, max(18rem, 100% - 22rem));
   /* App Shell's Strip aside: the docked panel beside the content. */
   --size-aside: 360px;
   /* Blurs: the tooltip's glass and labels over images; faded words in a
@@ -826,6 +844,16 @@
   --ground-fill: var(--popover);
 }
 
+/* Straight on the sky or its picture: one ink at three strengths. */
+[data-surface="sky"] {
+  --foreground: var(--sky-foreground);
+  --muted-foreground: var(--sky-foreground);
+  --quiet-foreground: color-mix(in srgb, var(--sky-foreground) 28%, transparent);
+  --chart-quiet: color-mix(in srgb, var(--sky-foreground) 28%, transparent);
+  --primary: var(--sky-foreground);
+  --border: color-mix(in srgb, var(--sky-foreground) 20%, transparent);
+}
+
 [data-surface="page"] {
   --ground-fill: var(--background);
   --box-fill: initial;
@@ -979,11 +1007,29 @@
    be touched, so it keeps the sizes it was drawn at. */
 @media (pointer: coarse) {
   :root {
+    /* Words step up with them: read at arm's length, often standing. 14 for
+       13. What someone types stays at 16, so a phone never zooms in on it. */
+    --text-xs: 0.75rem;
+    --text-xs--line-height: 1rem;
+    --text-sm: 0.875rem;
+    --text-sm--line-height: 1.25rem;
+    --text-body: 0.875rem;
+    --text-body--line-height: 1.25rem;
+    --text-copy: 0.875rem;
+    --text-copy--line-height: 1.25rem;
+    --text-reading: 0.875rem;
+    --text-reading--line-height: 1.375rem;
+    --text-lead: 0.9375rem;
+    --text-lead--line-height: 1.5rem;
+    --text-section: 1rem;
+    --text-section--line-height: 1.5rem;
+    --text-heading: 1.25rem;
+    --text-nav: 0.9375rem;
     --size-row: 2.75rem;
     --size-row-lg: 2.75rem;
     --size-control: 2.75rem;
     --size-control-lg: 2.75rem;
-    --size-control-text: 0.9375rem;
+    --size-control-text: 0.875rem;
   }
 
   [inert] {
@@ -992,6 +1038,37 @@
     --size-control: 1.75rem;
     --size-control-lg: 2rem;
     --size-control-text: 0.8125rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: 1rem;
+    --text-sm: 0.8125rem;
+    --text-sm--line-height: 1rem;
+    --text-body: 0.8125rem;
+    --text-body--line-height: 1rem;
+    --text-copy: 0.8125rem;
+    --text-copy--line-height: 1rem;
+    --text-reading: 0.8125rem;
+    --text-reading--line-height: 1.25rem;
+    --text-lead: 0.9375rem;
+    --text-lead--line-height: 1.25rem;
+    --text-section: 0.9375rem;
+    --text-section--line-height: 1.25rem;
+    --text-heading: 1.25rem;
+    --text-nav: 0.875rem;
+  }
+}
+
+@media (pointer: coarse) and (width >= 40rem) {
+  /* A table keeps its 13: its columns are what a tablet is for. */
+  [data-slot="table"] {
+    --text-sm: 0.8125rem;
+    --text-body: 0.8125rem;
+    --text-copy: 0.8125rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: 1rem;
+
+    & :is(th, td) {
+      padding-inline: 0.5rem;
+    }
   }
 }
 
@@ -1012,6 +1089,9 @@
 
 :root,
 .light {
+  /* The plain sky behind an app that brings no picture, and the words on it. */
+  --sky: #d6e8f1;
+  --sky-foreground: #14202c;
   --background: #ffffff;
   --foreground: #202020;
   --card: #ffffff;
@@ -1143,6 +1223,9 @@
 }
 
 .dark {
+  /* The plain sky behind an app that brings no picture, and the words on it. */
+  --sky: #0c1225;
+  --sky-foreground: #f2f5fa;
   --background: #1f1f1f;
   --foreground: #efefef;
   --card: #2b2b2b;

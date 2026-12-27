@@ -1142,6 +1142,17 @@ function TerminalIcon(props: IconProps) {
   )
 }
 
+function TicketIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3.75 3.5h8.5a2 2 0 0 1 2 2v.75a1.75 1.75 0 0 0 0 3.5v.75a2 2 0 0 1-2 2h-8.5a2 2 0 0 1-2-2v-.75a1.75 1.75 0 0 0 0-3.5V5.5a2 2 0 0 1 2-2" />
+      <line x1="9.75" x2="9.75" y1="6" y2="6.25" />
+      <line x1="9.75" x2="9.75" y1="8" y2="8.01" />
+      <line x1="9.75" x2="9.75" y1="9.75" y2="10" />
+    </Icon>
+  )
+}
+
 function TranscriptIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1395,6 +1406,7 @@ export {
   SurfboardIcon,
   TagIcon,
   TerminalIcon,
+  TicketIcon,
   TranscriptIcon,
   Trash2Icon,
   TrashIcon,

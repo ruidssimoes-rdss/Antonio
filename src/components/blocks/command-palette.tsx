@@ -3,7 +3,7 @@
 import * as React from "react"
 
 import {
-  CalendarCheckIcon,
+  TicketIcon,
   MessagesIcon,
   MoonIcon,
   PlusIcon,
@@ -85,7 +85,7 @@ const students = [
 ]
 
 const recent: { label: string; detail: string; icon: IconComponent; href: string }[] = [
-  { label: "MR-2042", detail: "Duarte Pereira, today 11:30", icon: CalendarCheckIcon, href: "#bookings/MR-2042" },
+  { label: "MR-2042", detail: "Duarte Pereira, today 11:30", icon: TicketIcon, href: "#bookings/MR-2042" },
   { label: "Leonor Santos", detail: "Student", icon: UserIcon, href: "#students/leonor-santos" },
   { label: "Payouts", detail: "Page", icon: WalletIcon, href: "#payouts" },
   { label: "Ericeira", detail: "School", icon: SchoolIcon, href: "#schools/ericeira" },
@@ -220,7 +220,7 @@ function CommandPaletteBlock({
               <CommandGroup heading="Bookings">
                 {bookings.map((item) => (
                   <CommandItem key={item.id} value={`${item.id} ${item.line}`} data-href={`#bookings/${item.id}`} onSelect={() => setOpenAndSay(false)}>
-                    <CalendarCheckIcon />
+                    <TicketIcon />
                     {item.id}
                     <CommandDetail>{item.line}</CommandDetail>
                   </CommandItem>

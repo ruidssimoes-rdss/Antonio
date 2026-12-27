@@ -151,8 +151,8 @@ function StatCardTab({
         className
       )}
     >
-      <span className="flex items-center justify-between gap-2">
-        <span className="truncate text-muted-foreground">{label}</span>
+      <span className="flex items-start justify-between gap-2">
+        <span className="min-w-0 wrap-break-word text-muted-foreground">{label}</span>
         {change && (
           <span className={cn("shrink-0 tabular-nums", good ? "text-success-ink" : "text-destructive-ink")}>
             <span aria-hidden="true">

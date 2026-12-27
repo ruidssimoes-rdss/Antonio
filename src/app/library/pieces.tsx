@@ -83,6 +83,7 @@ import {
   CourseOutlineIcon,
   CropRatioIcon,
   CurvedWallIcon,
+  DayLineIcon,
   DensityStripIcon,
   DiffIcon,
   DiscountCodeIcon,
@@ -273,6 +274,7 @@ import { ContextMeterDemo } from "./demos/context-meter"
 import { CopyButtonDemo } from "./demos/copy-button"
 import { DataTableDemo } from "./demos/data-table"
 import { DatePickerDemo } from "./demos/date-picker"
+import { DayLineDemo } from "./demos/day-line"
 import { DensityStripDemo } from "./demos/density-strip"
 import { PeriodPickerDemo } from "./demos/period-picker"
 import { InvoiceDemo } from "./demos/invoice"
@@ -642,8 +644,9 @@ import { Button } from "@/components/ui/button"
     Demo: AppShellDemo,
     code: `import { AsteriskIcon, CircleUserIcon, DownloadIcon, MoonIcon, PlusIcon } from "@/components/icons"
 
-import { AppShell } from "@/components/ui/app-shell"
+import { AppShell, AppShellFigure } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
+import { DayLine } from "@/components/ui/day-line"
 
 // List: names down the left, a bar with where you are and the page's tools.
 // A new group starts 20 under the last. Settings opens its pages under it,
@@ -671,6 +674,27 @@ import { Button } from "@/components/ui/button"
     <BookingsTable />
   </AppShell>
 </div>
+
+// The page an app opens on, on your own picture: a sheet over it on a phone,
+// under it on a tablet, and left out on a desktop. Every row needs an icon.
+<AppShell
+  look="list"
+  list={{ icons: true }}
+  brand={{ name: "Maré", logo: <AsteriskIcon /> }}
+  nav={nav}
+  stage={{
+    keep: true,
+    picture: { src: "/clouds-day.webp", srcDark: "/clouds-night.webp" },
+    children: (
+      <AppShellFigure value="1.2 m" detail="Baleal, low tide 13:32">
+        <DayLine label="Tide, low at 13:32" points={tide} />
+      </AppShellFigure>
+    ),
+  }}
+  phoneLayout={{ action: { label: "New booking", icon: PlusIcon, onClick: newBooking } }}
+>
+  <Today />
+</AppShell>
 
 // No icons, Settings pinned at the foot, Search opens
 // Command over the nav. The panel scrolls, not the window.
@@ -758,7 +782,16 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
       "List, in an app: `list={{ icons: true }}` puts each page's icon before its name. `views` is a menu after the page's name, for the same page seen another way (Members, Roles). A `foot` row takes a `face`.",
       "List, the page's title: the last name in the bar is the page's h1. A page that draws its own sets `list={{ heading: false }}`.",
       "List, a record: `panel` is a 360px column with a bar of its own, and the page gives it the room; under 1024px it fills the screen, with Back. `aside` stands the same way and stays.",
-      "List under 896px (1024px with `scroll=\"page\"`): the bar is the brand and Menu, which opens the list over the whole screen with Search first and the account at the foot. The page starts with its name, its icon buttons and `phoneLayout.action`.",
+      "List in an app, with `list.icons` and an icon on every row, has a layout for each size. On a phone the page is a sheet on a sky. On a tablet it is one page, the width of the screen. From 1280px it is the named list, the bar and the page.",
+      "On a phone and a tablet a bar of icons at the foot holds the first four pages, Menu, and `phoneLayout.action` as the round button, so put the four used most first and give each an icon that is clear without its name. Menu opens every page.",
+      "`stage={{ picture: { src, srcDark } }}`: your own picture as the sky. `crop` says where it sits on a phone and a tablet. No picture gives the theme's plain sky, `--sky`.",
+      "`stage.children` stands on the sky: an App Shell Figure, which is one large value, a line under it and room for a drawing (Day Line, a small Chart, faces). One figure per page, the thing people come to check.",
+      "`stage.keep` leaves the picture and its figure over the page on a tablet too. Set it on one page, the one the app opens on; tables, calendars and records need the room there. A desktop has no picture, so say what the figure says on a line in the page.",
+      "On a phone the sheet with a figure over it is pulled: drag it by its top, tap the grip or use the arrow keys. It rests at three heights.",
+      "`phoneLayout.footer` pins a record's main button at the foot under 1280px. With a way back on the page it takes the bar's place, so Back and the button are all there is.",
+      "`panel` covers the page on a phone and an upright tablet, with Back, and is a 360px column beside it from 1024px. `foot` pins its buttons, `control` puts one at its top, and `showTitle={false}` keeps the title for a screen reader.",
+      "List without icons under 896px (1024px with `scroll=\"page\"`), or with `phoneLayout={{ layout: \"menu\" }}`: the bar is the brand and Menu, which opens the list over the whole screen with Search first and the account at the foot. The page starts with its name, its icon buttons and `phoneLayout.action`.",
+      "Added to a phone's home screen: set `viewportFit: \"cover\"` in the app's viewport, and the bar and the page keep clear of the edges.",
       "List, more: `list={{ width: \"wide\" }}` is 380px from a 1280px window; `list.top`, `list.foot` and `list.content` put your own words over, under or in place of the rows. `scroll=\"page\"` scrolls the window instead of the page area, for a site.",
       "`look=\"strip\"`, the default: the sidebar sits on the page colour with no border; the panel on `--sheet` is the only surface. Nothing stacks inside it: sections sit on thin rules, tables keep their frame.",
       "Start a new screen from a starter block (List, Detail, Settings or Overview), not an empty shell. `npx antonio-ui add app-starter` brings the shell, Page Header and the agent skill.",
@@ -770,7 +803,7 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
       "Fold: the fold button or Cmd+B folds to an icon rail, kept per shell id. A section's icon goes to its page; hovering it shows that section's pages beside it. Until the user chooses, it starts folded when staying open would leave the content under 1000px (aside counted): at 1512px a screen with a 360px aside folds and a settings page stays open; at 1920px everything stays open. `foldBelow` sets a fixed window width; `foldable={false}` keeps it open.",
       "Folded rows without an icon show their first letter, and every folded row names itself in a tooltip.",
       "Page Header's top row is pinned to the panel's top. Content scrolls under it, centred under it while shorter. `contentAlign=\"top\"` for tables and lists starts content right under the top row; forms and messages keep the default.",
-      "`aside` docks a 360px panel beside the content, behind one thin rule: a head on the top row's line (a title, one control), a scrolling body, a pinned foot. Below 1024px it opens as a Sheet from an icon button in the top row. It is a landmark named by its title, after the content in Tab order.",
+      "`aside` docks a 360px panel beside the content, behind one thin rule: a head on the top row's line (a title, one control), a scrolling body, a pinned foot. Below 1024px it opens as a Sheet from an icon button in the top row, and on a phone with a `stage` it rises from the foot. It is a landmark named by its title, after the content in Tab order.",
       "`footer` pins the next step at the panel's foot. A line shows above it while content runs under it; the aside's foot does the same.",
       "`scrollRef` hands the page the panel's scroll area, for a page that scrolls itself (keeping a line centred while audio plays).",
       "`contentAlign=\"fill\"` gives a page that lays itself out the whole panel, edge to edge, with no padding and no shell scroll (a Paged Reader). `stripActions` puts the page's own actions in the top strip, `12px` apart, just before `stripEnd`; on a phone they stay in the strip before Search.",
@@ -874,6 +907,7 @@ import {
       "Next to a name in lists, comments and the account menu.",
       "Always give a fallback with initials, shown while the image loads or when there is none.",
       "Badge for status, like online. Group with a count when space is tight.",
+      "Four sizes: `sm` 24px, the default 32px, `lg` 40px, and `xl` 64px at the top of a record.",
     ],
   },
   {
@@ -1044,6 +1078,7 @@ import { Button } from "@/components/ui/button"
       "Ghost inside rows, title pills and toolbars, where a fill would be loud.",
       "Destructive only for actions that delete or cannot be undone.",
       "`busy` while what it started is running: dots at the same width, focus kept, more presses and submits ignored. Keep the label as it was, never a second one like Saving.",
+      "`size=\"face\"` is round and 44px across, for an Avatar that opens something.",
       "Under a finger it is 44px tall. The small sizes and icon buttons keep their size and answer in a 44px area.",
     ],
   },
@@ -1311,6 +1346,7 @@ import { Label } from "@/components/ui/label"
     use: [
       "Choices that are saved later, with the rest of a form.",
       "Picking several rows in a Table.",
+      "`look=\"round\"` for a list of things to do, ticked off as they are done.",
       "For a setting that applies straight away, use a Switch.",
     ],
   },
@@ -1774,6 +1810,41 @@ const columns = helper.columns([
     ],
   },
   {
+    slug: "day-line",
+    name: "Day Line",
+    group: "Data and Display",
+    icon: DayLineIcon,
+    description: "A day as one line that rises and falls, with who or what is on it at their hour.",
+    Demo: DayLineDemo,
+    code: `import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { DayLine } from "@/components/ui/day-line"
+
+// points are the day's highs and lows, each a time and a height from 0 to 1.
+<DayLine
+  label="Tide at Baleal, low at 13:32"
+  points={[
+    { at: "06:00", level: 0.8 },
+    { at: "13:32", level: 0.1 },
+    { at: "20:00", level: 0.9 },
+  ]}
+  now="09:45"
+  marks={lessons.map((lesson) => ({
+    id: lesson.id,
+    at: lesson.start,
+    label: lesson.who,
+    media: <Avatar><AvatarFallback>SN</AvatarFallback></Avatar>,
+    onSelect: () => open(lesson.id),
+  }))}
+/>`,
+    use: [
+      "The shape of one day, with a few people or things on it: a tide with its lessons, a kitchen's busy hours with its bookings.",
+      "`from` and `to` set the hours it covers, 07:00 to 19:00 unless you say. `now` draws an upright line.",
+      "A mark with `onSelect` is a button, 44px across. Keep to about six, an hour apart or more, so none stands on another.",
+      "It takes the colour of the text around it, so it works on App Shell's picture as well as on a page.",
+      "For figures people read off, use Chart. For a day someone plans in, use Schedule.",
+    ],
+  },
+  {
     slug: "density-strip",
     name: "Density Strip",
     group: "Data and Display",
@@ -1842,6 +1913,7 @@ import {
     use: [
       "The facts about one thing: a record's owner, status, dates and ids.",
       "Vertical for narrow spaces like a side panel, two columns where there is width.",
+      "`layout=\"icons\"` for four to six facts at the top of a record, two to a row: each label is an icon with its words inside it for a screen reader.",
       "Many records with the same fields belong in a Table.",
     ],
   },
@@ -2924,6 +2996,7 @@ import {
 </Item>`,
     use: [
       "One entry in a list: a booking, a school, a person or a release.",
+      "ItemCount in the media's place says how long until it, or how many: a figure with its unit under it, `current` for now.",
       "Group items with ItemGroup. Render it as a link when the whole row should open something.",
       "For a short list of label and value rows in a side panel or a card, use ItemGroup with variant=\"outline\" and size sm items: one frame, 32px rows, a hairline between them.",
       "Use Table when entries are compared column by column, and Card when one entry needs a panel of its own.",
@@ -4874,6 +4947,7 @@ import { Label } from "@/components/ui/label"
       "A footer row holds totals. Mark a chosen row with data-state=\"selected\".",
       "For several totals, Table Total Row: subtotals first, the total last, an attention line only for a figure that does not add up.",
       "Table Group Row heads a group of rows and folds them. For groups that sort and filter too, use Data Table's groups.",
+      "More columns than a phone has room for: `folds` on the Table, `fold` on the heads and cells that leave under 576px, and Table Fold inside another cell for what they held.",
     ],
   },
   {
@@ -5122,6 +5196,7 @@ import { Toggle } from "@/components/ui/toggle"
     use: [
       "A few short options that change a view, like a lesson level or sort order.",
       "Add multiple when more than one can be on.",
+      "`size=\"touch\"` is 44px tall, for choices on a sheet.",
       "To switch between whole panels of content, use Tabs. In a form, use Radio Group.",
     ],
   },
@@ -5132,7 +5207,7 @@ import { Toggle } from "@/components/ui/toggle"
     icon: FloatingToolbarIcon,
     description: "A row of buttons, toggles and menus with one Tab stop and arrow keys between them, or a dock that grows under the pointer.",
     Demo: ToolbarDemo,
-    code: `import { BoldIcon, CalendarCheckIcon, ItalicIcon, LinkIcon, SchoolIcon } from "@/components/icons"
+    code: `import { BoldIcon, ItalicIcon, LinkIcon, SchoolIcon, TicketIcon } from "@/components/icons"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/ui/toolbar"
@@ -5160,7 +5235,7 @@ import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/ui/toolba
 // Dock: the button under the pointer grows, its neighbours a little less.
 <Toolbar variant="dock" aria-label="Maré">
   <ToolbarButton size="icon" aria-label="Bookings" tooltip="Bookings">
-    <CalendarCheckIcon />
+    <TicketIcon />
   </ToolbarButton>
   <ToolbarButton size="icon" aria-label="Schools" tooltip="Schools">
     <SchoolIcon />

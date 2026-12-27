@@ -687,7 +687,7 @@ function FilterQuery<TRow = never>({
             }}
             onKeyDown={onKeyDown}
             onPaste={onPaste}
-            className="col-start-1 row-start-1 h-6 w-full min-w-0 bg-transparent outline-none placeholder:text-muted-foreground"
+            className="col-start-1 row-start-1 h-6 w-full min-w-0 bg-transparent max-md:pointer-coarse:text-base outline-none placeholder:text-muted-foreground"
           />
         </span>
       </div>

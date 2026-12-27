@@ -334,7 +334,8 @@ function DiffReview({
           </div>
         </div>
       )}
-      <div className="flex min-h-11 items-center gap-1 border-t py-2 pe-2 ps-4">
+      {/* In a message that scrolls, the foot stays in reach. */}
+      <div className="sticky bottom-0 flex min-h-11 items-center gap-1 rounded-b-xl border-t bg-background py-2 pe-2 ps-4">
         {open.length ? (
           <>
             <span className="pe-1 text-sm whitespace-nowrap text-muted-foreground tabular-nums">{count}</span>

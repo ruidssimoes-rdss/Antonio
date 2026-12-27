@@ -4,7 +4,7 @@ import * as React from "react"
 
 import {
   BarChartIcon,
-  CalendarCheckIcon,
+  TicketIcon,
   CalendarIcon,
   CircleUserIcon,
   HomeIcon,
@@ -28,7 +28,7 @@ const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", 
 
 const stripIcons: Record<string, IconComponent> = {
   Overview: HomeIcon,
-  Bookings: CalendarCheckIcon,
+  Bookings: TicketIcon,
   Calendar: CalendarIcon,
   Schools: SchoolIcon,
   Instructors: UsersIcon,

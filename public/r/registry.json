@@ -103,7 +103,19 @@
         "@antonio/antonio-faces",
         "@antonio/antonio-icons",
         "@antonio/app-shell",
-        "@antonio/avatar"
+        "@antonio/avatar",
+        "@antonio/badge",
+        "@antonio/button",
+        "@antonio/checkbox",
+        "@antonio/day-line",
+        "@antonio/description-list",
+        "@antonio/field",
+        "@antonio/item",
+        "@antonio/text",
+        "@antonio/textarea",
+        "@antonio/toast",
+        "@antonio/toggle-group",
+        "@antonio/utils"
       ],
       "files": [
         {
@@ -1198,6 +1210,22 @@
           "path": "src/components/ui/date-picker.tsx",
           "type": "registry:ui",
           "target": "@ui/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "day-line",
+      "type": "registry:ui",
+      "title": "Day Line",
+      "description": "A day as one line that rises and falls, with who or what is on it at their hour.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/day-line.tsx",
+          "type": "registry:ui",
+          "target": "@ui/day-line.tsx"
         }
       ]
     },
@@ -4953,6 +4981,7 @@
         "@antonio/antonio-icons",
         "@antonio/antonio-school",
         "@antonio/app-shell",
+        "@antonio/avatar",
         "@antonio/badge",
         "@antonio/button",
         "@antonio/data-table",
@@ -4962,8 +4991,8 @@
         "@antonio/field",
         "@antonio/filter-bar",
         "@antonio/input-group",
-        "@antonio/page-column",
-        "@antonio/search-input"
+        "@antonio/search-input",
+        "@antonio/toast"
       ],
       "files": [
         {
@@ -4983,14 +5012,13 @@
         "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/button",
-        "@antonio/card",
-        "@antonio/checkbox",
-        "@antonio/empty",
         "@antonio/error-state",
         "@antonio/inspector",
         "@antonio/item",
+        "@antonio/page-column",
         "@antonio/page-header",
-        "@antonio/text"
+        "@antonio/text",
+        "@antonio/toast"
       ],
       "files": [
         {
@@ -5029,7 +5057,7 @@
       "name": "starter-overview",
       "type": "registry:block",
       "title": "Overview starter",
-      "description": "The page an app opens on: a few figures, who is waiting, and today.",
+      "description": "The page an app opens on: the one figure of the day on a picture, and what comes next.",
       "dependencies": [
         "recharts@^3.8.0"
       ],
@@ -5038,6 +5066,7 @@
         "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
+        "@antonio/bubble",
         "@antonio/button",
         "@antonio/card",
         "@antonio/chart",
@@ -5047,7 +5076,8 @@
         "@antonio/item",
         "@antonio/link",
         "@antonio/stat-card",
-        "@antonio/text"
+        "@antonio/text",
+        "@antonio/toast"
       ],
       "files": [
         {
@@ -5305,12 +5335,16 @@
       "type": "registry:block",
       "title": "Invoices",
       "description": "Writing an invoice, sending it and getting it paid.",
+      "dependencies": [
+        "recharts@^3.8.0"
+      ],
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/button",
         "@antonio/card",
+        "@antonio/chart",
         "@antonio/combobox",
         "@antonio/copy-button",
         "@antonio/data-table",
@@ -5538,6 +5572,7 @@
         "@antonio/prompt-box",
         "@antonio/separator",
         "@antonio/text",
+        "@antonio/toast",
         "@antonio/tooltip"
       ],
       "files": [
@@ -5562,7 +5597,8 @@
         "@antonio/diff",
         "@antonio/schedule",
         "@antonio/segmented-control",
-        "@antonio/text"
+        "@antonio/text",
+        "@antonio/toast"
       ],
       "files": [
         {
@@ -6213,6 +6249,7 @@
         "@antonio/curved-wall",
         "@antonio/data-table",
         "@antonio/date-picker",
+        "@antonio/day-line",
         "@antonio/density-strip",
         "@antonio/description-list",
         "@antonio/dialog",
@@ -6428,6 +6465,7 @@
       "registryDependencies": [
         "@antonio/antonio-theme",
         "@antonio/billing-usage",
+        "@antonio/day-line",
         "@antonio/density-strip",
         "@antonio/discount-code",
         "@antonio/document-viewer",

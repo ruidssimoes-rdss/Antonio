@@ -3,29 +3,26 @@
 import * as React from "react"
 
 import { TriangleAlertIcon } from "@/components/icons"
-import { Person, school } from "@/components/school"
+import { BookingActions, BookingFigure, BookingRecord, Person, school, useSchoolSheets } from "@/components/school"
 import { AppShell, type AppShellAside } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Checkbox } from "@/components/ui/checkbox"
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { ErrorState, ErrorStateContent, ErrorStateDescription, ErrorStateHeader, ErrorStateMedia, ErrorStateTitle } from "@/components/ui/error-state"
 import { Inspector, InspectorDate, InspectorItem, InspectorSelect, InspectorText, InspectorValue, type InspectorOption } from "@/components/ui/inspector"
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
+import { FocusedColumn } from "@/components/ui/page-column"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { Text } from "@/components/ui/text"
+import { Toaster, toast } from "@/components/ui/toast"
 
-// Detail starter: one record with its properties in a docked aside, in the
-// App Shell (List), told with one of a surf school's bookings. Rename Booking
-// to the app's own record. The bar holds the way back ("Bookings, Francisco
-// Almeida") and the page's actions. The content is the record's own work, in
-// sections on thin rules (Cards, which the page makes sections): what it is
-// in a few lines, what is left to do, the latest activity with the face of
-// who did it. The aside, one
-// thin rule beside the content and no second surface, holds the record's
-// properties in an Inspector, each value edited where it sits; it can be
-// closed and brought back from the top row. Below 1024px the aside opens
-// as a Sheet from the top row.
+// Detail starter: one record on its own page, in the App Shell (List), told
+// with one of a surf school's bookings. Rename Booking to the app's own
+// record. The page is one column: who, what they need in a few lines, the four
+// facts with an icon each, what is left to do, then what happened with the
+// face of who did it. Its main button is in the bar, and at the foot of a
+// phone and a tablet with the second one beside it; the rest is in the menu at
+// the top. On a phone the record's hour, and where that is in the day, stands
+// on the picture. Every property to edit is in the aside, an Inspector, closed
+// until its button is pressed: a column from 1024, a Sheet under that.
 //
 // state shows the page under strain, to check before it ships: "long" (a
 // name, a summary and tasks two and a half times as long, three times the
@@ -60,11 +57,11 @@ const demoActivity = [
 
 // The record's properties, each edited where it sits: the starter's aside,
 // and a part another page can dock beside its own content.
-function StarterDetailInspector() {
+function StarterDetailInspector({ confirmed }: { confirmed?: boolean }) {
   return (
     <Inspector>
       <InspectorItem label="Status">
-        <InspectorSelect options={statuses} defaultValue="waiting" />
+        <InspectorSelect key={String(confirmed)} options={statuses} defaultValue={confirmed ? "confirmed" : "waiting"} />
       </InspectorItem>
       <InspectorItem label="Instructor">
         <InspectorSelect options={instructors} defaultValue="Miguel Costa" />
@@ -117,28 +114,60 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
   const activity = empty ? [] : long ? demoActivity.map((each) => ({ ...each, what: `${each.what}${longer}`, who: `${each.who} de Albuquerque e Vasconcelos` })) : demoActivity
   const name = long ? "Francisco Almeida de Albuquerque e Vasconcelos and nine friends" : "Francisco Almeida"
   const [done, setDone] = React.useState<Record<string, boolean>>(() => Object.fromEntries(tasks.map((task) => [task.id, task.done])))
-  const ticked = Object.values(done).filter(Boolean).length
-  const nothing = (title: string, line: string) => (
-    <Empty className="py-6">
-      <EmptyHeader>
-        <EmptyTitle>{title}</EmptyTitle>
-        <EmptyDescription>{line}</EmptyDescription>
-      </EmptyHeader>
-    </Empty>
-  )
+  const [confirmed, setConfirmed] = React.useState(false)
+  const [paid, setPaid] = React.useState(false)
+  const sheets = useSchoolSheets({ onSend: (who) => toast.add({ title: `Sent to ${who.split(" ")[0]}` }) })
+  const settle = (change: (value: boolean) => void, title: string) => {
+    change(true)
+    const id = toast.add({ title, actionProps: { children: "Undo", onClick: () => (change(false), toast.close(id)) } })
+  }
+  const confirm = () => settle(setConfirmed, "Francisco is confirmed")
+  const pay = () => settle(setPaid, "€270 from Francisco")
+  const write = () => sheets.write("Francisco Almeida")
+  const [details, setDetails] = React.useState(false)
+  const booking = {
+    id: "MR-2047",
+    day: "Today",
+    start: "16:00",
+    end: "18:00",
+    who: name,
+    what: "Group of 10",
+    teacher: "Miguel Costa",
+    beach: "Peniche",
+    price: 270,
+    confirmed,
+    paid,
+    note: empty
+      ? ""
+      : `A group of friends. They booked for eight and are ten since this morning, so Ana joins Miguel. The two extra places are €45 each.${
+          long
+            ? " Four of them have surfed before and six have not, so they split into two groups in the water and meet again for the last quarter of an hour. Two need a wetsuit in a tall size, one does not swim well and stays with Ana the whole time, and everyone gets a towel and something warm to drink at the hut before they go back to the city."
+            : ""
+        }`,
+    todo: tasks.map((task) => ({ ...task, done: done[task.id] })),
+  }
 
   return (
+    <>
     <AppShell
       id="starter-detail"
+      takeover={sheets.takeover}
       {...school("Bookings")}
       contentAlign="top"
       trail={[{ label: "Bookings", href: "#" }, { label: name }]}
       header={
         <PageHeader look="toprow">
-          <PageHeaderActions secondary={[{ label: "Message" }]} more={[{ label: "Cancel booking", variant: "destructive" }]} primary={{ label: "Confirm booking" }} />
+          <PageHeaderActions more={[...(confirmed && !paid ? [{ label: "Mark €270 paid", onClick: pay }] : []), { label: "Move to another day" }, { label: "Cancel booking", variant: "destructive" }]} primary={confirmed ? { label: "Write to Francisco", onClick: write } : { label: "Confirm booking", onClick: confirm }} />
         </PageHeader>
       }
-      aside={aside === null ? undefined : (aside ?? { title: "Details", closable: true, children: <StarterDetailInspector /> })}
+      stage={{ ...school("Bookings").stage, children: state === "error" ? undefined : <BookingFigure booking={{ ...booking, who: "Francisco Almeida" }} now="09:47" /> }}
+      phoneLayout={{
+        title: "hidden",
+        footer: <BookingActions booking={{ ...booking, who: "Francisco Almeida" }} now="09:47" onConfirm={confirm} onPaid={pay} onWrite={write} />,
+      }}
+      aside={aside === null ? undefined : (aside ?? { title: "Details", closable: true, children: <StarterDetailInspector confirmed={confirmed} /> })}
+      asideOpen={aside ? undefined : details}
+      onAsideOpenChange={setDetails}
     >
       {state === "error" ? (
         <ErrorState>
@@ -154,66 +183,22 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
           </ErrorStateContent>
         </ErrorState>
       ) : (
-      <div className="flex min-w-0 flex-col gap-8">
-        <Card>
-          <CardHeader>
-            <CardTitle>About</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {empty ? (
-              nothing("Nothing written yet", "A few lines on who is coming and what they need.")
-            ) : (
-            <Text variant="reading">
-              A group of friends on the 16:00 at Peniche. They booked for eight and are ten since this morning, so Ana
-              joins Miguel. The two extra places are €45 each, which makes €270 to pay.
-              {long &&
-                " Four of them have surfed before and six have not, so they split into two groups in the water and meet again for the last quarter of an hour. Two need a wetsuit in a tall size, one does not swim well and stays with Ana the whole time, and everyone gets a towel and something warm to drink at the hut before they go back to the city."}
-            </Text>
-            )}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>To do</CardTitle>
-            <CardDescription>
-              {ticked} of {tasks.length} done
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            {empty && nothing("Nothing to do yet", "Add the first thing to do.")}
-            <ItemGroup className="-mx-2.5 w-auto">
-              {tasks.map((task) => (
-                <Item key={task.id} size="sm">
-                  <ItemActions>
-                    <Checkbox
-                      id={`starter-task-${task.id}`}
-                      aria-label={task.label}
-                      checked={done[task.id]}
-                      onCheckedChange={(checked) => setDone((current) => ({ ...current, [task.id]: checked === true }))}
-                    />
-                  </ItemActions>
-                  <ItemContent>
-                    <ItemTitle>{task.label}</ItemTitle>
-                  </ItemContent>
-                </Item>
-              ))}
-            </ItemGroup>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Activity</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {empty && nothing("Nothing has happened yet", "Changes to this booking show here.")}
-            <StarterDetailActivity items={activity} />
-          </CardContent>
-        </Card>
-      </div>
+        <FocusedColumn>
+        <BookingRecord booking={booking} heading="h2" onTick={(id, ticked) => setDone((current) => ({ ...current, [id]: ticked }))}>
+          {empty ? (
+            <Text variant="muted">Nothing to do yet, and nothing has happened. Both show here.</Text>
+          ) : (
+            <section aria-label="Activity" className="flex flex-col gap-2">
+              <Text variant="muted">Activity</Text>
+              <StarterDetailActivity items={activity} />
+            </section>
+          )}
+        </BookingRecord>
+        </FocusedColumn>
       )}
     </AppShell>
+    <Toaster />
+    </>
   )
 }
 
