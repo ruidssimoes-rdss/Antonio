@@ -117,9 +117,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // over it or down off it, by its grip or its title, and stops at three
 // heights. From 672 to 1280 there is one page, the width of the window. Both
 // end in a bar of icons: the first four pages, Menu for the rest, and the
-// page's one action as a round button. From 1280 it is the list, the bar and
-// the page. stage.keep leaves the picture and its figure over the page there
-// too, for the page an app opens on. phoneLayout.footer (a record's main
+// page's one action as a round button. stage.keep leaves the picture and its figure
+// over that page, for the one an app opens on. From 1280 it is the list, the
+// bar and the page, with no picture. phoneLayout.footer (a record's main
 // button) takes the bar's place where the page has a way back.
 // Keyboard: a skip link to the main panel comes first; Cmd+B (Ctrl+B) folds
 // the sidebar; Esc closes the takeover, else the right panel, and focus goes
@@ -284,12 +284,13 @@ function fill(text: string, values: Record<string, string>) {
 
 // List: what the page stands on. picture fills the frame behind it; without
 // one it is the theme's plain sky. crop is where the picture sits, as CSS
-// writes it ("50% 100% / cover"), for a phone, a tablet and wider. children
+// writes it ("50% 100% / cover"), for a phone and a tablet. children
 // stand on the picture: an App Shell Figure, and under it a drawing. keep
-// leaves both over the page on a tablet and a desktop, for the page an app
-// opens on; every other page has the whole room there.
+// leaves both over the page on a tablet, for the page an app opens on; every
+// other page has the whole screen there, and so has an open record. A desktop
+// has no picture: what the figure says stands in the page.
 type AppShellStage = {
-  picture?: { src: string; srcDark?: string; crop?: { phone?: string; tablet?: string; wide?: string } }
+  picture?: { src: string; srcDark?: string; crop?: { phone?: string; tablet?: string } }
   children?: React.ReactNode
   keep?: boolean
 }
@@ -1505,11 +1506,10 @@ function ListBar({ nav, navLabel, action, menuOpen, onMenu, className }: { nav: 
 }
 
 // List: the plain sky, or the app's picture on it. Each width has its own
-// crop, so what is bright in a picture stays off the words over it. band is
-// the strip of it over a desktop page.
-function ListSky({ picture, band, className }: { picture?: AppShellStage["picture"]; band?: boolean; className?: string }) {
+// crop, so what is bright in a picture stays off the words over it.
+function ListSky({ picture, className }: { picture?: AppShellStage["picture"]; className?: string }) {
   const crop = (value = "50% 100% / cover") => value.split("/").map((part) => part.trim())
-  const [phone, tablet, wide] = [picture?.crop?.phone, picture?.crop?.tablet, picture?.crop?.wide].map(crop)
+  const [phone, tablet] = [picture?.crop?.phone, picture?.crop?.tablet].map(crop)
   return (
     <div
       aria-hidden="true"
@@ -1523,17 +1523,13 @@ function ListSky({ picture, band, className }: { picture?: AppShellStage["pictur
           "--sky-size": phone[1],
           "--sky-at-tablet": tablet[0],
           "--sky-size-tablet": tablet[1],
-          "--sky-at-wide": wide[0],
-          "--sky-size-wide": wide[1],
         } as React.CSSProperties)
       }
       className={cn(
         "absolute inset-0 bg-sky print:hidden",
         picture && "bg-(image:--sky-day) bg-no-repeat dark:bg-(image:--sky-night)",
         picture &&
-          (band
-            ? "bg-size-(--sky-size-wide) bg-position-(--sky-at-wide)"
-            : "bg-size-(--sky-size) bg-position-(--sky-at) @2xl/app-shell:bg-size-(--sky-size-tablet) @2xl/app-shell:bg-position-(--sky-at-tablet) @2xl/app-shell:[@media(max-height:40rem)]:bg-cover @2xl/app-shell:[@media(max-height:40rem)]:bg-center"),
+          "bg-size-(--sky-size) bg-position-(--sky-at) @2xl/app-shell:bg-size-(--sky-size-tablet) @2xl/app-shell:bg-position-(--sky-at-tablet) @2xl/app-shell:[@media(max-height:40rem)]:bg-cover @2xl/app-shell:[@media(max-height:40rem)]:bg-center",
         className
       )}
     />
@@ -2882,7 +2878,7 @@ function AppShell({
     const asideFull = aside && !docked
     // The stage: what stands on the picture, and the room the sheet leaves it.
     const figure = staged ? stage?.children : undefined
-    const kept = Boolean(figure && stage?.keep)
+    const kept = Boolean(figure && stage?.keep && !(panelFull && panel?.open))
     const back = steps.length > 1 && (phoneLayout?.back ?? leadsBack)
     const barShown = !(back && phoneLayout?.footer)
     const stop = sheetStop
@@ -2986,7 +2982,7 @@ function AppShell({
             <div className={staged ? "relative flex h-full min-w-0 flex-1 overflow-hidden" : "contents"}>
             {mayBeStaged && <ListSky picture={stage?.picture} className={cn(at.phone, !kept && "@2xl/app-shell:hidden")} />}
             {/* A figure the size has no place for is not drawn, so a chart in it is not measured at nothing. */}
-            {mayBeStaged && figure && (kept || width === null || width < 672) && (
+            {mayBeStaged && figure && (width === null || width < 672 || (kept && narrow)) && (
               <div
                 data-slot="app-shell-stage"
                 data-surface="sky"
@@ -3091,20 +3087,12 @@ function AppShell({
                       children
                     )
                   ) : (
-                    <>
-                    {kept && (unmeasured || !narrow) && (
-                      <div data-slot="app-shell-stage" data-surface="sky" className={cn("relative flex h-80 shrink-0 flex-col items-center overflow-hidden pt-12 text-foreground", at.wide)}>
-                        <ListSky picture={stage?.picture} band />
-                        <div className="relative flex w-full flex-col items-center">{figure}</div>
-                      </div>
-                    )}
                     <div data-surface="panel" className={cn("flex w-full flex-1 flex-col px-4 pt-6 pb-16", at.page, staged && figure && "@max-2xl/app-shell:pt-0", kept && "@2xl/app-shell:mx-auto @2xl/app-shell:max-w-2xl")}>
                       {phoneTop}
                       <div data-slot="app-shell-content" data-align={contentAlign} className={cn("flex w-full min-w-0 flex-col gap-2.5", contentAlign === "center" && "my-auto")}>
                         {children}
                       </div>
                     </div>
-                    </>
                   )}
                 </ListPage>
                 {floating && (

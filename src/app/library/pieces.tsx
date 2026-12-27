@@ -594,7 +594,7 @@ import { DayLine } from "@/components/ui/day-line"
 </div>
 
 // The page an app opens on, on your own picture: a sheet over it on a phone,
-// under it on a tablet and a desktop. Every row needs an icon.
+// under it on a tablet, and left out on a desktop. Every row needs an icon.
 <AppShell
   look="list"
   list={{ icons: true }}
@@ -702,9 +702,9 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
       "List, a record: `panel` is a 360px column with a bar of its own, and the page gives it the room; under 1024px it fills the screen, with Back. `aside` stands the same way and stays.",
       "List in an app, with `list.icons` and an icon on every row, has a layout for each size. On a phone the page is a sheet on a sky. On a tablet it is one page, the width of the screen. From 1280px it is the named list, the bar and the page.",
       "On a phone and a tablet a bar of icons at the foot holds the first four pages, Menu, and `phoneLayout.action` as the round button, so put the four used most first and give each an icon that is clear without its name. Menu opens every page.",
-      "`stage={{ picture: { src, srcDark } }}`: your own picture as the sky. `crop` says where it sits on a phone, a tablet and wider. No picture gives the theme's plain sky, `--sky`.",
+      "`stage={{ picture: { src, srcDark } }}`: your own picture as the sky. `crop` says where it sits on a phone and a tablet. No picture gives the theme's plain sky, `--sky`.",
       "`stage.children` stands on the sky: an App Shell Figure, which is one large value, a line under it and room for a drawing (Day Line, a small Chart, faces). One figure per page, the thing people come to check.",
-      "`stage.keep` leaves the picture and its figure over the page on a tablet and a desktop too. Set it on one page, the one the app opens on; tables, calendars and records need the room there, and a figure that matters stands in the page.",
+      "`stage.keep` leaves the picture and its figure over the page on a tablet too. Set it on one page, the one the app opens on; tables, calendars and records need the room there. A desktop has no picture, so say what the figure says on a line in the page.",
       "On a phone the sheet with a figure over it is pulled: drag it by its top, tap the grip or use the arrow keys. It rests at three heights.",
       "`phoneLayout.footer` pins a record's main button at the foot under 1280px. With a way back on the page it takes the bar's place, so Back and the button are all there is.",
       "`panel` covers the page on a phone and an upright tablet, with Back, and is a 360px column beside it from 1024px. `foot` pins its buttons, `control` puts one at its top, and `showTitle={false}` keeps the title for a screen reader.",

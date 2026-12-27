@@ -30,6 +30,7 @@ import { DayLine } from "@/components/ui/day-line"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
 import { Item, ItemActions, ItemContent, ItemGroup, ItemTitle } from "@/components/ui/item"
 import { Text } from "@/components/ui/text"
+import { cn } from "@/lib/utils"
 
 // The school every example screen belongs to: one window frame, one menu and
 // one person signed in, so the screens read as one app. A screen spreads
@@ -75,7 +76,7 @@ function PersonName({ name }: { name: string }) {
 const sky = {
   src: "/blocks/editorial/clouds-day.webp",
   srcDark: "/blocks/editorial/clouds-night.webp",
-  crop: { phone: "66% 2.75rem / auto 60%", tablet: "70% -5rem / max(100%, 78rem) auto", wide: "50% 24% / cover" },
+  crop: { phone: "66% 2.75rem / auto 60%", tablet: "70% -5rem / max(100%, 78rem) auto" },
 }
 
 // active is the page someone is on. counts changes what waits on a page, and
@@ -139,9 +140,21 @@ function BookingFigure({ booking, now }: { booking: Booking; now?: string }) {
   )
 }
 
+const sea = { height: "1.2 m", more: "Baleal, water 15°, low tide 13:32" }
+
+// The sea on one line, for a desktop's page: it has no picture to stand on.
+function SeaLine({ className }: { className?: string }) {
+  return (
+    <div className={cn("flex items-baseline gap-2", className)}>
+      <Text>{sea.height}</Text>
+      <Text variant="muted">{sea.more}</Text>
+    </div>
+  )
+}
+
 function DayFigure({ bookings, now, onOpen }: { bookings: Booking[]; now: string; onOpen: (id: string) => void }) {
   return (
-    <AppShellFigure value="1.2 m" detail="Baleal, water 15°, low tide 13:32">
+    <AppShellFigure value={sea.height} detail={sea.more}>
       <DayLine label="Tide, low at 13:32" points={tide} now={now} marks={bookings.map(({ id, start, who }) => ({ id, at: start, label: who, media: <Person name={who} />, onSelect: () => onOpen(id) }))} />
     </AppShellFigure>
   )
@@ -210,4 +223,4 @@ function BookingRecord({ booking, heading: Heading = "h3", onTick, children }: {
   )
 }
 
-export { BookingFigure, BookingRecord, DayFigure, needs as bookingNeeds, type Booking, Person, PersonName, pages as schoolPages, school, sky as schoolSky }
+export { BookingFigure, BookingRecord, DayFigure, SeaLine, needs as bookingNeeds, type Booking, Person, PersonName, pages as schoolPages, school, sky as schoolSky }

@@ -8,7 +8,7 @@ What changed in António, one entry per release, newest first. Small fixes and c
 
 ### New
 
-- **App Shell, the sheet over the sky**: on a phone a page is a sheet on a picture of your own (`stage`), a Day one and a Night one, to pull up or let down with one large figure over it. Without a picture it is a plain sky, `--sky`. `stage.keep` leaves the picture over the page an app opens on, on a tablet and a desktop too.
+- **App Shell, the sheet over the sky**: on a phone a page is a sheet on a picture of your own (`stage`), a Day one and a Night one, to pull up or let down with one large figure over it. Without a picture it is a plain sky, `--sky`. `stage.keep` leaves the picture over the page an app opens on, on a tablet too. A desktop has no picture.
 - **App Shell Figure**: one large value on the sky, a line under it, and room for a drawing.
 - **Day Line**: a day as one line that rises and falls, with people on it at their hour.
 - **Item Count**: how long until a row, or how many, in the place of its picture.

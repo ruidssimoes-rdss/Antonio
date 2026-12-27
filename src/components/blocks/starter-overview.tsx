@@ -4,7 +4,7 @@ import * as React from "react"
 import { BarChart, XAxis } from "recharts"
 
 import { BarChartIcon, CalendarIcon, MessagesIcon, PlusIcon, TriangleAlertIcon } from "@/components/icons"
-import { BookingFigure, BookingRecord, DayFigure, Person, PersonName, bookingNeeds, school, type Booking } from "@/components/school"
+import { BookingFigure, BookingRecord, DayFigure, Person, PersonName, SeaLine, bookingNeeds, school, type Booking } from "@/components/school"
 import { AppShell, type AppShellAside } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
 import { Bubble, BubbleContent, BubbleGroup } from "@/components/ui/bubble"
@@ -23,15 +23,15 @@ import { Toaster, toast } from "@/components/ui/toast"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 // Overview starter: the first page of an app, in the App Shell (List), told
-// with a surf school's day. It keeps the picture over the page at every size
+// with a surf school's day. It keeps the picture over the page on a tablet too
 // (stage.keep), as the one page that does. On it stands the one thing
 // that decides the day, large (the sea), and a line of the day with everyone
 // who comes on it. The page says what is next and how long until it, then
 // who waits for an answer, then the days after. A row, or a face on the
-// line, opens the booking in a column beside the page. On a phone and an upright
-// tablet it takes the page's place, and the picture shows that booking's hour.
-// A status is there
-// only when it asks for something. Swap the figure and the rows for the app's
+// line, opens the booking in a column beside the page. On an upright tablet it
+// takes the whole screen, and on a phone the page's place, where the picture
+// shows that booking's hour. A desktop has no picture: the sea is one line at
+// the top of the page. A status is there only when it asks for something. Swap the figure and the rows for the app's
 // own.
 //
 // state "open" has a booking open, "new" the New booking sheet, and "figures"
@@ -393,13 +393,13 @@ function Home({ state, aside }: { state: StarterOverviewState; aside?: AppShellA
         {...school("Overview", { counts: state === "empty" ? { Bookings: 0, Messages: 0 } : undefined })}
         stage={{ ...school("Overview").stage, keep: true, children: state === "error" ? undefined : (
             <>
-              {/* An open booking takes the picture where it covers the page, not where it stands beside it. */}
+              {/* An open booking takes the picture on a phone. On a tablet it stands beside the page, or covers it. */}
               {open && (
-                <div className="w-full @5xl/app-shell:hidden">
+                <div className="w-full @2xl/app-shell:hidden">
                   <BookingFigure booking={open} now={open.day === "Today" ? now : undefined} />
                 </div>
               )}
-              <div className={open ? "hidden w-full @5xl/app-shell:block" : "w-full"}>
+              <div className={open ? "hidden w-full @2xl/app-shell:block" : "w-full"}>
                 <DayFigure bookings={today} now={now} onOpen={setOpenId} />
               </div>
             </>
@@ -525,6 +525,7 @@ function Home({ state, aside }: { state: StarterOverviewState; aside?: AppShellA
           </Empty>
         ) : (
           <div className="flex min-w-0 flex-col gap-5">
+            <SeaLine className="@max-7xl/app-shell:hidden" />
             <ItemGroup aria-label="Today" className="-mx-2.5 w-auto gap-0">
               {today.map((booking) => (
                 <Item key={booking.id} size="sm" className="flex-nowrap" aria-current={booking.id === openId || undefined} render={<button type="button" onClick={() => setOpenId(booking.id)} />}>
