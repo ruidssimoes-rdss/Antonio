@@ -563,6 +563,88 @@ const journeys = [
     },
   },
   {
+    screen: "chapter-test",
+    does: "a whole test, from Start to the score",
+    run: async (page) => {
+      const asked = (n) => page.getByRole("group", { name: `Question ${n} of 12` })
+      const field = page.getByRole("textbox", { name: "Your message" })
+      const seen = (n) => until(`question ${n} should stand over the pad`, () => page.evaluate((n) => {
+        const box = document.querySelector(`[aria-label="Question ${n} of 12"]`)?.getBoundingClientRect()
+        const top = document.querySelector("[data-slot=chat-test] header").getBoundingClientRect().bottom
+        const pad = document.querySelector("[data-slot=chat-pad]").getBoundingClientRect().top
+        return !!box && box.top >= top - 1 && box.bottom <= pad + 1
+      }, n))
+      await button(page, "Start").click()
+      await seen(1)
+      await button(asked(1), "No mar.").click()
+      await seen(2)
+      await button(asked(2), "Acordo às sete.").click()
+      await seen(3)
+      await button(asked(3), "Às oito e um quarto.").click()
+      await seen(4)
+      await button(asked(4), "Play the message").click()
+      await says(asked(4), "1 left")
+      await field.fill("a mare está a subir")
+      await field.press("Enter")
+      await seen(5)
+      await button(asked(5), "vai").click()
+      await seen(6)
+      for (const word of ["O", "mar", "está", "calmo", "hoje"]) await button(page, word).click()
+      await button(page, "Send").click()
+      await seen(7)
+      await button(page, "Saímos").click()
+      await seen(8)
+      await button(asked(8), "Clouds at night").click()
+      await seen(9)
+      await button(asked(9), "Verdadeiro").click()
+      await seen(10)
+      for (const word of ["the tide", "the wave", "the sand", "the board"]) await button(asked(10), word).click()
+      await button(page, "Send").click()
+      await seen(11)
+      await button(page, "Skip").click()
+      await seen(12)
+      await field.fill("Vou à praia com o Miguel")
+      await says(page.locator("[data-slot=chat-pad]"), "6 words")
+      await button(page, "Send").click()
+      await says(page.locator("[data-slot=chat-pad]"), "11 of 12 answered")
+      await lacks(main(page).or(page.locator("[data-slot=chat-test]")).last(), "It should be")
+      await button(page, "Question 11 of 12").click()
+      await field.fill("Onde está a prancha")
+      await button(page, "Send").click()
+      await says(page.locator("[data-slot=chat-pad]"), "All answered")
+      await button(page, "Hand in").click()
+      await shown(page.getByText("10 of 11,").filter({ visible: true }).first(), "The score")
+    },
+  },
+  {
+    screen: "chapter-test",
+    state: "hand-in",
+    does: "an answer can be changed before it is handed in",
+    run: async (page) => {
+      await button(page, "Às três menos vinte.").click()
+      await button(page, "Às duas e vinte.").click()
+      await says(page.locator("[data-slot=chat-pad]"), "11 of 12 answered")
+      await button(page, "Hand in").click()
+      await shown(page.getByText("9 of 11,").filter({ visible: true }).first(), "The score")
+    },
+  },
+  {
+    screen: "chapter-test",
+    state: "words",
+    does: "the keyboard goes from one question to the next",
+    on: ["desk"],
+    run: async (page) => {
+      const asked = (n) => page.getByRole("group", { name: `Question ${n} of 12` })
+      await button(page, "O").press("Enter")
+      await button(page, "Send").press("Enter")
+      await focused(asked(7), "question 7")
+      await button(page, "Saímos").press("Enter")
+      await focused(asked(8), "question 8")
+      await button(asked(8), "Clouds at night").press("Enter")
+      await focused(asked(9), "question 9")
+    },
+  },
+  {
     screen: "starter-settings",
     does: "Enter saves a value, Escape puts the old one back",
     run: async (page) => {

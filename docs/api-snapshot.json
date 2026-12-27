@@ -1707,6 +1707,58 @@
     ],
     "useChartAnimation": null
   },
+  "chat-question.tsx": {
+    "chatAnswered": null,
+    "ChatItem": null,
+    "ChatMark": null,
+    "ChatQuestion": [
+      "item",
+      "labels",
+      "lang",
+      "onChange",
+      "onPlayed",
+      "onValueChange",
+      "played",
+      "state",
+      "value"
+    ],
+    "ChatQuestionLabels": null,
+    "ChatTicket": [
+      "end",
+      "facts",
+      "lang",
+      "start"
+    ],
+    "chatTiles": null,
+    "ChatValue": null,
+    "chatWords": null,
+    "markChat": null
+  },
+  "chat-test.tsx": {
+    "ChatTest": [
+      "className",
+      "from",
+      "items",
+      "labels",
+      "lang",
+      "letters",
+      "media",
+      "mediaFocus",
+      "onClose",
+      "onHandIn",
+      "onLeave",
+      "onProgressChange",
+      "pass",
+      "progress",
+      "questionLabels",
+      "subtitle",
+      "subtitleLang",
+      "title",
+      "tools"
+    ],
+    "ChatTestProgress": null,
+    "ChatTestResult": null
+  },
   "checkbox.tsx": {
     "Checkbox": [
       "checked",
@@ -3454,6 +3506,7 @@
       "onSlowerChange",
       "peaks",
       "playing",
+      "playsLeft",
       "slowRate",
       "slower",
       "src",

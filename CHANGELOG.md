@@ -2,6 +2,21 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.12.0
+
+27 December 2026
+
+### New
+
+- **Chat Test**: a test as one conversation. Someone writes, each answer becomes a message of the learner's own that can be pressed and changed, and nothing is marked until it is handed in. The score and what to look at again come in the same chat. `progress` picks a test up where it was left.
+- **Chat Question**: one question as a message, in ten kinds: choose one (as rows, as replies to send or as true or false), pictures, find the mistake, match, fill the gap, build a sentence, a voice message, write, and a longer message that is not scored. Chat Ticket is a small timetable or ticket to read inside one.
+- **Chapter test**: the screen, from the chapter's picture to the score, playable from six places.
+
+### Updated
+
+- **Listen Player**: `playsLeft` for a test, where a recording can be heard a set number of times.
+- **Question**: Question Marks takes `answered`, for a test that is not marked yet.
+
 ## 6.11.0
 
 27 December 2026

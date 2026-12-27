@@ -5,6 +5,8 @@ import type { ComponentType } from "react"
 import { Face } from "@/components/faces"
 import { AnswerField } from "@/components/ui/answer-field"
 import { Button } from "@/components/ui/button"
+import { ChatQuestion } from "@/components/ui/chat-question"
+import { ChatTest } from "@/components/ui/chat-test"
 import { CourseOutline } from "@/components/ui/course-outline"
 import { ExamPart } from "@/components/ui/exam-part"
 import { Flashcard } from "@/components/ui/flashcard"
@@ -255,6 +257,36 @@ function ReadAlongPlayerMini() {
   return <ReadAlongStart teacher={{ id: "marta", name: "Marta", face: <Face name="Marta Silva" /> }} note="5 parts · 6 min" />
 }
 
+function ChatQuestionMini() {
+  return (
+    <div data-register="reading" className="w-88">
+      <ChatQuestion
+        lang="pt-PT"
+        value="Acordo às sete."
+        item={{ id: "wake", kind: "choice", look: "replies", say: "A que horas acordas?", hint: "You wake up at seven.", options: ["Acorda às sete.", "Acordo às sete.", "Acordo a sete."], answer: "Acordo às sete." }}
+      />
+    </div>
+  )
+}
+
+function ChatTestMini() {
+  return (
+    <div className="w-98 overflow-hidden rounded-xl border">
+      <ChatTest
+        title="Reading the waves"
+        media={<img src="/media/surf.jpg" alt="" />}
+        from={{ name: "Marta", face: <Face name="Marta Silva" /> }}
+        items={[
+          { id: "where", kind: "choice", media: <img src="/media/surf.jpg" alt="" />, say: "Adivinha onde está o Tomás.", options: ["Na areia.", "No mar."], answer: "No mar." },
+          { id: "wake", kind: "note", say: "O que fazes no sábado?" },
+        ]}
+        lang="pt-PT"
+        className="h-130"
+      />
+    </div>
+  )
+}
+
 function YourTurnMini() {
   return (
     <div className="w-96">
@@ -265,6 +297,8 @@ function YourTurnMini() {
 
 const miniaturesLearning: Record<string, ComponentType<{ awake: boolean }>> = {
   "answer-field": AnswerFieldMini,
+  "chat-question": ChatQuestionMini,
+  "chat-test": ChatTestMini,
   "course-frame": CourseFrameMini,
   "course-outline": CourseOutlineMini,
   "exam-part": ExamPartMini,

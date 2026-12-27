@@ -244,11 +244,12 @@ function QuestionPrompt({ className, lang, ...props }: React.ComponentProps<"p">
   return <p data-slot="question-prompt" lang={lang} className={cn("text-[length:var(--text-lead)] leading-(--text-lead--line-height) font-medium text-foreground", className)} {...props} />
 }
 
-type QuestionMark = "right" | "almost" | "wrong" | "open" | "todo"
+type QuestionMark = "right" | "almost" | "wrong" | "answered" | "open" | "todo"
 
-// One dash per question: right, almost and wrong in their colours, the open one in the brand.
+// One dash per question: right, almost and wrong in their colours, the open one in the brand,
+// answered in ink where nothing is marked yet.
 function QuestionMarks({ marks, className, ...props }: React.ComponentProps<"div"> & { marks: QuestionMark[] }) {
-  const done = marks.filter((m) => m === "right" || m === "almost" || m === "wrong").length
+  const done = marks.filter((m) => m === "right" || m === "almost" || m === "wrong" || m === "answered").length
   return (
     <div data-slot="question-marks" role="img" aria-label={`${done} of ${marks.length} answered`} className={cn("flex min-w-0 gap-1", className)} {...props}>
       {marks.map((mark, i) => (
@@ -259,6 +260,7 @@ function QuestionMarks({ marks, className, ...props }: React.ComponentProps<"div
             mark === "right" && "bg-success",
             mark === "almost" && "bg-warning",
             mark === "wrong" && "bg-destructive",
+            mark === "answered" && "bg-foreground",
             mark === "open" && "bg-primary",
             mark === "todo" && "bg-[color-mix(in_oklab,var(--foreground)_10%,transparent)]"
           )}

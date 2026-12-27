@@ -28,6 +28,8 @@
     "@antonio/card",
     "@antonio/carousel",
     "@antonio/chart",
+    "@antonio/chat-question",
+    "@antonio/chat-test",
     "@antonio/checkbox",
     "@antonio/code-block",
     "@antonio/collapsible",
@@ -159,6 +161,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.11.0"
+    "release": "6.12.0"
   }
 }

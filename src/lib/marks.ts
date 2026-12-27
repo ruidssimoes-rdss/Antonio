@@ -256,6 +256,10 @@ const invoicing = (kind: MarkKind, pages: string[]): Mark[] =>
 const covers = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-27", release: "6.11.0" }))
 
+// 6.12.0, 27 Dec 2026: a test as a conversation.
+const chatted = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-27", release: "6.12.0" }))
+
 const pageColour = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-25", release: "6.5.0" }))
 
@@ -459,7 +463,10 @@ const marks: Mark[] = [
   ...invoicing("new", ["library/invoice", "library/invoice-lines", "library/paper", "library/totals", "blocks/invoices", "blocks/invoice-page"]),
   ...invoicing("updated", ["library/app-shell"]),
   // 6.11.0: Intro Card, Scene and the screens they open.
-  ...covers("updated", ["library/intro-card", "library/listen-player", "library/course-frame", "library/scene", "library/flashcard", "library/course-outline", "library/exam-part", "library/reader", "blocks/chapter", "blocks/long-read", "blocks/results", "blocks/flashcards", "blocks/today"]),
+  ...covers("updated", ["library/intro-card", "library/course-frame", "library/scene", "library/flashcard", "library/course-outline", "library/exam-part", "library/reader", "blocks/chapter", "blocks/long-read", "blocks/results", "blocks/flashcards", "blocks/today"]),
+  // 6.12.0: Chat Test and the screen on it.
+  ...chatted("new", ["library/chat-test", "library/chat-question", "blocks/chapter-test"]),
+  ...chatted("updated", ["library/listen-player"]),
   ...pageColour("updated", ["get-started", "library/button", "library/bubble", "library/chart", "library/switch", "library/slider"]),
 ]
 

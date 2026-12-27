@@ -538,6 +538,40 @@
    }
   ]
  },
+ "chat-question": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Choose one, pick a reply, true or false",
+    "code": "\n\n<Asked items={inChat} />"
+   },
+   {
+    "name": "Something to read",
+    "code": "\n\n<Asked items={[tide]} />"
+   },
+   {
+    "name": "Find the mistake, match",
+    "code": "\n\n<Asked items={words} />"
+   },
+   {
+    "name": "Written from a pad",
+    "code": "\n\n<Asked items={typed} start={{ rising: \"A maré\" }} />"
+   },
+   {
+    "name": "Marked",
+    "code": "import { ChatQuestion } from \"@/components/ui/chat-question\"\n\n<Brand>\n  {marked.map(([item, value]) => <ChatQuestion key={item.id} item={item} value={value} state=\"marked\" lang=\"pt-PT\" />)}\n</Brand>"
+   }
+  ]
+ },
+ "chat-test": {
+  "known": true,
+  "examples": [
+   {
+    "name": "A test, start to result",
+    "code": "import { cn } from \"cn\"\nimport { Face } from \"@/components/faces\"\nimport { ChatTest } from \"@/components/ui/chat-test\"\n\n<div className={cn(\"brand-sample w-full max-w-110 overflow-hidden rounded-xl border\", themeClass)}>\n  <ChatTest\n    title=\"Reading the waves\"\n    media={<img src=\"/media/surf.jpg\" alt=\"\" />}\n    from={{ name: \"Marta\", face: <Face name=\"Marta Silva\" /> }}\n    items={test}\n    pass={3}\n    letters=\"áàâãçéêíóôõú\"\n    lang=\"pt-PT\"\n    className=\"h-170\"\n  />\n</div>"
+   }
+  ]
+ },
  "checkbox": {
   "known": true,
   "examples": [
