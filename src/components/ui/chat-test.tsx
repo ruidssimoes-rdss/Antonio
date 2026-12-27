@@ -258,16 +258,48 @@ function ChatTest({
     pad.current?.querySelector<HTMLElement>("[data-next]")?.focus({ preventScroll: true })
   }, [done, at, still, show])
 
-  // A phone's keyboard: the screen gets shorter with it.
+  // A touch keyboard covers the foot of the window without making it shorter,
+  // and Safari then pushes the page up to show the field. The chat gets as
+  // tall as what is left, and where it fills the window it stays at the top
+  // of what can be seen. In a longer page it only gets shorter.
   React.useEffect(() => {
     const view = window.visualViewport
     if (!view) return
+    let covered = 0
+    let shift = 0
+    let fills = false
     const fit = () => {
-      root.current?.style.setProperty("--chat-keyboard", `${view.scale > 1 ? 0 : Math.max(0, Math.round(window.innerHeight - view.height))}px`)
-      show(false)
+      const chat = root.current
+      if (!chat) return
+      // Zoomed in by pinching, the view is smaller for another reason.
+      const now = view.scale > 1.01 ? 0 : Math.max(0, Math.round(window.innerHeight - view.height))
+      if (now && !covered) {
+        // Safari's own bars can leave a page a little longer than the window.
+        const box = chat.getBoundingClientRect()
+        fills = Math.abs(box.top + window.scrollY) < 2 && Math.abs(box.height - window.innerHeight) < 2 && document.documentElement.scrollHeight - window.innerHeight < 120
+      }
+      const changed = now !== covered
+      covered = now
+      if (changed) chat.style.setProperty("--chat-keyboard", `${covered}px`)
+      if (fills) {
+        if (window.scrollY > 0) window.scrollTo(0, 0)
+        // Never further than the keyboard is tall, so nothing is left behind once it closes.
+        const top = Math.min(view.offsetTop, covered)
+        shift = covered ? Math.round(top - (chat.getBoundingClientRect().top - shift)) : 0
+        chat.style.translate = shift ? `0 ${shift}px` : ""
+        if (!covered) fills = false
+      }
+      // Only when the height changes: scrolling back to read is left alone.
+      if (changed) show(false)
     }
     view.addEventListener("resize", fit)
-    return () => view.removeEventListener("resize", fit)
+    view.addEventListener("scroll", fit)
+    window.addEventListener("scroll", fit, { passive: true })
+    return () => {
+      view.removeEventListener("resize", fit)
+      view.removeEventListener("scroll", fit)
+      window.removeEventListener("scroll", fit)
+    }
   }, [show])
 
   const face = from.face && <Avatar size="lg">{from.face}</Avatar>

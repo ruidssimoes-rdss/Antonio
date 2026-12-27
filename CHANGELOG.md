@@ -2,6 +2,14 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.14.1
+
+27 December 2026
+
+### Fixed
+
+- **Chat Test**: with a touch keyboard open, the top bar stays in view and the answer pad sits just over the keyboard.
+
 ## 6.14.0
 
 27 December 2026
