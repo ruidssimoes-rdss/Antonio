@@ -132,6 +132,10 @@
    {
     "name": "Almost: only the accent",
     "code": "import { AnswerField } from \"@/components/ui/answer-field\"\n\n<Brand>\n  <AnswerField answer=\"É meio-dia.\" lang=\"pt-PT\" defaultValue=\"E meio-dia.\" defaultChecked why=\"Meio-dia is noon; é, not são, because it is one hour.\" />\n</Brand>"
+   },
+   {
+    "name": "Marked by the app, with its own note",
+    "code": "import { AnswerField } from \"@/components/ui/answer-field\"\n\n<Brand>\n  <AnswerField answer=\"A maré está a subir.\" lang=\"pt-PT\" defaultValue=\"A maré esta a subir\" defaultChecked mark={(value) => (value.includes(\"esta \") ? { mark: \"almost\", note: \"Esta is this. Está is the verb.\" } : undefined)} />\n</Brand>"
    }
   ]
  },
@@ -616,6 +620,10 @@
    {
     "name": "Marked",
     "code": "import { ChatQuestion } from \"@/components/ui/chat-question\"\n\n<Brand>\n  {marked.map(([item, value]) => <ChatQuestion key={item.id} item={item} value={value} state=\"marked\" lang=\"pt-PT\" />)}\n</Brand>"
+   },
+   {
+    "name": "Marked by the app, with why and a link",
+    "code": "import { ChatQuestion } from \"@/components/ui/chat-question\"\n\n<Brand>\n  <ChatQuestion item={{ ...typed[1], why: \"Nós saímos. The í carries the accent.\", link: { label: \"Read §3\", href: \"#\" } }} value=\"Saem\" state=\"marked\" lang=\"pt-PT\" />\n  <ChatQuestion item={{ id: \"board\", kind: \"write\", say: \"Já estou na praia.\", hint: \"Ask her: where is the board?\", answer: \"Onde está a prancha?\" }} value=\"Onde está a pranxa\" state=\"marked\" lang=\"pt-PT\" mark={(_, words) => (words.includes(\"pranxa\") ? { mark: \"almost\", note: \"One letter: ch, not x.\", points: 0.5 } : undefined)} />\n</Brand>"
    }
   ]
  },
@@ -1711,6 +1719,10 @@
    {
     "name": "Listen, slower, again",
     "code": "import { AnswerField } from \"@/components/ui/answer-field\"\nimport { ListenPlayer } from \"@/components/ui/listen-player\"\n\n<Brand className=\"flex flex-col gap-4\">\n  <ListenPlayer duration={3} value={playing ? 35 : 0} playing={playing} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />\n  <AnswerField answer=\"A maré está a subir.\" lang=\"pt-PT\" />\n</Brand>"
+   },
+   {
+    "name": "A file that did not load",
+    "code": "import { ListenPlayer } from \"@/components/ui/listen-player\"\n\n<Brand className=\"flex flex-col gap-4\">\n  <ListenPlayer look=\"wave\" src=\"data:audio/mpeg;base64,AA==\" />\n</Brand>"
    },
    {
     "name": "A record with a cover",
@@ -3279,6 +3291,10 @@
    {
     "name": "With a disabled item",
     "code": "import { Toolbar, ToolbarButton, ToolbarSeparator } from \"@/components/ui/toolbar\"\n\n<Toolbar aria-label=\"Maré 2.4 review\">\n  <ToolbarButton>Approve</ToolbarButton>\n  <ToolbarButton>Request changes</ToolbarButton>\n  <ToolbarSeparator />\n  <ToolbarButton disabled>Publish</ToolbarButton>\n</Toolbar>"
+   },
+   {
+    "name": "Docked, full width on a phone",
+    "code": "import { Toolbar, ToolbarButton, ToolbarSeparator } from \"@/components/ui/toolbar\"\n\n{/* The transform keeps the fixed bar inside its box here; in an app it sits on the window's edge. */}\n<div className=\"flex h-40 w-full max-w-110 translate-x-0 items-end justify-center overflow-hidden rounded-xl border bg-muted p-4 max-sm:p-0\">\n  <Toolbar docked aria-label=\"Exam part 2\">\n    <ToolbarButton>Back</ToolbarButton>\n    <ToolbarSeparator />\n    <ToolbarButton>Question 3 of 8</ToolbarButton>\n    <ToolbarSeparator />\n    <ToolbarButton>Next</ToolbarButton>\n  </Toolbar>\n</div>"
    }
   ]
  },

@@ -13,11 +13,17 @@ import { QuestionFeedback } from "@/components/ui/question"
 // under it says so. Marking is kind: case, spaces and end punctuation never
 // count, any answer in accept is right, and one that is wrong only on its
 // accents is "almost", with the letters to fix underlined in the answer.
-// The app keeps the score; onResult tells it what the learner got.
+// The app keeps the score; onResult tells it what the learner got. An app
+// with marking of its own passes mark: it gets the answer given and the
+// right one, and says right, almost or wrong, with a note if it likes;
+// undefined leaves that answer to the marking here.
 // AnswerScene sets up a reply: a quiet line for the scene, then the line
 // being answered as a bubble with its own listen button.
 
 type AnswerMark = "right" | "almost" | "wrong"
+// points: what it is worth, 0 to 1, where a test adds them up.
+type AnswerVerdict = { mark: AnswerMark; note?: React.ReactNode; points?: number }
+type AnswerMarker = (value: string, answer: string) => AnswerMark | AnswerVerdict | undefined
 
 const plain = (text: string) =>
   text
@@ -34,9 +40,18 @@ function markAnswer(value: string, answer: string, accept: string[] = []): Answe
   return "wrong"
 }
 
+// The app's marking first, then the one here.
+function judgeAnswer(value: string, answer: string, accept?: string[], marker?: AnswerMarker): AnswerVerdict {
+  const own = marker?.(value, answer)
+  if (own) return typeof own === "string" ? { mark: own } : own
+  return { mark: markAnswer(value, answer, accept) }
+}
+
 // The answer with the letters the learner had differently underlined.
 function AnswerDiff({ answer, value }: { answer: string; value: string }) {
   const typed = [...value]
+  // A letter too many or too few moves the rest along, so there is nothing to compare.
+  if (plain(value).length !== plain(answer).length) return answer
   return (
     <>
       {[...answer].map((letter, at) => (
@@ -69,6 +84,7 @@ const defaultLabels = {
 function AnswerField({
   answer,
   accept,
+  mark: marker,
   why,
   value: valueProp,
   defaultValue = "",
@@ -83,6 +99,8 @@ function AnswerField({
 }: {
   answer: string
   accept?: string[]
+  // The app's own marking, in place of the one here.
+  mark?: AnswerMarker
   // Why the answer is what it is: shown once checked.
   why?: React.ReactNode
   value?: string
@@ -102,7 +120,8 @@ function AnswerField({
   const [checkedState, setCheckedState] = React.useState(defaultChecked)
   const value = valueProp ?? valueState
   const checked = checkedProp ?? checkedState
-  const mark = checked ? markAnswer(value, answer, accept) : undefined
+  const verdict = checked ? judgeAnswer(value, answer, accept, marker) : undefined
+  const mark = verdict?.mark
   const id = React.useId()
 
   const setValue = (next: string) => {
@@ -113,7 +132,7 @@ function AnswerField({
     if (!value.trim() || checked) return
     if (checkedProp === undefined) setCheckedState(true)
     onCheckedChange?.(true)
-    onResult?.(markAnswer(value, answer, accept), value)
+    onResult?.(judgeAnswer(value, answer, accept, marker).mark, value)
   }
 
   return (
@@ -152,13 +171,14 @@ function AnswerField({
         <div id={id} data-slot="answer-field-result">
           <QuestionFeedback result={mark} title={labels[mark]}>
             {mark === "right" ? (
-              why
+              <>{verdict?.note}{verdict?.note && why ? " " : null}{why}</>
             ) : (
               <div className="flex flex-col gap-1">
-                <p>{mark === "almost" ? labels.accent : labels.answerIs}</p>
+                <p>{mark === "almost" ? (verdict?.note ?? labels.accent) : labels.answerIs}</p>
                 <p lang={lang} className="text-[length:var(--text-body)] leading-(--text-body--line-height) font-medium">
                   {mark === "almost" ? <AnswerDiff answer={answer} value={value} /> : answer}
                 </p>
+                {mark === "wrong" && verdict?.note && <p>{verdict.note}</p>}
                 {why && <p className="text-muted-foreground">{why}</p>}
               </div>
             )}
@@ -203,4 +223,4 @@ function AnswerScene({
   )
 }
 
-export { AnswerField, AnswerScene, markAnswer, type AnswerMark }
+export { AnswerField, AnswerScene, judgeAnswer, markAnswer, type AnswerMark, type AnswerMarker, type AnswerVerdict }

@@ -35,7 +35,8 @@ import { Toolbar } from "@/components/ui/toolbar"
 // shell's own top row already holds Search and the menu, so tools are not
 // shown twice). bar is an optional António Toolbar floating at the foot;
 // course screens no longer use it (a task's actions sit in its sticky row
-// or at its end), it stays for apps that do.
+// or at its end), it stays for apps that do; barDocked puts it on the bottom
+// edge of a phone, as wide as the window.
 
 type CourseFrameSidebar = {
   brand: AppShellBrand
@@ -52,6 +53,7 @@ function CourseFrame({
   tools,
   bar,
   barLabel = "Actions",
+  barDocked = false,
   width = "text",
   opener = false,
   dock,
@@ -67,6 +69,8 @@ function CourseFrame({
   tools?: React.ReactNode
   bar?: React.ReactNode
   barLabel?: string
+  // On a phone, the bar at the window's bottom edge, full width.
+  barDocked?: boolean
   width?: "text" | "wide" | "narrow" | "open"
   // The page opens on Intro Card's picture.
   opener?: boolean
@@ -93,7 +97,7 @@ function CourseFrame({
     zone
   )
   const toolbar = bar && (
-    <Toolbar aria-label={barLabel} className="max-w-full shadow-paper">
+    <Toolbar aria-label={barLabel} docked={barDocked} className="max-w-full shadow-paper">
       {bar}
     </Toolbar>
   )
@@ -132,7 +136,7 @@ function CourseFrame({
 
   const BackTag = back?.href ? "a" : "button"
   return (
-    <div ref={page} data-slot="course-frame" className={cn("min-h-svh bg-background", bar || dock ? "pb-28" : "pb-24", className)}>
+    <div ref={page} data-slot="course-frame" className={cn("min-h-svh bg-background", opener && "[--opener-less:--spacing(6)] md:[--opener-less:--spacing(22)]", bar || dock ? "pb-28" : "pb-24", className)}>
       <header className={cn("flex h-14 items-center justify-between gap-2 px-4 md:px-6", opener && "max-md:hidden")}>
         {back ? (
           <Button variant="ghost" className="-ms-1 h-9 gap-1 px-2 text-sm" nativeButton={BackTag === "button"} render={<BackTag href={back.href} onClick={back.onClick} />}>

@@ -80,6 +80,12 @@ function ChatQuestionDemo() {
           {marked.map(([item, value]) => <ChatQuestion key={item.id} item={item} value={value} state="marked" lang="pt-PT" />)}
         </Brand>
       </Row>
+      <Row label="F Marked by the app, with why and a link">
+        <Brand>
+          <ChatQuestion item={{ ...typed[1], why: "Nós saímos. The í carries the accent.", link: { label: "Read §3", href: "#" } }} value="Saem" state="marked" lang="pt-PT" />
+          <ChatQuestion item={{ id: "board", kind: "write", say: "Já estou na praia.", hint: "Ask her: where is the board?", answer: "Onde está a prancha?" }} value="Onde está a pranxa" state="marked" lang="pt-PT" mark={(_, words) => (words.includes("pranxa") ? { mark: "almost", note: "One letter: ch, not x.", points: 0.5 } : undefined)} />
+        </Brand>
+      </Row>
     </>
   )
 }

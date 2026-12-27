@@ -4,7 +4,7 @@ import * as React from "react"
 import { cn } from "cn"
 
 import { ArrowRightIcon, CheckIcon, CloseIcon } from "@/components/icons"
-import { markAnswer, type AnswerMark } from "@/components/ui/answer-field"
+import { markAnswer, type AnswerMark, type AnswerVerdict } from "@/components/ui/answer-field"
 import { Avatar } from "@/components/ui/avatar"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
 import { ListenPlayer } from "@/components/ui/listen-player"
@@ -21,7 +21,13 @@ import { ListenPlayer } from "@/components/ui/listen-player"
 // state "open" is the one to answer now; "answered" folds the choices away
 // and leaves the answer, which onChange reopens; "marked" says right,
 // almost or wrong in words under it, with what it should have been.
-// Nothing says how an answer did before that. Chat Test runs a whole test.
+// Nothing says how an answer did before that; when it does, it is read out.
+// A question can carry why, the reason in a line, and link, the part of a
+// lesson that teaches it: both stand under what it should have been. mark
+// is the app's own marking, with a note if it likes; undefined leaves that
+// answer to the marking here. chatPoints is what a mark is worth, and
+// accentCost what an almost costs. rate is how fast a voice message plays,
+// onError says its file did not load. Chat Test runs a whole test.
 
 type ChatSay = {
   // The message, in the language being learnt.
@@ -34,6 +40,10 @@ type ChatItem = ChatSay & {
   id: string
   // Starts a part of the test, as a quiet line over the message.
   part?: string
+  // Why the answer is what it is, once it is marked and was not right.
+  why?: React.ReactNode
+  // Where it is taught, under why: "Read §3".
+  link?: { label: string; href: string }
 } & (
     | { kind: "choice"; options: string[]; answer: string; look?: "rows" | "replies" | "pair"; media?: React.ReactNode; detail?: React.ReactNode; ask?: string }
     | { kind: "pictures"; options: { value: string; label: string; media: React.ReactNode }[]; answer: string }
@@ -51,18 +61,25 @@ type ChatItem = ChatSay & {
 // place for each term, -1 while it is empty.
 type ChatValue = string | number[]
 type ChatMark = AnswerMark | "blank" | "unscored"
+type ChatVerdict = Omit<AnswerVerdict, "mark"> & { mark: ChatMark }
+// answer is the learner's words (a match: the meanings in order, with commas); value is the answer as it is kept.
+type ChatMarker = (item: ChatItem, answer: string, value: ChatValue) => AnswerMark | AnswerVerdict | undefined
 
 const defaultLabels = {
   change: "Change this answer",
   skipped: "Skipped",
   right: "Right",
   almost: "Almost. Mind the accent:",
+  // An almost the app gave with a note of its own, which stands under the answer.
+  close: "Almost. It should be:",
   wrong: "It should be:",
   unscored: "Not scored",
   picture: "Your picture",
   empty: "empty",
   play: "Play the message",
   left: "{n} left",
+  failed: "The recording didn't load. Try again.",
+  retry: "Try again",
 }
 type ChatQuestionLabels = typeof defaultLabels
 
@@ -88,6 +105,18 @@ function markChat(item: ChatItem, value?: ChatValue): ChatMark {
   if (item.kind === "build" || item.kind === "voice" || item.kind === "write") return markAnswer(words, item.answer, item.accept)
   return words === item.answer ? "right" : "wrong"
 }
+
+// The app's marking first, then markChat. A blank and a note are never the app's to mark.
+function judgeChat(item: ChatItem, value?: ChatValue, marker?: ChatMarker): ChatVerdict {
+  const mark = markChat(item, value)
+  if (!marker || value === undefined || mark === "blank" || mark === "unscored") return { mark }
+  const words = item.kind === "match" ? (value as number[]).map((at) => item.pairs[at].meaning).join(", ") : chatWords(item, value)
+  const own = marker(item, words, value)
+  return own === undefined ? { mark } : typeof own === "string" ? { mark: own } : own
+}
+
+// What a mark is worth, 0 to 1: an almost loses accentCost, unless the app said what it is worth.
+const chatPoints = ({ mark, points }: ChatVerdict, accentCost = 0) => points ?? (mark === "right" ? 1 : mark === "almost" ? 1 - accentCost : 0)
 
 function Said({ say, hint, lang }: ChatSay & { lang?: string }) {
   return (
@@ -143,9 +172,9 @@ function ChatTicket({ start, end, facts, lang }: { start: { label: string; value
 }
 
 // Without a file, the bar runs for as long as the recording would.
-function Voice({ item, played, onPlayed, labels }: { item: Extract<ChatItem, { kind: "voice" }>; played: number; onPlayed?: () => void; labels: ChatQuestionLabels }) {
+function Voice({ item, played, onPlayed, rate = 1, onError, labels }: { item: Extract<ChatItem, { kind: "voice" }>; played: number; onPlayed?: () => void; rate?: number; onError?: (started: boolean) => void; labels: ChatQuestionLabels }) {
   const [at, setAt] = React.useState<number>()
-  const seconds = item.seconds ?? 3
+  const seconds = (item.seconds ?? 3) / rate
   const running = at !== undefined
   React.useEffect(() => {
     if (!running) return
@@ -160,13 +189,15 @@ function Voice({ item, played, onPlayed, labels }: { item: Extract<ChatItem, { k
     <ListenPlayer
       look="wave"
       src={item.src}
+      rate={rate}
+      onError={onError}
       {...(item.src ? {} : { playing: running, value: at ?? 0, duration: seconds })}
       playsLeft={Math.max(0, (item.plays ?? 2) - played)}
       onPlay={() => {
         if (!item.src) setAt(0)
         onPlayed?.()
       }}
-      labels={{ play: labels.play, left: labels.left }}
+      labels={{ play: labels.play, left: labels.left, failed: labels.failed, retry: labels.retry }}
       className="w-full max-w-88 self-start rounded-es-lg"
     />
   )
@@ -180,11 +211,16 @@ function ChatQuestion({
   onChange,
   played = 0,
   onPlayed,
+  rate,
+  onError,
+  mark: marker,
+  link = "a",
+  announce = true,
   lang,
   labels: labelsProp,
   className,
   ...props
-}: Omit<React.ComponentProps<"div">, "onChange"> & {
+}: Omit<React.ComponentProps<"div">, "onChange" | "onError"> & {
   item: ChatItem
   value?: ChatValue
   onValueChange?: (value: ChatValue) => void
@@ -194,12 +230,23 @@ function ChatQuestion({
   // How many times a voice message has been played.
   played?: number
   onPlayed?: () => void
+  // How fast a voice message plays, 1 as recorded.
+  rate?: number
+  // Its file did not load. started: it broke off while playing, after onPlayed.
+  onError?: (started: boolean) => void
+  // The app's own marking, in place of the one here.
+  mark?: ChatMarker
+  // The element a question's link renders as: "a" or the app's link.
+  link?: React.ElementType
+  // Read the mark out when it appears. Off where many are marked at once.
+  announce?: boolean
   // The language being learnt.
   lang?: string
   labels?: Partial<ChatQuestionLabels>
 }) {
   const labels = { ...defaultLabels, ...labelsProp }
   const open = state === "open"
+  const verdict = state === "marked" ? judgeChat(item, value, marker) : undefined
   const choose = (next: string) => ({ type: "button" as const, "aria-pressed": value === next, onClick: () => onValueChange?.(next) })
 
   const asked = () => {
@@ -282,7 +329,7 @@ function ChatQuestion({
       case "voice":
         return (
           <>
-            <Voice item={item} played={played} onPlayed={onPlayed} labels={labels} />
+            <Voice item={item} played={played} onPlayed={onPlayed} rate={rate} onError={onError} labels={labels} />
             {(item.say || item.hint) && <div className="px-2"><Said {...item} lang={lang} /></div>}
           </>
         )
@@ -294,8 +341,11 @@ function ChatQuestion({
   return (
     <div data-slot="chat-question" data-kind={item.kind} data-state={state} className={cn("flex w-full min-w-0 flex-col gap-2", className)} {...props}>
       {asked()}
-      <Mine item={item} value={value} state={state} onChange={onChange} lang={lang} labels={labels} />
-      {state === "marked" && <Marked item={item} mark={markChat(item, value)} lang={lang} labels={labels} />}
+      <Mine item={item} value={value} state={state} mark={verdict?.mark} onChange={onChange} lang={lang} labels={labels} />
+      {/* There before the mark is, so a screen reader hears it arrive. */}
+      <div role={announce ? "status" : undefined} className="flex flex-col empty:-mt-2">
+        {verdict && <Marked item={item} verdict={verdict} link={link} lang={lang} labels={labels} />}
+      </div>
     </div>
   )
 }
@@ -334,7 +384,7 @@ function Match({ item, value, onValueChange, lang, labels }: { item: Extract<Cha
 const mine = "rounded-3xl rounded-ee-lg px-4 py-2.5"
 
 // The learner's own message: filling in, sent, or skipped.
-function Mine({ item, value, state, onChange, lang, labels }: { item: ChatItem; value?: ChatValue; state: "open" | "answered" | "marked"; onChange?: () => void; lang?: string; labels: ChatQuestionLabels }) {
+function Mine({ item, value, state, mark, onChange, lang, labels }: { item: ChatItem; value?: ChatValue; state: "open" | "answered" | "marked"; mark?: ChatMark; onChange?: () => void; lang?: string; labels: ChatQuestionLabels }) {
   const words = chatWords(item, value)
   const gap = (empty: string) => <span className={cn("inline-block min-h-7 align-top", !words && `border-b-2 border-primary/60 ${empty}`)}>{words}</span>
   if (state === "open") {
@@ -348,7 +398,7 @@ function Mine({ item, value, state, onChange, lang, labels }: { item: ChatItem; 
   }
 
   const sent = chatAnswered(item, value)
-  const wrong = state === "marked" && sent && markChat(item, value) === "wrong"
+  const wrong = sent && mark === "wrong"
   const picture = item.kind === "pictures" && item.options.find((option) => option.value === value)
   let said: React.ReactNode = item.kind === "gap" ? item.text.replace("___", words) : words
   if (picture) said = <span className="block h-24 w-38 overflow-hidden rounded-2xl rounded-ee-sm *:size-full *:object-cover">{picture.media}</span>
@@ -358,7 +408,7 @@ function Mine({ item, value, state, onChange, lang, labels }: { item: ChatItem; 
         {item.pairs.map((pair, at) => (
           <React.Fragment key={pair.term}>
             <span>{pair.term}</span>
-            <span lang="" className={cn(state === "marked" && (value as number[])[at] !== at && "line-through")}>{item.pairs[(value as number[])[at]].meaning}</span>
+            <span lang="" className={cn(mark && mark !== "right" && (value as number[])[at] !== at && "line-through")}>{item.pairs[(value as number[])[at]].meaning}</span>
           </React.Fragment>
         ))}
       </span>
@@ -378,14 +428,17 @@ function Mine({ item, value, state, onChange, lang, labels }: { item: ChatItem; 
   )
 }
 
-function Marked({ item, mark, lang, labels }: { item: ChatItem; mark: ChatMark; lang?: string; labels: ChatQuestionLabels }) {
-  if (mark === "right" || item.kind === "note")
-    return (
+function Marked({ item, verdict: { mark, note }, link: Link, lang, labels }: { item: ChatItem; verdict: ChatVerdict; link: React.ElementType; lang?: string; labels: ChatQuestionLabels }) {
+  const quiet = cn(text.copy, "text-muted-foreground")
+  if (mark === "right" || item.kind === "note") {
+    const line = (
       <p className={cn("flex items-center gap-1.5 self-end pe-1 text-sm", mark === "right" ? "text-success-ink" : "text-muted-foreground")}>
         {mark === "right" && <CheckIcon className="size-4" />}
         {mark === "right" ? labels.right : labels.unscored}
       </p>
     )
+    return note ? <>{line}<p className="max-w-5/6 self-end pe-1 text-end text-sm text-muted-foreground">{note}</p></> : line
+  }
   const should = () => {
     if (item.kind === "pictures") {
       const right = item.options.find((option) => option.value === item.answer)
@@ -406,11 +459,19 @@ function Marked({ item, mark, lang, labels }: { item: ChatItem; mark: ChatMark; 
     <Theirs>
       <span className={cn("flex items-center gap-1.5", text.copy, almost ? "text-warning-ink" : "text-destructive-ink")}>
         {almost ? <CheckIcon className="size-4" /> : <CloseIcon className="size-4" />}
-        {almost ? labels.almost : labels.wrong}
+        {almost ? (note ? labels.close : labels.almost) : labels.wrong}
       </span>
       {should()}
+      {note && <p className={cn("mt-1", quiet)}>{note}</p>}
+      {item.why && <p className={cn("mt-1", quiet)}>{item.why}</p>}
+      {item.link && (
+        <Link href={item.link.href} className={cn("relative mt-1 flex w-fit items-center gap-1 rounded-md font-medium text-foreground underline-offset-4 touch-target hover:underline", press, text.copy)}>
+          {item.link.label}
+          <ArrowRightIcon className="size-4" />
+        </Link>
+      )}
     </Theirs>
   )
 }
 
-export { ChatQuestion, ChatTicket, chatAnswered, chatTiles, chatWords, markChat, type ChatItem, type ChatMark, type ChatQuestionLabels, type ChatValue }
+export { ChatQuestion, ChatTicket, chatAnswered, chatPoints, chatTiles, chatWords, judgeChat, markChat, type ChatItem, type ChatMark, type ChatMarker, type ChatQuestionLabels, type ChatValue, type ChatVerdict }

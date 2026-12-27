@@ -656,9 +656,13 @@ const blocks: Block[] = [
       { value: "words", label: "Build a sentence" },
       { value: "match", label: "Match" },
       { value: "hand-in", label: "Hand in" },
-      { value: "result", label: "Result" }
+      { value: "result", label: "Result" },
+      { value: "half", label: "Half points" },
+      { value: "practice", label: "Practice, marked as you go" },
+      { value: "cover", label: "Start, as tall as the window" }
     ],
     use: [
+      "Half points is a B1 test: `accentCost={0.5}`, so one missing accent makes the score 8.5. Practice has `marking=\"each\"` with a `why` and a `link` on the questions; a right answer moves on by itself. Start, as tall as the window is `fill` on the Intro Card.",
       "Parts: Course Frame with an Intro Card that opens it, then Chat Test with twelve questions of ten kinds, a Chat Ticket as a tide table and Theme Toggle at the end of the top row.",
       "Every state can be played from where it opens to the result.",
       "The voice message has no recording here: its bar runs for 3 seconds. Pass `src` to play a file.",
