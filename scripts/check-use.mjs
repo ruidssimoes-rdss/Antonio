@@ -122,6 +122,33 @@ const journeys = [
     },
   },
   {
+    screen: "starter-overview",
+    does: "New booking puts the person on the day, and Undo takes them off",
+    on: ["phone", "desk"],
+    run: async (page) => {
+      const row = page.getByText("Rita Gomes", { exact: true }).filter({ visible: true })
+      await button(page, "New booking").click()
+      await button(page, /^Book Rita/).click()
+      await shown(row, "Rita's row")
+      await button(page, "Undo").click()
+      await until("Rita should be gone", async () => (await row.count()) === 0)
+    },
+  },
+  {
+    screen: "week",
+    does: "a lesson still to come moves to a free hour, and Undo moves it back",
+    on: ["phone", "desk"],
+    run: async (page) => {
+      await button(page, /Matilde Teixeira/).click()
+      await button(page, "Change the time").click()
+      await button(page, "14:00").click()
+      await button(page, "Move to 14:00").click()
+      await shown(page.getByText("Matilde Teixeira is at 14:00").filter({ visible: true }), "where it went")
+      await button(page, "Undo").click()
+      await until("the note should be gone", async () => (await page.getByText("Matilde Teixeira is at 14:00").filter({ visible: true }).count()) === 0)
+    },
+  },
+  {
     screen: "starter-detail",
     does: "Details opens beside the record and closes again",
     on: ["desk", "side"],

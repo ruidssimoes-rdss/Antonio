@@ -24,7 +24,7 @@ What changed in António, one entry per release, newest first. Small fixes and c
 - **Reconciliation**: each line folds in two where there is no room for five columns, so the amount always shows. Approve is at the foot of a phone.
 - **Overview, List and Detail starters, Messages, Week, Invoices**: on a phone each stands on the sky with its own figure. The Overview starter opens on the day; its report is the state `figures`. The Detail starter is one column, its details behind a button.
 - **Avatar** `size="xl"`, **Button** `size="face"`, **Checkbox** `look="round"`, **Description List** `layout="icons"` and **Toggle Group** `size="touch"`, for records and sheets.
-- **Overview, Detail, List, Messages, Week and Invoices**: every button does its job, with Undo in the toast: book someone, write to them, move a lesson, add a student, mark a booking paid. Each screen has one main button.
+- **Overview, Detail, List, Messages, Week and Invoices**: the plus and the main buttons do their job, with Undo in the toast: book someone, write to them, move a lesson, add a student, mark a booking paid. Each screen has one main button.
 - **App Shell**: the aside rises from the foot of a phone, as a takeover does.
 - **Diff Review**: its foot stays in view while a long draft scrolls.
 - **Data Table**: Columns leaves on a phone when `phoneRow` is set, where there are none.
