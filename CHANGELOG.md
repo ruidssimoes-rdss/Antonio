@@ -9,6 +9,7 @@ What changed in António, one entry per release, newest first. Small fixes and c
 ### Fixed
 
 - **Chat Test**: laid over a longer page in a full window dialog, it stays in view when a touch keyboard opens, and the page behind keeps its place.
+- **Chat Test**: it also stays in view when the browser moves the page before the keyboard is up. With less than 384px of height left, such as on a tablet held sideways, the top bar folds to one row and the field stands beside Send, so the question stays in view.
 
 ## 6.15.1
 

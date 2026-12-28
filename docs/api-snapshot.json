@@ -6460,6 +6460,9 @@
     "useSoundsOn": null,
     "wakeSounds": null
   },
+  "use-touch-keyboard.ts": {
+    "useTouchKeyboard": null
+  },
   "word-card.tsx": {
     "WordCard": [
       "listenLabel",
