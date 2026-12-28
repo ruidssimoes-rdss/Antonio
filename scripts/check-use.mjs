@@ -829,6 +829,82 @@ const journeys = [
       await shown(page.getByText("4 of 6,").filter({ visible: true }).first(), "The score")
     },
   },
+  // A made-up touch keyboard: the visible part of the window gets shorter and
+  // moves down, as Safari does it. A real one needs a device.
+  ...[
+    { where: "as the page itself", behind: 0 },
+    { where: "laid over a longer page", behind: 6000, fixed: true },
+    { where: "inside a longer page", behind: 6000, inside: true },
+  ].map(({ where, behind, fixed, inside }) => ({
+    screen: "chapter-test",
+    state: "practice",
+    does: `${where}, it makes room for a touch keyboard`,
+    run: async (page) => {
+      await page.evaluate(({ behind, fixed }) => {
+        const chat = document.querySelector("[data-slot=chat-test]")
+        if (fixed) Object.assign(chat.parentElement.style, { position: "fixed", inset: "0", zIndex: "50" })
+        if (behind) {
+          document.body.append(Object.assign(document.createElement("div"), { style: `height:${behind}px` }))
+          window.scrollTo({ top: fixed ? 2400 : 40, behavior: "instant" })
+        }
+        const whole = window.innerHeight
+        const now = { covered: 0, moved: 0 }
+        // Safari counts the move in scrollY as well.
+        const { get } = Object.getOwnPropertyDescriptor(window, "scrollY")
+        Object.defineProperty(window, "scrollY", { configurable: true, get: () => get.call(window) + now.moved })
+        Object.defineProperties(window.visualViewport, { height: { get: () => whole - now.covered }, offsetTop: { get: () => now.moved } })
+        window.keyboard = (covered, moved) => {
+          Object.assign(now, { covered, moved })
+          for (const name of ["resize", "scroll"]) window.visualViewport.dispatchEvent(new Event(name))
+        }
+      }, { behind, fixed })
+      const read = () => page.evaluate(() => {
+        const view = window.visualViewport
+        const at = (slot) => document.querySelector(slot).getBoundingClientRect()
+        return { top: Math.round(at("[data-slot=chat-test]").top - view.offsetTop), gap: Math.round(view.height + view.offsetTop - at("[data-slot=chat-pad]").bottom), page: Math.round(window.scrollY - view.offsetTop) }
+      })
+      const start = await read()
+      const tall = await page.evaluate(() => Math.round(window.innerHeight * 0.4))
+      for (const [covered, moved] of [[tall, 0], [tall, Math.round(tall * 0.7)], [0, 0], [tall, Math.round(tall * 0.7)], [0, 0]]) {
+        await page.evaluate(([covered, moved]) => window.keyboard(covered, moved), [covered, moved])
+        const open = `with ${covered} covered and the view moved ${moved}`
+        // Inside a longer page it keeps its place there: only its height changes.
+        const want = inside ? start.top - moved : 0
+        await until(`${open} the top should be at ${want}`, async () => Math.abs((await read()).top - want) <= 1)
+        if (!inside) await until(`${open} the pad should stand on the keyboard`, async () => Math.abs((await read()).gap - start.gap) <= 1)
+        await until(`${open} the page should not move`, async () => (await read()).page === start.page)
+      }
+    },
+  })),
+  {
+    screen: "chapter-test",
+    state: "practice",
+    does: "on a tablet held sideways, the question stays in view over the keyboard",
+    on: ["desk"],
+    run: async (page) => {
+      await page.setViewportSize({ width: 1180, height: 746 })
+      const pad = page.locator("[data-slot=chat-pad]")
+      await button(pad, "praia").or(button(page.getByRole("group", { name: "Question 3 of 6" }), "praia")).first().click()
+      await button(pad, "Next").click()
+      for (const word of ["O", "mar", "está", "calmo", "hoje"]) await button(pad, word).click()
+      await button(pad, "Send").click()
+      await button(pad, "Next").or(button(pad, "Saímos")).first().click()
+      if (await button(pad, "Saímos").count()) await button(pad, "Saímos").click()
+      if (await button(pad, "Next").count()) await button(pad, "Next").click()
+      await page.getByRole("textbox", { name: "Your message" }).focus()
+      await page.evaluate(() => {
+        Object.defineProperty(window.visualViewport, "height", { get: () => 326 })
+        window.visualViewport.dispatchEvent(new Event("resize"))
+      })
+      await until("the whole question should be between the top bar and the pad", () => page.evaluate(() => {
+        const at = (slot) => document.querySelector(`[data-slot=chat-test] ${slot}`).getBoundingClientRect()
+        const [bar, asked, foot] = [at("header"), at("[data-current]"), at("[data-slot=chat-pad]")].map((box) => ({ top: Math.round(box.top), bottom: Math.round(box.bottom) }))
+        return (asked.top >= bar.bottom && asked.bottom <= foot.top && foot.bottom <= 326) || JSON.stringify({ bar, asked, foot })
+      }))
+      await shown(button(pad, "Skip").or(button(pad, "Send")), "The way on")
+      await shown(button(pad, "ã"), "The letters")
+    },
+  },
   {
     screen: "chapter-test",
     state: "cover",

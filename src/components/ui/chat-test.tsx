@@ -11,6 +11,7 @@ import { ChatQuestion, chatAnswered, chatPoints, chatTiles, judgeChat, type Chat
 import { IntroCardPicture } from "@/components/ui/intro-card"
 import { QuestionMarks } from "@/components/ui/question"
 import { useReducedMotion } from "@/components/ui/use-reduced-motion"
+import { useTouchKeyboard } from "@/components/ui/use-touch-keyboard"
 
 // Chat Test: a test as one conversation, start to result. Someone writes,
 // the learner answers, and each answer becomes a message of their own that
@@ -229,15 +230,19 @@ function ChatTest({
     update({ played: { ...played, [one.id]: Math.max(0, (played[one.id] ?? 0) + by) } })
   }
 
-  // The question being answered stands just over the pad; one taller than the room starts at the top.
+  // The question being answered stands just over the pad. One taller than the
+  // room starts at the top, or ends over the pad where a touch keyboard leaves
+  // little: what is asked comes last.
   const show = React.useCallback((smooth: boolean) => {
     const view = root.current
     const on = view?.querySelector<HTMLElement>("[data-current]")
     if (!view || !on || !pad.current) return
     const top = view.getBoundingClientRect().top + view.querySelector("header")!.offsetHeight + 8
-    const end = view.getBoundingClientRect().top + view.clientHeight - pad.current.offsetHeight - 32
+    const tight = view.clientHeight < 384
+    const end = view.getBoundingClientRect().top + view.clientHeight - pad.current.offsetHeight - (tight ? 12 : 32)
+    const typing = tight && parseFloat(view.style.getPropertyValue("--chat-keyboard")) > 0
     const box = on.getBoundingClientRect()
-    view.scrollTo({ top: view.scrollTop + (box.height > end - top && !on.querySelector("[data-state=marked]") ? box.top - top : box.bottom - end), behavior: smooth ? "smooth" : "instant" })
+    view.scrollTo({ top: view.scrollTop + (box.height > end - top && !typing && !on.querySelector("[data-state=marked]") ? box.top - top : box.bottom - end), behavior: smooth ? "smooth" : "instant" })
   }, [])
   const first = React.useRef(true)
   React.useEffect(() => {
@@ -259,66 +264,11 @@ function ChatTest({
     pad.current?.querySelector<HTMLElement>("[data-next]")?.focus({ preventScroll: true })
   }, [done, at, still, show])
 
-  // A touch keyboard covers the foot of the window, and Safari then pushes the
-  // page up to show the field and shrinks innerHeight to match. So what is
-  // covered is told from 100dvh, which stays as it was. The chat gets as
-  // tall as what is left, and where it fills the window it stays at the top
-  // of what can be seen. In a longer page it only gets shorter. On a phone
-  // held sideways only the field is left over the keyboard.
-  React.useEffect(() => {
-    const view = window.visualViewport
-    if (!view) return
-    let covered = 0
-    let shift = 0
-    let fills = false
-    let frame = 0
-    let until = 0
-    const fit = () => {
-      const chat = root.current
-      if (!chat) return
-      const whole = full.current?.offsetHeight ?? window.innerHeight
-      // Zoomed in by pinching, the view is smaller for another reason.
-      const now = view.scale > 1.01 ? 0 : Math.max(0, Math.round(whole - view.height))
-      if (now && !covered) {
-        // Safari's own bars can leave a page a little longer than the window.
-        const box = chat.getBoundingClientRect()
-        fills = Math.abs(box.top + window.scrollY) < 2 && Math.abs(box.height - whole) < 2 && document.documentElement.scrollHeight - whole < 120
-      }
-      const changed = now !== covered
-      covered = now
-      if (changed) chat.style.setProperty("--chat-keyboard", `${covered}px`)
-      if (fills) {
-        if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" })
-        // Never further than the keyboard is tall, so nothing is left behind once it closes.
-        const top = Math.min(view.offsetTop, covered)
-        shift = covered ? Math.round(top - (chat.getBoundingClientRect().top - shift)) : 0
-        chat.style.translate = shift ? `0 ${shift}px` : ""
-        if (!covered) fills = false
-      }
-      // Only when the height changes: scrolling back to read is left alone.
-      if (changed) show(false)
-    }
-    // Safari can move the view once more after its last event, so it is
-    // followed for a moment longer.
-    const settle = () => {
-      fit()
-      frame = performance.now() < until ? requestAnimationFrame(settle) : 0
-    }
-    const follow = () => {
-      until = performance.now() + 600
-      if (frame) fit()
-      else settle()
-    }
-    view.addEventListener("resize", follow)
-    view.addEventListener("scroll", follow)
-    window.addEventListener("scroll", follow, { passive: true })
-    return () => {
-      cancelAnimationFrame(frame)
-      view.removeEventListener("resize", follow)
-      view.removeEventListener("scroll", follow)
-      window.removeEventListener("scroll", follow)
-    }
-  }, [show])
+  // Under 24rem, a tablet held sideways with its keyboard open, the bar folds
+  // to one row, the pad to the field and the letters, and the empty answer
+  // goes, since the field says the same. Under 12rem, a phone held sideways,
+  // only the field is left.
+  useTouchKeyboard(root, full, show)
 
   const face = from.face && <Avatar size="lg">{from.face}</Avatar>
   const order = handedIn ? [...items].sort((a, b) => Number(fine(a) || a.kind === "note") - Number(fine(b) || b.kind === "note")) : items.slice(0, reached + 1)
@@ -342,19 +292,19 @@ function ChatTest({
       <div className="flex min-h-full">
         <div className="mx-auto grid w-full max-w-160 px-3.5 @4xl:max-w-300 @4xl:grid-cols-[5fr_6fr] @4xl:gap-16 @4xl:px-8">
           <div aria-hidden="true" className="hidden @4xl:block">
-            {cover(handedIn ? score : <>{title}{subtitle && <span lang={subtitleLang} className="block text-on-scrim/62">{subtitle}</span>}</>, "sticky top-6 my-6 [&_img]:object-(--chat-focus,center) h-[calc(100cqh-(--spacing(12)))]")}
+            {cover(handedIn ? score : <>{title}{subtitle && <span lang={subtitleLang} className="block text-on-scrim/62">{subtitle}</span>}</>, "sticky top-6 my-6 [&_img]:object-(--chat-focus,center) min-h-0 md:min-h-0 h-[calc(100cqh-(--spacing(12)))]")}
           </div>
           <div className="flex min-w-0 flex-col">
-            <header className="sticky top-0 z-10 flex flex-col gap-3 bg-background pt-2.5 pb-3 @4xl:pt-6 [@container(height<12rem)]:static">
+            <header className="sticky top-0 z-10 flex flex-col gap-3 bg-background pt-2.5 pb-3 @4xl:pt-6 [@container(height<24rem)]:flex-row [@container(height<24rem)]:items-center [@container(height<24rem)]:py-2 [@container(height<12rem)]:static">
               <h1 className="sr-only">{title}</h1>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 [@container(height<24rem)]:contents">
                 {onClose && <Button variant="secondary" size="icon-xl" className="rounded-full" aria-label={labels.close} onClick={onClose}><CloseIcon /></Button>}
                 {face}
-                <p className="min-w-0 flex-1 text-[length:var(--text-body)] leading-(--text-body--line-height) font-medium wrap-break-word">{from.name}</p>
-                {tools && <div className="flex shrink-0 items-center gap-1">{tools}</div>}
+                <p className="min-w-0 flex-1 text-[length:var(--text-body)] leading-(--text-body--line-height) font-medium wrap-break-word [@container(height<24rem)]:flex-none">{from.name}</p>
+                {tools && <div className="flex shrink-0 items-center gap-1 [@container(height<24rem)]:order-last">{tools}</div>}
               </div>
               <QuestionMarks
-                className="*:h-1"
+                className="*:h-1 [@container(height<24rem)]:min-w-0 [@container(height<24rem)]:flex-1"
                 marks={items.map((one, n) => {
                   const { mark } = verdicts[one.id]
                   if (handedIn || (each && checked.includes(one.id))) return mark === "unscored" ? "answered" : mark === "blank" ? "wrong" : mark
@@ -363,7 +313,7 @@ function ChatTest({
               />
             </header>
 
-            <div className="flex flex-col gap-5 pt-2 pb-6">
+            <div className="flex flex-col gap-5 pt-2 pb-6 [@container(height<24rem)]:pb-3">
               {handedIn && (
                 <div data-focus tabIndex={-1} className="flex flex-col gap-2 pb-2 outline-none">
                   {/* With room for the side picture, the score stands there. */}
@@ -386,7 +336,7 @@ function ChatTest({
                       tabIndex={-1}
                       data-focus={on || undefined}
                       aria-label={fill(labels.question, items.indexOf(one) + 1, items.length)}
-                      className={cn("outline-none", on && n > 0 && at === reached && "duration-move ease-drum animate-in fade-in slide-in-from-bottom-3 motion-reduce:slide-in-from-bottom-0")}
+                      className={cn("outline-none", on && n > 0 && at === reached && "duration-move ease-drum animate-in fade-in slide-in-from-bottom-3 motion-reduce:slide-in-from-bottom-0", on && !done && written(one) && "[@container(height<24rem)]:[&_[data-slot=bubble][data-align=end]]:hidden")}
                     >
                       <ChatQuestion
                         item={one}
@@ -413,8 +363,8 @@ function ChatTest({
               })}
             </div>
 
-            <div ref={pad} className="sticky bottom-0 z-10 -mx-1.5 mt-auto pb-2 @4xl:pb-6 [@container(height<12rem)]:bg-background">
-              <div data-slot="chat-pad" className={cn("flex flex-col gap-3 rounded-4xl bg-popover shadow-paper", handedIn || done || (item && (inChat(item) || item.kind === "match")) ? "p-2" : "p-3")}>
+            <div ref={pad} className="sticky bottom-0 z-10 -mx-1.5 mt-auto pb-2 @4xl:pb-6 [@container(height<24rem)]:pb-2 [@container(height<12rem)]:bg-background">
+              <div data-slot="chat-pad" className={cn("flex flex-col gap-3 rounded-4xl bg-popover shadow-paper [@container(height<24rem)]:gap-2 [@container(height<24rem)]:p-2", item && written(item) && !done && !handedIn && "[@container(height<24rem)]:flex-row [@container(height<24rem)]:flex-wrap [@container(height<24rem)]:items-end", handedIn || done || (item && (inChat(item) || item.kind === "match")) ? "p-2" : "p-3")}>
                 {handedIn ? (
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <Button variant="secondary" className={big} onClick={() => update(each ? { ...start, checked: [] } : start)}>{labels.again}</Button>
@@ -494,10 +444,10 @@ function Pad({ item, value, onAnswer, letters, lang, labels, each, onSend, onBac
             autoCorrect="off"
             spellCheck={false}
             enterKeyHint="send"
-            className="field-sizing-content max-h-40 w-full resize-none rounded-2xl bg-secondary px-4 py-2.5 text-[length:var(--text-body)] leading-(--text-body--line-height) text-foreground outline-none placeholder:text-muted-foreground"
+            className="field-sizing-content max-h-40 w-full [@container(height<24rem)]:max-h-17 [@container(height<24rem)]:min-w-0 [@container(height<24rem)]:flex-1 resize-none rounded-2xl bg-secondary px-4 py-2.5 text-[length:var(--text-body)] leading-(--text-body--line-height) text-foreground outline-none placeholder:text-muted-foreground"
           />
           {letters && (
-            <div role="group" aria-label={labels.letters} className="-mx-3 flex [@container(height<12rem)]:hidden gap-1.5 overflow-x-auto px-3 [scrollbar-width:none]">
+            <div role="group" aria-label={labels.letters} className="-mx-3 flex gap-1.5 overflow-x-auto px-3 [scrollbar-width:none] [@container(height<24rem)]:order-last [@container(height<24rem)]:-mx-2 [@container(height<24rem)]:basis-[calc(100%+--spacing(4))] [@container(height<24rem)]:px-2 [@container(height<12rem)]:hidden">
               {[...letters].map((letter) => (
                 <Button key={letter} variant="secondary" lang={lang} onPointerDown={(event) => event.preventDefault()} onClick={() => type(letter)} className={cn(key, "min-w-10 flex-1 px-0")}>{letter}</Button>
               ))}
@@ -505,9 +455,9 @@ function Pad({ item, value, onAnswer, letters, lang, labels, each, onSend, onBac
           )}
         </>
       )}
-      <div className="flex items-center justify-between gap-2 [@container(height<12rem)]:hidden">
-        <Button variant="secondary" size="icon-xl" className="rounded-full" aria-label={labels.back} disabled={!onBack} onClick={onBack}><ChevronUpIcon /></Button>
-        <span className="text-sm text-muted-foreground tabular-nums">{item.kind === "note" ? fill(labels.words, words.trim() ? words.trim().split(/\s+/).length : 0) : fill(labels.count, n, of)}</span>
+      <div className={cn("flex items-center justify-between gap-2", written(item) ? "[@container(height<24rem)]:contents" : "[@container(height<12rem)]:hidden")}>
+        <Button variant="secondary" size="icon-xl" className={cn("rounded-full", written(item) && "[@container(height<24rem)]:hidden")} aria-label={labels.back} disabled={!onBack} onClick={onBack}><ChevronUpIcon /></Button>
+        <span className={cn("text-sm text-muted-foreground tabular-nums", written(item) && "[@container(height<24rem)]:hidden")}>{item.kind === "note" ? fill(labels.words, words.trim() ? words.trim().split(/\s+/).length : 0) : fill(labels.count, n, of)}</span>
         <Button variant={sent ? "default" : "secondary"} className={big} onClick={onSend}>{sent ? labels.send : labels.skip}</Button>
       </div>
     </>
