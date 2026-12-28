@@ -825,7 +825,8 @@
         "@antonio/chat-question",
         "@antonio/intro-card",
         "@antonio/question",
-        "@antonio/use-reduced-motion"
+        "@antonio/use-reduced-motion",
+        "@antonio/use-touch-keyboard"
       ],
       "files": [
         {
@@ -4852,6 +4853,18 @@
           "path": "src/components/ui/use-reduced-motion.ts",
           "type": "registry:hook",
           "target": "@ui/use-reduced-motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-touch-keyboard",
+      "type": "registry:hook",
+      "title": "use-touch-keyboard",
+      "files": [
+        {
+          "path": "src/components/ui/use-touch-keyboard.ts",
+          "type": "registry:hook",
+          "target": "@ui/use-touch-keyboard.ts"
         }
       ]
     },
