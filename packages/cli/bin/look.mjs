@@ -32,7 +32,7 @@ export const questions = [
   { ask: "Belongs together", text: "Do the parts share edges, gaps and corners, so it reads as one page and not as pieces put side by side? Follow the left edges down the page. In a list, do the rows share their columns, with a line between them and a block or a rule round each group?" },
   { ask: "Uses the screen", text: "Is each size designed? On the big screen the space does something; on the phone it is a phone screen, not a narrow desktop." },
   { ask: "Loud and quiet", text: "Is there a clear order from loud to quiet, or does everything speak at the same volume? A grid of equal boxes is one volume." },
-  { ask: "Finish", text: "Zoom in on one corner. Are the type, the lines, the icons and the pictures sharp, aligned and real? Any lone word on a line, any grey placeholder?" },
+  { ask: "Finish", text: "Zoom in on one corner. Are the type, the lines, the icons and the pictures sharp, aligned and real? Any lone word on a line, any grey placeholder, any photograph washed out? Does anything look like a button that is not one?" },
   { ask: "Cover the name", text: "With the logo covered, could this be any other product? What in it comes from this subject alone? Then look at the product's other pages: no two of them lead with the same picture." },
   { ask: "Made now", text: "Put it next to an app you admire this year. Is there real light, depth and a dark side in it, or flat shapes, thin lines and boxes? If one picture leads, could it run to the edges, with the controls floating on it? Does any photograph lie on another one? Tidy is not enough." },
   { ask: "Take one away", text: "What could go without anyone missing it? Start with the largest line: if it would read the same every day, it is a tagline. Take it out, then look again." },
@@ -443,6 +443,15 @@ function measure({ touch }) {
     return photos.some((under) => under.node !== node && !node.contains(under.node) && under.box.width * under.box.height > box.width * box.height * 1.5 && under.box.left < x && under.box.right > x && under.box.top < y && under.box.bottom > y && !screens(node, under.node))
   })
   if (laid.length) say("pasted", "look", `${laid.length} ${laid.length === 1 ? "photograph lies" : "photographs lie"} on top of another photograph. Let one be the page, or stand them all on a plain one.`, laid.map(({ node }) => short(node.alt || node.closest("button, a, figure, li")?.textContent || "") || (node.currentSrc || "").split("/").pop() || "picture"))
+
+  // A photograph greyed or faded to say a state reads as a broken picture.
+  const strength = (node) => {
+    let left = 1
+    for (let at = node; at; at = at.parentElement) left *= parseFloat(getComputedStyle(at).opacity)
+    return left
+  }
+  const pale = photos.filter(({ node, box }) => box.width >= 72 && (strength(node) < 0.7 || /grayscale\((1|0?\.[5-9]\d*|100%)\)/.test(getComputedStyle(node).filter)))
+  if (pale.length) say("pale", "look", `${pale.length} ${pale.length === 1 ? "photograph is" : "photographs are"} faded or grey. Say the state in words and keep the picture whole.`, pale.map(({ node }) => short(node.alt || node.closest("button, a, figure, li")?.textContent || "") || (node.currentSrc || "").split("/").pop() || "picture"))
 
   // Pictures that did not load, and text left over from a template.
   const broken = [...document.images].filter((image) => image.complete && !image.naturalWidth && seen(image))
