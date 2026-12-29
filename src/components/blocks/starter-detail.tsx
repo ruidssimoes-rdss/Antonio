@@ -3,8 +3,8 @@
 import * as React from "react"
 
 import { TriangleAlertIcon } from "@/components/icons"
-import { BookingActions, BookingFigure, BookingRecord, Person, school, useSchoolSheets } from "@/components/school"
-import { AppShell, AppShellColumn, AppShellColumns, type AppShellAside } from "@/components/ui/app-shell"
+import { BookingActions, BookingFigure, BookingRecord, BookingTodo, Person, school, useSchoolSheets } from "@/components/school"
+import { AppShell, AppShellColumn, AppShellColumns, AppShellLead, type AppShellAside } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
 import { ErrorState, ErrorStateContent, ErrorStateDescription, ErrorStateHeader, ErrorStateMedia, ErrorStateTitle } from "@/components/ui/error-state"
 import { Inspector, InspectorDate, InspectorItem, InspectorSelect, InspectorText, InspectorValue, type InspectorOption } from "@/components/ui/inspector"
@@ -15,9 +15,10 @@ import { Toaster, toast } from "@/components/ui/toast"
 
 // Detail starter: one record on its own page, in the App Shell (List), told
 // with one of a surf school's bookings. Rename Booking to the app's own
-// record. The page is one column: who, what they need in a few lines, the four
-// facts with an icon each, what is left to do, then what happened with the
-// face of who did it. Its main button is in the bar, and at the foot of a
+// record. On a desktop one line says how long there is and how much is left,
+// over three columns: who, what they need and the four facts; what is left to
+// do; what happened, with the face of who did it. On a phone they follow each
+// other in one column. Its main button is in the bar, and at the foot of a
 // phone and a tablet with the second one beside it; the rest is in the menu at
 // the top. On a phone the record's hour, and where that is in the day, stands
 // on the picture. Every property to edit is in the aside, an Inspector, closed
@@ -113,6 +114,7 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
   const activity = empty ? [] : long ? demoActivity.map((each) => ({ ...each, what: `${each.what}${longer}`, who: `${each.who} de Albuquerque e Vasconcelos` })) : demoActivity
   const name = long ? "Francisco Almeida de Albuquerque e Vasconcelos and nine friends" : "Francisco Almeida"
   const [done, setDone] = React.useState<Record<string, boolean>>(() => Object.fromEntries(tasks.map((task) => [task.id, task.done])))
+  const open = tasks.filter((task) => !done[task.id]).length
   const [confirmed, setConfirmed] = React.useState(false)
   const [paid, setPaid] = React.useState(false)
   const sheets = useSchoolSheets({ onSend: (who) => toast.add({ title: `Sent to ${who.split(" ")[0]}` }) })
@@ -159,7 +161,7 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
           <PageHeaderActions more={[...(confirmed && !paid ? [{ label: "Mark €270 paid", onClick: pay }] : []), { label: "Move to another day" }, { label: "Cancel booking", variant: "destructive" }]} primary={confirmed ? { label: "Write to Francisco", onClick: write } : { label: "Confirm booking", onClick: confirm }} />
         </PageHeader>
       }
-      stage={{ ...school("Bookings").stage, keep: true, children: state === "error" ? undefined : <BookingFigure booking={{ ...booking, who: "Francisco Almeida" }} now="09:47" /> }}
+      stage={{ ...school("Bookings").stage, children: state === "error" ? undefined : <BookingFigure booking={{ ...booking, who: "Francisco Almeida" }} now="09:47" /> }}
       phoneLayout={{
         title: "hidden",
         footer: <BookingActions booking={{ ...booking, who: "Francisco Almeida" }} now="09:47" onConfirm={confirm} onPaid={pay} onWrite={write} />,
@@ -182,18 +184,26 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
           </ErrorStateContent>
         </ErrorState>
       ) : (
+        <>
+        <AppShellLead more={empty ? "just booked." : open === 0 ? "everything is ready." : `${open} ${open === 1 ? "thing" : "things"} left to do.`}>6 hours to go,</AppShellLead>
         <AppShellColumns>
-        <BookingRecord booking={booking} heading="h2" onTick={(id, ticked) => setDone((current) => ({ ...current, [id]: ticked }))}>
+        <BookingRecord booking={booking} heading="h2" apart>
           {empty && (
             <Text variant="muted">Nothing to do yet, and nothing has happened. Both show here.</Text>
           )}
         </BookingRecord>
+        {!empty && (
+          <AppShellColumn label="To do">
+            <BookingTodo booking={booking} onTick={(id, ticked) => setDone((current) => ({ ...current, [id]: ticked }))} />
+          </AppShellColumn>
+        )}
         {!empty && (
           <AppShellColumn label="Activity">
             <StarterDetailActivity items={activity} />
           </AppShellColumn>
         )}
         </AppShellColumns>
+        </>
       )}
     </AppShell>
     <Toaster />

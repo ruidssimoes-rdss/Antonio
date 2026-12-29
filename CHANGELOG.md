@@ -11,14 +11,14 @@ What changed in António, one entry per release, newest first. Small fixes and c
 - **Moods**: ten kinds of screen (Today, Scene, Shelf, Desk, Record, Task, Paper, Sitting, Talk, Welcome), each with what leads, how it uses a large screen and a phone, what stays quiet and what to leave out.
 - **Assembly rules, 39 to 47**: how pieces become one screen. Something leads, look before you show it, one thing only this product has, the picture is the card, three volumes, every size designed, a shared fact said once, the next step in sight, pages are family.
 - **Rule 48, Say what will happen, exactly**: how much an action touches, who it reaches, when it ends, what is owed and whether it can be undone, checked against what the code does.
-- **`antonio-ui look`**: draws a running page at `320`, `390`, `820`, `1440` and `1920` pixels, in Day and Night, on one sheet with a blurred row that shows what leads. It measures what is cut, hidden, faint, too small or empty, and asks nine questions about the rest.
+- **`antonio-ui look`**: draws a running page at `320`, `390`, `820`, `1440` and `1920` pixels, in Day and Night, on one sheet with a blurred row that shows what leads. It measures what is cut, hidden, faint, too small or empty, and asks ten questions about the rest.
 - **App Shell, the scene**: with `stage.keep`, the picture and its figure open the page on a desktop too, the width of the page.
 
 ### Updated
 
 - **Overview starter**: on a desktop the day opens on its picture, with the days side by side under it.
 - **List starter**: one large line says how many students there are and how many wait. Those who wait are the first group, so no row carries a status.
-- **Detail and Settings starters**: they use the width of a desktop, the booking under its hour and the settings side by side.
+- **Detail and Settings starters**: they use the width of a desktop. One line says how long there is and how much is left, with the record, its tasks and its history side by side. Every settings section is in the first window.
 - **App Shell**: `AppShellLead`, `AppShellColumns` and `AppShellColumn` put a page together on a desktop.
 - **Rules 13, 15 and 18**: one line or figure may lead a page in an app at the display size.
 

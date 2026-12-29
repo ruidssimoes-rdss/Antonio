@@ -37,7 +37,7 @@ Pieces are the small part. What makes a screen good is how they come together, a
 5. Stick to the limits in the rules: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows.
 6. Build it twice: test with worst-case data, phone width, and Day and Night (rule 12). Then check every rule, the taste rules below included, before you call it done.
 7. Cut once more: take out every line, box and number nobody would miss (rules 5 and 29).
-8. Look at it (rule 40). With the app running: `npx antonio-ui look localhost:3000/<page>`. Open the picture it names, answer its nine questions in words, fix what you see, and draw it again until every answer is yes. Building without an error is not the end of the work; this is. Without Chrome, take the same pictures with the browser tool you have. Never leave it to the person to find what a picture would have shown you.
+8. Look at it (rule 40). With the app running: `npx antonio-ui look localhost:3000/<page>`. Open the picture it names, answer its ten questions in words, fix what you see, and draw it again until every answer is yes. Building without an error is not the end of the work; this is. Without Chrome, take the same pictures with the browser tool you have. Never leave it to the person to find what a picture would have shown you.
 
 The composition rules, each with a check that passes or fails, live in one place: https://www.antonio-ui.com/patterns/rules.md. Read them before step 3, and check every one in step 6. Each pattern (https://www.antonio-ui.com/patterns.md) has a prompt with its data, states and checks pasted in.
 
@@ -67,8 +67,8 @@ They open the app to see what is going on and what comes next.
 
 There is one thing to do here, and it is worth getting ready for: an exam, a call, a delivery.
 
-- Leads: A picture of the moment itself, holding about half the window, with the real object lying on it: the exam paper, the ticket, the route.
-- With room: The picture at the content's full width, the title and the one filled button centred under it. What else there is to pick stands in columns below.
+- Leads: A picture of the moment itself, holding about a third of the window, with the real object lying on it: the exam paper, the ticket, the route.
+- With room: The picture at the content's full width, then the title with the one filled button beside it on one line. Everything else there is to pick stands in columns under that, and all of it is named in the first window: someone may have come for the third one.
 - On a phone: The picture runs to the edges under the bar. The object keeps its size and hangs over the picture's foot. The button is in view above the bar.
 - Quiet: The other choices: names and one fact each, on hairlines.
 - Leave out: Three equal cards for three choices, a progress bar at zero, instructions above the button.
@@ -101,7 +101,7 @@ They work through a list all day: students, invoices, bookings.
 They open one of something: a student, a booking, a payout.
 
 - Leads: What is being decided or what happens next with it, as a figure or a sentence, beside the person or the thing itself.
-- With room: The decision and its lines take two thirds, the facts and the history one third at the side.
+- With room: One sentence, then who it is with the facts, what is left to do, and the history, side by side. The work is in the first window. A scene stays on the page that lists the records: used again on each one it says nothing new and pushes the work down.
 - On a phone: The figure on the picture, the lines, then the facts. The main button stays at the foot.
 - Quiet: Facts nobody changes. History folds to its last three.
 - Leave out: Tabs that hide the reason for coming, a grid of label and value boxes.
@@ -111,11 +111,11 @@ They open one of something: a student, a booking, a payout.
 
 They came to finish one thing: a form, a setting, a payment.
 
-- Leads: The question, in plain words at the display size. In settings it is the name of what is being changed.
-- With room: One column of 440 to 600 pixels, set where the eye starts, with what the answer makes standing beside it and changing as they type.
+- Leads: The question, in plain words at the display size. Settings ask no question: people come for one row and find it by its section, so the section names lead and there is no line above them.
+- With room: Settings: the sections side by side, all in the first window. A form: one column of 440 to 600 pixels, set where the eye starts, with what the answer makes standing beside it and changing as they type.
 - On a phone: One question fills the screen at a time when there are more than five. The button is pinned at the foot.
 - Quiet: Help sits under its field and says what happens, not what to type.
-- Leave out: Every setting in a card of its own, two buttons of the same weight, a form in a box in the middle of nothing.
+- Leave out: A line at the top that is true every day, every setting in a card of its own, two buttons of the same weight, a form in a box in the middle of nothing.
 - Start from: `starter-settings`, or Focused Column.
 
 ### Paper
@@ -172,19 +172,19 @@ For every screen. Good pieces side by side are not yet a good screen: these rule
 
 #### 39. Something leads
 
-Every screen has one thing seen first, and it is what the person came for. Give it about twice the room or the size of anything else: a scene at the hero size, a title at the display size, the next item four times as large as the rest. When nothing leads the screen is correct and empty at the same time. When the loudest thing is a button or a status, the wrong thing leads.
+Every screen has one thing seen first, and it is what the person came for. Give it about twice the room or the size of anything else: a scene at the hero size, a title at the display size, the next item four times as large as the rest. When nothing leads the screen is correct and empty at the same time. When the loudest thing is a button or a status, the wrong thing leads. What leads makes room for the work: if it pushes what people came to do or to choose from out of the first window, it is too large. A line that leads carries a fact that changes, such as "3 things left to do". One that would be true every day is a tagline, and it goes.
 
-Check: Blur the screen: one shape stands out at every size, and it is not a button, a badge or the menu.
+Check: Blur the screen: one shape stands out at every size, and it is not a button, a badge or the menu. At 1440 by 900 every choice or task the page is for is at least named in the first window, and the leading line would read differently next week.
 
 #### 40. Look before you show it
 
-A screen is finished when it has been looked at, not when it builds. Draw it at 320, 390, 820, 1440 and 1920 pixels, in Day and Night (`npx antonio-ui look <address>`), open the picture, answer its nine questions in words, fix what you see and draw it again. A person never has to send a picture of what is wrong: whatever they would point at was there to be seen first.
+A screen is finished when it has been looked at, not when it builds. Draw it at 320, 390, 820, 1440 and 1920 pixels, in Day and Night (`npx antonio-ui look <address>`), open the picture, answer its ten questions in words, fix what you see and draw it again. A person never has to send a picture of what is wrong: whatever they would point at was there to be seen first.
 
-Check: The last picture was drawn after the last change, and all nine answers are yes.
+Check: The last picture was drawn after the last change, and all ten answers are yes.
 
 #### 41. One thing only this product has
 
-Cover the name and the screen still says whose it is. That comes from the subject: the paper of an exam, the tide at a surf school, the pages of a book, drawn or photographed, holding real data. It does not come from a colour, a gradient or an icon in a circle. Look first through what the product already owns: the best picture is often in there as a thumbnail.
+Cover the name and the screen still says whose it is. That comes from the subject: the paper of an exam, the tide at a surf school, the pages of a book, drawn or photographed, holding real data. It does not come from a colour, a gradient or an icon in a circle. Look first through what the product already owns: the best picture is often in there as a thumbnail. One picture leads one page: the same scene on the next page says nothing new.
 
 Check: With the logo covered, someone names the subject from the first window.
 
@@ -463,7 +463,7 @@ Say what was needed, where, and the closest piece. Do not build a custom version
 
 ## Before you finish
 
-- [ ] The last `npx antonio-ui look` was run after the last change, its picture was opened, and all nine answers are yes. Say in the reply what leads and what you changed after looking.
+- [ ] The last `npx antonio-ui look` was run after the last change, its picture was opened, and all ten answers are yes. Say in the reply what leads and what you changed after looking.
 - [ ] Every bit of UI is an António piece or block, or composes them.
 - [ ] Every screen passes the 13 composition rules, checked with worst data.
 - [ ] Every screen and page passes the taste rules (14 to 48): something leads, the picture is the card, a shared fact is said once, every size is designed, no size off the ladder, ink first, one signal per box, one display per page, on a site the narrow column, two-tone headings, one beat and one action, and an index shows each thing on one cloth card, each fact shows once, buttons name their action, nothing jumps, one window at a time, and a view survives a refresh.

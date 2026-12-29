@@ -122,7 +122,7 @@ const checklist: string[] = [
   "Stick to the limits: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows (rules 2 to 9).",
   "Build it twice: test with worst-case data, phone width, and Day and Night (rule 12), then check every rule on this page.",
   "Cut once more before showing it: take out every line, box and number nobody would miss (rules 5 and 29).",
-  "Look at it: draw the screen at five sizes in Day and Night (`npx antonio-ui look <address>`), answer the nine questions from the picture, fix what you see and draw it again (rule 40).",
+  "Look at it: draw the screen at five sizes in Day and Night (`npx antonio-ui look <address>`), answer the ten questions from the picture, fix what you see and draw it again (rule 40).",
 ]
 
 type WorkedScreen = {

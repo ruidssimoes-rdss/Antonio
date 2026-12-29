@@ -114,8 +114,7 @@
         "@antonio/text",
         "@antonio/textarea",
         "@antonio/toast",
-        "@antonio/toggle-group",
-        "@antonio/utils"
+        "@antonio/toggle-group"
       ],
       "files": [
         {

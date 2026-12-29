@@ -119,7 +119,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // end in a bar of icons: the first four pages, Menu for the rest, and the
 // page's one action as a round button. stage.keep leaves the picture and its figure
 // over that page, for the one an app opens on. From 1280 it is the list, the
-// bar and the page, with no picture. phoneLayout.footer (a record's main
+// bar and the page, which a kept picture opens. phoneLayout.footer (a record's main
 // button) takes the bar's place where the page has a way back.
 // Keyboard: a skip link to the main panel comes first; Cmd+B (Ctrl+B) folds
 // the sidebar; Esc closes the takeover, else the right panel, and focus goes
@@ -287,8 +287,9 @@ function fill(text: string, values: Record<string, string>) {
 // writes it ("50% 100% / cover"), for a phone and a tablet. children
 // stand on the picture: an App Shell Figure, and under it a drawing. keep
 // leaves both over the page on a tablet, for the page an app opens on; every
-// other page has the whole screen there, and so has an open record. A desktop
-// has no picture: what the figure says stands in the page.
+// other page has the whole screen there, and so has an open record. On a
+// desktop a kept picture opens the page; without keep there is none, and an
+// App Shell Lead says what the figure says.
 type AppShellStage = {
   picture?: { src: string; srcDark?: string; crop?: { phone?: string; tablet?: string } }
   children?: React.ReactNode

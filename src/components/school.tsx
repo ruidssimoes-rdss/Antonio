@@ -35,7 +35,6 @@ import { Text } from "@/components/ui/text"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "@/components/ui/toast"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { cn } from "@/lib/utils"
 
 // The school every example screen belongs to: one window frame, one menu and
 // one person signed in, so the screens read as one app. A screen spreads
@@ -300,8 +299,9 @@ function useSchoolSheets({ start, slots = nextFree, onBook, onSend }: { start?: 
 
 // A booking on its sheet: who, what they need, the four facts, what is left
 // to do. children is what follows (their messages, what happened).
-function BookingRecord({ booking, heading: Heading = "h3", onTick, children }: { booking: Booking; heading?: "h1" | "h2" | "h3"; onTick?: (id: string, done: boolean) => void; children?: React.ReactNode }) {
-  const { who, what, note, day, start, end, beach, teacher, price, paid, confirmed, todo } = booking
+// apart leaves the list out, for a page that gives it a place of its own.
+function BookingRecord({ booking, heading: Heading = "h3", apart, onTick, children }: { booking: Booking; apart?: boolean; heading?: "h1" | "h2" | "h3"; onTick?: (id: string, done: boolean) => void; children?: React.ReactNode }) {
+  const { who, what, note, day, start, end, beach, teacher, price, paid, confirmed } = booking
   const facts = [
     { icon: ClockIcon, label: "When", value: `${day}, ${start}`, more: lasts(start, end) },
     { icon: MapPinIcon, label: "Beach", value: beach },
@@ -342,12 +342,21 @@ function BookingRecord({ booking, heading: Heading = "h3", onTick, children }: {
           </DescriptionItem>
         ))}
       </DescriptionList>
-      {todo.length > 0 && (
+      {!apart && <BookingTodo booking={booking} onTick={onTick} />}
+      {children}
+    </div>
+  )
+}
+
+// What is left to do for a booking, each line ticked where it stands.
+function BookingTodo({ booking: { id: owner, todo }, onTick }: { booking: Booking; onTick?: (id: string, done: boolean) => void }) {
+  if (todo.length === 0) return null
+  return (
         <ItemGroup aria-label="To do" className="-mx-2.5 w-auto gap-0">
           {todo.map(({ id, label, done }) => (
             <Item key={id} size="sm" className="flex-nowrap">
               <ItemActions>
-                <Checkbox look="round" id={`todo-${booking.id}-${id}`} aria-label={label} checked={done} onCheckedChange={(checked) => onTick?.(id, checked === true)} />
+                <Checkbox look="round" id={`todo-${owner}-${id}`} aria-label={label} checked={done} onCheckedChange={(checked) => onTick?.(id, checked === true)} />
               </ItemActions>
               <ItemContent>
                 <ItemTitle>{label}</ItemTitle>
@@ -355,10 +364,7 @@ function BookingRecord({ booking, heading: Heading = "h3", onTick, children }: {
             </Item>
           ))}
         </ItemGroup>
-      )}
-      {children}
-    </div>
   )
 }
 
-export { BookingActions, BookingFigure, BookingRecord, Choose, DayFigure, needs as bookingNeeds, type Booking, Person, PersonName, pages as schoolPages, school, sky as schoolSky, useSchoolSheets, type NewBooking }
+export { BookingActions, BookingFigure, BookingRecord, BookingTodo, Choose, DayFigure, needs as bookingNeeds, type Booking, Person, PersonName, pages as schoolPages, school, sky as schoolSky, useSchoolSheets, type NewBooking }

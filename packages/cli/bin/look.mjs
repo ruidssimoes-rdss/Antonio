@@ -27,13 +27,14 @@ export const sizes = [
 export const questions = [
   { ask: "One second", text: "Look at the squint row, where the words are blurred away. Does one thing stand out, and is it what the person came for?" },
   { ask: "One idea", text: "Say what this screen looks like in one sentence, without naming a component. If the sentence is \"a sidebar with some cards\", it has no idea yet." },
+  { ask: "What it pushed out", text: "Name everything people come here to do or to choose from. At 1440 by 900, is all of it at least named in the first window? If what leads pushed it down, make what leads smaller. If the page existed before, open the old picture too: what could be reached then and not now?" },
   { ask: "The next step", text: "Can someone who has never seen it say what to do next, at every size, without scrolling to find it? Reading only the title and the buttons, can they say what pressing one will do?" },
   { ask: "Belongs together", text: "Do the parts share edges, gaps and corners, so it reads as one page and not as pieces put side by side? Follow the left edges down the page." },
   { ask: "Uses the screen", text: "Is each size designed? On the big screen the space does something; on the phone it is a phone screen, not a narrow desktop." },
   { ask: "Loud and quiet", text: "Is there a clear order from loud to quiet, or does everything speak at the same volume? A grid of equal boxes is one volume." },
   { ask: "Finish", text: "Zoom in on one corner. Are the type, the lines, the icons and the pictures sharp, aligned and real? Any lone word on a line, any grey placeholder?" },
-  { ask: "Cover the name", text: "With the logo covered, could this be any other product? What in it comes from this subject alone?" },
-  { ask: "Take one away", text: "What could go without anyone missing it? Take it out, then look again." },
+  { ask: "Cover the name", text: "With the logo covered, could this be any other product? What in it comes from this subject alone? Then look at the product's other pages: no two of them lead with the same picture." },
+  { ask: "Take one away", text: "What could go without anyone missing it? Start with the largest line: if it would read the same every day, it is a tagline. Take it out, then look again." },
 ]
 
 /* ---------- Chrome ---------- */
@@ -294,6 +295,12 @@ function measure({ touch }) {
   if (filled.length && !filled.some(shown)) say("next", "look", "The main action is out of view, or under a bar, until someone scrolls.", filled.map((node) => short(node.textContent)))
   const together = filled.filter((node) => node.getBoundingClientRect().top < H && node.getBoundingClientRect().bottom > 0)
   if (together.length > 2) say("next", "look", `${together.length} filled buttons in one view, so none is the main one.`, together.map((node) => short(node.textContent)))
+
+  // What the lead pushed out: of what can be pressed in the page's own part, how much starts in the first view.
+  const own = document.querySelector("main, [role=main]") ?? document.body
+  const all = press.filter((node) => own.contains(node) && !node.closest("nav, header, footer, dialog, [role=dialog], [aria-hidden=true]") && node.getBoundingClientRect().width > 1)
+  const near = all.filter((node) => node.getBoundingClientRect().top + 24 < H)
+  if (!touch && all.length > 3 && all.length <= 24 && near.length < all.length * 0.75) say("reach", "look", `${near.length} of the ${all.length} things to press start in the first view. What leads may be pushing the rest down.`, all.filter((node) => !near.includes(node)).map((node) => short(node.getAttribute("aria-label") || node.textContent)))
 
   // One page, not pieces: how many different left edges the text starts on.
   const main = document.querySelector("main, [role=main]") ?? document.body
