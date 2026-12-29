@@ -157,6 +157,8 @@ async function worker() {
     }
     await page.waitForFunction(() => !document.querySelector(".h-dvh.invisible") && document.fonts.status === "loaded")
     await page.waitForTimeout(60)
+    // Words that fade in are read once they are in: halfway they look too faint.
+    await page.evaluate(() => Promise.race([Promise.allSettled(document.getAnimations().filter((one) => Number.isFinite(one.effect?.getComputedTiming().endTime)).map((one) => one.finished)), new Promise((done) => setTimeout(done, 2000))]).then(() => null))
     for (const theme of ["light", "dark"]) {
       if (theme === "dark") {
         await page.evaluate(() => document.documentElement.classList.replace("light", "dark") || document.documentElement.classList.add("dark"))
