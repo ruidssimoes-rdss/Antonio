@@ -88,7 +88,6 @@ if (lost.length) throw new Error(`places: ${lost.map(({ slug }) => slug).join(",
 const heads: Thing[] = [
   page("/catalogue", "Catalogue", "components", "home"),
   page("/get-started", "Get started", "install", "setup", "requirements", "commands", "credits", "licence", "license", "open source"),
-  page("/tinker", "Tinker", "try", "play", "lab", "sandbox", "playground", "combine"),
 ]
 
 // The groups' own pages. Each finds the words of the item it is named after.

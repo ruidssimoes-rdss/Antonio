@@ -1,5 +1,4 @@
-import { FileSearchIcon, FileTextIcon, TagIcon, TerminalIcon } from "@/components/icons"
-import { FileWarningIcon } from "@/components/site-icons"
+import { CircleAlertIcon, FileSearchIcon, FileTextIcon, TagIcon, TerminalIcon } from "@/components/icons"
 
 import {
   Trace,
@@ -34,7 +33,7 @@ function TraceDemo() {
         </TraceLine>
         <TraceLine status="error">
           <TraceIcon>
-            <FileWarningIcon />
+            <CircleAlertIcon />
           </TraceIcon>
           <TraceTitle>Peniche has no swell reading for Sat</TraceTitle>
         </TraceLine>
@@ -65,7 +64,7 @@ function TraceDemo() {
           <TraceCollapsibleTrigger>
             <TraceLine status="error">
               <TraceIcon>
-                <FileWarningIcon />
+                <CircleAlertIcon />
               </TraceIcon>
               <TraceTitle>Checked Peniche payouts, 1 issue</TraceTitle>
             </TraceLine>

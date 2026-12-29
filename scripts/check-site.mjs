@@ -115,8 +115,7 @@ try {
 async function routes() {
   const xml = await (await fetch(`${base}/sitemap.xml`)).text()
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
-  // Canvas is a tool of its own, outside the sitemap.
-  return [...new Set([...paths, "/canvas"])]
+  return [...new Set(paths)]
 }
 
 // Runs in the page: what the rules look at.
@@ -185,8 +184,7 @@ function probe() {
     if (!/fixed|sticky/.test(getComputedStyle(el).position) || !shown(el) || !frame(el) || el.tagName === "ASIDE" || !document.querySelector("[data-slot=app-shell-bar]:has(#site-tools)")) continue
     if (el.getBoundingClientRect().height > innerHeight / 5) problems.push(`something stays over the content: ${name(el)}`)
   }
-  // The Canvas opens on its own question: which page to start from.
-  if (location.pathname !== "/canvas" && [...document.querySelectorAll("[role=dialog]")].some((el) => shown(el) && frame(el))) problems.push("something is open before it is asked for")
+  if ([...document.querySelectorAll("[role=dialog]")].some((el) => shown(el) && frame(el))) problems.push("something is open before it is asked for")
 
   // Demos included.
   // Drawn on screen, read aloud or not (a Rating's stars are aria-hidden).
@@ -381,7 +379,7 @@ async function frameChecks() {
   await page.waitForURL(/\/foundations\/colour$/)
   await page.locator('aside nav a[href="/foundations/colour/surfaces"]').waitFor({ timeout: 3000 }).catch(() => problems.push("Colour opens its page but not its list"))
   // Out of the list, and still a page.
-  for (const path of ["/tinker", "/catalogue/combinations"]) if ((await open(path)) !== 200) problems.push(`${path} does not answer`)
+  if ((await open("/catalogue/combinations")) !== 200) problems.push("/catalogue/combinations does not answer")
 
   // The Icons page shows every icon António draws, and nothing else.
   await open("/foundations/icons/set")
@@ -421,7 +419,7 @@ async function frameChecks() {
   }
 
   // An unknown address: Empty and a way back, not the framework's page.
-  for (const path of ["/this-page-does-not-exist", "/library/nope", "/foundations/colour/nope", "/catalogue/nope"]) {
+  for (const path of ["/this-page-does-not-exist", "/tinker", "/canvas", "/library/nope", "/foundations/colour/nope", "/catalogue/nope"]) {
     const status = await open(path)
     if (status !== 404) problems.push(`${path} answers ${status}, not 404`)
     if (!(await page.locator("[data-slot=empty]").count())) problems.push(`${path} shows no Empty`)
@@ -456,19 +454,6 @@ async function frameChecks() {
   await settle(page)
   const after = await page.evaluate(() => scrollY)
   if (Math.abs(after - before) > 2) problems.push(`Back returns to ${after}px down the Catalogue, not ${before}px`)
-
-  // Canvas, on a phone: every button of its dock can be reached, and there is
-  // a way back.
-  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" })
-  const canvas = await phone.newPage()
-  await canvas.goto(`${base}/canvas`, { waitUntil: "load" })
-  await canvas.getByRole("button", { name: "List starter" }).click()
-  await settle(canvas)
-  for (const name of ["Add", "Zoom in"]) {
-    await canvas.getByRole("button", { name, exact: true }).click({ trial: true, timeout: 3000 }).catch(() => problems.push(`/canvas (phone): ${name} is out of reach`))
-  }
-  if (!(await canvas.locator('a[href="/catalogue"]:visible').count())) problems.push("/canvas has no way back to the site")
-  await phone.close()
 
   await context.close()
   return problems
