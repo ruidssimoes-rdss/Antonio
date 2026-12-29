@@ -68,7 +68,7 @@ const tasteRules: TasteRule[] = [
     number: 42,
     part: "Assembly",
     title: "The picture is the page",
-    rule: "A picture that leads runs to the edges of the window and the screen happens on it: the title, the next step and the navigation lie on the picture itself, clear of its subject. It is never a banner in a rounded box with the page starting under it. A smaller picture in a set stands free, with no frame and no box to hold it with its words: its name and one muted line are under it, and one short fact, such as a level, may lie on it as a frosted pill. Where words lie on a picture, a shade of the picture's own dark comes up behind them, never grey or black, and the words are in the light ink for pictures (`text-on-scrim`) by Day and Night. On a phone the picture runs under the clock to the top edge, with clear glass buttons on it and no bar (Glass Top).",
+    rule: "A picture that leads runs to the edges of the window and the screen happens on it: the title, the next step and the navigation lie on the picture itself, clear of its subject. It is never a banner in a rounded box with the page starting under it, and no other photograph lies on it (rule 52). A smaller picture in a set stands free, with no frame and no box to hold it with its words: its name and one muted line are under it, and one short fact, such as a level, may lie on it as a frosted pill. Where words lie on a picture, a shade of the picture's own dark comes up behind them, never grey or black, and the words are in the light ink for pictures (`text-on-scrim`) by Day and Night. On a phone the picture runs under the clock to the top edge, with clear glass buttons on it and no bar (Glass Top).",
     check: "What leads touches the edges of the window. 0 frames round a picture, 1 pill on one at most, 0 words over the thing it shows, and every word on it still reads at the lightest spot behind it.",
   },
   {
@@ -110,14 +110,14 @@ const tasteRules: TasteRule[] = [
     number: 49,
     part: "Assembly",
     title: "Made now, not only tidy",
-    rule: "Crisp is lines and spacing. Modern is light, material and depth, and a tidy screen without them looks years old. Use a real photograph or a rich painting, close up, with one direction of light and a dark side. Never a drawing of flat shapes, clip art, a cartoon, a patterned sky or an icon made large: when no good picture exists, find or make one before building, and note its licence. For a place or an object, look for a photograph from above or straight on with quiet areas in it: one good one can show every state, by lighting, dimming or marking parts of it. Let the few controls float over it on glass with a fine lit edge (Glass Nav for the places, Glass Top on a phone, Clear Panel for a list or a form), and keep the rest of the furniture out: a side list, a top row and a grid of boxes round the subject make any subject look like admin.",
+    rule: "Crisp is lines and spacing. Modern is light, material and depth, and a tidy screen without them looks years old. Use a real photograph or a rich painting, close up, with one direction of light and a dark side. Never a drawing of flat shapes, clip art, a cartoon, a patterned sky or an icon made large: when no good picture exists, find or make one before building, and note its licence. For one place or one object, look for a photograph from above or straight on with quiet areas in it: one good one can show every state, by lighting, dimming or marking parts of it. For several things, each with its own photograph, the page itself is plain (rule 52). Let the few controls float over it on glass with a fine lit edge (Glass Nav for the places, Glass Top on a phone, Clear Panel for a list or a form), and keep the rest of the furniture out: a side list, a top row and a grid of boxes round the subject make any subject look like admin.",
     check: "0 flat drawings. One light and a real dark are in the first window. Count what is only furniture (bars, side lists, boxes, dividers): 2 at most in an app of one to five places.",
   },
   {
     number: 50,
     part: "Assembly",
     title: "The subject does the work",
-    rule: "The best control is the thing itself. A room is a window of the building, a pot is its own photograph, a stop is its place on the street: pressing it opens it where it stands, and its state is something you see happen to it, such as a light that comes on when someone moves in. A list beside it says the same in words, for reading in order, and pointing at one lights up the other. Motion shows what changed, takes under a second and never plays for its own sake: the part that changed moves, the rest holds still, and with reduced motion it simply is in its new state.",
+    rule: "The best control is the thing itself. A room is a window of the building, a pot is its own photograph on a plain page, a stop is its place on the street: pressing it opens it where it stands, and its state is something you see happen to it, such as a light that comes on when someone moves in. A list beside it says the same in words, for reading in order, and pointing at one lights up the other. Motion shows what changed, takes under a second and never plays for its own sake: the part that changed moves, the rest holds still, and with reduced motion it simply is in its new state.",
     check: "Press the subject and it answers. Change something and the picture changes with it. 0 pictures that would look the same with no data.",
   },
   {
@@ -126,6 +126,13 @@ const tasteRules: TasteRule[] = [
     title: "Rows are held together",
     rule: "A list is never loose lines of text with space between them. Its rows share their columns: what the row is known by, its name over its facts, and on the right its time or money, each on one line down the list. A hairline parts the rows. When the list has groups, each group is a block with its heading on its own rows (Item Group `block` with Item Group Head), closer inside than between, and the last row ends inside the panel. A block of rows is a group, not a box in a box (rule 4).",
     check: "Follow each column down: one edge. Between two rows there is a line, and round each group a block or a rule. The last row is whole.",
+  },
+  {
+    number: 52,
+    part: "Assembly",
+    title: "Never a photograph on a photograph",
+    rule: "A screen has one of two things. Either one photograph is the page, and only words, lines and glass lie on it. Or there are several photographs, and each stands whole, in its own light, on a plain page. Never both: a picture laid on a picture looks pasted on, cut out or framed, however good the two are. Do not cut a thing out of its photograph to put it somewhere else, since its own light and ground are what make it look real. With many things to show, those that matter now are large and the rest are small under them (Shelf), and one that is away fades where it stands. A row's small picture lies on the page or on a panel, never straight on a scene.",
+    check: "0 photographs with another photograph behind them, 0 things cut out of their own picture.",
   },
   {
     number: 14,

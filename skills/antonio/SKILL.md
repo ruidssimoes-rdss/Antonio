@@ -31,8 +31,8 @@ Experimental pieces exist too: they install and work, but no real screen uses th
 Pieces are the small part. What makes a screen good is how they come together, and that shows only when you look at it. Work through these eight steps in order, every time. For a page of a small site, follow the site steps under Taste instead:
 
 1. Name the screen's job in one line, such as "chase what is unpaid today" (rule 1). Pick its mood below, and write one sentence that says what leads, without the name of a piece (rule 39).
-2. Find the picture first. Look through what the product owns, then find a photograph or a rich painting of its real subject, close up, with one light and a dark side (rules 41 and 49). Download it into `public`, note where it came from and its licence, and open it to see where its quiet areas are before you place a word. Never draw the subject from flat shapes instead.
-3. Choose the frame by the number of places, not by habit. One to five places: the picture is the page, with Glass Nav and one Clear Panel or the subject's own strips over it, in the app's own layout. More places, or tables worked through all day: App Shell, from the closest pattern (https://www.antonio-ui.com/patterns.md lists them) and its starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`). App Shell fills its parent, so the parent needs a height (`<div className="h-svh">`): without one its scrolling breaks. An app's own look goes in the app's own files; the pieces keep their behaviour.
+2. Find the picture first. Look through what the product owns, then find a photograph or a rich painting of its real subject, close up, with one light and a dark side (rules 41 and 49). Download it into `public`, note where it came from and its licence, and open it to see where its quiet areas are before you place a word. Never draw the subject from flat shapes instead. One subject: one photograph is the page. Several things with a photograph each: keep every photograph whole and stand them on a plain page, the ones that matter now large (rule 52). Never lay one on another.
+3. Choose the frame by the number of places, not by habit. One to five places: the picture is the page (or, with a photograph for each thing, a plain page of them), with Glass Nav and one Clear Panel or the subject's own strips over it, in the app's own layout. More places, or tables worked through all day: App Shell, from the closest pattern (https://www.antonio-ui.com/patterns.md lists them) and its starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`). App Shell fills its parent, so the parent needs a height (`<div className="h-svh">`): without one its scrolling breaks. An app's own look goes in the app's own files; the pieces keep their behaviour.
 4. In App Shell, keep one skeleton on every page: the top row, the page's name only in the breadcrumb, only buttons in the top row, one gutter, sections 40px apart (rule 13), thin rules between sections and never a box inside a box (rule 4). A picture that is the page has no top row and no breadcrumb. On a phone and a tablet it has Glass Top: Back or the app's mark at the start, one action or two at the end, and between them the page's name once its title has scrolled away.
 5. Stick to the limits in the rules: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows.
 6. Build it twice: test with worst-case data, phone width, and Day and Night (rule 12). Then check every rule, the taste rules below included, before you call it done.
@@ -67,7 +67,7 @@ They open the app to see what is going on and what comes next.
 
 There is one thing to do here, and it is worth getting ready for: an exam, a call, a delivery.
 
-- Leads: A photograph of the moment itself, close up and well lit, with the real object lying on it: the exam paper, the ticket, the route.
+- Leads: A photograph of the moment itself, close up and well lit, with the real object on it, set in type and lines and never a second photograph: the exam paper, the ticket, the route.
 - With room: The picture runs to the edges of the window and holds the title and the one filled button. When there are up to six things to pick, each is a strip of the window with its own photograph: the open one is wide, the rest are narrow and named, and pressing one opens it. With more, they stand in columns under the picture, all named in the first window: someone may have come for the third one.
 - On a phone: The strips lie across, the open one tall. The object keeps its size, the words come under it on the picture's own dark, and the button is in view.
 - Quiet: The other choices: names and one fact each, on hairlines.
@@ -82,7 +82,7 @@ They choose one from many: chapters, books, rooms, products.
 - With room: The lead takes two columns and two rows of the first group. Every group after it is one row that runs off the window's edge.
 - On a phone: The lead runs edge to edge, then two in a row. Later groups scroll sideways.
 - Quiet: Name and one muted line under each picture. The filters sit at the title's end.
-- Leave out: A frame round each picture, a badge printed on it, "Not started" on everything not started.
+- Leave out: A photograph behind the pictures, a frame round each one, a badge printed on it, "Not started" on everything not started.
 - Start from: Media Slot, with Card Strip for the rows.
 
 ### Desk
@@ -91,7 +91,7 @@ They work through a list all day: students, invoices, bookings.
 
 - Leads: What the list has to say, as one sentence at the display size: how many there are, then in muted how many need them.
 - With room: The table at full width with rows of two lines and a face or a picture where there is one. Who needs something is the first group, with its reason in the group's head.
-- On a phone: The number and its faces on the picture, the list as a sheet under it. The page's action is the round button in the bar.
+- On a phone: The number on the picture, the list with its faces as a sheet under it. The page's action is the round button in the bar.
 - Quiet: Every column but the first and the figure the job is about.
 - Leave out: A status on every row, a column that says the same all the way down, a page of eight rows over half an empty window.
 - Start from: `starter-list`.
@@ -164,7 +164,7 @@ They see the product for the first time: a site's first page, a sign in, an empt
 
 ## Taste
 
-The composition rules keep a screen from carrying too much. These 38 keep it from looking assembled: how the pieces become one screen, how type, surfaces and space are set on every screen, how a small site is composed, and what a screen says and does when it is used. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.
+The composition rules keep a screen from carrying too much. These 39 keep it from looking assembled: how the pieces become one screen, how type, surfaces and space are set on every screen, how a small site is composed, and what a screen says and does when it is used. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.
 
 ### Assembly
 
@@ -190,7 +190,7 @@ Check: With the logo covered, someone names the subject from the first window.
 
 #### 42. The picture is the page
 
-A picture that leads runs to the edges of the window and the screen happens on it: the title, the next step and the navigation lie on the picture itself, clear of its subject. It is never a banner in a rounded box with the page starting under it. A smaller picture in a set stands free, with no frame and no box to hold it with its words: its name and one muted line are under it, and one short fact, such as a level, may lie on it as a frosted pill. Where words lie on a picture, a shade of the picture's own dark comes up behind them, never grey or black, and the words are in the light ink for pictures (`text-on-scrim`) by Day and Night. On a phone the picture runs under the clock to the top edge, with clear glass buttons on it and no bar (Glass Top).
+A picture that leads runs to the edges of the window and the screen happens on it: the title, the next step and the navigation lie on the picture itself, clear of its subject. It is never a banner in a rounded box with the page starting under it, and no other photograph lies on it (rule 52). A smaller picture in a set stands free, with no frame and no box to hold it with its words: its name and one muted line are under it, and one short fact, such as a level, may lie on it as a frosted pill. Where words lie on a picture, a shade of the picture's own dark comes up behind them, never grey or black, and the words are in the light ink for pictures (`text-on-scrim`) by Day and Night. On a phone the picture runs under the clock to the top edge, with clear glass buttons on it and no bar (Glass Top).
 
 Check: What leads touches the edges of the window. 0 frames round a picture, 1 pill on one at most, 0 words over the thing it shows, and every word on it still reads at the lightest spot behind it.
 
@@ -226,13 +226,13 @@ Check: Two pages laid over each other share the left edge, the title's place and
 
 #### 49. Made now, not only tidy
 
-Crisp is lines and spacing. Modern is light, material and depth, and a tidy screen without them looks years old. Use a real photograph or a rich painting, close up, with one direction of light and a dark side. Never a drawing of flat shapes, clip art, a cartoon, a patterned sky or an icon made large: when no good picture exists, find or make one before building, and note its licence. For a place or an object, look for a photograph from above or straight on with quiet areas in it: one good one can show every state, by lighting, dimming or marking parts of it. Let the few controls float over it on glass with a fine lit edge (Glass Nav for the places, Glass Top on a phone, Clear Panel for a list or a form), and keep the rest of the furniture out: a side list, a top row and a grid of boxes round the subject make any subject look like admin.
+Crisp is lines and spacing. Modern is light, material and depth, and a tidy screen without them looks years old. Use a real photograph or a rich painting, close up, with one direction of light and a dark side. Never a drawing of flat shapes, clip art, a cartoon, a patterned sky or an icon made large: when no good picture exists, find or make one before building, and note its licence. For one place or one object, look for a photograph from above or straight on with quiet areas in it: one good one can show every state, by lighting, dimming or marking parts of it. For several things, each with its own photograph, the page itself is plain (rule 52). Let the few controls float over it on glass with a fine lit edge (Glass Nav for the places, Glass Top on a phone, Clear Panel for a list or a form), and keep the rest of the furniture out: a side list, a top row and a grid of boxes round the subject make any subject look like admin.
 
 Check: 0 flat drawings. One light and a real dark are in the first window. Count what is only furniture (bars, side lists, boxes, dividers): 2 at most in an app of one to five places.
 
 #### 50. The subject does the work
 
-The best control is the thing itself. A room is a window of the building, a pot is its own photograph, a stop is its place on the street: pressing it opens it where it stands, and its state is something you see happen to it, such as a light that comes on when someone moves in. A list beside it says the same in words, for reading in order, and pointing at one lights up the other. Motion shows what changed, takes under a second and never plays for its own sake: the part that changed moves, the rest holds still, and with reduced motion it simply is in its new state.
+The best control is the thing itself. A room is a window of the building, a pot is its own photograph on a plain page, a stop is its place on the street: pressing it opens it where it stands, and its state is something you see happen to it, such as a light that comes on when someone moves in. A list beside it says the same in words, for reading in order, and pointing at one lights up the other. Motion shows what changed, takes under a second and never plays for its own sake: the part that changed moves, the rest holds still, and with reduced motion it simply is in its new state.
 
 Check: Press the subject and it answers. Change something and the picture changes with it. 0 pictures that would look the same with no data.
 
@@ -241,6 +241,12 @@ Check: Press the subject and it answers. Change something and the picture change
 A list is never loose lines of text with space between them. Its rows share their columns: what the row is known by, its name over its facts, and on the right its time or money, each on one line down the list. A hairline parts the rows. When the list has groups, each group is a block with its heading on its own rows (Item Group `block` with Item Group Head), closer inside than between, and the last row ends inside the panel. A block of rows is a group, not a box in a box (rule 4).
 
 Check: Follow each column down: one edge. Between two rows there is a line, and round each group a block or a rule. The last row is whole.
+
+#### 52. Never a photograph on a photograph
+
+A screen has one of two things. Either one photograph is the page, and only words, lines and glass lie on it. Or there are several photographs, and each stands whole, in its own light, on a plain page. Never both: a picture laid on a picture looks pasted on, cut out or framed, however good the two are. Do not cut a thing out of its photograph to put it somewhere else, since its own light and ground are what make it look real. With many things to show, those that matter now are large and the rest are small under them (Shelf), and one that is away fades where it stands. A row's small picture lies on the page or on a panel, never straight on a scene.
+
+Check: 0 photographs with another photograph behind them, 0 things cut out of their own picture.
 
 ### Type and surface
 
@@ -484,7 +490,7 @@ Say what was needed, where, and the closest piece. Do not build a custom version
 - [ ] The last `npx antonio-ui look` was run after the last change, its picture was opened, and all eleven answers are yes. Say in the reply what leads and what you changed after looking.
 - [ ] Every bit of UI is an António piece or block, or composes them.
 - [ ] Every screen passes the 13 composition rules, checked with worst data.
-- [ ] Every screen and page passes the taste rules (14 to 51): something leads, the picture is the page, a shared fact is said once, every size is designed, no size off the ladder, ink first, one signal per box, one display per page, on a site the narrow column, two-tone headings, one beat and one action, and an index shows each thing on one cloth card, each fact shows once, buttons name their action, nothing jumps, one window at a time, and a view survives a refresh.
+- [ ] Every screen and page passes the taste rules (14 to 52): something leads, the picture is the page, a shared fact is said once, every size is designed, no size off the ladder, ink first, one signal per box, one display per page, on a site the narrow column, two-tone headings, one beat and one action, and an index shows each thing on one cloth card, each fact shows once, buttons name their action, nothing jumps, one window at a time, and a view survives a refresh.
 - [ ] No new colours, sizes, radii or shadows outside brand.css.
 - [ ] Checked in Day and in Night.
 - [ ] No em or en dashes in anything written.

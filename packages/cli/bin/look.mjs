@@ -34,7 +34,7 @@ export const questions = [
   { ask: "Loud and quiet", text: "Is there a clear order from loud to quiet, or does everything speak at the same volume? A grid of equal boxes is one volume." },
   { ask: "Finish", text: "Zoom in on one corner. Are the type, the lines, the icons and the pictures sharp, aligned and real? Any lone word on a line, any grey placeholder?" },
   { ask: "Cover the name", text: "With the logo covered, could this be any other product? What in it comes from this subject alone? Then look at the product's other pages: no two of them lead with the same picture." },
-  { ask: "Made now", text: "Put it next to an app you admire this year. Is there real light, depth and a dark side in it, or flat shapes, thin lines and boxes? Could the picture run to the edges, and could the controls float on it? Tidy is not enough." },
+  { ask: "Made now", text: "Put it next to an app you admire this year. Is there real light, depth and a dark side in it, or flat shapes, thin lines and boxes? If one picture leads, could it run to the edges, with the controls floating on it? Does any photograph lie on another one? Tidy is not enough." },
   { ask: "Take one away", text: "What could go without anyone missing it? Start with the largest line: if it would read the same every day, it is a tagline. Take it out, then look again." },
 ]
 
@@ -419,6 +419,30 @@ function measure({ touch }) {
   // Night: never pure black, never glaring.
   const ground = behind(document.body)
   if (document.documentElement.classList.contains("dark") && ground && ground.slice(0, 3).every((v) => v < 4)) say("night", "break", "The page is pure black at Night.")
+
+  // A photograph laid on another photograph. Glass or a solid panel between
+  // the two holds the small one, and a round face is a person, not a picture.
+  const photo = (node) => {
+    if (node.tagName === "IMG") return !/\.svg(\?|$)|^data:image\/svg/i.test(node.currentSrc || node.src)
+    if (node.tagName === "VIDEO") return true
+    const { backgroundImage, backgroundRepeat, backgroundSize } = getComputedStyle(node)
+    return backgroundImage.includes("url(") && !/\.svg|data:image\/svg/i.test(backgroundImage) && (backgroundRepeat === "no-repeat" || backgroundSize === "cover")
+  }
+  const photos = [...document.querySelectorAll("body, body *")].filter((node) => photo(node) && seen(node)).map((node) => ({ node, box: node.getBoundingClientRect() })).filter(({ box }) => box.width >= 48 && box.height >= 48 && box.top < H * 2 && box.bottom > 0)
+  const screens = (node, until) => {
+    for (let at = node.parentElement; at && !at.contains(until); at = at.parentElement) {
+      const style = getComputedStyle(at)
+      if (colour(style.backgroundColor)[3] > 0.5 || (style.backdropFilter && style.backdropFilter !== "none")) return true
+    }
+    return false
+  }
+  const laid = photos.filter(({ node, box }) => {
+    const round = [node, node.parentElement].some((one) => one && (parseFloat(getComputedStyle(one).borderTopLeftRadius) >= box.width / 2 || getComputedStyle(one).borderTopLeftRadius === "50%"))
+    if (round) return false
+    const [x, y] = [box.left + box.width / 2, box.top + box.height / 2]
+    return photos.some((under) => under.node !== node && !node.contains(under.node) && under.box.width * under.box.height > box.width * box.height * 1.5 && under.box.left < x && under.box.right > x && under.box.top < y && under.box.bottom > y && !screens(node, under.node))
+  })
+  if (laid.length) say("pasted", "look", `${laid.length} ${laid.length === 1 ? "photograph lies" : "photographs lie"} on top of another photograph. Let one be the page, or stand them all on a plain one.`, laid.map(({ node }) => short(node.alt || node.closest("button, a, figure, li")?.textContent || "") || (node.currentSrc || "").split("/").pop() || "picture"))
 
   // Pictures that did not load, and text left over from a template.
   const broken = [...document.images].filter((image) => image.complete && !image.naturalWidth && seen(image))

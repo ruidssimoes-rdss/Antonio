@@ -37,7 +37,7 @@ const moods: Mood[] = [
   {
     name: "Scene",
     when: "There is one thing to do here, and it is worth getting ready for: an exam, a call, a delivery.",
-    leads: "A photograph of the moment itself, close up and well lit, with the real object lying on it: the exam paper, the ticket, the route.",
+    leads: "A photograph of the moment itself, close up and well lit, with the real object on it, set in type and lines and never a second photograph: the exam paper, the ticket, the route.",
     large: "The picture runs to the edges of the window and holds the title and the one filled button. When there are up to six things to pick, each is a strip of the window with its own photograph: the open one is wide, the rest are narrow and named, and pressing one opens it. With more, they stand in columns under the picture, all named in the first window: someone may have come for the third one.",
     phone: "The strips lie across, the open one tall. The object keeps its size, the words come under it on the picture's own dark, and the button is in view.",
     quiet: "The other choices: names and one fact each, on hairlines.",
@@ -51,7 +51,7 @@ const moods: Mood[] = [
     large: "The lead takes two columns and two rows of the first group. Every group after it is one row that runs off the window's edge.",
     phone: "The lead runs edge to edge, then two in a row. Later groups scroll sideways.",
     quiet: "Name and one muted line under each picture. The filters sit at the title's end.",
-    out: "A frame round each picture, a badge printed on it, \"Not started\" on everything not started.",
+    out: "A photograph behind the pictures, a frame round each one, a badge printed on it, \"Not started\" on everything not started.",
     start: "Media Slot, with Card Strip for the rows",
   },
   {
@@ -59,7 +59,7 @@ const moods: Mood[] = [
     when: "They work through a list all day: students, invoices, bookings.",
     leads: "What the list has to say, as one sentence at the display size: how many there are, then in muted how many need them.",
     large: "The table at full width with rows of two lines and a face or a picture where there is one. Who needs something is the first group, with its reason in the group's head.",
-    phone: "The number and its faces on the picture, the list as a sheet under it. The page's action is the round button in the bar.",
+    phone: "The number on the picture, the list with its faces as a sheet under it. The page's action is the round button in the bar.",
     quiet: "Every column but the first and the figure the job is about.",
     out: "A status on every row, a column that says the same all the way down, a page of eight rows over half an empty window.",
     start: "`starter-list`",

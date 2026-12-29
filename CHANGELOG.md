@@ -9,7 +9,7 @@ What changed in António, one entry per release, newest first. Small fixes and c
 ### New
 
 - **Moods**: ten kinds of screen (Today, Scene, Shelf, Desk, Record, Task, Paper, Sitting, Talk, Welcome), each with what leads, how it uses a large screen and a phone, what stays quiet and what to leave out.
-- **Assembly rules, 39 to 47 and 49 to 51**: how pieces become one screen. Something leads, look before you show it, one thing only this product has, the picture is the page, three volumes, every size designed, a shared fact said once, the next step in sight, pages are family, made now and not only tidy, the subject does the work, rows are held together.
+- **Assembly rules, 39 to 47 and 49 to 52**: how pieces become one screen. Something leads, look before you show it, one thing only this product has, the picture is the page, three volumes, every size designed, a shared fact said once, the next step in sight, pages are family, made now and not only tidy, the subject does the work, rows are held together, never a photograph on a photograph.
 - **Item Group, `variant="block"`**: a group of rows in one quiet fill, with a hairline between rows. Item Group Head names the group and counts it. Item Media `tile` puts a number or a letter in a column of its own, and shows a dashed place when it is empty.
 - **Glass Nav**: three to five places on a bar of glass that floats over the page, light by Day and dark by Night. The open place shows its name on a pill that glides to the next one. On a phone, a finger slid along the bar opens each name. Glass Button and Glass Bar carry the same glass.
 - **`--float-corner`**: one corner for every control that floats (Glass Nav, Glass Top, a course's dock). `14px` by default; `999px` makes them round.
