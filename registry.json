@@ -1829,6 +1829,9 @@
       "dependencies": [
         "cn@^0.5.2"
       ],
+      "registryDependencies": [
+        "@antonio/tooltip"
+      ],
       "files": [
         {
           "path": "src/components/ui/glass-top.tsx",

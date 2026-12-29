@@ -3,9 +3,10 @@
 import * as React from "react"
 import { cn } from "cn"
 
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 // Glass Top: the top of a page on a phone and a tablet with no bar across it.
-// Clear glass buttons float over the page: one round button at the start (the
+// Clear glass buttons float over the page: one button at the start (the
 // app's mark, or back), one group at the end. In the middle, a capsule names
 // where you are, and only once the page's own title has gone up out of view:
 // until then it holds the tag (a level, a kind), or is not there. Press it to
@@ -23,7 +24,10 @@ import { cn } from "cn"
 // In a page that scrolls inside a box of its own, pass that box as scroller and
 // put both in one relative parent.
 //
-// ClearButton is one round control in the same glass, ClearGroup a capsule
+// On a desktop it can stand behind a Glass Nav: the mark at one end, the actions
+// at the other, and the same fade under all three.
+//
+// ClearButton is one control in the same glass, ClearGroup a capsule
 // for two or three. ClearPanel is a sheet of it for words over a picture: more
 // solid, so text reads at the lightest spot, and it follows Day and Night.
 
@@ -37,14 +41,23 @@ function ClearButton({ label, render, className, children, ...props }: Omit<Reac
     press,
     "size-11 shrink-0 justify-center rounded-nav hover:bg-clear-hover active:scale-94 [&_svg]:size-5.5",
     // In a group the group is the glass.
-    "in-data-[slot=clear-group]:w-12 in-data-[slot=clear-group]:bg-transparent in-data-[slot=clear-group]:shadow-none in-data-[slot=clear-group]:backdrop-blur-none in-data-[slot=clear-group]:hover:bg-clear-ink/6",
+    "in-data-[slot=clear-group]:w-12 in-data-[slot=clear-group]:bg-transparent in-data-[slot=clear-group]:shadow-none in-data-[slot=clear-group]:backdrop-filter-none in-data-[slot=clear-group]:hover:bg-clear-ink/6",
     className
   )
-  if (render) return React.cloneElement(render, { "data-slot": "clear-button", "aria-label": label, className: look, children, ...props } as object)
-  return (
+  const control = render ? (
+    React.cloneElement(render, { "data-slot": "clear-button", "aria-label": label, className: look, children, ...props } as object)
+  ) : (
     <button type="button" data-slot="clear-button" aria-label={label} className={look} {...props}>
       {children}
     </button>
+  )
+  return (
+    <Tooltip>
+      <TooltipTrigger render={control} />
+      <TooltipContent side="bottom" sideOffset={8}>
+        {label}
+      </TooltipContent>
+    </Tooltip>
   )
 }
 

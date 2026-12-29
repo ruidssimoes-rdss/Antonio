@@ -16,7 +16,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // Names stay findable: a tooltip with a pointer, and on touch a finger that
 // slides along the bar opens each name in turn and goes where it is lifted.
 //
-// GlassButton is one round control in the same glass (Search, a menu), and
+// GlassButton is one control in the same glass (Search, a menu), and
 // GlassBar the bare material, for a bar of an app's own controls.
 
 const glass = "glass-lit relative isolate flex items-center bg-nav text-nav-text shadow-nav backdrop-blur-xl backdrop-saturate-180"

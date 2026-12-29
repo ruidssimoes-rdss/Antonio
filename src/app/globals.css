@@ -1213,8 +1213,8 @@
   --scrim: rgb(0 0 0 / 40%);
   /* Words over a picture on a shade (Media Slot's caption): white in both themes. */
   --on-scrim: #ffffff;
-  /* The corner of every control that floats: round. 14px is the squarer look. */
-  --float-corner: 999px;
+  /* The corner of every control that floats. 999px makes them round. */
+  --float-corner: 14px;
   /* Glass Nav: light glass by Day, smoked by Night, solid enough to read over
      any picture. The place you are in is the opposite tone. */
   --nav-glass: rgb(255 255 255 / 76%);
@@ -1368,14 +1368,14 @@
   --range: #cccccc;
   --scrim: rgb(5 5 5 / 60%);
   --on-scrim: #ffffff;
-  --nav-glass: rgb(74 71 69 / 62%);
+  --nav-glass: rgb(58 55 53 / 68%);
   --nav-glass-hover: rgb(92 88 86 / 72%);
   --nav-text: #ffffff;
   --nav-pill: #f1efed;
   --nav-ink: #2a2624;
   --nav-shadow: 0 0 0 0.5px rgb(5 5 5 / 30%), 0 1px 2px rgb(5 5 5 / 14%), 0 10px 28px -6px rgb(5 5 5 / 28%);
-  --clear-glass: rgb(38 36 35 / 56%);
-  --clear-glass-hover: rgb(58 55 53 / 72%);
+  --clear-glass: rgb(54 51 49 / 60%);
+  --clear-glass-hover: rgb(74 70 68 / 76%);
   --clear-ink: #f4f2f0;
   --clear-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 20%), 0 3px 12px -3px rgb(5 5 5 / 24%);
   /* The ground a picture fades into at its foot, under white words. */

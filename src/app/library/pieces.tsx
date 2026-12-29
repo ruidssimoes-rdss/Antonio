@@ -4983,7 +4983,7 @@ import { ClearButton, GlassTop } from "@/components/ui/glass-top"
   }
 />`,
     use: [
-      "For a phone and a tablet. A desktop has room for its own top row or Glass Nav.",
+      "Made for a phone and a tablet. On a desktop it stands behind Glass Nav: the mark at one end, the actions at the other, no capsule.",
       "On a main page: the app's mark at the start, two or three actions in a Clear Group at the end, and no capsule, since the title is in the page.",
       "Inside something: Back at the start, one action at the end, and title, so the page says its name while you read.",
       "A picture that leads runs under it to the top edge. The fade comes only once the page has scrolled.",
