@@ -1,7 +1,6 @@
 // The numbers António's rules rest on, in one place. The check command
-// (antonio-ui check) reads them to judge an app's code, and Canvas reads
-// them to measure a page as it is drawn, so the two can never disagree.
-// scripts/canvas.mjs holds them against the theme (src/app/globals.css)
+// (antonio-ui check) reads them to judge an app's code, and
+// scripts/check-numbers.mjs holds them against the theme (src/app/globals.css)
 // on every lint. No dependencies.
 
 // Spacing: the steps padding, margins and gaps may take, as class steps

@@ -23,8 +23,21 @@ What changed in António, one entry per release, newest first. Small fixes and c
 - **List starter**: one large line says how many students there are and how many wait. Those who wait are the first group, so no row carries a status.
 - **Detail and Settings starters**: they use the width of a desktop. One line says how long there is and how much is left, with the record, its tasks and its history side by side. Every settings section is in the first window.
 - **App Shell**: `AppShellLead`, `AppShellColumns` and `AppShellColumn` put a page together on a desktop.
+- **Course Frame and Intro Card**: the course's dock and the card's back button take `--float-corner`, so they go from round to `14px` corners.
 - **Rule 10**: a checklist may repeat its ticks down a column, since ticking is the job there.
 - **Rules 13, 15 and 18**: one line or figure may lead a page in an app at the display size.
+
+## 6.15.3
+
+29 December 2026
+
+### Removed
+
+- **Tinker and Canvas**: `/tinker` and `/canvas` are gone from the site, with the button that opened a piece in Tinker. The pieces and ready screens are unchanged.
+
+### Fixed
+
+- **Attachment, Toggle Group, Trace**: the examples use only icons that come with António, so their code runs once copied.
 
 ## 6.15.2
 
@@ -770,7 +783,6 @@ Reading and Learning now share one page: a book page with a real type scale, ink
 - **App Shell**: The panel is lifted off the frame by one soft shadow in Day instead of a hairline; in Night it is `#131313` with its edge and a 4% top light. The sidebar look's breadcrumb is plain text, with no fill or edge. New `navScroll="section"` keeps every section's row in place and scrolls the open section's pages between them; `"list"`, the default, scrolls the whole tree as before.
 - **Text**: `variant="quiet"` is 12px in the secondary grey.
 - **Button**: The demo opens on the Default size.
-
 
 12 December 2026
 

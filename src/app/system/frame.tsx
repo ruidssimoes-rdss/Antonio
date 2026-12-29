@@ -7,7 +7,7 @@ import { cn } from "cn"
 
 import { PageTransition } from "@/app/page-transition"
 import { AntonioMark } from "@/components/antonio-mark"
-import { AppShell, appShellListRow, type AppShellNavItem } from "@/components/ui/app-shell"
+import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import type { CatalogueRow } from "@/catalogue"
 
@@ -31,9 +31,6 @@ function groupsOf(places: Place[]): Group[] {
     ...places.filter(({ name }) => name === "Patterns" || name === "Packs").map(({ href, name, things }) => ({ href, name, rows: things })),
   ]
 }
-
-// A row of the list, for Tinker's own rows: App Shell's, at both its sizes.
-const row = cn(appShellListRow, "min-h-11 site-md lg:min-h-7 lg:site-sm")
 
 const numbers = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
 
@@ -97,10 +94,9 @@ function Frame({ heads, places, overviews, rows, totals, children }: { heads: Th
   const [searching, setSearching] = useState(false)
   useSearchKey(setSearching)
   const groups = groupsOf(places)
-  const tinker = pathname === "/tinker"
-  // Tinker and Combinations are reached from the Catalogue and Search, and
-  // are not in the list.
-  const nav = navOf(heads.filter(({ href }) => href !== "/tinker"), groups.filter(({ href }) => href !== "/catalogue/combinations"), pathname)
+  // Combinations are reached from the Catalogue and Search, and are not in
+  // the list.
+  const nav = navOf(heads, groups.filter(({ href }) => href !== "/catalogue/combinations"), pathname)
   return (
     <>
       <AppShell
@@ -125,8 +121,6 @@ function Frame({ heads, places, overviews, rows, totals, children }: { heads: Th
               MIT licence
             </p>
           ),
-          // Tinker puts its own list here: what can be clicked onto its page.
-          content: tinker ? <div id="site-list" className="mt-2 flex min-h-0 flex-1 flex-col" /> : undefined,
         }}
         trail={trailOf(heads, groups, pathname).map(({ href, name }) => ({ label: name, href }))}
         // A page puts its own tools here (tools.tsx).
@@ -140,7 +134,7 @@ function Frame({ heads, places, overviews, rows, totals, children }: { heads: Th
         <SearchContext value={() => setSearching(true)}>
           <PageTransition key={pathname}>
             {/* The first of the page is 67 under the bar, 59 on a phone. */}
-            <div data-page-content="" className={tinker ? "max-lg:-mt-1.25 lg:pt-0.75" : "px-4 pt-14.75 pb-16 lg:px-8 lg:pt-16.75 2xl:pt-20.75 2xl:pb-20"}>
+            <div data-page-content="" className="px-4 pt-14.75 pb-16 lg:px-8 lg:pt-16.75 2xl:pt-20.75 2xl:pb-20">
               {children}
             </div>
           </PageTransition>
@@ -151,5 +145,5 @@ function Frame({ heads, places, overviews, rows, totals, children }: { heads: Th
   )
 }
 
-export { Frame, row }
+export { Frame }
 export type { Totals }

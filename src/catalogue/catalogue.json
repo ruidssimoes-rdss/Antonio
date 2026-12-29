@@ -256,8 +256,7 @@
     "reading-app/exames/[id]",
     "reading-app/home",
     "site/patterns/list",
-    "site/patterns/record",
-    "site/tinker"
+    "site/patterns/record"
    ],
    "requiresTokens": [],
    "size": 941,
@@ -393,8 +392,7 @@
    "usedBy": [
     "site/blocks/compose",
     "site/motion",
-    "site/system",
-    "site/tinker"
+    "site/system"
    ],
    "requiresTokens": [
     "--duration-move",
@@ -599,7 +597,6 @@
     "reading-app/exames/[id]",
     "reading-app/guia",
     "reading-app/home",
-    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -833,7 +830,6 @@
     "reading-app/exames/[id]",
     "reading-app/guia",
     "reading-app/home",
-    "site/canvas/frame",
     "site/library",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -846,8 +842,7 @@
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
     "site/shell",
-    "site/system",
-    "site/tinker"
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 906,
@@ -990,8 +985,7 @@
     "site/patterns/no-results",
     "site/patterns/overview",
     "site/patterns/record",
-    "site/shell",
-    "site/tinker"
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 1419,
@@ -1121,7 +1115,6 @@
     "reading-app/exames/[id]",
     "reading-app/guia",
     "reading-app/home",
-    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -1717,8 +1710,6 @@
     "reading-app/privacidade",
     "reading-app/termos",
     "site/blocks/compose",
-    "site/canvas",
-    "site/canvas/frame",
     "site/foundations",
     "site/get-started",
     "site/landing",
@@ -1736,8 +1727,7 @@
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
     "site/shell",
-    "site/system",
-    "site/tinker"
+    "site/system"
    ],
    "requiresTokens": [
     "--radius-md",
@@ -1981,8 +1971,7 @@
     "site/patterns/list",
     "site/patterns/overview",
     "site/patterns/record",
-    "site/patterns/settings",
-    "site/tinker"
+    "site/patterns/settings"
    ],
    "requiresTokens": [
     "--box-clip",
@@ -2106,8 +2095,7 @@
     "finance-app/invoices",
     "site/patterns/list",
     "site/patterns/overview",
-    "site/patterns/record",
-    "site/tinker"
+    "site/patterns/record"
    ],
    "requiresTokens": [
     "--background",
@@ -2182,8 +2170,7 @@
     "site/patterns/list",
     "site/patterns/overview",
     "site/patterns/record",
-    "site/shell",
-    "site/tinker"
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 1162,
@@ -2490,8 +2477,6 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
-    "site/canvas",
-    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -2625,7 +2610,6 @@
     "reading-app/exames/[id]",
     "reading-app/guia",
     "reading-app/home",
-    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -2738,8 +2722,7 @@
    ],
    "usedBy": [
     "site/blocks/compose",
-    "site/system",
-    "site/tinker"
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 1413,
@@ -3249,8 +3232,6 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
-    "site/canvas",
-    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -3262,8 +3243,7 @@
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
     "site/shell",
-    "site/system",
-    "site/tinker"
+    "site/system"
    ],
    "requiresTokens": [
     "--text-section",
@@ -3763,8 +3743,7 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell",
-    "site/tinker"
+    "site/shell"
    ],
    "requiresTokens": [
     "--background",
@@ -4220,7 +4199,6 @@
     "reading-app/exames/[id]",
     "reading-app/guia",
     "reading-app/home",
-    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -4493,8 +4471,7 @@
     }
    ],
    "usedBy": [
-    "site/blocks/compose",
-    "site/tinker"
+    "site/blocks/compose"
    ],
    "requiresTokens": [],
    "synonyms": []
@@ -4839,8 +4816,6 @@
     "reading-app/guia",
     "reading-app/home",
     "site/blocks/compose",
-    "site/canvas",
-    "site/canvas/frame",
     "site/foundations",
     "site/library",
     "site/patterns/document-check",
@@ -4855,8 +4830,7 @@
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
     "site/shell",
-    "site/system",
-    "site/tinker"
+    "site/system"
    ],
    "requiresTokens": [
     "--size-control"
@@ -5039,8 +5013,6 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
-    "site/canvas",
-    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -5053,8 +5025,7 @@
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
     "site/shell",
-    "site/system",
-    "site/tinker"
+    "site/system"
    ],
    "requiresTokens": [
     "--size-control"
@@ -5255,8 +5226,7 @@
     "site/patterns/overview",
     "site/patterns/record",
     "site/patterns/review-agent-work",
-    "site/shell",
-    "site/tinker"
+    "site/shell"
    ],
    "requiresTokens": [
     "--size-row",
@@ -5340,8 +5310,6 @@
     "reading-app/exames/[id]",
     "reading-app/guia",
     "reading-app/home",
-    "site/canvas",
-    "site/canvas/frame",
     "site/foundations",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -5354,8 +5322,7 @@
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
     "site/shell",
-    "site/system",
-    "site/tinker"
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 396,
@@ -5432,8 +5399,6 @@
     "reading-app/guia",
     "reading-app/home",
     "site/blocks/compose",
-    "site/canvas",
-    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -5446,8 +5411,7 @@
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
     "site/shell",
-    "site/system",
-    "site/tinker"
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 315,
@@ -5728,8 +5692,6 @@
     "reading-app/guia",
     "reading-app/home",
     "site/blocks/compose",
-    "site/canvas",
-    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -5742,8 +5704,7 @@
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
     "site/shell",
-    "site/system",
-    "site/tinker"
+    "site/system"
    ],
    "requiresTokens": [
     "--size-row",
@@ -6023,7 +5984,6 @@
     "reading-app/home",
     "reading-app/privacidade",
     "reading-app/termos",
-    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -6073,9 +6033,7 @@
      "slug": "site-nav"
     }
    ],
-   "usedBy": [
-    "site/tinker"
-   ],
+   "usedBy": [],
    "requiresTokens": [
     "--duration-move",
     "--duration-overlay",
@@ -6659,8 +6617,7 @@
     "reading-app/aula/[id]",
     "site/library",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes",
-    "site/tinker"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
     "--space-block",
@@ -6833,8 +6790,7 @@
     "site/patterns/list",
     "site/patterns/no-results",
     "site/patterns/record",
-    "site/patterns/sign-in",
-    "site/tinker"
+    "site/patterns/sign-in"
    ],
    "requiresTokens": [
     "--text-display",
@@ -7330,8 +7286,7 @@
     "site/patterns/list",
     "site/patterns/no-results",
     "site/patterns/record",
-    "site/patterns/unsaved-changes",
-    "site/tinker"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
    "size": 858,
@@ -7796,7 +7751,6 @@
     "reading-app/exames/[id]",
     "reading-app/guia",
     "reading-app/home",
-    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -8012,8 +7966,6 @@
     "reading-app/guia",
     "reading-app/home",
     "site/blocks/compose",
-    "site/canvas",
-    "site/canvas/frame",
     "site/motion",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -8027,8 +7979,7 @@
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
     "site/shell",
-    "site/system",
-    "site/tinker"
+    "site/system"
    ],
    "requiresTokens": [
     "--foreground",
@@ -8121,8 +8072,7 @@
     "site/patterns/list",
     "site/patterns/no-results",
     "site/patterns/overview",
-    "site/patterns/record",
-    "site/tinker"
+    "site/patterns/record"
    ],
    "requiresTokens": [
     "--size-control"
@@ -8252,9 +8202,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/blocks/compose",
-    "site/canvas",
-    "site/library",
-    "site/tinker"
+    "site/library"
    ],
    "requiresTokens": [],
    "size": 1238,
@@ -8352,11 +8300,9 @@
     "finance-app/transactions",
     "reading-app/biblioteca",
     "reading-app/biblioteca/conjugacoes/[verb]",
-    "site/canvas",
     "site/patterns/record",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes",
-    "site/tinker"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
     "--radius-md",
@@ -8512,8 +8458,6 @@
     "reading-app/guia",
     "reading-app/home",
     "site/blocks/compose",
-    "site/canvas",
-    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -8526,8 +8470,7 @@
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
     "site/shell",
-    "site/system",
-    "site/tinker"
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 746,
@@ -8609,7 +8552,6 @@
     "reading-app/home",
     "reading-app/privacidade",
     "reading-app/termos",
-    "site/canvas/frame",
     "site/library",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -8622,8 +8564,7 @@
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
     "site/shell",
-    "site/system",
-    "site/tinker"
+    "site/system"
    ],
    "requiresTokens": [
     "--panel-edge",
@@ -9030,8 +8971,6 @@
     "reading-app/privacidade",
     "reading-app/termos",
     "site/blocks/compose",
-    "site/canvas",
-    "site/canvas/frame",
     "site/foundations",
     "site/get-started",
     "site/landing",
@@ -9049,8 +8988,7 @@
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
     "site/shell",
-    "site/system",
-    "site/tinker"
+    "site/system"
    ],
    "requiresTokens": [
     "--ease-even"
@@ -9216,8 +9154,7 @@
     "finance-app/invoices",
     "site/patterns/list",
     "site/patterns/overview",
-    "site/patterns/record",
-    "site/tinker"
+    "site/patterns/record"
    ],
    "requiresTokens": [
     "--chart-3",
@@ -9431,8 +9368,7 @@
     "reading-app/home",
     "site/foundations",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes",
-    "site/tinker"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
     "--duration-move",
@@ -9523,8 +9459,7 @@
     "site/patterns/list",
     "site/patterns/no-results",
     "site/patterns/overview",
-    "site/patterns/record",
-    "site/tinker"
+    "site/patterns/record"
    ],
    "requiresTokens": [
     "--border",
@@ -9595,8 +9530,7 @@
     "finance-app/transactions/[month]",
     "portfolio/home",
     "reading-app/como-funciona",
-    "reading-app/guia",
-    "site/tinker"
+    "reading-app/guia"
    ],
    "requiresTokens": [
     "--duration-leave",
@@ -9827,8 +9761,6 @@
     "reading-app/guia",
     "reading-app/home",
     "site/blocks/compose",
-    "site/canvas",
-    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -9841,8 +9773,7 @@
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
     "site/shell",
-    "site/system",
-    "site/tinker"
+    "site/system"
    ],
    "requiresTokens": [
     "--quiet-foreground",
@@ -9942,8 +9873,6 @@
     "reading-app/guia",
     "reading-app/home",
     "site/blocks/compose",
-    "site/canvas",
-    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -9956,8 +9885,7 @@
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
     "site/shell",
-    "site/system",
-    "site/tinker"
+    "site/system"
    ],
    "requiresTokens": [
     "--radius-lg"
@@ -10222,11 +10150,9 @@
     "reading-app/guia",
     "reading-app/home",
     "site/blocks/compose",
-    "site/canvas",
     "site/foundations",
     "site/library",
-    "site/shell",
-    "site/tinker"
+    "site/shell"
    ],
    "requiresTokens": [
     "--radius-md"
@@ -10302,10 +10228,8 @@
     "reading-app/guia",
     "reading-app/home",
     "site/blocks/compose",
-    "site/canvas",
     "site/library",
-    "site/shell",
-    "site/tinker"
+    "site/shell"
    ],
    "requiresTokens": [
     "--duration-move",
@@ -10379,8 +10303,7 @@
     "reading-app/exames/[id]",
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
-    "reading-app/home",
-    "site/tinker"
+    "reading-app/home"
    ],
    "requiresTokens": [
     "--duration-move",
@@ -10503,8 +10426,6 @@
     "reading-app/home",
     "reading-app/privacidade",
     "reading-app/termos",
-    "site/canvas",
-    "site/canvas/frame",
     "site/library",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -10517,8 +10438,7 @@
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
     "site/shell",
-    "site/system",
-    "site/tinker"
+    "site/system"
    ],
    "requiresTokens": [
     "--blur-glass",
