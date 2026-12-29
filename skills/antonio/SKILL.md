@@ -57,8 +57,8 @@ A mood is how a whole screen comes together. Pick one before you build.
 They open the app to see what is going on and what comes next.
 
 - Leads: The one fact the day turns on, shown on a real picture of this product's own place: the building with its rooms lit, the beach with the tide, the street with its stops.
-- With room: The picture fills the window. One glass panel floats at its side with what is due first, its button, and the day in order; the navigation floats on glass at the top. Where the work is too wide for a panel, the picture keeps the top and the days stand side by side under it.
-- On a phone: The scene runs to the edges of the screen and the page is a sheet over its foot. One list, what is next first.
+- With room: The picture fills the window. One glass panel floats at its side with what is due first, its button, and the day in order, each group in its own block (rule 51); the navigation floats on glass at the top. Where the work is too wide for a panel, the picture keeps the top and the days stand side by side under it.
+- On a phone: The scene runs to the edges of the screen and the page is a sheet over its foot. One list in blocks, what is next first.
 - Quiet: Everything after today. A status shows only where someone has to act.
 - Leave out: A row of four figures, a greeting, a chart nobody asked a question of, a picture in a rounded box, a drawing of flat shapes.
 - Start from: `starter-overview`, or a picture with Glass Nav.
@@ -164,7 +164,7 @@ They see the product for the first time: a site's first page, a sign in, an empt
 
 ## Taste
 
-The composition rules keep a screen from carrying too much. These 37 keep it from looking assembled: how the pieces become one screen, how type, surfaces and space are set on every screen, how a small site is composed, and what a screen says and does when it is used. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.
+The composition rules keep a screen from carrying too much. These 38 keep it from looking assembled: how the pieces become one screen, how type, surfaces and space are set on every screen, how a small site is composed, and what a screen says and does when it is used. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.
 
 ### Assembly
 
@@ -235,6 +235,12 @@ Check: 0 flat drawings. One light and a real dark are in the first window. Count
 The best control is the thing itself. A room is a window of the building, a pot is its own photograph, a stop is its place on the street: pressing it opens it where it stands, and its state is something you see happen to it, such as a light that comes on when someone moves in. A list beside it says the same in words, for reading in order, and pointing at one lights up the other. Motion shows what changed, takes under a second and never plays for its own sake: the part that changed moves, the rest holds still, and with reduced motion it simply is in its new state.
 
 Check: Press the subject and it answers. Change something and the picture changes with it. 0 pictures that would look the same with no data.
+
+#### 51. Rows are held together
+
+A list is never loose lines of text with space between them. Its rows share their columns: what the row is known by, its name over its facts, and on the right its time or money, each on one line down the list. A hairline parts the rows. When the list has groups, each group is a block with its heading on its own rows (Item Group `block` with Item Group Head), closer inside than between, and the last row ends inside the panel. A block of rows is a group, not a box in a box (rule 4).
+
+Check: Follow each column down: one edge. Between two rows there is a line, and round each group a block or a rule. The last row is whole.
 
 ### Type and surface
 
@@ -478,7 +484,7 @@ Say what was needed, where, and the closest piece. Do not build a custom version
 - [ ] The last `npx antonio-ui look` was run after the last change, its picture was opened, and all eleven answers are yes. Say in the reply what leads and what you changed after looking.
 - [ ] Every bit of UI is an António piece or block, or composes them.
 - [ ] Every screen passes the 13 composition rules, checked with worst data.
-- [ ] Every screen and page passes the taste rules (14 to 50): something leads, the picture is the page, a shared fact is said once, every size is designed, no size off the ladder, ink first, one signal per box, one display per page, on a site the narrow column, two-tone headings, one beat and one action, and an index shows each thing on one cloth card, each fact shows once, buttons name their action, nothing jumps, one window at a time, and a view survives a refresh.
+- [ ] Every screen and page passes the taste rules (14 to 51): something leads, the picture is the page, a shared fact is said once, every size is designed, no size off the ladder, ink first, one signal per box, one display per page, on a site the narrow column, two-tone headings, one beat and one action, and an index shows each thing on one cloth card, each fact shows once, buttons name their action, nothing jumps, one window at a time, and a view survives a refresh.
 - [ ] No new colours, sizes, radii or shadows outside brand.css.
 - [ ] Checked in Day and in Night.
 - [ ] No em or en dashes in anything written.

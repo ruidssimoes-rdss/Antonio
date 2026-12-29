@@ -3003,6 +3003,7 @@ import {
       "ItemCount in the media's place says how long until it, or how many: a figure with its unit under it, `current` for now.",
       "Group items with ItemGroup. Render it as a link when the whole row should open something.",
       "For a short list of label and value rows in a side panel or a card, use ItemGroup with variant=\"outline\" and size sm items: one frame, 32px rows, a hairline between them.",
+      "For a list in groups, give each group an ItemGroup with variant=\"block\" and an ItemGroupHead. ItemMedia variant=\"tile\" holds the number each row is known by.",
       "Use Table when entries are compared column by column, and Card when one entry needs a panel of its own.",
     ],
   },

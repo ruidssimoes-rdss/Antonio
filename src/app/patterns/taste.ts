@@ -121,6 +121,13 @@ const tasteRules: TasteRule[] = [
     check: "Press the subject and it answers. Change something and the picture changes with it. 0 pictures that would look the same with no data.",
   },
   {
+    number: 51,
+    part: "Assembly",
+    title: "Rows are held together",
+    rule: "A list is never loose lines of text with space between them. Its rows share their columns: what the row is known by, its name over its facts, and on the right its time or money, each on one line down the list. A hairline parts the rows. When the list has groups, each group is a block with its heading on its own rows (Item Group `block` with Item Group Head), closer inside than between, and the last row ends inside the panel. A block of rows is a group, not a box in a box (rule 4).",
+    check: "Follow each column down: one edge. Between two rows there is a line, and round each group a block or a rule. The last row is whole.",
+  },
+  {
     number: 14,
     part: "Type and surface",
     title: "Pass content, not styling",

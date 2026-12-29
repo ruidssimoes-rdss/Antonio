@@ -11,11 +11,13 @@ import {
   ItemDescription,
   ItemFooter,
   ItemGroup,
+  ItemGroupHead,
   ItemHeader,
   ItemMedia,
   ItemSeparator,
   ItemTitle,
 } from "@/components/ui/item"
+import { Text } from "@/components/ui/text"
 
 import { Row } from "./row"
 
@@ -123,6 +125,31 @@ function ItemDemo() {
             </Item>
           ))}
         </ItemGroup>
+      </Row>
+      <Row label="Blocks" id="blocks">
+        <div className="flex w-80 flex-col gap-2">
+          {[
+            { name: "Leaving today", rows: [{ berth: 2, boat: "Solveig", facts: "11 m", time: "14:00", need: "€70.40 to pay" }, { berth: 6, boat: "Mistral", facts: "12.5 m", time: "15:30" }] },
+            { name: "Arriving today", rows: [{ berth: null, boat: "Tern", facts: "8.5 m, until Sunday", time: "14:30", need: "No berth yet" }, { berth: 5, boat: "Albatros", facts: "12 m, until Sunday", time: "16:00" }] },
+          ].map((group) => (
+            <ItemGroup key={group.name} variant="block">
+              <ItemGroupHead count={group.rows.length}>{group.name}</ItemGroupHead>
+              {group.rows.map((row) => (
+                <Item key={row.boat} size="sm" render={<button type="button" />}>
+                  <ItemMedia variant="tile">{row.berth}</ItemMedia>
+                  <ItemContent>
+                    <ItemTitle>{row.boat}</ItemTitle>
+                    <ItemDescription>{row.facts}</ItemDescription>
+                  </ItemContent>
+                  <ItemContent className="items-end self-stretch tabular-nums">
+                    <span className="leading-5">{row.time}</span>
+                    {row.need && <Text tone="warning" className="leading-5">{row.need}</Text>}
+                  </ItemContent>
+                </Item>
+              ))}
+            </ItemGroup>
+          ))}
+        </div>
       </Row>
       <Row label="Destructive" id="destructive">
         <ItemGroup className="w-80">

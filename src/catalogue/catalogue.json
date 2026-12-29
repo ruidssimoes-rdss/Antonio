@@ -5232,7 +5232,7 @@
     "--size-row",
     "--size-row-lg"
    ],
-   "size": 1956,
+   "size": 2501,
    "synonyms": [],
    "intents": [
     "show a row with icon title and actions",

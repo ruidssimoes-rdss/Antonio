@@ -6961,13 +6961,25 @@
    "props": [
     {
      "name": "variant",
-     "type": "\"default\" | \"outline\"",
+     "type": "\"default\" | \"outline\" | \"block\"",
      "required": false,
      "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     }
    ],
    "also": "<div>"
+  },
+  {
+   "name": "ItemGroupHead",
+   "props": [
+    {
+     "name": "count",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<h3>"
   },
   {
    "name": "ItemSeparator",
@@ -7005,7 +7017,7 @@
    "props": [
     {
      "name": "variant",
-     "type": "\"default\" | \"icon\" | \"image\"",
+     "type": "\"default\" | \"icon\" | \"tile\" | \"image\"",
      "required": false,
      "description": "Which of the piece's looks it takes.",
      "default": "\"default\""

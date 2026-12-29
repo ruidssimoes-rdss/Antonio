@@ -29,7 +29,7 @@ export const questions = [
   { ask: "One idea", text: "Say what this screen looks like in one sentence, without naming a component. If the sentence is \"a sidebar with some cards\", it has no idea yet." },
   { ask: "What it pushed out", text: "Name everything people come here to do or to choose from. At 1440 by 900, is all of it at least named in the first window? If what leads pushed it down, make what leads smaller. If the page existed before, open the old picture too: what could be reached then and not now?" },
   { ask: "The next step", text: "Can someone who has never seen it say what to do next, at every size, without scrolling to find it? Reading only the title and the buttons, can they say what pressing one will do?" },
-  { ask: "Belongs together", text: "Do the parts share edges, gaps and corners, so it reads as one page and not as pieces put side by side? Follow the left edges down the page." },
+  { ask: "Belongs together", text: "Do the parts share edges, gaps and corners, so it reads as one page and not as pieces put side by side? Follow the left edges down the page. In a list, do the rows share their columns, with a line between them and a block or a rule round each group?" },
   { ask: "Uses the screen", text: "Is each size designed? On the big screen the space does something; on the phone it is a phone screen, not a narrow desktop." },
   { ask: "Loud and quiet", text: "Is there a clear order from loud to quiet, or does everything speak at the same volume? A grid of equal boxes is one volume." },
   { ask: "Finish", text: "Zoom in on one corner. Are the type, the lines, the icons and the pictures sharp, aligned and real? Any lone word on a line, any grey placeholder?" },
@@ -330,8 +330,36 @@ function measure({ touch }) {
     const filledBox = fill[3] > 0.02 && under && contrast(over(fill, under), under) > 1.015 && parseFloat(style.borderTopLeftRadius) > 0
     return sides === 4 || filledBox || (style.boxShadow !== "none" && parseFloat(style.borderTopLeftRadius) > 0)
   })
-  const nested = drawn.filter((node) => drawn.some((other) => other !== node && other.contains(node) && other.getBoundingClientRect().width < W * 0.9))
+  // A group of rows parted by lines is part of its list, not a box in a box.
+  const ofRows = (node) => [...node.querySelectorAll(":scope > *, :scope > * > *")].filter((row) => row.getBoundingClientRect().width > node.getBoundingClientRect().width * 0.8 && parseFloat(getComputedStyle(row).borderTopWidth) + parseFloat(getComputedStyle(row).borderBottomWidth) > 0).length > 1
+  const nested = drawn.filter((node) => !ofRows(node)).filter((node) => drawn.some((other) => other !== node && other.contains(node) && other.getBoundingClientRect().width < W * 0.9))
   if (nested.length) say("boxes", "look", `${nested.length} ${nested.length === 1 ? "box sits" : "boxes sit"} inside another box.`, nested.map((node) => short(node.textContent)))
+
+  // Loose rows: a name with a quieter line under it, again and again down one
+  // edge, and nothing between them that holds them.
+  const pairs = {}
+  for (const word of words) {
+    const { node, box, style, size } = word
+    if (!main.contains(node) || node.closest("table, [role=grid], nav, header, footer") || word.long > 60) continue
+    const under = words.find((other) => other.node !== node && Math.abs(other.box.left - box.left) < 3 && other.box.top >= box.bottom - 6 && other.box.top - box.bottom < 14 && other.size <= size && other.style.color !== style.color)
+    if (under) (pairs[`${Math.round(box.left / 4)}:${size}:${style.color}:${under.style.color}`] ??= []).push({ name: word.text, top: box.top, bottom: under.box.bottom, left: box.left, node })
+  }
+  const every = [...main.querySelectorAll("*")].map((node) => ({ node, box: node.getBoundingClientRect() })).filter(({ box }) => box.width > 100)
+  const line = (node, side) => parseFloat(getComputedStyle(node)[`border${side}Width`]) > 0 && colour(getComputedStyle(node)[`border${side}Color`])[3] > 0.03
+  const held = (a, b) =>
+    every.some(({ node, box }) => {
+      if (box.left > a.left + 4 || box.right < a.left + 40) return false
+      const between = (y) => y > a.bottom - 2 && y < b.top + 2
+      if ((between(box.top) && line(node, "Top")) || (between(box.bottom) && line(node, "Bottom"))) return true
+      if (box.height > 0 && box.height < 3 && between(box.top) && colour(getComputedStyle(node).backgroundColor)[3] > 0.03) return true
+      // A fill or a frame round the one row and not the other.
+      return node.contains(a.node) !== node.contains(b.node) && drawn.includes(node)
+    })
+  const loose = Object.values(pairs)
+    .map((rows) => rows.sort((a, b) => a.top - b.top).filter((row, at, all) => all[at + 1] && all[at + 1].top - row.bottom < 80 && all[at + 1].top > row.bottom && !held(row, all[at + 1])))
+    .sort((a, b) => b.length - a.length)[0] ?? []
+  if (loose.length > 2) say("rows", "look", `${loose.length + 1} rows of text with nothing holding them together: no line between them, no block round them.`, loose.map((row) => row.name))
+
   const alike = {}
   for (const node of drawn) {
     const box = node.getBoundingClientRect()

@@ -462,7 +462,7 @@ function Home({ state, aside }: { state: StarterOverviewState; aside?: AppShellA
         ) : (
           <AppShellColumns>
             <AppShellColumn label="Today" quiet>
-              <ItemGroup className="-mx-2.5 w-auto gap-0">
+              <ItemGroup variant="block" className="max-lg:-mx-2.5 max-lg:w-auto">
               {today.map((booking) => (
                 <Item key={booking.id} id={`booking-${booking.id}`} size="sm" className="flex-nowrap" aria-current={booking.id === openId || undefined} render={<button type="button" onClick={() => setOpenId(booking.id)} />}>
                   <ItemCount {...until(booking)} />
@@ -482,12 +482,12 @@ function Home({ state, aside }: { state: StarterOverviewState; aside?: AppShellA
             </AppShellColumn>
             {later.map((day) => (
               <AppShellColumn key={day} label={day}>
-                <ItemGroup className="-mx-2.5 w-auto gap-0">
+                <ItemGroup variant="block" className="max-lg:-mx-2.5 max-lg:w-auto">
                   {bookings
                     .filter((booking) => booking.day === day)
                     .map((booking) => (
-                      <Item key={booking.id} id={`booking-${booking.id}`} size="sm" className="flex-nowrap" aria-current={booking.id === openId || undefined} render={<button type="button" onClick={() => setOpenId(booking.id)} />}>
-                        <Person name={long ? booking.who.replace(longer, "") : booking.who} size="lg" />
+                      <Item key={booking.id} id={`booking-${booking.id}`} size="sm" className="flex-nowrap lg:gap-2 lg:px-2" aria-current={booking.id === openId || undefined} render={<button type="button" onClick={() => setOpenId(booking.id)} />}>
+                        <Person name={long ? booking.who.replace(longer, "") : booking.who} />
                         <ItemContent className="gap-0">
                           <ItemTitle>{booking.who}</ItemTitle>
                           <ItemDescription>
