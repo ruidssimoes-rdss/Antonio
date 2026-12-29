@@ -104,7 +104,10 @@ async function openChrome(path) {
       socket.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }))
     })
   const page = async () => {
-    const { targetId } = await send("Target.createTarget", { url: "about:blank" })
+    // A context of its own: pages of one site share what they store, so a
+    // Night page would turn a Day page beside it dark halfway its picture.
+    const { browserContextId } = await send("Target.createBrowserContext")
+    const { targetId } = await send("Target.createTarget", { url: "about:blank", browserContextId })
     const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true })
     const call = (method, params) => send(method, params, sessionId)
     await call("Page.enable")
@@ -124,7 +127,7 @@ async function openChrome(path) {
           })
           call("Page.navigate", { url }).then((result) => result.errorText && fail(new Error(`${url}: ${result.errorText}`)), fail)
         }),
-      close: () => send("Target.closeTarget", { targetId }),
+      close: () => send("Target.disposeBrowserContext", { browserContextId }),
     }
   }
   const close = () => {
@@ -197,6 +200,11 @@ function measure({ touch }) {
   const first = words.filter(({ box }) => box.top < H && box.bottom > 0)
   const found = []
   const say = (rule, level, message, on = []) => found.push({ rule, level, message, on: [...new Set(on)].slice(0, 4) })
+
+  // Something is there at all: an error page and an empty one measure as calm.
+  const status = performance.getEntriesByType("navigation")[0]?.responseStatus ?? 200
+  if (status >= 400) say("there", "break", `The server answered ${status}, so this is an error page and not the screen.`)
+  else if (!first.length && !document.querySelector("img, video, canvas")) say("there", "break", "The first view is blank: no words and no picture. An App Shell needs a parent with a height, such as h-svh.")
 
   // Fits: nothing runs off the side.
   const wide = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)

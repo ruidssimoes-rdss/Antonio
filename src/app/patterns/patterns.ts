@@ -78,8 +78,8 @@ const rules: Rule[] = [
   {
     number: 10,
     title: "Edit in one place",
-    rule: "Do not put an edit control in every row. Row edits happen in the aside or on the focused row. A column shows its values as plain text, and a cell with no value is left blank.",
-    check: "0 edit controls repeated down a column, and 0 dashes or placeholders in cells with no value.",
+    rule: "Do not put an edit control in every row. Row edits happen in the aside or on the focused row. A column shows its values as plain text, and a cell with no value is left blank. A checklist is the exception: where ticking is the job, the tick is the value, and what is still open says why in a word or two beside it.",
+    check: "0 edit controls repeated down a column, except ticks in a checklist, and 0 dashes or placeholders in cells with no value.",
   },
   {
     number: 11,

@@ -20,6 +20,7 @@ What changed in António, one entry per release, newest first. Small fixes and c
 - **List starter**: one large line says how many students there are and how many wait. Those who wait are the first group, so no row carries a status.
 - **Detail and Settings starters**: they use the width of a desktop. One line says how long there is and how much is left, with the record, its tasks and its history side by side. Every settings section is in the first window.
 - **App Shell**: `AppShellLead`, `AppShellColumns` and `AppShellColumn` put a page together on a desktop.
+- **Rule 10**: a checklist may repeat its ticks down a column, since ticking is the job there.
 - **Rules 13, 15 and 18**: one line or figure may lead a page in an app at the display size.
 
 ## 6.15.2

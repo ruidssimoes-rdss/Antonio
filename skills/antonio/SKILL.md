@@ -31,7 +31,7 @@ Experimental pieces exist too: they install and work, but no real screen uses th
 Pieces are the small part. What makes a screen good is how they come together, and that shows only when you look at it. Work through these eight steps in order, every time. For a page of a small site, follow the site steps under Taste instead:
 
 1. Name the screen's job in one line, such as "chase what is unpaid today" (rule 1). Pick its mood below, and write one sentence that says what leads, without the name of a piece (rule 39).
-2. Start from the closest pattern (https://www.antonio-ui.com/patterns.md lists them) and the block it names: a starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`) or a filled screen. If none fits, start from App Shell with a Page Header top row. On a new app, `npx antonio-ui add app-starter` first.
+2. Start from the closest pattern (https://www.antonio-ui.com/patterns.md lists them) and the block it names: a starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`) or a filled screen. If none fits, start from App Shell with a Page Header top row. On a new app, `npx antonio-ui add app-starter` first. App Shell fills its parent, so the parent needs a height (`<div className="h-svh">`): without one a phone shows a blank page.
 3. Inside the panel, separate sections with thin rules (Card's `section` look), never a box inside a box (rule 4).
 4. Lay every page out on one skeleton: the top row on every page, the page's name only in the breadcrumb, only buttons in the top row, one gutter, sections 40px apart (rule 13).
 5. Stick to the limits in the rules: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows.
