@@ -4,12 +4,11 @@ import * as React from "react"
 
 import { TriangleAlertIcon } from "@/components/icons"
 import { BookingActions, BookingFigure, BookingRecord, Person, school, useSchoolSheets } from "@/components/school"
-import { AppShell, type AppShellAside } from "@/components/ui/app-shell"
+import { AppShell, AppShellColumn, AppShellColumns, type AppShellAside } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
 import { ErrorState, ErrorStateContent, ErrorStateDescription, ErrorStateHeader, ErrorStateMedia, ErrorStateTitle } from "@/components/ui/error-state"
 import { Inspector, InspectorDate, InspectorItem, InspectorSelect, InspectorText, InspectorValue, type InspectorOption } from "@/components/ui/inspector"
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
-import { FocusedColumn } from "@/components/ui/page-column"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { Text } from "@/components/ui/text"
 import { Toaster, toast } from "@/components/ui/toast"
@@ -160,7 +159,7 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
           <PageHeaderActions more={[...(confirmed && !paid ? [{ label: "Mark €270 paid", onClick: pay }] : []), { label: "Move to another day" }, { label: "Cancel booking", variant: "destructive" }]} primary={confirmed ? { label: "Write to Francisco", onClick: write } : { label: "Confirm booking", onClick: confirm }} />
         </PageHeader>
       }
-      stage={{ ...school("Bookings").stage, children: state === "error" ? undefined : <BookingFigure booking={{ ...booking, who: "Francisco Almeida" }} now="09:47" /> }}
+      stage={{ ...school("Bookings").stage, keep: true, children: state === "error" ? undefined : <BookingFigure booking={{ ...booking, who: "Francisco Almeida" }} now="09:47" /> }}
       phoneLayout={{
         title: "hidden",
         footer: <BookingActions booking={{ ...booking, who: "Francisco Almeida" }} now="09:47" onConfirm={confirm} onPaid={pay} onWrite={write} />,
@@ -183,18 +182,18 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
           </ErrorStateContent>
         </ErrorState>
       ) : (
-        <FocusedColumn>
+        <AppShellColumns>
         <BookingRecord booking={booking} heading="h2" onTick={(id, ticked) => setDone((current) => ({ ...current, [id]: ticked }))}>
-          {empty ? (
+          {empty && (
             <Text variant="muted">Nothing to do yet, and nothing has happened. Both show here.</Text>
-          ) : (
-            <section aria-label="Activity" className="flex flex-col gap-2">
-              <Text variant="muted">Activity</Text>
-              <StarterDetailActivity items={activity} />
-            </section>
           )}
         </BookingRecord>
-        </FocusedColumn>
+        {!empty && (
+          <AppShellColumn label="Activity">
+            <StarterDetailActivity items={activity} />
+          </AppShellColumn>
+        )}
+        </AppShellColumns>
       )}
     </AppShell>
     <Toaster />

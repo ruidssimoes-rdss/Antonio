@@ -433,6 +433,8 @@
   --size-sheet: max(100% - 13.5rem, min(100% - 1rem, 24rem));
   --size-sheet-tall: calc(100% - 1rem);
   --size-float: min(100% - 2rem, max(18rem, 100% - 22rem));
+  /* The scene a page opens on with room: two fifths of the window. */
+  --size-scene: clamp(20rem, 42svh, 34rem);
   /* App Shell's Strip aside: the docked panel beside the content. */
   --size-aside: 360px;
   /* Blurs: the tooltip's glass and labels over images; faded words in a

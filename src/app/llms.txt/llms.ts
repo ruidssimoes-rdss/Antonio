@@ -3,6 +3,7 @@ import { add, install, licence, newApp, npmUrl, repoUrl, requirements, siteUrl }
 import { cutRule, pickRule, textRule } from "@/app/library/pick-rule"
 import { markdown, mdUrl, pages } from "@/app/md/markdown"
 import { checklist, rules } from "@/app/patterns/patterns"
+import { moodsMarkdown } from "@/app/patterns/moods"
 import { tasteMarkdown, tasteRules } from "@/app/patterns/taste"
 import { built, jobs, packs } from "@/catalogue"
 
@@ -140,9 +141,11 @@ ${checklist.map((step, index) => `${index + 1}. ${step}`).join("\n")}
 
 The ${rules.length} composition rules, each with a check that passes or fails, live in one place: ${siteUrl}/patterns/rules.md. Read them before you build a screen, and check every one before you call it done. Every pattern: ${siteUrl}/patterns.md.
 
+${moodsMarkdown(2)}
+
 ## Taste
 
-The rules above keep a screen from carrying too much. These ${tasteRules.length} keep it from looking assembled: how type, surfaces and space are set on every screen, how a small site is composed, and what a screen says and does when it is used. The pieces already hold the right sizes, colours and surfaces; most of these rules are about not overriding them. Check every one before you call a screen or a page done.
+The rules above keep a screen from carrying too much. These ${tasteRules.length} keep it from looking assembled: how the pieces become one screen, how type, surfaces and space are set on every screen, how a small site is composed, and what a screen says and does when it is used. The pieces already hold the right sizes, colours and surfaces; most of these rules are about not overriding them. Check every one before you call a screen or a page done.
 
 ${tasteMarkdown(3)}
 

@@ -5004,6 +5004,7 @@
         "@antonio/field",
         "@antonio/filter-bar",
         "@antonio/input-group",
+        "@antonio/item",
         "@antonio/search-input",
         "@antonio/toast"
       ],
@@ -5028,7 +5029,6 @@
         "@antonio/error-state",
         "@antonio/inspector",
         "@antonio/item",
-        "@antonio/page-column",
         "@antonio/page-header",
         "@antonio/text",
         "@antonio/toast"

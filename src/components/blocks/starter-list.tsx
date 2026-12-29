@@ -10,7 +10,7 @@ import {
   UsersIcon,
 } from "@/components/icons"
 import { Person, PersonName, school, useSchoolSheets } from "@/components/school"
-import { AppShell, AppShellFigure, type AppShellAside } from "@/components/ui/app-shell"
+import { AppShell, AppShellFigure, AppShellLead, type AppShellAside } from "@/components/ui/app-shell"
 import { AvatarGroup, AvatarGroupCount } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -21,6 +21,7 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/
 import { Field, FieldDescription, FieldGroup } from "@/components/ui/field"
 import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/components/ui/filter-bar"
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
+import { ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item"
 import { SearchInput } from "@/components/ui/search-input"
 import { Toaster, toast } from "@/components/ui/toast"
 
@@ -29,8 +30,8 @@ import { Toaster, toast } from "@/components/ui/toast"
 // and swap the columns; the arrangement stays. The bar holds the page's name,
 // its views in a menu after it, and the page's one action. The list's own
 // controls sit on its toolbar: Columns, Search as an icon that opens to a
-// field, the filters as chips. Then the framed Data Table, which pages its
-// rows. A row opens the student in the right panel, so the list stays where
+// field, the filters as chips. Over it, large, is what the list has to say. Then the
+// framed Data Table, with who still waits above everyone who is set. A row opens the student in the right panel, so the list stays where
 // it was. New student opens the takeover, a short form over the whole shell.
 // On a phone the rows become a list and the filters fold into one button.
 //
@@ -64,9 +65,11 @@ const demoStudents: Student[] = [
   { id: "S-222", name: "Afonso Moreira", level: "Beginner", instructor: "Luísa Brito", status: "Stopped", next: "2026-08-30", lessons: 5 },
 ]
 
+const longer = " de Albuquerque e Vasconcelos"
+
 const longStudents: Student[] = [...demoStudents, ...demoStudents.map((student) => ({ ...student, id: `${student.id}-2` }))].map((student) => ({
   ...student,
-  name: `${student.name} de Albuquerque e Vasconcelos`,
+  name: `${student.name}${longer}`,
   instructor: `${student.instructor} de Albuquerque`,
   lessons: student.lessons * 1234,
 }))
@@ -85,25 +88,30 @@ function formatDate(value: string) {
   return `${day} ${months[month - 1]} ${year}`
 }
 
+// "4 Dec": in a list the year goes without saying.
+const shortDate = (value: string) => formatDate(value).replace(/ \d{4}$/, "")
+
 const helper = createDataTableColumns<Student>()
 
 const columns = helper.columns([
-  helper.accessor("name", { header: "Name", meta: { kind: "person", emphasis: "strong" }, cell: ({ getValue }) => <PersonName name={getValue()} /> }),
-  helper.accessor("status", {
-    header: "Status",
-    meta: { kind: "status" },
-    cell: ({ getValue }) => (
-      <Badge look="status" tone={tones[getValue()]}>
-        {getValue()}
-      </Badge>
+  helper.accessor("name", {
+    header: "Name",
+    meta: { kind: "person", emphasis: "strong" },
+    cell: ({ getValue, row }) => (
+      <div className="flex min-w-0 items-center gap-3">
+        <Person name={getValue().replace(longer, "")} size="lg" />
+        <ItemContent className="min-w-0 gap-0">
+          <ItemTitle>{getValue()}</ItemTitle>
+          <ItemDescription>{row.original.level}</ItemDescription>
+        </ItemContent>
+      </div>
     ),
   }),
-  helper.accessor("level", { header: "Level", meta: { kind: "text", emphasis: "muted" } }),
   helper.accessor("instructor", { header: "Instructor", meta: { kind: "person", emphasis: "muted" }, cell: ({ getValue }) => <PersonName name={getValue()} /> }),
   helper.accessor("next", {
     header: "Next lesson",
     meta: { kind: "date", numeric: true },
-    cell: ({ getValue }) => formatDate(getValue()),
+    cell: ({ getValue, row }) => (row.original.status === "Waiting" ? `Asked for ${shortDate(getValue())}` : shortDate(getValue())),
   }),
   helper.accessor("lessons", { header: "Lessons", meta: { kind: "number", align: "end", numeric: true } }),
 ])
@@ -113,6 +121,16 @@ const filterFields = [
   { field: "Level", options: ["Beginner", "Improver", "Private"] },
   { field: "Instructor", options: ["Ana Vieira", "João Freitas", "Luísa Brito", "Miguel Costa", "Vasco Reis"] },
 ] as const
+
+// What people come to find: who still waits, above everyone who is set. The
+// head of a group says it once, so no row needs a status of its own.
+const groups: { id: Status; label: string }[] = [
+  { id: "Waiting", label: "Waiting for a day" },
+  { id: "Active", label: "Booked" },
+  { id: "Stopped", label: "Stopped" },
+]
+
+const counted = (count: number) => `${count} ${count === 1 ? "student" : "students"}`
 
 type Filter = { field: (typeof filterFields)[number]["field"]; value: string }
 
@@ -137,7 +155,7 @@ function matches(student: Student, filters: Filter[], search: string) {
 
 function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?: AppShellAside | null; phoneLayout?: "menu" | "dock" }) {
   const students = state === "long" ? longStudents : state === "empty" ? [] : demoStudents
-  const [filters, setFilters] = React.useState<Filter[]>(state === "demo" || state === "open" || state === "new" ? [{ field: "Status", value: "Active" }] : [])
+  const [filters, setFilters] = React.useState<Filter[]>([])
   const [search, setSearch] = React.useState("")
   const [view, setView] = React.useState<View>("all")
   const [openId, setOpenId] = React.useState<string | null>(state === "open" ? "S-210" : null)
@@ -160,6 +178,7 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
   const currentView = views.find((each) => each.value === view) ?? views[0]
   const inView = students.filter((student) => currentView.shows(student))
   const shown = inView.filter((student) => matches(student, filters, search))
+  const waits = inView.filter(({ status }) => status === "Waiting").length
   const open = students.find((student) => student.id === openId)
 
   const toggle = (field: Filter["field"], value: string) =>
@@ -188,7 +207,7 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
       stage={{
         ...school("Students").stage,
         children: open ? (
-          <AppShellFigure value={formatDate(open.next).replace(/ \d{4}$/, "")} detail={`${open.status === "Stopped" ? "Last lesson" : "Next lesson"}, with ${open.instructor.split(" ")[0]}`}>
+          <AppShellFigure value={shortDate(open.next)} detail={`${open.status === "Stopped" ? "Last lesson" : open.status === "Waiting" ? "Asked for" : "Next lesson"}, with ${open.instructor.split(" ")[0]}`}>
             <div className="flex justify-center">
               <Person name={open.instructor.replace(" de Albuquerque", "")} size="lg" />
             </div>
@@ -197,7 +216,7 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
           <AppShellFigure value={inView.length} detail={currentView.value === "stopped" ? "Students who stopped" : currentView.value === "private" ? "Students in private lessons" : "Students this season"}>
             <AvatarGroup className="justify-center">
               {inView.slice(0, 6).map(({ id, name }) => (
-                <Person key={id} name={name.replace(" de Albuquerque e Vasconcelos", "")} size="lg" />
+                <Person key={id} name={name.replace(longer, "")} size="lg" />
               ))}
               {inView.length > 6 && <AvatarGroupCount>+{inView.length - 6}</AvatarGroupCount>}
             </AvatarGroup>
@@ -279,7 +298,7 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
                   </DescriptionDetails>
                 </DescriptionItem>
                 <DescriptionItem>
-                  <DescriptionTerm>{open.status === "Stopped" ? "Last lesson" : "Next lesson"}</DescriptionTerm>
+                  <DescriptionTerm>{open.status === "Stopped" ? "Last lesson" : open.status === "Waiting" ? "Asked for" : "Next lesson"}</DescriptionTerm>
                   <DescriptionDetails numeric>{formatDate(open.next)}</DescriptionDetails>
                 </DescriptionItem>
                 <DescriptionItem>
@@ -306,12 +325,20 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
           </ErrorStateContent>
         </ErrorState>
       ) : (
+      <>
+      {inView.length > 0 && (
+        <AppShellLead more={waits > 0 && `${waits} waiting for a day.`}>
+          {counted(inView.length)}
+          {waits > 0 && ","}
+        </AppShellLead>
+      )}
       <DataTable
         id="starter-list-table"
         columns={columns}
         data={shown}
         getRowId={(student) => student.id}
-        pageSize={8}
+        groupBy={(student) => student.status}
+        groups={groups.map(({ id, label }) => ({ id, label, detail: shown.filter(({ status }) => status === id).length, defaultOpen: true })).filter(({ detail }) => detail > 0)}
         onRowClick={(student) => setOpenId(student.id)}
         toolbar="columns"
         controls={
@@ -355,13 +382,7 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
         phoneRow={(student) => ({
           media: <Person name={student.name} />,
           title: student.name,
-          description: `${student.level}, ${formatDate(student.next).replace(/ \d{4}$/, "")}`,
-          // Active is the rule, so only the others say what they are.
-          end: student.status !== "Active" && (
-            <Badge look="status" tone={tones[student.status]}>
-              {student.status}
-            </Badge>
-          ),
+          description: `${student.level}, ${student.status === "Waiting" ? "asked for " : ""}${shortDate(student.next)}`,
         })}
         empty={
           <Empty className="py-10">
@@ -373,6 +394,7 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
           </Empty>
         }
       />
+      </>
       )}
     </AppShell>
     <Toaster />

@@ -645,6 +645,41 @@
    "also": "ComponentProps<\"div\"> (without children)"
   },
   {
+   "name": "AppShellLead",
+   "props": [
+    {
+     "name": "more",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<p>"
+  },
+  {
+   "name": "AppShellColumns",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "AppShellColumn",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The visible label."
+    },
+    {
+     "name": "quiet",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"section\"> (without aria-label)"
+  },
+  {
    "name": "AppShell",
    "props": [
     {
@@ -8215,7 +8250,15 @@
   },
   {
    "name": "FocusedColumn",
-   "props": [],
+   "props": [
+    {
+     "name": "wide",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
    "also": "<div>"
   },
   {

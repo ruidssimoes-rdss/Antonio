@@ -14,7 +14,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { school } from "@/components/school"
-import { AppShell, type AppShellAside } from "@/components/ui/app-shell"
+import { AppShell, AppShellColumns, AppShellLead, type AppShellAside } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldSeparator, FieldTitle } from "@/components/ui/field"
@@ -103,7 +103,7 @@ function Section({ label, settings }: { label: string; settings: Setting[] }) {
         <CardTitle>{label}</CardTitle>
       </CardHeader>
       <CardContent>
-        <FieldGroup className="gap-1.5">
+        <FieldGroup className="max-w-none gap-1.5">
           {settings.map((setting, index) => (
             <React.Fragment key={setting.id}>
               {index > 0 && <FieldSeparator />}
@@ -168,9 +168,21 @@ function StarterSettingsBlock({ state = "page", aside }: { state?: StarterSettin
       aside={aside ?? undefined}
       contentAlign="top"
     >
-      <FocusedColumn>
-        {shown.map(({ id, label, settings }) => (id === "close" ? <Close key={id} /> : <Section key={id} label={label} settings={settings} />))}
-      </FocusedColumn>
+      {split ? (
+        <FocusedColumn>
+          {shown.map(({ id, label, settings }) => (id === "close" ? <Close key={id} /> : <Section key={id} label={label} settings={settings} />))}
+        </FocusedColumn>
+      ) : (
+        <FocusedColumn wide>
+          <AppShellLead more="changes save at once, for the whole school.">Maré,</AppShellLead>
+          <AppShellColumns>
+            {shown.filter(({ id }) => id !== "close").map(({ id, label, settings }) => (
+              <Section key={id} label={label} settings={settings} />
+            ))}
+          </AppShellColumns>
+          <Close />
+        </FocusedColumn>
+      )}
     </AppShell>
   )
 }

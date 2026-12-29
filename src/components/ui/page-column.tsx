@@ -46,12 +46,14 @@ function ReadingColumn({
   )
 }
 
-function FocusedColumn({ className, ...props }: React.ComponentProps<"div">) {
+// wide: from 1280 the column takes the page's whole width, for parts that
+// stand side by side there (App Shell Columns) and in one column below it.
+function FocusedColumn({ wide = false, className, ...props }: React.ComponentProps<"div"> & { wide?: boolean }) {
   return (
     <div
       data-slot="focused-column"
       data-register="focused"
-      className={cn("mx-auto flex w-full max-w-112 flex-col gap-(--space-section) px-6 pt-16 pb-24 *:data-[slot=button]:self-start md:pt-24 in-data-[surface=panel]:max-w-100 in-data-[surface=panel]:p-0 md:in-data-[surface=panel]:pt-0", className)}
+      className={cn("mx-auto flex w-full max-w-112 flex-col gap-(--space-section) px-6 pt-16 pb-24 *:data-[slot=button]:self-start md:pt-24 in-data-[surface=panel]:max-w-100 in-data-[surface=panel]:p-0 md:in-data-[surface=panel]:pt-0", wide && "@7xl/app-shell:max-w-none @7xl/app-shell:in-data-[surface=panel]:max-w-none", className)}
       {...props}
     />
   )

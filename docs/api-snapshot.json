@@ -281,6 +281,11 @@
     "AppShellAsideStepper": null,
     "AppShellAsideWidth": null,
     "AppShellBrand": null,
+    "AppShellColumn": [
+      "label",
+      "quiet"
+    ],
+    "AppShellColumns": [],
     "AppShellFigure": [
       "children",
       "detail",
@@ -288,6 +293,9 @@
     ],
     "AppShellFootRow": null,
     "AppShellLabels": null,
+    "AppShellLead": [
+      "more"
+    ],
     "AppShellList": null,
     "appShellListRow": null,
     "AppShellNavItem": null,
@@ -4327,7 +4335,9 @@
     "OrbTone": null
   },
   "page-column.tsx": {
-    "FocusedColumn": [],
+    "FocusedColumn": [
+      "wide"
+    ],
     "PageActions": [],
     "PageRow": [],
     "PageSection": [

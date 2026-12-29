@@ -4,8 +4,8 @@ import * as React from "react"
 import { BarChart, XAxis } from "recharts"
 
 import { BarChartIcon, CalendarIcon, PlusIcon, TriangleAlertIcon } from "@/components/icons"
-import { BookingActions, BookingFigure, BookingRecord, DayFigure, Person, PersonName, SeaLine, bookingNeeds, school, useSchoolSheets, type Booking } from "@/components/school"
-import { AppShell, type AppShellAside } from "@/components/ui/app-shell"
+import { BookingActions, BookingFigure, BookingRecord, DayFigure, Person, PersonName, bookingNeeds, school, useSchoolSheets, type Booking } from "@/components/school"
+import { AppShell, AppShellColumn, AppShellColumns, type AppShellAside } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
 import { Bubble, BubbleContent, BubbleGroup } from "@/components/ui/bubble"
 import { Button } from "@/components/ui/button"
@@ -28,8 +28,8 @@ import { Toaster, toast } from "@/components/ui/toast"
 // who waits for an answer, then the days after. A row, or a face on the
 // line, opens the booking in a column beside the page. On an upright tablet it
 // takes the whole screen, and on a phone the page's place, where the picture
-// shows that booking's hour. A desktop has no picture: the sea is one line at
-// the top of the page. A status is there only when it asks for something. Swap the figure and the rows for the app's
+// shows that booking's hour. On a desktop the picture opens the page as one wide
+// scene, and the days stand side by side under it. A status is there only when it asks for something. Swap the figure and the rows for the app's
 // own.
 //
 // state "open" has a booking open, "new" the New booking sheet, and "figures"
@@ -329,8 +329,8 @@ const week: Booking[] = [
   { id: "beatriz", day: "Tomorrow", start: "10:00", end: "11:30", who: "Beatriz Carvalho", what: "Beginner", teacher: "Ana Vieira", beach: "Baleal", price: 45, paid: true, confirmed: true, note: "First time in the sea.", todo: todo("Wetsuit M") },
   { id: "joana", day: "Tomorrow", start: "14:00", end: "15:30", who: "Joana Reis", what: "Private", teacher: "Miguel Costa", beach: "Baleal", price: 60, note: "Asked for the same teacher as last time.", todo: todo("x Check Miguel is free") },
   { id: "henrique", day: "Friday", start: "09:30", end: "11:00", who: "Henrique Gomes", what: "Private", teacher: "Ana Vieira", beach: "Peniche", price: 60, paid: true, confirmed: true, note: "Back after a shoulder injury. Take it slowly.", todo: todo("Long board") },
-  { id: "marta", day: "Saturday", start: "09:00", end: "10:30", who: "Marta Silva", what: "Beginner, 2 people", teacher: "Ana Vieira", beach: "Baleal", price: 90, paid: true, confirmed: true, note: "Coming with a friend who is 1.86, so one tall wetsuit.", todo: todo("Wetsuit XL") },
-  { id: "duarte", day: "Saturday", start: "14:00", end: "16:00", who: "Duarte Pereira", what: "Improver, 2 people", teacher: "Miguel Costa", beach: "Peniche", price: 90, confirmed: true, note: "The card was refused twice. He may pay at the beach.", todo: todo("Bring the card reader") },
+  { id: "marta", day: "Saturday", start: "09:00", end: "10:30", who: "Marta Silva", what: "Beginner for 2", teacher: "Ana Vieira", beach: "Baleal", price: 90, paid: true, confirmed: true, note: "Coming with a friend who is 1.86, so one tall wetsuit.", todo: todo("Wetsuit XL") },
+  { id: "duarte", day: "Saturday", start: "14:00", end: "16:00", who: "Duarte Pereira", what: "Improver for 2", teacher: "Miguel Costa", beach: "Peniche", price: 90, confirmed: true, note: "The card was refused twice. He may pay at the beach.", todo: todo("Bring the card reader") },
 ]
 const wrote: Record<string, { mine?: boolean; text: string }[]> = {
   francisco: [{ mine: true, text: "See you at 16:00 in Peniche. Bring a towel, we bring the rest." }, { text: "We are ten now, not eight. Two more want to come. Is that a problem?" }],
@@ -353,6 +353,7 @@ function said(title: string, undo: () => void) {
 }
 
 const order = ["Today", "Tomorrow", "Friday", "Saturday"]
+
 function Home({ state, aside }: { state: StarterOverviewState; aside?: AppShellAside | null }) {
   const long = state === "long"
   const [bookings, setBookings] = React.useState(() => (state === "empty" ? [] : long ? week.map((each) => ({ ...each, who: `${each.who}${longer}`, teacher: `${each.teacher}${longer}` })) : week))
@@ -459,9 +460,9 @@ function Home({ state, aside }: { state: StarterOverviewState; aside?: AppShellA
             </EmptyHeader>
           </Empty>
         ) : (
-          <div className="flex min-w-0 flex-col gap-5">
-            <SeaLine className="@max-7xl/app-shell:hidden" />
-            <ItemGroup aria-label="Today" className="-mx-2.5 w-auto gap-0">
+          <AppShellColumns>
+            <AppShellColumn label="Today" quiet>
+              <ItemGroup className="-mx-2.5 w-auto gap-0">
               {today.map((booking) => (
                 <Item key={booking.id} id={`booking-${booking.id}`} size="sm" className="flex-nowrap" aria-current={booking.id === openId || undefined} render={<button type="button" onClick={() => setOpenId(booking.id)} />}>
                   <ItemCount {...until(booking)} />
@@ -477,10 +478,10 @@ function Home({ state, aside }: { state: StarterOverviewState; aside?: AppShellA
                   <Person name={long ? booking.who.replace(longer, "") : booking.who} size="lg" />
                 </Item>
               ))}
-            </ItemGroup>
+              </ItemGroup>
+            </AppShellColumn>
             {later.map((day) => (
-              <section key={day} aria-label={day} className="flex min-w-0 flex-col gap-1">
-                <Text variant="muted">{day}</Text>
+              <AppShellColumn key={day} label={day}>
                 <ItemGroup className="-mx-2.5 w-auto gap-0">
                   {bookings
                     .filter((booking) => booking.day === day)
@@ -500,9 +501,9 @@ function Home({ state, aside }: { state: StarterOverviewState; aside?: AppShellA
                       </Item>
                     ))}
                 </ItemGroup>
-              </section>
+              </AppShellColumn>
             ))}
-          </div>
+          </AppShellColumns>
         )}
       </AppShell>
       <Toaster />

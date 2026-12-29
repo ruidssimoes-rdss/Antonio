@@ -1536,6 +1536,18 @@ function ListSky({ picture, className }: { picture?: AppShellStage["picture"]; c
   )
 }
 
+// The stage on a desktop: the same picture and figure as one wide scene that
+// opens the page, so what leads on a phone still leads with room around it.
+// What is drawn on it runs the scene's whole width.
+function StageScene({ picture, children }: { picture?: AppShellStage["picture"]; children: React.ReactNode }) {
+  return (
+    <div data-slot="app-shell-scene" data-surface="sky" className="relative mb-10 hidden h-(--size-scene) shrink-0 overflow-hidden rounded-sheet text-foreground @7xl/app-shell:flex">
+      <ListSky picture={picture} />
+      <div className="relative flex w-full flex-col justify-end pb-10 [&_[data-slot=app-shell-figure]>div:last-child]:max-w-none">{children}</div>
+    </div>
+  )
+}
+
 // On the stage: one figure, large, and a line under it. children is the
 // drawing that belongs to it.
 function AppShellFigure({ value, detail, className, children, ...props }: Omit<React.ComponentProps<"div">, "children"> & { value: React.ReactNode; detail?: React.ReactNode; children?: React.ReactNode }) {
@@ -1547,6 +1559,42 @@ function AppShellFigure({ value, detail, className, children, ...props }: Omit<R
       </div>
       {children && <div className="w-full max-w-170 px-5 @2xl/app-shell:px-8">{children}</div>}
     </div>
+  )
+}
+
+// What leads a page with no scene: one line at the display size that says
+// what the page has to say, such as "11 students, 2 waiting for a day.",
+// children in ink and more in muted after it. The top row names the page, so
+// this never repeats its name. A phone has its figure for this, so it shows
+// from 1280.
+function AppShellLead({ more, className, children, ...props }: React.ComponentProps<"p"> & { more?: React.ReactNode }) {
+  return (
+    <p data-slot="app-shell-lead" className={cn("hidden pb-6 text-[length:var(--text-display)] leading-(--text-display--line-height) tracking-(--text-display--letter-spacing) text-balance text-foreground @7xl/app-shell:block", className)} {...props}>
+      {children}
+      {more && <span className="text-muted-foreground"> {more}</span>}
+    </p>
+  )
+}
+
+// Groups that follow each other (days, stages, levels) side by side with
+// room, the first a little wider, each under its name and a hairline. On a
+// phone and a tablet they are one list, each under a quiet name.
+function AppShellColumns({ className, children, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div data-slot="app-shell-columns" className={cn("@container/columns min-w-0", className)} {...props}>
+      <div className="flex min-w-0 flex-col gap-5 @7xl/app-shell:grid @7xl/app-shell:gap-x-10 @7xl/app-shell:gap-y-8 @2xl/columns:@7xl/app-shell:grid-cols-2 @5xl/columns:@7xl/app-shell:flex @5xl/columns:@7xl/app-shell:flex-row @5xl/columns:@7xl/app-shell:*:flex-4 @5xl/columns:@7xl/app-shell:*:first:flex-5">{children}</div>
+    </div>
+  )
+}
+
+// One of them. quiet leaves its name out on a phone, where the page's own
+// title already says it.
+function AppShellColumn({ label, quiet, className, children, ...props }: Omit<React.ComponentProps<"section">, "aria-label"> & { label: string; quiet?: boolean }) {
+  return (
+    <section data-slot="app-shell-column" aria-label={label} className={cn("flex min-w-0 flex-col gap-1", className)} {...props}>
+      <p className={cn("text-sm text-muted-foreground @7xl/app-shell:border-b @7xl/app-shell:border-border @7xl/app-shell:pb-3 @7xl/app-shell:text-[length:var(--text-heading)] @7xl/app-shell:leading-(--text-heading--line-height) @7xl/app-shell:text-foreground", quiet && "@max-7xl/app-shell:hidden")}>{label}</p>
+      {children}
+    </section>
   )
 }
 
@@ -3092,8 +3140,9 @@ function AppShell({
                       children
                     )
                   ) : (
-                    <div data-surface="panel" className={cn("flex w-full flex-1 flex-col px-4 pt-6 pb-16", at.page, staged && figure && "@max-2xl/app-shell:pt-0", kept && "@2xl/app-shell:mx-auto @2xl/app-shell:max-w-2xl")}>
+                    <div data-surface="panel" className={cn("flex w-full flex-1 flex-col px-4 pt-6 pb-16", at.page, staged && figure && "@max-2xl/app-shell:pt-0", kept && "@2xl/app-shell:mx-auto @2xl/app-shell:max-w-2xl @7xl/app-shell:max-w-none")}>
                       {phoneTop}
+                      {kept && <StageScene picture={stage?.picture}>{figure}</StageScene>}
                       <div data-slot="app-shell-content" data-align={contentAlign} className={cn("flex w-full min-w-0 flex-col gap-2.5", contentAlign === "center" && "my-auto")}>
                         {children}
                       </div>
@@ -3411,7 +3460,7 @@ function AppShell({
   )
 }
 
-export { AppShell, AppShellAsidePanel, AppShellFigure, appShellListRow, useSearchShortcut }
+export { AppShell, AppShellAsidePanel, AppShellColumn, AppShellColumns, AppShellFigure, AppShellLead, appShellListRow, useSearchShortcut }
 export type {
   AppShellAction,
   AppShellAsideStepper,

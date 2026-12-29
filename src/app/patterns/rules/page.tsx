@@ -5,6 +5,7 @@ import { neighbours } from "@/app/system/places"
 import { Table } from "@/app/system/table"
 
 import { Inline } from "../inline"
+import { moods, moodSteps } from "../moods"
 import { checklist, legacyNumbers, ruleAnchor, rules } from "../patterns"
 import { tasteRules } from "../taste"
 
@@ -19,7 +20,31 @@ const old = (number: number) => Object.entries(legacyNumbers).flatMap(([before, 
 
 export default function Rules() {
   return (
-    <Detail name="Rules" {...neighbours("/patterns/rules")} parts={[{ id: "rules", name: "Rules" }, { id: "checklist", name: "Checklist" }]}>
+    <Detail name="Rules" {...neighbours("/patterns/rules")} parts={[{ id: "moods", name: "Moods" }, { id: "rules", name: "Rules" }, { id: "checklist", name: "Checklist" }]}>
+      <h2 id="moods" className="sr-only">
+        Moods
+      </h2>
+      <Table
+        stack
+        head={["Mood", "What leads", "With room", "On a phone", "Leave out"]}
+        widths={[14, 24, 24, 20, 18]}
+        rows={moods.map((mood) => ({
+          key: mood.name,
+          id: `mood-${mood.name.toLowerCase()}`,
+          cells: [
+            <span key="name" className="flex flex-col gap-1">
+              <span className="font-strong text-foreground">{mood.name}</span>
+              <span>{mood.when}</span>
+              <Inline key="start" text={mood.start} />
+            </span>,
+            mood.leads,
+            mood.large,
+            mood.phone,
+            mood.out,
+          ],
+        }))}
+      />
+      <Table stack head={["Step", "Do"]} widths={[8, 92]} rows={moodSteps.map((step, index) => ({ key: step, cells: [index + 1, <Inline key="step" text={step} />] }))} />
       <h2 id="rules" className="sr-only">
         Rules
       </h2>
@@ -27,7 +52,7 @@ export default function Rules() {
         stack
         head={["Number", "Rule", "What it asks", "Check"]}
         widths={[8, 20, 42, 30]}
-        rows={[...rules, ...tasteRules].map((rule) => ({
+        rows={[...rules, ...tasteRules].sort((a, b) => a.number - b.number).map((rule) => ({
           key: ruleAnchor(rule),
           id: ruleAnchor(rule),
           cells: [

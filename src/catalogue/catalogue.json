@@ -629,9 +629,13 @@
     "--size-list-start",
     "--size-list-start-wide",
     "--size-list-wide",
+    "--size-scene",
     "--size-sheet",
     "--size-sheet-low",
     "--size-sheet-tall",
+    "--text-display",
+    "--text-display--letter-spacing",
+    "--text-display--line-height",
     "--text-heading",
     "--text-heading--line-height",
     "--text-nav",
@@ -639,7 +643,7 @@
     "--text-nav-lead",
     "--text-nav-lead--line-height"
    ],
-   "size": 40271,
+   "size": 41115,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -5200,6 +5204,10 @@
     },
     {
      "kind": "block",
+     "slug": "starter-list"
+    },
+    {
+     "kind": "block",
      "slug": "starter-detail"
     },
     {
@@ -6604,10 +6612,6 @@
     },
     {
      "kind": "block",
-     "slug": "starter-detail"
-    },
-    {
-     "kind": "block",
      "slug": "starter-settings"
     },
     {
@@ -6650,7 +6654,6 @@
    "usedBy": [
     "reading-app/aula/[id]",
     "site/library",
-    "site/patterns/record",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
     "site/tinker"
@@ -6660,7 +6663,7 @@
     "--space-part",
     "--space-section"
    ],
-   "size": 1501,
+   "size": 1594,
    "synonyms": [
     "reading column",
     "form layout",
@@ -14496,6 +14499,10 @@
     },
     {
      "kind": "piece",
+     "slug": "item"
+    },
+    {
+     "kind": "piece",
      "slug": "search-input"
     },
     {
@@ -14559,10 +14566,6 @@
     {
      "kind": "piece",
      "slug": "item"
-    },
-    {
-     "kind": "piece",
-     "slug": "page-column"
     },
     {
      "kind": "piece",

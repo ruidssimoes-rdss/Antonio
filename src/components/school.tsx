@@ -151,15 +151,6 @@ function BookingFigure({ booking, now }: { booking: Booking; now?: string }) {
 
 const sea = { height: "1.2 m", more: "Baleal, water 15°, low tide 13:32" }
 
-// The sea on one line, for a desktop's page: it has no picture to stand on.
-function SeaLine({ className }: { className?: string }) {
-  return (
-    <div className={cn("flex items-baseline gap-2", className)}>
-      <Text>{sea.height}</Text>
-      <Text variant="muted">{sea.more}</Text>
-    </div>
-  )
-}
 
 function DayFigure({ bookings, now, onOpen }: { bookings: Booking[]; now: string; onOpen: (id: string) => void }) {
   return (
@@ -370,4 +361,4 @@ function BookingRecord({ booking, heading: Heading = "h3", onTick, children }: {
   )
 }
 
-export { BookingActions, BookingFigure, BookingRecord, Choose, DayFigure, SeaLine, needs as bookingNeeds, type Booking, Person, PersonName, pages as schoolPages, school, sky as schoolSky, useSchoolSheets, type NewBooking }
+export { BookingActions, BookingFigure, BookingRecord, Choose, DayFigure, needs as bookingNeeds, type Booking, Person, PersonName, pages as schoolPages, school, sky as schoolSky, useSchoolSheets, type NewBooking }
