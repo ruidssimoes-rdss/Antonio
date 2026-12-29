@@ -1379,7 +1379,7 @@ const byEye = [
 
 const palette = "black|white|(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\\d{2,3}"
 const colourUtility = "bg|text|border(?:-[xytrblse])?|ring|ring-offset|outline|fill|stroke|from|via|to|decoration|caret|accent|divide|placeholder|shadow"
-// The steps live in rules.mjs, which Canvas measures a drawn page by too.
+// The steps live in rules.mjs.
 const spacingSteps = new Set(steps)
 
 // Sizes: a pixel or rem in brackets, but not 0px or 1px, and not radius,

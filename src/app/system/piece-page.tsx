@@ -9,7 +9,6 @@ import { anchor, Examples, type ExampleCode } from "./example"
 import type { SourceFile } from "./files"
 import { Install } from "./install"
 import { Table } from "./table"
-import { TryIt } from "./try-it"
 
 // A piece's page, top to bottom: its name, the first example, how to install
 // it, every other example, its props, and the pieces before and after it.
@@ -41,7 +40,6 @@ function PropsTable({ component, own }: { component: PropsComponent; own: boolea
 }
 
 function PiecePage({
-  slug,
   name,
   code,
   command,
@@ -52,7 +50,6 @@ function PiecePage({
   next,
   children,
 }: {
-  slug: string
   name: string
   code: string
   command: string
@@ -78,7 +75,7 @@ function PiecePage({
   return (
     <Detail name={name} previous={previous} next={next} parts={parts}>
       <div className={column}>
-        <Examples.Provider value={{ ...value, part: "first", tools: <TryIt use={`piece/${slug}`} /> }}>{children}</Examples.Provider>
+        <Examples.Provider value={{ ...value, part: "first" }}>{children}</Examples.Provider>
       </div>
       <Install command={command} files={files} />
       {others.length > 0 && (

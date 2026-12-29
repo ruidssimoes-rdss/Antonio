@@ -5,12 +5,13 @@ import * as React from "react"
 import {
   CheckIcon,
   ClockIcon,
+  ArchiveIcon,
+  CircleAlertIcon,
   FileCodeIcon,
   FileTextIcon,
   RefreshCwIcon,
   XIcon,
 } from "@/components/icons"
-import { FileArchiveIcon, FileWarningIcon } from "@/components/site-icons"
 
 import {
   Attachment,
@@ -32,7 +33,7 @@ import { Row } from "./row"
 const files = [
   { name: "mare-2.4-release-notes-for-schools-final.pdf", meta: "PDF · 240 KB", Icon: FileTextIcon },
   { name: "tide-tables.json", meta: "JSON · 18 KB", Icon: FileCodeIcon },
-  { name: "school-photos.zip", meta: "ZIP · 4.2 MB", Icon: FileArchiveIcon },
+  { name: "school-photos.zip", meta: "ZIP · 4.2 MB", Icon: ArchiveIcon },
 ]
 
 // A row's files: Remove takes one away and hands focus to the next file's
@@ -154,7 +155,7 @@ function AttachmentDemo() {
         {failed === "error" && (
           <Attachment state="error" className="w-full">
             <AttachmentMedia>
-              <FileWarningIcon />
+              <CircleAlertIcon />
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>wetsuit-sizes.csv</AttachmentTitle>

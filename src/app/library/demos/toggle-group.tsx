@@ -1,5 +1,4 @@
-import { ArrowDownIcon, ArrowUpIcon, BoldIcon, ItalicIcon } from "@/components/icons"
-import { UnderlineIcon } from "@/components/site-icons"
+import { ArrowDownIcon, ArrowUpIcon, BoldIcon, ItalicIcon, LinkIcon } from "@/components/icons"
 
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
@@ -29,8 +28,8 @@ function ToggleGroupDemo() {
         <ToggleGroupItem value="italic" aria-label="Italic">
           <ItalicIcon />
         </ToggleGroupItem>
-        <ToggleGroupItem value="underline" aria-label="Underline">
-          <UnderlineIcon />
+        <ToggleGroupItem value="link" aria-label="Link">
+          <LinkIcon />
         </ToggleGroupItem>
       </ToggleGroup>
     </Row>

@@ -2,6 +2,18 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.15.3
+
+29 December 2026
+
+### Removed
+
+- **Tinker and Canvas**: `/tinker` and `/canvas` are gone from the site, with the button that opened a piece in Tinker. The pieces and ready screens are unchanged.
+
+### Fixed
+
+- **Attachment, Toggle Group, Trace**: the examples use only icons that come with António, so their code runs once copied.
+
 ## 6.15.2
 
 28 December 2026

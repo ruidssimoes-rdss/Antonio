@@ -20,8 +20,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "6.15.2",
+    "release": "6.15.3",
     "changes": [
+      {
+        "date": "2026-12-29",
+        "version": "6.15.3",
+        "kind": "Fixed",
+        "text": "the examples use only icons that come with António, so their code runs once copied."
+      },
       {
         "date": "2026-12-26",
         "version": "6.6.0",
