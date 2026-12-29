@@ -7,11 +7,11 @@ import type { IconComponent } from "@/components/icons"
 import { Kbd } from "@/components/ui/kbd"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
-// Glass Nav: an app's few main places on one bar of smoked glass that floats
+// Glass Nav: an app's few main places on one bar of glass that floats
 // over the page. The place you are in is a solid pill with its icon and name;
 // the rest are icons. The pill glides to a place the moment it is pressed.
-// The glass is dark by Day too, so it reads over a white page, a painting or
-// a photograph with nothing changing under it. It holds three to five places.
+// The glass follows the theme, light by Day and smoked by Night, and is solid
+// enough to read over a white page, a painting or a photograph. It holds three to five places.
 //
 // Names stay findable: a tooltip with a pointer, and on touch a finger that
 // slides along the bar opens each name in turn and goes where it is lifted.
@@ -19,9 +19,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // GlassButton is one round control in the same glass (Search, a menu), and
 // GlassBar the bare material, for a bar of an app's own controls.
 
-const glass = "glass-lit relative isolate flex items-center bg-nav text-on-scrim shadow-nav backdrop-blur-xl backdrop-saturate-180"
+const glass = "glass-lit relative isolate flex items-center bg-nav text-nav-text shadow-nav backdrop-blur-xl backdrop-saturate-180"
 
-const press = "outline-none transition-[scale,color,background-color] duration-quick ease-drum focus-visible:ring-3 focus-visible:ring-on-scrim/60 active:scale-94"
+const press = "outline-none transition-[scale,color,background-color] duration-quick ease-drum focus-visible:ring-3 focus-visible:ring-ring/60 active:scale-94"
 
 function GlassBar({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="glass-bar" className={cn(glass, "gap-0.5 rounded-nav p-1", className)} {...props} />
@@ -155,7 +155,7 @@ function GlassNav({ label, items, link: Link = "a", tipSide = "bottom", classNam
               aria-current={href === current ? "page" : undefined}
               draggable={false}
               onClick={() => go(href)}
-              className={cn("flex h-11 items-center rounded-nav-place", press, on ? "text-nav-ink not-in-data-placed:bg-nav-pill" : "text-on-scrim/88 hover:text-on-scrim")}
+              className={cn("flex h-11 items-center rounded-nav-place", press, on ? "text-nav-ink not-in-data-placed:bg-nav-pill" : "text-nav-text/88 hover:text-nav-text")}
             >
               <span data-part="icon" className="flex w-12 shrink-0 justify-center max-sm:w-(--size-nav-place)">
                 <Icon className="size-5.5" />

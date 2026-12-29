@@ -68,7 +68,7 @@ const tasteRules: TasteRule[] = [
     number: 42,
     part: "Assembly",
     title: "The picture is the page",
-    rule: "A picture that leads runs to the edges of the window and the screen happens on it: the title, the next step and the navigation lie on the picture itself, clear of its subject. It is never a banner in a rounded box with the page starting under it. A smaller picture in a set stands free, with no frame and no box to hold it with its words: its name and one muted line are under it, and one short fact, such as a level, may lie on it as a frosted pill. Where words lie on a picture, a shade of the picture's own dark comes up behind them, never grey or black.",
+    rule: "A picture that leads runs to the edges of the window and the screen happens on it: the title, the next step and the navigation lie on the picture itself, clear of its subject. It is never a banner in a rounded box with the page starting under it. A smaller picture in a set stands free, with no frame and no box to hold it with its words: its name and one muted line are under it, and one short fact, such as a level, may lie on it as a frosted pill. Where words lie on a picture, a shade of the picture's own dark comes up behind them, never grey or black, and the words are in the light ink for pictures (`text-on-scrim`) by Day and Night. On a phone the picture runs under the clock to the top edge, with clear glass buttons on it and no bar (Glass Top).",
     check: "What leads touches the edges of the window. 0 frames round a picture, 1 pill on one at most, 0 words over the thing it shows, and every word on it still reads at the lightest spot behind it.",
   },
   {
@@ -96,7 +96,7 @@ const tasteRules: TasteRule[] = [
     number: 46,
     part: "Assembly",
     title: "The next step is in sight",
-    rule: "One filled button says what to do now, by name: \"Continue exam 1\", not \"Open\". It sits with what it acts on, in the first window at every size, and it changes as the person gets further.",
+    rule: "One filled button says what to do now, by name: \"Continue exam 1\", not \"Open\". It sits with what it acts on, in the first window at every size, and it changes as the person gets further. When several things are equally next, such as four boats due at once, the first in time gets the filled button and each other one opens from its own place.",
     check: "Someone who has never seen the screen says what to do next without scrolling, at every size.",
   },
   {
@@ -110,14 +110,14 @@ const tasteRules: TasteRule[] = [
     number: 49,
     part: "Assembly",
     title: "Made now, not only tidy",
-    rule: "Crisp is lines and spacing. Modern is light, material and depth, and a tidy screen without them looks years old. Use a real photograph or a rich painting, close up, with one direction of light and a dark side. Never a drawing of flat shapes, clip art, a cartoon, a patterned sky or an icon made large: when no good picture exists, find or make one before building, and note its licence. Let the few controls float over it on glass with a fine lit edge, and keep the rest of the furniture out: a side list, a top row and a grid of boxes round the subject make any subject look like admin.",
+    rule: "Crisp is lines and spacing. Modern is light, material and depth, and a tidy screen without them looks years old. Use a real photograph or a rich painting, close up, with one direction of light and a dark side. Never a drawing of flat shapes, clip art, a cartoon, a patterned sky or an icon made large: when no good picture exists, find or make one before building, and note its licence. For a place or an object, look for a photograph from above or straight on with quiet areas in it: one good one can show every state, by lighting, dimming or marking parts of it. Let the few controls float over it on glass with a fine lit edge (Glass Nav for the places, Glass Top on a phone, Clear Panel for a list or a form), and keep the rest of the furniture out: a side list, a top row and a grid of boxes round the subject make any subject look like admin.",
     check: "0 flat drawings. One light and a real dark are in the first window. Count what is only furniture (bars, side lists, boxes, dividers): 2 at most in an app of one to five places.",
   },
   {
     number: 50,
     part: "Assembly",
     title: "The subject does the work",
-    rule: "The best control is the thing itself. A room is a window of the building, a pot is its own photograph, a stop is its place on the street: pressing it opens it where it stands, and its state is something you see happen to it, such as a light that comes on when someone moves in. A list beside it says the same in words, for reading in order, and pointing at one lights up the other. Motion shows what changed, takes under a second and never plays for its own sake.",
+    rule: "The best control is the thing itself. A room is a window of the building, a pot is its own photograph, a stop is its place on the street: pressing it opens it where it stands, and its state is something you see happen to it, such as a light that comes on when someone moves in. A list beside it says the same in words, for reading in order, and pointing at one lights up the other. Motion shows what changed, takes under a second and never plays for its own sake: the part that changed moves, the rest holds still, and with reduced motion it simply is in its new state.",
     check: "Press the subject and it answers. Change something and the picture changes with it. 0 pictures that would look the same with no data.",
   },
   {
@@ -145,7 +145,7 @@ const tasteRules: TasteRule[] = [
     number: 17,
     part: "Type and surface",
     title: "One signal per box",
-    rule: "A surface shows it is a surface one way: a fill, an edge or a shadow, never two. By Day a card is white with one hairline; by Night it is one step lighter than the page, with no edge. Hover and selected are fills on what is already there. A chosen tile is a state, not a new box around it. A coloured stripe down one side of a box is a second signal: say it with words, or an Alert.",
+    rule: "A surface shows it is a surface one way: a fill, an edge or a shadow, never two. By Day a card is white with one hairline; by Night it is one step lighter than the page, with no edge. Hover and selected are fills on what is already there. A chosen tile is a state, not a new box around it. A coloured stripe down one side of a box is a second signal: say it with words, or an Alert. Glass over a picture is the one exception: its fill, its lit edge and its shadow are one material, and they come with the piece.",
     check: "0 boxes with two of fill, edge and shadow; 0 borders or shadows added by hand to a piece.",
   },
   {
@@ -229,8 +229,8 @@ const tasteRules: TasteRule[] = [
     number: 29,
     part: "Words and behaviour",
     title: "Say it once, in plain words",
-    rule: "Each fact shows once on a screen, in the words the people using it would use, with one name per thing on every screen. Cut any line they can act without: a sentence under a title that says the title again, a caption on something that speaks for itself. A line under a field stays when it prevents a mistake, such as password rules or a date format. Nothing people need sits only in a tooltip, since a finger never sees it.",
-    check: "0 facts shown twice in one view; 1 name per thing; 0 lines that could go without anyone acting differently.",
+    rule: "Each fact shows once on a screen, in the words the people using it would use, with one name per thing on every screen. Cut any line they can act without: a sentence under a title that says the title again, a caption on something that speaks for itself. A line under a field stays when it prevents a mistake, such as password rules or a date format. Nothing people need sits only in a tooltip, since a finger never sees it. A picture and the list beside it may both show one state (rule 50): the picture says it with light or place, the list with words.",
+    check: "0 facts written twice in one view; 1 name per thing; 0 lines that could go without anyone acting differently.",
   },
   {
     number: 30,

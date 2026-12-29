@@ -151,7 +151,12 @@
   --color-nav-hover: var(--nav-glass-hover);
   --color-nav-pill: var(--nav-pill);
   --color-nav-ink: var(--nav-ink);
-  --shadow-nav: 0 0 0 0.5px rgb(5 5 5 / 30%), 0 1px 2px rgb(5 5 5 / 14%), 0 10px 28px -6px rgb(5 5 5 / 28%);
+  --color-nav-text: var(--nav-text);
+  --color-clear: var(--clear-glass);
+  --color-clear-hover: var(--clear-glass-hover);
+  --color-clear-ink: var(--clear-ink);
+  --shadow-clear: var(--clear-shadow);
+  --shadow-nav: var(--nav-shadow);
   --shadow-glass-rim: inset 0 0 0 1px rgb(255 255 255 / 18%);
   /* Radius steps from --radius (6), as stock does, where a whole multiple
      keeps the step's value exactly. The rest are not whole multiples of 6
@@ -167,9 +172,10 @@
   --radius-3xl: 20px;
   /* The tile: an index card and a piece's stage. */
   --radius-tile: 20px;
-  /* Glass Nav: the bar, and the place inside it 4px in. */
-  --radius-nav: 22px;
-  --radius-nav-place: 18px;
+  /* Floating controls (Glass Nav, Glass Top, a course's dock): one corner for
+     all of them, and what lies 4px inside one. */
+  --radius-nav: var(--float-corner);
+  --radius-nav-place: calc(var(--float-corner) - 4px);
   --radius-4xl: calc(var(--radius) * 4);
   /* App Shell on its stage: the sheet and the panels over the sky. */
   --radius-sheet: 28px;
@@ -216,7 +222,7 @@
   box-shadow: var(--cloth-sheet-ring);
 }
 
-/* The lit edge of smoked glass: bright along the top and the foot, gone at the
+/* The lit edge of the nav's glass: bright along the top and the foot, gone at the
    sides, with a soft light inside from above. */
 @utility glass-lit {
   &::before,
@@ -1209,11 +1215,21 @@
   --scrim: rgb(0 0 0 / 40%);
   /* Words over a picture on a shade (Media Slot's caption): white in both themes. */
   --on-scrim: #ffffff;
-  /* Glass Nav: smoked glass, dark by Day too, so it reads over any picture. */
-  --nav-glass: rgb(34 31 29 / 82%);
-  --nav-glass-hover: rgb(34 31 29 / 94%);
-  --nav-pill: #ffffff;
-  --nav-ink: #2a2624;
+  /* The corner of every control that floats: round. 14px is the squarer look. */
+  --float-corner: 999px;
+  /* Glass Nav: light glass by Day, smoked by Night, solid enough to read over
+     any picture. The place you are in is the opposite tone. */
+  --nav-glass: rgb(255 255 255 / 76%);
+  --nav-glass-hover: rgb(255 255 255 / 92%);
+  --nav-text: #1c1a19;
+  --nav-pill: #1c1a19;
+  --nav-ink: #ffffff;
+  --nav-shadow: 0 0 0 0.5px rgb(32 32 32 / 16%), 0 8px 24px -8px rgb(32 32 32 / 16%);
+  /* Glass Top: clear glass with a hairline edge, light by Day and dark by Night. */
+  --clear-glass: rgb(255 255 255 / 64%);
+  --clear-glass-hover: rgb(255 255 255 / 82%);
+  --clear-ink: #1c1a19;
+  --clear-shadow: inset 0 0 0 1px rgb(255 255 255 / 60%), 0 0 0 0.5px rgb(32 32 32 / 16%), 0 3px 12px -3px rgb(32 32 32 / 5%);
   /* A discount ticket: printed paper, the same in Day and Night. */
   --ticket: #1f4e79;
   --on-ticket: #fdf6e6;
@@ -1356,8 +1372,14 @@
   --on-scrim: #ffffff;
   --nav-glass: rgb(74 71 69 / 62%);
   --nav-glass-hover: rgb(92 88 86 / 72%);
+  --nav-text: #ffffff;
   --nav-pill: #f1efed;
   --nav-ink: #2a2624;
+  --nav-shadow: 0 0 0 0.5px rgb(5 5 5 / 30%), 0 1px 2px rgb(5 5 5 / 14%), 0 10px 28px -6px rgb(5 5 5 / 28%);
+  --clear-glass: rgb(38 36 35 / 56%);
+  --clear-glass-hover: rgb(58 55 53 / 72%);
+  --clear-ink: #f4f2f0;
+  --clear-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 20%), 0 3px 12px -3px rgb(5 5 5 / 24%);
   /* The ground a picture fades into at its foot, under white words. */
   --picture-foot: #2d2827;
   --bubble-tint: oklch(from var(--primary) 0.3 calc(c * 0.4) h);

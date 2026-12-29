@@ -1341,6 +1341,19 @@
    }
   ]
  },
+ "glass-top": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Inside something",
+    "code": "import { ChevronLeftIcon, ListViewIcon } from \"@/components/icons\"\nimport { ClearButton, GlassTop } from \"@/components/ui/glass-top\"\nimport { Text } from \"@/components/ui/text\"\n\n<Phone\n  label=\"A week of skies\"\n  top={(scroller) => (\n    <GlassTop\n      scroller={scroller}\n      title\n      tag=\"7 days\"\n      media={<span className=\"bg-cover bg-center\" style={{ backgroundImage: \"url(/landing/clouds.webp)\" }} />}\n      start={\n        <ClearButton label=\"Back to the diary\">\n          <ChevronLeftIcon />\n        </ClearButton>\n      }\n      end={\n        <ClearButton label=\"Contents\">\n          <ListViewIcon />\n        </ClearButton>\n      }\n    />\n  )}\n>\n  <div className=\"h-72 bg-cover bg-center\" style={{ backgroundImage: \"url(/landing/clouds.webp)\" }} />\n  <div className=\"px-5 pt-5\">\n    <Text variant=\"title\" data-glass-title>A week of skies</Text>\n  </div>\n  <Days />\n</Phone>"
+   },
+   {
+    "name": "A main page",
+    "code": "import { BookmarkIcon, HomeIcon, SearchIcon } from \"@/components/icons\"\nimport { ClearButton, ClearGroup, GlassTop } from \"@/components/ui/glass-top\"\nimport { Text } from \"@/components/ui/text\"\n\n<Phone\n  label=\"Diary\"\n  top={(scroller) => (\n    <GlassTop\n      scroller={scroller}\n      start={\n        <ClearButton label=\"Home\">\n          <HomeIcon />\n        </ClearButton>\n      }\n      end={\n        <ClearGroup aria-label=\"Diary actions\">\n          <ClearButton label=\"Search\">\n            <SearchIcon />\n          </ClearButton>\n          <ClearButton label=\"Saved\">\n            <BookmarkIcon />\n          </ClearButton>\n        </ClearGroup>\n      }\n    />\n  )}\n>\n  <div className=\"px-5 pt-22\">\n    <Text variant=\"title\">Diary</Text>\n  </div>\n  <Days />\n</Phone>"
+   }
+  ]
+ },
  "halftone-field": {
   "known": true,
   "examples": [

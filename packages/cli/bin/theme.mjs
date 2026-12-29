@@ -212,10 +212,14 @@ const tokens = {
   range: ["#0d0d0d", "#cccccc"],
   scrim: ["rgb(0 0 0 / 40%)", "rgb(5 5 5 / 60%)"],
   "on-scrim": ["#ffffff", "#ffffff"],
-  "nav-glass": ["rgb(34 31 29 / 82%)", "rgb(74 71 69 / 62%)"],
-  "nav-glass-hover": ["rgb(34 31 29 / 94%)", "rgb(92 88 86 / 72%)"],
-  "nav-pill": ["#ffffff", "#f1efed"],
-  "nav-ink": ["#2a2624", "#2a2624"],
+  "nav-glass": ["rgb(255 255 255 / 76%)", "rgb(74 71 69 / 62%)"],
+  "nav-glass-hover": ["rgb(255 255 255 / 92%)", "rgb(92 88 86 / 72%)"],
+  "nav-text": ["#1c1a19", "#ffffff"],
+  "nav-pill": ["#1c1a19", "#f1efed"],
+  "nav-ink": ["#ffffff", "#2a2624"],
+  "clear-glass": ["rgb(255 255 255 / 64%)", "rgb(38 36 35 / 56%)"],
+  "clear-glass-hover": ["rgb(255 255 255 / 82%)", "rgb(58 55 53 / 72%)"],
+  "clear-ink": ["#1c1a19", "#f4f2f0"],
   "picture-foot": ["#231f1e", "#2d2827"],
   sunken: ["rgb(0 0 0 / 5%)", "rgb(5 5 5 / 40%)"],
   "on-sunken": ["#ffffff", "#3a3a3a"],
@@ -253,11 +257,11 @@ const tokens = {
 // Tokens the generator leaves as globals.css has them: shadows, the bubble
 // tints, which read Primary themselves, the cloth's grain settings, the
 // sky, and the printed ticket, which is the same paper under any brand.
-export const leftAlone = ["panel-shadow", "paper-shadow", "thumb-shadow", "bubble-tint", "bubble-tint-hover", "cloth-ring", "cloth-ring-hover", "cloth-inset", "cloth-sheet-ring", "cloth-grain-opacity", "cloth-grain-blend", "sky", "sky-foreground", "ticket", "on-ticket"]
+export const leftAlone = ["panel-shadow", "paper-shadow", "thumb-shadow", "nav-shadow", "clear-shadow", "float-corner", "bubble-tint", "bubble-tint-hover", "cloth-ring", "cloth-ring-hover", "cloth-inset", "cloth-sheet-ring", "cloth-grain-opacity", "cloth-grain-blend", "sky", "sky-foreground", "ticket", "on-ticket"]
 
 // What never takes the base's tint: white that has to stay white, and the
 // shades that sit over pictures.
-const untinted = new Set(["on-scrim", "nav-glass", "nav-glass-hover", "nav-pill", "nav-ink", "picture-foot", "scrim", "primary", "primary-foreground", "primary-hover", "primary-active", "sidebar-primary", "sidebar-primary-foreground", "range", "ring", "sidebar-ring"])
+const untinted = new Set(["on-scrim", "nav-glass", "nav-glass-hover", "nav-text", "nav-pill", "nav-ink", "clear-glass", "clear-glass-hover", "clear-ink", "picture-foot", "scrim", "primary", "primary-foreground", "primary-hover", "primary-active", "sidebar-primary", "sidebar-primary-foreground", "range", "ring", "sidebar-ring"])
 // Hairlines: what contrast makes stronger or softer.
 const edges = ["border", "input", "sidebar-border", "tooltip-border", "popover-border", "panel-edge", "border-subtle", "control-edge", "track"]
 

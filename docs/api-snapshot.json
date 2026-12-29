@@ -3295,6 +3295,24 @@
     ],
     "GlassNavItem": null
   },
+  "glass-top.tsx": {
+    "ClearButton": [
+      "label",
+      "render"
+    ],
+    "ClearGroup": [],
+    "ClearPanel": [],
+    "GlassTop": [
+      "end",
+      "media",
+      "scroller",
+      "start",
+      "tag",
+      "title",
+      "titleLang",
+      "topLabel"
+    ]
+  },
   "halftone-field.tsx": {
     "HalftoneField": [
       "seed",

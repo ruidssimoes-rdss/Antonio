@@ -1804,7 +1804,7 @@
       "name": "glass-nav",
       "type": "registry:ui",
       "title": "Glass Nav",
-      "description": "An app's few main places on one bar of smoked glass that floats over the page.",
+      "description": "An app's few main places on one bar of glass that floats over the page.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -1818,6 +1818,22 @@
           "path": "src/components/ui/glass-nav.tsx",
           "type": "registry:ui",
           "target": "@ui/glass-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-top",
+      "type": "registry:ui",
+      "title": "Glass Top",
+      "description": "The top of a page on a phone and a tablet: clear glass buttons over the page, and its name between them once the title has scrolled away.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/glass-top.tsx",
+          "type": "registry:ui",
+          "target": "@ui/glass-top.tsx"
         }
       ]
     },
@@ -6309,6 +6325,7 @@
         "@antonio/forms-table",
         "@antonio/glass-mark",
         "@antonio/glass-nav",
+        "@antonio/glass-top",
         "@antonio/halftone-field",
         "@antonio/hand-fan",
         "@antonio/hanging-cloth",

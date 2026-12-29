@@ -1146,6 +1146,17 @@ function NarratorIcon(props: IconProps) {
   )
 }
 
+function GlassTopIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.25 8.5v3.25a2 2 0 0 0 2 2h7.5a2 2 0 0 0 2-2V8.5" />
+      <circle cx="3.5" cy="4" r="1.5" />
+      <rect width="4" height="3" x="6" y="2.5" rx="1.5" fill="currentColor" />
+      <circle cx="12.5" cy="4" r="1.5" />
+    </Icon>
+  )
+}
+
 function GlassNavIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2266,6 +2277,7 @@ export {
   MotionRingIcon,
   MouseScrollIcon,
   GlassNavIcon,
+  GlassTopIcon,
   NarratorIcon,
   NavigationMenuIcon,
   NumberFieldIcon,

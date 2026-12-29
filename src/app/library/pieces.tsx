@@ -129,6 +129,7 @@ import {
   MegaphoneIcon,
   ModalIcon,
   GlassNavIcon,
+  GlassTopIcon,
   NarratorIcon,
   NavigationMenuIcon,
   NumberFieldIcon,
@@ -345,6 +346,7 @@ import { SkeletonDemo } from "./demos/skeleton"
 import { SliderDemo } from "./demos/slider"
 import { OrbDemo } from "./demos/orb"
 import { GlassNavDemo } from "./demos/glass-nav"
+import { GlassTopDemo } from "./demos/glass-top"
 import { NarratorDemo } from "./demos/narrator"
 import { ChatQuestionDemo, ChatTestDemo } from "./demos/chat-test"
 import { PulseDemo } from "./demos/pulse"
@@ -4953,11 +4955,49 @@ import { Label } from "@/components/ui/label"
     ],
   },
   {
+    slug: "glass-top",
+    name: "Glass Top",
+    group: "Navigation",
+    icon: GlassTopIcon,
+    description: "The top of a page on a phone and a tablet: clear glass buttons over the page, and its name between them once the title has scrolled away.",
+    Demo: GlassTopDemo,
+    code: `import Link from "next/link"
+import { ChevronLeftIcon, ListViewIcon } from "@/components/icons"
+import { ClearButton, GlassTop } from "@/components/ui/glass-top"
+
+// The capsule takes its name from the page's own h1.
+<GlassTop
+  className="lg:hidden"
+  title
+  tag="A1.2"
+  media={<Image src={cover} alt="" />}
+  start={
+    <ClearButton label="Back to the course" render={<Link href="/course" />}>
+      <ChevronLeftIcon />
+    </ClearButton>
+  }
+  end={
+    <ClearButton label="Contents" onClick={openContents}>
+      <ListViewIcon />
+    </ClearButton>
+  }
+/>`,
+    use: [
+      "For a phone and a tablet. A desktop has room for its own top row or Glass Nav.",
+      "On a main page: the app's mark at the start, two or three actions in a Clear Group at the end, and no capsule, since the title is in the page.",
+      "Inside something: Back at the start, one action at the end, and title, so the page says its name while you read.",
+      "A picture that leads runs under it to the top edge. The fade comes only once the page has scrolled.",
+      "A page with no picture leaves about 80px at its top, so the title starts clear of the buttons.",
+      "Clear Panel is the same glass for a list or a form over a picture. It follows Day and Night.",
+      "In a box that scrolls on its own, pass the box as scroller.",
+    ],
+  },
+  {
     slug: "glass-nav",
     name: "Glass Nav",
     group: "Navigation",
     icon: GlassNavIcon,
-    description: "An app's few main places on one bar of smoked glass that floats over the page.",
+    description: "An app's few main places on one bar of glass that floats over the page.",
     Demo: GlassNavDemo,
     code: `import Link from "next/link"
 import { HomeIcon, LibraryIcon, ListViewIcon, SearchIcon } from "@/components/icons"
@@ -4982,7 +5022,7 @@ import { GlassButton, GlassNav } from "@/components/ui/glass-nav"
       "3 to 5 places. More than that belongs in App Shell's list.",
       "The place you are in shows its icon and its name. The rest are icons, with a tooltip under a pointer.",
       "On a phone, a finger slid along the bar opens each name in turn and goes where it is lifted.",
-      "The glass is dark by Day too, so it reads over a white page, a painting or a photograph.",
+      "The glass is light by Day and smoked by Night, and solid enough to read over a white page, a painting or a photograph.",
       "Leave room at the page's foot on a phone, so the last line clears the bar.",
       "Glass Button is one round control in the same glass. Glass Bar is the bare material for controls of your own.",
     ],

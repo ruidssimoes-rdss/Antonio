@@ -11879,7 +11879,7 @@
    "kind": "piece",
    "slug": "glass-nav",
    "name": "Glass Nav",
-   "line": "An app's few main places on one bar of smoked glass that floats over the page.",
+   "line": "An app's few main places on one bar of glass that floats over the page.",
    "short": "Main places on glass",
    "path": "/library/glass-nav",
    "status": "experimental",
@@ -11914,7 +11914,7 @@
    "requiresTokens": [
     "--size-nav-place"
    ],
-   "size": 3030,
+   "size": 3031,
    "synonyms": [
     "floating nav",
     "pill nav",
@@ -11926,7 +11926,7 @@
    ],
    "intents": [
     "move between an app's few main places on a floating bar",
-    "dark glass navigation over a picture",
+    "glass navigation over a picture",
     "icons in a pill where the open one shows its name",
     "nav at the foot of a phone"
    ],
@@ -11942,6 +11942,67 @@
     }
    ],
    "a11y": "A named nav of links; the open place has aria-current. Every link is named, also while only its icon shows, and is at least 44 tall. Tooltips open on focus too. Reduced motion places the pill without a glide.",
+   "since": "6.16.0",
+   "added": {
+    "date": "2026-12-29",
+    "release": "6.16.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "glass-top",
+   "name": "Glass Top",
+   "line": "The top of a page on a phone and a tablet: clear glass buttons over the page, and its name between them once the title has scrolled away.",
+   "short": "A phone's top with no bar",
+   "path": "/library/glass-top",
+   "status": "experimental",
+   "job": "Frame",
+   "tags": [],
+   "pack": "base",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/glass-top.tsx"
+   ],
+   "alternativeTo": [
+    "page-header",
+    "app-shell"
+   ],
+   "pairsWith": [
+    "glass-nav",
+    "media-slot"
+   ],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 3741,
+   "synonyms": [
+    "mobile header",
+    "phone header",
+    "back button",
+    "clear glass buttons",
+    "title on scroll",
+    "floating header"
+   ],
+   "intents": [
+    "the top of a page on a phone with a back button and one action",
+    "show the page's title once it has scrolled away",
+    "clear glass buttons over a picture",
+    "a phone header with no bar"
+   ],
+   "notFor": [
+    {
+     "when": "it is a desktop page",
+     "signals": [
+      "desktop",
+      "breadcrumb",
+      "wide"
+     ],
+     "use": "page-header"
+    }
+   ],
+   "a11y": "A header of named buttons, each at least 44 tall. The capsule can be focused only while it shows the page's name, and says that it goes back to the top. Reduced motion changes the name without a slide and jumps to the top.",
    "since": "6.16.0",
    "added": {
     "date": "2026-12-29",
@@ -19121,6 +19182,18 @@
       "over a picture",
       "icons",
       "phone"
+     ]
+    },
+    {
+     "use": "piece/glass-top",
+     "when": "The top of a phone or tablet page: back, its name and one action, with no bar.",
+     "signals": [
+      "back button",
+      "phone",
+      "mobile",
+      "tablet",
+      "clear glass",
+      "title on scroll"
      ]
     },
     {

@@ -36,6 +36,7 @@ const alike: Alike[] = [
     members: [
       { use: "piece/app-shell", when: "Moving around an app that also has a side list.", signals: ["sidebar", "app frame", "dashboard"] },
       { use: "piece/glass-nav", when: "Three to five places on a bar that floats over the page or a picture.", signals: ["floating", "glass", "pill", "over a picture", "icons", "phone"] },
+      { use: "piece/glass-top", when: "The top of a phone or tablet page: back, its name and one action, with no bar.", signals: ["back button", "phone", "mobile", "tablet", "clear glass", "title on scroll"] },
       { use: "combination/top-bar", when: "One bar with an app's links on the left and its tools on the right.", signals: ["toolbar", "tools", "buttons", "links and", "account", "no sidebar", "without a sidebar"] },
       { use: "block/site-nav", when: "The top of a website: its name, links and one action.", signals: ["website", "site", "landing", "marketing"] },
       { use: "piece/navigation-menu", when: "Only the row of links, some opening a panel of more.", signals: ["mega menu", "links that open", "row of links"] },
