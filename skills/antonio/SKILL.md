@@ -31,13 +31,13 @@ Experimental pieces exist too: they install and work, but no real screen uses th
 Pieces are the small part. What makes a screen good is how they come together, and that shows only when you look at it. Work through these eight steps in order, every time. For a page of a small site, follow the site steps under Taste instead:
 
 1. Name the screen's job in one line, such as "chase what is unpaid today" (rule 1). Pick its mood below, and write one sentence that says what leads, without the name of a piece (rule 39).
-2. Start from the closest pattern (https://www.antonio-ui.com/patterns.md lists them) and the block it names: a starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`) or a filled screen. If none fits, start from App Shell with a Page Header top row. On a new app, `npx antonio-ui add app-starter` first. App Shell fills its parent, so the parent needs a height (`<div className="h-svh">`): without one a phone shows a blank page.
-3. Inside the panel, separate sections with thin rules (Card's `section` look), never a box inside a box (rule 4).
-4. Lay every page out on one skeleton: the top row on every page, the page's name only in the breadcrumb, only buttons in the top row, one gutter, sections 40px apart (rule 13).
+2. Find the picture first. Look through what the product owns, then find a photograph or a rich painting of its real subject, close up, with one light and a dark side (rules 41 and 49). Download it into `public`, note where it came from and its licence, and open it to see where its quiet areas are before you place a word. Never draw the subject from flat shapes instead.
+3. Choose the frame by the number of places, not by habit. One to five places: the picture is the page, with Glass Nav and one panel or the subject's own strips over it, in the app's own layout. More places, or tables worked through all day: App Shell, from the closest pattern (https://www.antonio-ui.com/patterns.md lists them) and its starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`). App Shell fills its parent, so the parent needs a height (`<div className="h-svh">`): without one its scrolling breaks. An app's own look goes in the app's own files; the pieces keep their behaviour.
+4. In App Shell, keep one skeleton on every page: the top row, the page's name only in the breadcrumb, only buttons in the top row, one gutter, sections 40px apart (rule 13), thin rules between sections and never a box inside a box (rule 4). A picture that is the page has no top row and no breadcrumb.
 5. Stick to the limits in the rules: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows.
 6. Build it twice: test with worst-case data, phone width, and Day and Night (rule 12). Then check every rule, the taste rules below included, before you call it done.
 7. Cut once more: take out every line, box and number nobody would miss (rules 5 and 29).
-8. Look at it (rule 40). With the app running: `npx antonio-ui look localhost:3000/<page>`. Open the picture it names, answer its ten questions in words, fix what you see, and draw it again until every answer is yes. Building without an error is not the end of the work; this is. Without Chrome, take the same pictures with the browser tool you have. Never leave it to the person to find what a picture would have shown you.
+8. Look at it (rule 40). With the app running: `npx antonio-ui look localhost:3000/<page>`. Open the picture it names, answer its eleven questions in words, fix what you see, and draw it again until every answer is yes. Building without an error is not the end of the work; this is. Without Chrome, take the same pictures with the browser tool you have. Never leave it to the person to find what a picture would have shown you.
 
 The composition rules, each with a check that passes or fails, live in one place: https://www.antonio-ui.com/patterns/rules.md. Read them before step 3, and check every one in step 6. Each pattern (https://www.antonio-ui.com/patterns.md) has a prompt with its data, states and checks pasted in.
 
@@ -56,20 +56,20 @@ A mood is how a whole screen comes together. Pick one before you build.
 
 They open the app to see what is going on and what comes next.
 
-- Leads: The one fact the day turns on, at the hero size, drawn as a picture of this product's own: a tide with people on it, a street with its stops, a kitchen with its tables.
-- With room: The scene across the full width at about 40% of the window's height. Under it the days or the stages stand side by side, each under its name and a hairline, today's a little wider.
+- Leads: The one fact the day turns on, shown on a real picture of this product's own place: the building with its rooms lit, the beach with the tide, the street with its stops.
+- With room: The picture fills the window. One glass panel floats at its side with what is due first, its button, and the day in order; the navigation floats on glass at the top. Where the work is too wide for a panel, the picture keeps the top and the days stand side by side under it.
 - On a phone: The scene runs to the edges of the screen and the page is a sheet over its foot. One list, what is next first.
 - Quiet: Everything after today. A status shows only where someone has to act.
-- Leave out: A row of four figures, a greeting, a chart nobody asked a question of.
-- Start from: `starter-overview`.
+- Leave out: A row of four figures, a greeting, a chart nobody asked a question of, a picture in a rounded box, a drawing of flat shapes.
+- Start from: `starter-overview`, or a picture with Glass Nav.
 
 ### Scene
 
 There is one thing to do here, and it is worth getting ready for: an exam, a call, a delivery.
 
-- Leads: A picture of the moment itself, holding about a third of the window, with the real object lying on it: the exam paper, the ticket, the route.
-- With room: The picture at the content's full width, then the title with the one filled button beside it on one line. Everything else there is to pick stands in columns under that, and all of it is named in the first window: someone may have come for the third one.
-- On a phone: The picture runs to the edges under the bar. The object keeps its size and hangs over the picture's foot. The button is in view above the bar.
+- Leads: A photograph of the moment itself, close up and well lit, with the real object lying on it: the exam paper, the ticket, the route.
+- With room: The picture runs to the edges of the window and holds the title and the one filled button. When there are up to six things to pick, each is a strip of the window with its own photograph: the open one is wide, the rest are narrow and named, and pressing one opens it. With more, they stand in columns under the picture, all named in the first window: someone may have come for the third one.
+- On a phone: The strips lie across, the open one tall. The object keeps its size, the words come under it on the picture's own dark, and the button is in view.
 - Quiet: The other choices: names and one fact each, on hairlines.
 - Leave out: Three equal cards for three choices, a progress bar at zero, instructions above the button.
 - Start from: Media Slot and Button in App Shell.
@@ -164,7 +164,7 @@ They see the product for the first time: a site's first page, a sign in, an empt
 
 ## Taste
 
-The composition rules keep a screen from carrying too much. These 35 keep it from looking assembled: how the pieces become one screen, how type, surfaces and space are set on every screen, how a small site is composed, and what a screen says and does when it is used. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.
+The composition rules keep a screen from carrying too much. These 37 keep it from looking assembled: how the pieces become one screen, how type, surfaces and space are set on every screen, how a small site is composed, and what a screen says and does when it is used. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.
 
 ### Assembly
 
@@ -178,9 +178,9 @@ Check: Blur the screen: one shape stands out at every size, and it is not a butt
 
 #### 40. Look before you show it
 
-A screen is finished when it has been looked at, not when it builds. Draw it at 320, 390, 820, 1440 and 1920 pixels, in Day and Night (`npx antonio-ui look <address>`), open the picture, answer its ten questions in words, fix what you see and draw it again. A person never has to send a picture of what is wrong: whatever they would point at was there to be seen first.
+A screen is finished when it has been looked at, not when it builds. Draw it at 320, 390, 820, 1440 and 1920 pixels, in Day and Night (`npx antonio-ui look <address>`), open the picture, answer its eleven questions in words, fix what you see and draw it again. A person never has to send a picture of what is wrong: whatever they would point at was there to be seen first.
 
-Check: The last picture was drawn after the last change, and all ten answers are yes.
+Check: The last picture was drawn after the last change, and all eleven answers are yes.
 
 #### 41. One thing only this product has
 
@@ -188,11 +188,11 @@ Cover the name and the screen still says whose it is. That comes from the subjec
 
 Check: With the logo covered, someone names the subject from the first window.
 
-#### 42. The picture is the card
+#### 42. The picture is the page
 
-A picture needs no frame round it, no badge printed on it and no box to hold it with its words. It has its own corners, and its name and one muted line stand under it on the page. An object may lie on a picture, such as a paper or a ticket, when it belongs to the same moment.
+A picture that leads runs to the edges of the window and the screen happens on it: the title, the next step and the navigation lie on the picture itself, clear of its subject. It is never a banner in a rounded box with the page starting under it. A smaller picture in a set stands free, with no frame and no box to hold it with its words: its name and one muted line are under it, and one short fact, such as a level, may lie on it as a frosted pill. Where words lie on a picture, a shade of the picture's own dark comes up behind them, never grey or black.
 
-Check: 0 frames round a picture, 0 badges on one, 0 boxes that hold a picture and its caption.
+Check: What leads touches the edges of the window. 0 frames round a picture, 1 pill on one at most, 0 words over the thing it shows, and every word on it still reads at the lightest spot behind it.
 
 #### 43. Loud, normal, quiet
 
@@ -224,6 +224,18 @@ Open two pages of a product one after another: the first line, the left edge, th
 
 Check: Two pages laid over each other share the left edge, the title's place and the page's width.
 
+#### 49. Made now, not only tidy
+
+Crisp is lines and spacing. Modern is light, material and depth, and a tidy screen without them looks years old. Use a real photograph or a rich painting, close up, with one direction of light and a dark side. Never a drawing of flat shapes, clip art, a cartoon, a patterned sky or an icon made large: when no good picture exists, find or make one before building, and note its licence. Let the few controls float over it on glass with a fine lit edge, and keep the rest of the furniture out: a side list, a top row and a grid of boxes round the subject make any subject look like admin.
+
+Check: 0 flat drawings. One light and a real dark are in the first window. Count what is only furniture (bars, side lists, boxes, dividers): 2 at most in an app of one to five places.
+
+#### 50. The subject does the work
+
+The best control is the thing itself. A room is a window of the building, a pot is its own photograph, a stop is its place on the street: pressing it opens it where it stands, and its state is something you see happen to it, such as a light that comes on when someone moves in. A list beside it says the same in words, for reading in order, and pointing at one lights up the other. Motion shows what changed, takes under a second and never plays for its own sake.
+
+Check: Press the subject and it answers. Change something and the picture changes with it. 0 pictures that would look the same with no data.
+
 ### Type and surface
 
 For every screen, in an app or on a site. The pieces hold the sizes, colours and surfaces; these rules keep a screen from overriding them.
@@ -236,9 +248,9 @@ Check: 0 type, colour, border, shadow, radius or padding classes on an António 
 
 #### 15. Every size is a step on the ladder
 
-One type ladder with four registers, set by the page's container. In an app: body 13px on 16px, section head 15px on 20px, page title 20px on 28px, figure 28px on 32px, what leads 32px on 36px (56px on 60px in a scene). Inside Site Column: body 15px on 24px, lead 20px on 28px, section head 24px on 32px, figure 32px on 40px, display 36px on 40px (30px on 36px on a phone). Inside Reading Column: body 17px on 28px, lead 20px on 32px, section head 24px on 32px, title 44px on 52px (32px on 40px on a phone). Inside Focused Column: an app's sizes, with help text on a 20px line. Reach a step through its piece (Text and its `reading` and `figure` variants, Page Header's sizes, Card's section title, Stat Card), never through a size class. Display type and figures are set at 400, labels and heads at 500. Nothing is bold.
+One type ladder with four registers, set by the page's container. In an app: body 13px on 16px, section head 15px on 20px, page title 20px on 28px, figure 28px on 32px, what leads 32px on 36px (56px on 60px in a scene). Inside Site Column: body 15px on 24px, lead 20px on 28px, section head 24px on 32px, figure 32px on 40px, display 36px on 40px (30px on 36px on a phone). Inside Reading Column: body 17px on 28px, lead 20px on 32px, section head 24px on 32px, title 44px on 52px (32px on 40px on a phone). Inside Focused Column: an app's sizes, with help text on a 20px line. Reach a step through its piece (Text and its `reading` and `figure` variants, Page Header's sizes, Card's section title, Stat Card), never through a size class. Display type and figures are set at 400, labels and heads at 500. Nothing is bold. On a picture, display type is set at 500 and tight, since thin strokes are lost on it.
 
-Check: 0 font sizes off the ladder, 0 weights other than 400 and 500, 0 display lines or figures at 500.
+Check: 0 font sizes off the ladder, 0 weights other than 400 and 500, 0 display lines or figures at 500 unless they lie on a picture.
 
 #### 16. Ink first, muted on purpose
 
@@ -463,7 +475,7 @@ Say what was needed, where, and the closest piece. Do not build a custom version
 
 ## Before you finish
 
-- [ ] The last `npx antonio-ui look` was run after the last change, its picture was opened, and all ten answers are yes. Say in the reply what leads and what you changed after looking.
+- [ ] The last `npx antonio-ui look` was run after the last change, its picture was opened, and all eleven answers are yes. Say in the reply what leads and what you changed after looking.
 - [ ] Every bit of UI is an António piece or block, or composes them.
 - [ ] Every screen passes the 13 composition rules, checked with worst data.
 - [ ] Every screen and page passes the taste rules (14 to 48): something leads, the picture is the card, a shared fact is said once, every size is designed, no size off the ladder, ink first, one signal per box, one display per page, on a site the narrow column, two-tone headings, one beat and one action, and an index shows each thing on one cloth card, each fact shows once, buttons name their action, nothing jumps, one window at a time, and a view survives a refresh.

@@ -9,9 +9,10 @@ What changed in António, one entry per release, newest first. Small fixes and c
 ### New
 
 - **Moods**: ten kinds of screen (Today, Scene, Shelf, Desk, Record, Task, Paper, Sitting, Talk, Welcome), each with what leads, how it uses a large screen and a phone, what stays quiet and what to leave out.
-- **Assembly rules, 39 to 47**: how pieces become one screen. Something leads, look before you show it, one thing only this product has, the picture is the card, three volumes, every size designed, a shared fact said once, the next step in sight, pages are family.
+- **Assembly rules, 39 to 47, 49 and 50**: how pieces become one screen. Something leads, look before you show it, one thing only this product has, the picture is the page, three volumes, every size designed, a shared fact said once, the next step in sight, pages are family, made now and not only tidy, the subject does the work.
+- **Glass Nav**: three to five places on a bar of smoked glass that floats over the page. The open place shows its name on a pill that glides to the next one. On a phone, a finger slid along the bar opens each name. Glass Button and Glass Bar carry the same glass.
 - **Rule 48, Say what will happen, exactly**: how much an action touches, who it reaches, when it ends, what is owed and whether it can be undone, checked against what the code does.
-- **`antonio-ui look`**: draws a running page at `320`, `390`, `820`, `1440` and `1920` pixels, in Day and Night, on one sheet with a blurred row that shows what leads. It measures what is cut, hidden, faint, too small or empty, and asks ten questions about the rest.
+- **`antonio-ui look`**: draws a running page at `320`, `390`, `820`, `1440` and `1920` pixels, in Day and Night, on one sheet with a blurred row that shows what leads. It measures what is cut, hidden, faint, too small or empty, and asks eleven questions about the rest.
 - **App Shell, the scene**: with `stage.keep`, the picture and its figure open the page on a desktop too, the width of the page.
 
 ### Updated

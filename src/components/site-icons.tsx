@@ -1146,6 +1146,16 @@ function NarratorIcon(props: IconProps) {
   )
 }
 
+function GlassNavIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="13" height="6.5" x="1.5" y="4.75" rx="3.25" />
+      <path fill="currentColor" d="M4.5 6.75h3.25a1.25 1.25 0 0 1 0 2.5H4.5a1.25 1.25 0 0 1 0-2.5Z" />
+      <path d="M11.5 8v.01" />
+    </Icon>
+  )
+}
+
 function NavigationMenuIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2255,6 +2265,7 @@ export {
   MonitorWideIcon,
   MotionRingIcon,
   MouseScrollIcon,
+  GlassNavIcon,
   NarratorIcon,
   NavigationMenuIcon,
   NumberFieldIcon,

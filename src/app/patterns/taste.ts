@@ -54,8 +54,8 @@ const tasteRules: TasteRule[] = [
     number: 40,
     part: "Assembly",
     title: "Look before you show it",
-    rule: "A screen is finished when it has been looked at, not when it builds. Draw it at 320, 390, 820, 1440 and 1920 pixels, in Day and Night (`npx antonio-ui look <address>`), open the picture, answer its ten questions in words, fix what you see and draw it again. A person never has to send a picture of what is wrong: whatever they would point at was there to be seen first.",
-    check: "The last picture was drawn after the last change, and all ten answers are yes.",
+    rule: "A screen is finished when it has been looked at, not when it builds. Draw it at 320, 390, 820, 1440 and 1920 pixels, in Day and Night (`npx antonio-ui look <address>`), open the picture, answer its eleven questions in words, fix what you see and draw it again. A person never has to send a picture of what is wrong: whatever they would point at was there to be seen first.",
+    check: "The last picture was drawn after the last change, and all eleven answers are yes.",
   },
   {
     number: 41,
@@ -67,9 +67,9 @@ const tasteRules: TasteRule[] = [
   {
     number: 42,
     part: "Assembly",
-    title: "The picture is the card",
-    rule: "A picture needs no frame round it, no badge printed on it and no box to hold it with its words. It has its own corners, and its name and one muted line stand under it on the page. An object may lie on a picture, such as a paper or a ticket, when it belongs to the same moment.",
-    check: "0 frames round a picture, 0 badges on one, 0 boxes that hold a picture and its caption.",
+    title: "The picture is the page",
+    rule: "A picture that leads runs to the edges of the window and the screen happens on it: the title, the next step and the navigation lie on the picture itself, clear of its subject. It is never a banner in a rounded box with the page starting under it. A smaller picture in a set stands free, with no frame and no box to hold it with its words: its name and one muted line are under it, and one short fact, such as a level, may lie on it as a frosted pill. Where words lie on a picture, a shade of the picture's own dark comes up behind them, never grey or black.",
+    check: "What leads touches the edges of the window. 0 frames round a picture, 1 pill on one at most, 0 words over the thing it shows, and every word on it still reads at the lightest spot behind it.",
   },
   {
     number: 43,
@@ -107,6 +107,20 @@ const tasteRules: TasteRule[] = [
     check: "Two pages laid over each other share the left edge, the title's place and the page's width.",
   },
   {
+    number: 49,
+    part: "Assembly",
+    title: "Made now, not only tidy",
+    rule: "Crisp is lines and spacing. Modern is light, material and depth, and a tidy screen without them looks years old. Use a real photograph or a rich painting, close up, with one direction of light and a dark side. Never a drawing of flat shapes, clip art, a cartoon, a patterned sky or an icon made large: when no good picture exists, find or make one before building, and note its licence. Let the few controls float over it on glass with a fine lit edge, and keep the rest of the furniture out: a side list, a top row and a grid of boxes round the subject make any subject look like admin.",
+    check: "0 flat drawings. One light and a real dark are in the first window. Count what is only furniture (bars, side lists, boxes, dividers): 2 at most in an app of one to five places.",
+  },
+  {
+    number: 50,
+    part: "Assembly",
+    title: "The subject does the work",
+    rule: "The best control is the thing itself. A room is a window of the building, a pot is its own photograph, a stop is its place on the street: pressing it opens it where it stands, and its state is something you see happen to it, such as a light that comes on when someone moves in. A list beside it says the same in words, for reading in order, and pointing at one lights up the other. Motion shows what changed, takes under a second and never plays for its own sake.",
+    check: "Press the subject and it answers. Change something and the picture changes with it. 0 pictures that would look the same with no data.",
+  },
+  {
     number: 14,
     part: "Type and surface",
     title: "Pass content, not styling",
@@ -117,8 +131,8 @@ const tasteRules: TasteRule[] = [
     number: 15,
     part: "Type and surface",
     title: "Every size is a step on the ladder",
-    rule: "One type ladder with four registers, set by the page's container. In an app: body 13px on 16px, section head 15px on 20px, page title 20px on 28px, figure 28px on 32px, what leads 32px on 36px (56px on 60px in a scene). Inside Site Column: body 15px on 24px, lead 20px on 28px, section head 24px on 32px, figure 32px on 40px, display 36px on 40px (30px on 36px on a phone). Inside Reading Column: body 17px on 28px, lead 20px on 32px, section head 24px on 32px, title 44px on 52px (32px on 40px on a phone). Inside Focused Column: an app's sizes, with help text on a 20px line. Reach a step through its piece (Text and its `reading` and `figure` variants, Page Header's sizes, Card's section title, Stat Card), never through a size class. Display type and figures are set at 400, labels and heads at 500. Nothing is bold.",
-    check: "0 font sizes off the ladder, 0 weights other than 400 and 500, 0 display lines or figures at 500.",
+    rule: "One type ladder with four registers, set by the page's container. In an app: body 13px on 16px, section head 15px on 20px, page title 20px on 28px, figure 28px on 32px, what leads 32px on 36px (56px on 60px in a scene). Inside Site Column: body 15px on 24px, lead 20px on 28px, section head 24px on 32px, figure 32px on 40px, display 36px on 40px (30px on 36px on a phone). Inside Reading Column: body 17px on 28px, lead 20px on 32px, section head 24px on 32px, title 44px on 52px (32px on 40px on a phone). Inside Focused Column: an app's sizes, with help text on a 20px line. Reach a step through its piece (Text and its `reading` and `figure` variants, Page Header's sizes, Card's section title, Stat Card), never through a size class. Display type and figures are set at 400, labels and heads at 500. Nothing is bold. On a picture, display type is set at 500 and tight, since thin strokes are lost on it.",
+    check: "0 font sizes off the ladder, 0 weights other than 400 and 500, 0 display lines or figures at 500 unless they lie on a picture.",
   },
   {
     number: 16,

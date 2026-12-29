@@ -1801,6 +1801,27 @@
       ]
     },
     {
+      "name": "glass-nav",
+      "type": "registry:ui",
+      "title": "Glass Nav",
+      "description": "An app's few main places on one bar of smoked glass that floats over the page.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/kbd",
+        "@antonio/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/glass-nav.tsx",
+          "type": "registry:ui",
+          "target": "@ui/glass-nav.tsx"
+        }
+      ]
+    },
+    {
       "name": "halftone-field",
       "type": "registry:ui",
       "title": "Halftone Field",
@@ -6287,6 +6308,7 @@
         "@antonio/form",
         "@antonio/forms-table",
         "@antonio/glass-mark",
+        "@antonio/glass-nav",
         "@antonio/halftone-field",
         "@antonio/hand-fan",
         "@antonio/hanging-cloth",

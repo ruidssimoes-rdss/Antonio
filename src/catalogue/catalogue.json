@@ -5304,6 +5304,10 @@
      "slug": "shortcut-sheet"
     },
     {
+     "kind": "piece",
+     "slug": "glass-nav"
+    },
+    {
      "kind": "block",
      "slug": "right-panels"
     },
@@ -10456,6 +10460,10 @@
      "slug": "read-along-player"
     },
     {
+     "kind": "piece",
+     "slug": "glass-nav"
+    },
+    {
      "kind": "block",
      "slug": "messages"
     }
@@ -11866,6 +11874,79 @@
    "notFor": [],
    "a11y": "A named group; every control is labelled and at least 44 under a finger. Space plays and pauses and left and right skip, unless a field or a control has the focus. Playing, paused and a new part are announced. Listen is a dialog: focus starts on play and Escape goes back.",
    "since": "6.7.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "glass-nav",
+   "name": "Glass Nav",
+   "line": "An app's few main places on one bar of smoked glass that floats over the page.",
+   "short": "Main places on glass",
+   "path": "/library/glass-nav",
+   "status": "experimental",
+   "job": "Frame",
+   "tags": [],
+   "pack": "base",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/glass-nav.tsx"
+   ],
+   "alternativeTo": [
+    "app-shell",
+    "toolbar"
+   ],
+   "pairsWith": [
+    "command",
+    "media-slot"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "kbd"
+    },
+    {
+     "kind": "piece",
+     "slug": "tooltip"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [
+    "--size-nav-place"
+   ],
+   "size": 3030,
+   "synonyms": [
+    "floating nav",
+    "pill nav",
+    "bottom nav",
+    "tab bar",
+    "glass bar",
+    "icon nav",
+    "dock nav"
+   ],
+   "intents": [
+    "move between an app's few main places on a floating bar",
+    "dark glass navigation over a picture",
+    "icons in a pill where the open one shows its name",
+    "nav at the foot of a phone"
+   ],
+   "notFor": [
+    {
+     "when": "the app has more than five places",
+     "signals": [
+      "sidebar",
+      "many pages",
+      "groups"
+     ],
+     "use": "app-shell"
+    }
+   ],
+   "a11y": "A named nav of links; the open place has aria-current. Every link is named, also while only its icon shows, and is at least 44 tall. Tooltips open on focus too. Reduced motion places the pill without a glide.",
+   "since": "6.16.0",
+   "added": {
+    "date": "2026-12-29",
+    "release": "6.16.0"
+   }
   },
   {
    "kind": "piece",
@@ -19031,6 +19112,18 @@
      ]
     },
     {
+     "use": "piece/glass-nav",
+     "when": "Three to five places on a bar that floats over the page or a picture.",
+     "signals": [
+      "floating",
+      "glass",
+      "pill",
+      "over a picture",
+      "icons",
+      "phone"
+     ]
+    },
+    {
      "use": "combination/top-bar",
      "when": "One bar with an app's links on the left and its tools on the right.",
      "signals": [
@@ -19124,6 +19217,15 @@
       "list",
       "filter",
       "search"
+     ]
+    },
+    {
+     "use": "piece/glass-nav",
+     "when": "The app's main places on a floating bar.",
+     "signals": [
+      "places",
+      "glass",
+      "phone"
      ]
     },
     {

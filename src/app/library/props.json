@@ -5699,6 +5699,70 @@
    "also": "ComponentProps<\"div\"> (without children)"
   }
  ],
+ "glass-nav": [
+  {
+   "name": "GlassBar",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "GlassButton",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The visible label."
+    },
+    {
+     "name": "keys",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "tipSide",
+     "type": "\"top\" | \"bottom\"",
+     "required": false,
+     "description": "",
+     "default": "\"bottom\""
+    }
+   ],
+   "also": "ComponentProps<\"button\"> (without aria-label)"
+  },
+  {
+   "name": "GlassNav",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The visible label."
+    },
+    {
+     "name": "items",
+     "type": "GlassNavItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "link",
+     "type": "React.ElementType",
+     "required": false,
+     "description": "What draws a link: the router's own Link, or an anchor.",
+     "default": "\"a\""
+    },
+    {
+     "name": "tipSide",
+     "type": "\"top\" | \"bottom\"",
+     "required": false,
+     "description": "",
+     "default": "\"bottom\""
+    }
+   ],
+   "also": "ComponentProps<\"nav\"> (without children)"
+  }
+ ],
  "halftone-field": [
   {
    "name": "HalftoneField",

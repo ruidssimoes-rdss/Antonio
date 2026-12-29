@@ -128,6 +128,7 @@ import {
   MediaSlotIcon,
   MegaphoneIcon,
   ModalIcon,
+  GlassNavIcon,
   NarratorIcon,
   NavigationMenuIcon,
   NumberFieldIcon,
@@ -343,6 +344,7 @@ import { SidebarDemo } from "./demos/sidebar"
 import { SkeletonDemo } from "./demos/skeleton"
 import { SliderDemo } from "./demos/slider"
 import { OrbDemo } from "./demos/orb"
+import { GlassNavDemo } from "./demos/glass-nav"
 import { NarratorDemo } from "./demos/narrator"
 import { ChatQuestionDemo, ChatTestDemo } from "./demos/chat-test"
 import { PulseDemo } from "./demos/pulse"
@@ -4948,6 +4950,41 @@ import { Label } from "@/components/ui/label"
       "For several totals, Table Total Row: subtotals first, the total last, an attention line only for a figure that does not add up.",
       "Table Group Row heads a group of rows and folds them. For groups that sort and filter too, use Data Table's groups.",
       "More columns than a phone has room for: `folds` on the Table, `fold` on the heads and cells that leave under 576px, and Table Fold inside another cell for what they held.",
+    ],
+  },
+  {
+    slug: "glass-nav",
+    name: "Glass Nav",
+    group: "Navigation",
+    icon: GlassNavIcon,
+    description: "An app's few main places on one bar of smoked glass that floats over the page.",
+    Demo: GlassNavDemo,
+    code: `import Link from "next/link"
+import { HomeIcon, LibraryIcon, ListViewIcon, SearchIcon } from "@/components/icons"
+import { GlassButton, GlassNav } from "@/components/ui/glass-nav"
+
+// One bar in the layout: at the top on a desktop, at the foot on a phone.
+<div className="fixed inset-x-0 bottom-4 flex justify-center gap-2 lg:top-5 lg:bottom-auto">
+  <GlassNav
+    label="Main"
+    link={Link}
+    items={[
+      { label: "Today", href: "/", icon: HomeIcon, active: true },
+      { label: "Course", href: "/course", icon: ListViewIcon },
+      { label: "Library", href: "/library", icon: LibraryIcon },
+    ]}
+  />
+  <GlassButton label="Search" keys="/" onClick={openSearch}>
+    <SearchIcon />
+  </GlassButton>
+</div>`,
+    use: [
+      "3 to 5 places. More than that belongs in App Shell's list.",
+      "The place you are in shows its icon and its name. The rest are icons, with a tooltip under a pointer.",
+      "On a phone, a finger slid along the bar opens each name in turn and goes where it is lifted.",
+      "The glass is dark by Day too, so it reads over a white page, a painting or a photograph.",
+      "Leave room at the page's foot on a phone, so the last line clears the bar.",
+      "Glass Button is one round control in the same glass. Glass Bar is the bare material for controls of your own.",
     ],
   },
   {

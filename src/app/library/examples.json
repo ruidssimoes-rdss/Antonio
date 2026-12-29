@@ -1328,6 +1328,19 @@
    }
   ]
  },
+ "glass-nav": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Over a picture",
+    "code": "\n\n<div className=\"flex h-80 w-full max-w-160 items-end justify-center rounded-tile bg-cover bg-center p-3 sm:p-5\" style={{ backgroundImage: \"url(/landing/clouds.webp)\" }}>\n  <Bar label=\"Over a picture\" />\n</div>"
+   },
+   {
+    "name": "Over a page",
+    "code": "\n\n<Bar label=\"Over a page\" />"
+   }
+  ]
+ },
  "halftone-field": {
   "known": true,
   "examples": [

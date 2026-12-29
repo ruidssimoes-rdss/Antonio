@@ -116,13 +116,13 @@ const buildTwice = 12
 // The checklist at the top of the Rules page and of the agent skill.
 const checklist: string[] = [
   "Name the screen's job in one line (rule 1), pick its mood, and say what leads (rule 39).",
-  "Start from the closest pattern and the block it names: a starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`) or a filled screen. If none fits, start from App Shell with a Page Header top row.",
-  "Say what kind of page it is once, with its container (App Shell, Reading Column, Site Column or Focused Column), then write plain pieces: no looks, sizes or gaps of your own. A Card in the panel is a section on a thin rule (rule 4).",
+  "Choose the frame by the number of places. One to five: the picture is the page, with Glass Nav over it (rules 42 and 49). More, or tables worked through all day: App Shell, from the closest pattern and the starter it names (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`).",
+  "In App Shell or a column, say what kind of page it is once, with its container (App Shell, Reading Column, Site Column or Focused Column), then write plain pieces: no looks, sizes or gaps of your own. A Card in the panel is a section on a thin rule (rule 4).",
   "Lay every page out on one skeleton: the top row on every page, the page's name only in the breadcrumb, only buttons in the top row, one gutter, sections 40px apart (rule 13).",
   "Stick to the limits: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows (rules 2 to 9).",
   "Build it twice: test with worst-case data, phone width, and Day and Night (rule 12), then check every rule on this page.",
   "Cut once more before showing it: take out every line, box and number nobody would miss (rules 5 and 29).",
-  "Look at it: draw the screen at five sizes in Day and Night (`npx antonio-ui look <address>`), answer the ten questions from the picture, fix what you see and draw it again (rule 40).",
+  "Look at it: draw the screen at five sizes in Day and Night (`npx antonio-ui look <address>`), answer the eleven questions from the picture, fix what you see and draw it again (rule 40).",
 ]
 
 type WorkedScreen = {

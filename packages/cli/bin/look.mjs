@@ -34,6 +34,7 @@ export const questions = [
   { ask: "Loud and quiet", text: "Is there a clear order from loud to quiet, or does everything speak at the same volume? A grid of equal boxes is one volume." },
   { ask: "Finish", text: "Zoom in on one corner. Are the type, the lines, the icons and the pictures sharp, aligned and real? Any lone word on a line, any grey placeholder?" },
   { ask: "Cover the name", text: "With the logo covered, could this be any other product? What in it comes from this subject alone? Then look at the product's other pages: no two of them lead with the same picture." },
+  { ask: "Made now", text: "Put it next to an app you admire this year. Is there real light, depth and a dark side in it, or flat shapes, thin lines and boxes? Could the picture run to the edges, and could the controls float on it? Tidy is not enough." },
   { ask: "Take one away", text: "What could go without anyone missing it? Start with the largest line: if it would read the same every day, it is a tagline. Take it out, then look again." },
 ]
 

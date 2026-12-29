@@ -212,6 +212,10 @@ const tokens = {
   range: ["#0d0d0d", "#cccccc"],
   scrim: ["rgb(0 0 0 / 40%)", "rgb(5 5 5 / 60%)"],
   "on-scrim": ["#ffffff", "#ffffff"],
+  "nav-glass": ["rgb(34 31 29 / 82%)", "rgb(74 71 69 / 62%)"],
+  "nav-glass-hover": ["rgb(34 31 29 / 94%)", "rgb(92 88 86 / 72%)"],
+  "nav-pill": ["#ffffff", "#f1efed"],
+  "nav-ink": ["#2a2624", "#2a2624"],
   "picture-foot": ["#231f1e", "#2d2827"],
   sunken: ["rgb(0 0 0 / 5%)", "rgb(5 5 5 / 40%)"],
   "on-sunken": ["#ffffff", "#3a3a3a"],
@@ -253,7 +257,7 @@ export const leftAlone = ["panel-shadow", "paper-shadow", "thumb-shadow", "bubbl
 
 // What never takes the base's tint: white that has to stay white, and the
 // shades that sit over pictures.
-const untinted = new Set(["on-scrim", "picture-foot", "scrim", "primary", "primary-foreground", "primary-hover", "primary-active", "sidebar-primary", "sidebar-primary-foreground", "range", "ring", "sidebar-ring"])
+const untinted = new Set(["on-scrim", "nav-glass", "nav-glass-hover", "nav-pill", "nav-ink", "picture-foot", "scrim", "primary", "primary-foreground", "primary-hover", "primary-active", "sidebar-primary", "sidebar-primary-foreground", "range", "ring", "sidebar-ring"])
 // Hairlines: what contrast makes stronger or softer.
 const edges = ["border", "input", "sidebar-border", "tooltip-border", "popover-border", "panel-edge", "border-subtle", "control-edge", "track"]
 

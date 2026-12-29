@@ -3280,6 +3280,21 @@
     ],
     "markPath": null
   },
+  "glass-nav.tsx": {
+    "GlassBar": [],
+    "GlassButton": [
+      "keys",
+      "label",
+      "tipSide"
+    ],
+    "GlassNav": [
+      "items",
+      "label",
+      "link",
+      "tipSide"
+    ],
+    "GlassNavItem": null
+  },
   "halftone-field.tsx": {
     "HalftoneField": [
       "seed",

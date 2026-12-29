@@ -28,6 +28,7 @@ import { Label } from "@/components/ui/label"
 import { Slider } from "@/components/ui/slider"
 import { Spinner } from "@/components/ui/spinner"
 import { Orb } from "@/components/ui/orb"
+import { GlassNav } from "@/components/ui/glass-nav"
 import { Narrator } from "@/components/ui/narrator"
 import { Pulse } from "@/components/ui/pulse"
 import { Switch } from "@/components/ui/switch"
@@ -357,6 +358,16 @@ function OrbMini({ awake }: MiniatureProps) {
 // At rest it holds still, ready; awake, it thinks.
 function PulseMini({ awake }: MiniatureProps) {
   return <Pulse state={awake ? "thinking" : "idle"} size={112} paused={!awake} />
+}
+
+// Awake, the pill glides to the next place.
+const glassPlaces = [
+  { label: "Today", href: "#today", icon: HomeIcon },
+  { label: "Course", href: "#course", icon: BookOpenIcon },
+  { label: "Search", href: "#search", icon: SearchIcon },
+]
+function GlassNavMini({ awake }: MiniatureProps) {
+  return <GlassNav label="Glass Nav" items={glassPlaces.map((place, index) => ({ ...place, active: index === (awake ? 1 : 0) }))} />
 }
 
 // At rest it holds still; awake, it reads.
@@ -3343,6 +3354,7 @@ const miniatures: Record<string, Miniature> = {
   dialog: DialogMini,
   menu: MenuMini,
   slider: SliderMini,
+  "glass-nav": GlassNavMini,
   narrator: NarratorMini,
   orb: OrbMini,
   pulse: PulseMini,
