@@ -4144,14 +4144,23 @@
     ],
     "MonthEvent": null
   },
+  "narrator-shaders.ts": {
+    "chalkSource": null,
+    "softSource": null,
+    "vertexSource": null
+  },
   "narrator.tsx": {
     "Narrator": [
+      "drawing",
+      "finish",
       "level",
       "paused",
       "size",
       "state",
       "tone"
     ],
+    "NarratorDrawing": null,
+    "NarratorFinish": null,
     "NarratorProps": null,
     "NarratorState": null,
     "NarratorTone": null,
@@ -4978,6 +4987,7 @@
       "container",
       "labels",
       "level",
+      "narrator",
       "onOpenChange",
       "open",
       "status",

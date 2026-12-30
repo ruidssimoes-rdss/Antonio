@@ -2596,6 +2596,11 @@
           "path": "src/components/ui/narrator.tsx",
           "type": "registry:ui",
           "target": "@ui/narrator.tsx"
+        },
+        {
+          "path": "src/components/ui/narrator-shaders.ts",
+          "type": "registry:lib",
+          "target": "@ui/narrator-shaders.ts"
         }
       ]
     },
@@ -3454,6 +3459,7 @@
         "@antonio/antonio-icons",
         "@antonio/avatar",
         "@antonio/button",
+        "@antonio/glass-nav",
         "@antonio/narrator",
         "@antonio/popover",
         "@antonio/segmented-control",

@@ -3115,8 +3115,6 @@ import { ReadAlongPlayer, ReadAlongStart } from "@/components/ui/read-along-play
   status={status}
   position={position}
   duration={92}
-  sentences={sentences}
-  turns={turns}
   parts={parts}
   part="waves"
   teachers={teachers}
@@ -3128,9 +3126,10 @@ import { ReadAlongPlayer, ReadAlongStart } from "@/components/ui/read-along-play
 />`,
     use: [
       "The app owns the audio. Pass status, position and duration, and answer onPlay, onPause, onSeek and onSkip.",
-      "Pass sentences and turns, each { at, to } in seconds, and the track is a line for each sentence and a dot for each pause to answer in.",
+      "The place is one solid bar in `--player-paint`, which an app sets on it or above it; its lightness is held so a pale paint reads by Day and a deep one at Night. A press, a drag or the arrow keys move it.",
+      "A teacher's `portrait` is their face with no ground of its own; it fills its square of glass. Without one the round `face` is used.",
       "Show the bar once the voice has been started, and leave 240 free under the page for it.",
-      "ReadAlongListen takes the same bar as its children. Pass Your Turn as turn while it counts, and the Narrator waits. Pass level from voiceLevels, and it moves with the real voice.",
+      "ReadAlongListen takes the same bar as its children. Pass Your Turn as turn while it counts, and the Narrator waits. Pass level from voiceLevels, and it moves with the real voice. Pass narrator to choose its finish, tone, size and drawing.",
       "A part without a recording has audio false; pass status none while it is open.",
       "For one short clip, use Listen Player.",
     ],
@@ -3157,6 +3156,8 @@ const levels = await voiceLevels("/audio/the-tide.mp3")
       "Pass level as a function and nothing renders while the voice runs. Without level it keeps a made up cadence.",
       "voiceLevels fetches the file, so a recording on another domain has to allow it.",
       "Tones: cobalt, ink, sea and dusk. For a brand, set --orb-1 and --orb-2 on it or above it.",
+      "`finish=\"chalk\"` is matte, in one paint: set `--orb-1` in its `style`. It takes a `drawing`, line art that draws itself while the voice speaks: 40 seconds, 4 whole, 4 to dust off, then the next.",
+      "A drawing is a function that gets `progress` (0 to 1), `index` and `size`, and returns a square canvas, or null while it loads. Keep the lines inside the circle.",
       "One to a screen. It goes with a player that says in words what plays.",
     ],
   },

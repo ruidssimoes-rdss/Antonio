@@ -2,6 +2,23 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.17.0
+
+30 December 2026
+
+### New
+
+- **Narrator, `finish="chalk"`**: matte, in one paint of your own (`--orb-1`), with brush marks and paper tooth. It has no highlight and no lit rim. The look so far is `"soft"`, still the default.
+- **Narrator, `drawing`**: line art that draws itself on the chalk while the voice speaks. `40s` to draw, `4s` whole, `4s` to dust off, then the next one. It holds when the voice stops, and is whole and still with reduced motion.
+- **Read-along Player, `teacher.portrait`**: a face with no ground of its own, which fills its square of glass.
+- **`--player-paint`**: the colour of the player's bar. Its lightness is held so it reads in Day and Night.
+
+### Updated
+
+- **Read-along Player**: separate pieces of glass, as in Glass Nav, in place of one slab. The page blurs and fades under them.
+- **Read-along Player**: the place is one solid bar, `14px` tall, with no dial. `sentences` and `turns` are still accepted and draw nothing.
+- **Read Along Listen**: `narrator` sets the finish, tone, size and drawing of its Narrator.
+
 ## 6.16.0
 
 29 December 2026

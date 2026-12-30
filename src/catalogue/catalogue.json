@@ -5311,6 +5311,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/foundations",
+    "site/library",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -11736,6 +11737,10 @@
     },
     {
      "kind": "piece",
+     "slug": "glass-nav"
+    },
+    {
+     "kind": "piece",
      "slug": "narrator"
     },
     {
@@ -11773,6 +11778,9 @@
     "site/library"
    ],
    "requiresTokens": [
+    "--orb-1",
+    "--size-player-cell",
+    "--size-player-face",
     "--text-copy",
     "--text-heading",
     "--text-heading--letter-spacing",
@@ -11781,7 +11789,7 @@
     "--text-section",
     "--text-touch"
    ],
-   "size": 7977,
+   "size": 8495,
    "synonyms": [
     "audio player",
     "audiobook",
@@ -11833,8 +11841,15 @@
      "slug": "tooltip"
     }
    ],
-   "usedIn": [],
-   "usedBy": [],
+   "usedIn": [
+    {
+     "kind": "piece",
+     "slug": "read-along-player"
+    }
+   ],
+   "usedBy": [
+    "site/library"
+   ],
    "requiresTokens": [
     "--size-nav-place"
    ],
@@ -11952,7 +11967,8 @@
    "layer": "composed",
    "aliases": [],
    "files": [
-    "@ui/narrator.tsx"
+    "@ui/narrator.tsx",
+    "@ui/narrator-shaders.ts"
    ],
    "alternativeTo": [
     "pulse",
@@ -11982,7 +11998,7 @@
     "--orb-2",
     "--orb-mode"
    ],
-   "size": 8242,
+   "size": 7865,
    "synonyms": [
     "voice bubble",
     "voice orb",
@@ -11993,7 +12009,8 @@
    "intents": [
     "show a voice reading a long text aloud",
     "round bubble of soft blue that moves with the voice",
-    "something calm to look at while an audiobook plays"
+    "something calm to look at while an audiobook plays",
+    "matte chalk orb with a line drawing that draws itself"
    ],
    "notFor": [
     {

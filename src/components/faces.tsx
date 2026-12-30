@@ -124,7 +124,8 @@ const clothes = {
   stripes: "fill-[#a3a3a2]",
 }
 
-function Face({ name, className }: { name: string; className?: string }) {
+// bare leaves out the round ground, for a face that fills a box of its own.
+function Face({ name, bare = false, className }: { name: string; bare?: boolean; className?: string }) {
   const person = people[name]
   if (!person)
     return (
@@ -142,7 +143,7 @@ function Face({ name, className }: { name: string; className?: string }) {
   const hat = person.hat && hats[person.hat]
   const lean = `rotate(${person.tilt} 32 46)`
   return (
-    <svg aria-hidden="true" data-slot="face" viewBox="0 0 64 64" className={cn("size-full rounded-full bg-[#e9e9e6] dark:bg-[#6e6e6c]", className)}>
+    <svg aria-hidden="true" data-slot="face" viewBox={bare ? "0 1 63 63" : "0 0 64 64"} className={cn("size-full", !bare && "rounded-full bg-[#e9e9e6] dark:bg-[#6e6e6c]", className)}>
       <g transform="translate(32 37) scale(1.17) translate(-32 -34.5)">
         {hair.back && !hat && <path d={hair.back} transform={lean} className={tone} />}
         <path d={shoulders} className={clothes[person.wears]} />
