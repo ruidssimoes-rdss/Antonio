@@ -391,7 +391,7 @@ const gutterScript = `(function(s){if(s)s.querySelectorAll("[data-gutter-list]")
 // asideWidth: the docked aside's width when it shows (0 for none, -1 for
 // half), read the same way as the shell does, so nothing jumps on load.
 const foldScript = (id: string, foldedBelow: number | undefined, asideWidth: number) =>
-  `try{var p=document.currentScript.parentElement,v=localStorage.getItem(${JSON.stringify(foldKey(id))}),w=p.offsetWidth,a=${asideWidth};if(w<1024)a=0;else if(a<0)a=(w-${foldChrome})/2;else if(a){var s=+localStorage.getItem(${JSON.stringify(asideWidthKey(id))});if([${asideWidths.join(",")}].indexOf(s)>-1)a=s}if(v==="1"||(v!=="0"&&${foldedBelow === undefined ? `w-${foldChrome}-a<${foldRoom}` : `w<${foldedBelow}`}))p.setAttribute("data-folded","")}catch(e){}`
+  `try{var p=document.currentScript.parentElement,v=localStorage.getItem(${JSON.stringify(foldKey(id))}),w=p.offsetWidth,a=${asideWidth};if(w<64*parseFloat(getComputedStyle(document.documentElement).fontSize))a=0;else if(a<0)a=(w-${foldChrome})/2;else if(a){var s=+localStorage.getItem(${JSON.stringify(asideWidthKey(id))});if([${asideWidths.join(",")}].indexOf(s)>-1)a=s}if(v==="1"||(v!=="0"&&${foldedBelow === undefined ? `w-${foldChrome}-a<${foldRoom}` : `w<${foldedBelow}`}))p.setAttribute("data-folded","")}catch(e){}`
 
 // Whether a scroll area's content runs on under its foot (it is not at its
 // end), and whether that has been measured once, so the foot's line shows
@@ -2080,23 +2080,59 @@ function trapTab(event: React.KeyboardEvent<HTMLElement>) {
   }
 }
 
+// What a button says, read from what it was given.
+function words(node: React.ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node)
+  if (Array.isArray(node)) return node.map(words).join("")
+  return React.isValidElement<{ children?: React.ReactNode }>(node) ? words(node.props.children) : ""
+}
+
+// The bar's tools without the one a phone's own action already is, so it is
+// not there twice, whatever its look. The rest stay.
+function withoutAction(tools: React.ReactNode, label: string): React.ReactNode {
+  return React.Children.map(tools, (tool) => {
+    if (!React.isValidElement<{ children?: React.ReactNode }>(tool)) return tool
+    if (tool.type === React.Fragment) return withoutAction(tool.props.children, label)
+    return words(tool).trim() === label ? null : tool
+  })
+}
+
 // The shell's own width, measured before paint and kept in step; null on
 // the server and until the first measure, so the server and the first
 // client render agree.
-// ofWindow: the window's, for a shell the page scrolls with.
+// room is that width counted the way the styles count it: their widths are in
+// rem, so with larger browser text they come later (at 20px text, 1280 is
+// 1600). Every choice that has a style beside it reads room, or a window
+// between the two would hide both forms and lose the whole frame.
+// ofWindow: the window's, for a shell the page scrolls with. Window styles
+// follow the browser's own text size, a box's follow the page's.
 function useOwnWidth(ref: React.RefObject<HTMLElement | null>, ofWindow: boolean) {
-  const [width, setWidth] = React.useState<number | null>(null)
+  const [size, setSize] = React.useState<{ width: number; room: number } | null>(null)
   React.useLayoutEffect(() => {
     const element = ref.current
     if (!element) return
+    // One rem, as a box: it tells when the text size changes, not only what it is.
+    const rem = document.createElement("span")
+    rem.setAttribute("aria-hidden", "true")
+    rem.style.cssText = `position:fixed;visibility:hidden;pointer-events:none;top:0;left:0;height:0;width:1em;font-size:${ofWindow ? "initial" : "1rem"}`
+    document.body.append(rem)
     // Layout width (offsetWidth, the border box): a frame scaled with CSS
     // zoom keeps the width it lays out at.
-    setWidth(ofWindow ? window.innerWidth : element.offsetWidth)
-    const observer = new ResizeObserver(([entry]) => setWidth(ofWindow ? window.innerWidth : (entry.borderBoxSize[0]?.inlineSize ?? element.offsetWidth)))
+    const measure = () => {
+      const width = ofWindow ? window.innerWidth : element.offsetWidth
+      const room = (width * 16) / (parseFloat(getComputedStyle(rem).width) || 16)
+      setSize((last) => (last?.width === width && last.room === room ? last : { width, room }))
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
     observer.observe(element)
-    return () => observer.disconnect()
+    observer.observe(rem)
+    return () => {
+      observer.disconnect()
+      rem.remove()
+    }
   }, [ref, ofWindow])
-  return width
+  return size
 }
 
 function AppShell({
@@ -2258,10 +2294,12 @@ function AppShell({
   // The phone layout follows the shell's own width, not the window's: in a
   // real app the shell fills the window, so the two agree; in a narrower
   // frame (a preview at phone width) the shell still lays out as a phone.
-  const width = useOwnWidth(root, pageScroll)
-  const narrow = width !== null && width < phoneBelow
+  const size = useOwnWidth(root, pageScroll)
+  const width = size?.width ?? null
+  const room = size?.room ?? null
+  const narrow = room !== null && room < phoneBelow
   // Below 1024 Strip's aside leaves the row and opens as a Sheet.
-  const asideNarrow = width !== null && width < 1024
+  const asideNarrow = room !== null && room < 1024
   // Until the first measure (the server's page and the first paint) the
   // width is not known, so each part that differs by width is drawn in both
   // forms and the shell's own container queries show the right one: a phone
@@ -2309,7 +2347,7 @@ function AppShell({
   const storedFold = React.useSyncExternalStore(subscribeFold, () => (canFold ? readFold(id) : null), () => null)
   // The docked aside's room in the fold's sum, while it shows from 1024.
   const asideRoom =
-    aside && asideShown && width !== null && width >= 1024
+    aside && asideShown && width !== null && !asideNarrow
       ? asideHalf
         ? (width - foldChrome) / 2
         : (readAsideWidth(id) ?? asideDefault)
@@ -2337,7 +2375,7 @@ function AppShell({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.key.toLowerCase() !== "b" || !(event.metaKey || event.ctrlKey)) return
       const element = root.current
-      if (event.shiftKey || event.altKey || !element || element.offsetWidth < phoneBelow) return
+      if (event.shiftKey || event.altKey || !element || narrow) return
       const active = document.activeElement
       const mine = active?.closest('[data-slot="app-shell"]') === element
       const alone = (!active || active === document.body) && document.querySelectorAll("[data-app-shell-foldable]").length === 1
@@ -2347,7 +2385,7 @@ function AppShell({
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
-  }, [canFold, toggleFold, phoneBelow])
+  }, [canFold, toggleFold, narrow])
   // Cmd+K (Ctrl+K) opens Strip's Search: when focus is in this shell, or
   // when nothing has focus and it is the only Strip shell on the page.
   React.useEffect(() => {
@@ -2878,7 +2916,7 @@ function AppShell({
   )
 
   // On a phone's stage everything that opens rises from the foot.
-  const asideRises = staged && width !== null && width < 672
+  const asideRises = staged && room !== null && room < 672
   const asideSheet = aside && mayBeAsideNarrow && (
       <Sheet open={asideSheetOpen} onOpenChange={setAsideSheetOpen}>
         <SheetContent
@@ -2921,14 +2959,16 @@ function AppShell({
     const closeMenu = () => setMenuOpen(false)
     // The page's tools: icon buttons (they carry a label) in the frame's own
     // tone, 2 apart, and one filled button 12 after them.
-    const tools = stripActions && (
+    const toolbar = (actions: React.ReactNode) => actions && (
       <div
         data-slot="app-shell-tools"
         className="flex shrink-0 items-center gap-0.5 [&>[data-variant=ghost][aria-label]]:text-quiet-foreground [&>[data-variant=ghost][aria-label]]:hover:text-muted-foreground [&>[data-variant]:not([aria-label]):not(:first-child)]:ml-2.5"
       >
-        {stripActions}
+        {actions}
       </div>
     )
+    const tools = toolbar(stripActions)
+    const phoneTools = phoneLayout?.action ? toolbar(withoutAction(stripActions, phoneLayout.action.label)) : tools
     const asideFull = aside && !docked
     // The stage: what stands on the picture, and the room the sheet leaves it.
     const figure = staged ? stage?.children : undefined
@@ -2951,15 +2991,17 @@ function AppShell({
         </div>
         <div
           className={cn(
-            "flex shrink-0 items-center gap-2 [&_[data-variant]:not([role=group]_*)]:min-h-9 [&_[data-variant][aria-label]]:size-11 [&_[data-variant][aria-label]_svg]:size-5",
+            "flex max-w-full shrink-0 flex-wrap items-center justify-end gap-2 [&_[data-variant]:not([role=group]_*)]:min-h-9 [&_[data-variant][aria-label]]:size-11 [&_[data-variant][aria-label]_svg]:size-5",
             "[&_[data-slot=page-header]]:w-auto [&_[data-slot=page-header]]:[container-type:normal] [&_[data-slot=page-header-toprow]]:gap-x-0 [&_[data-slot=page-header-actions]_[aria-haspopup]]:border-transparent [&_[data-slot=page-header-actions]_[aria-haspopup]]:bg-transparent",
-            (phoneLayout?.action || phoneLayout?.footer) && "[&_[data-slot=app-shell-tools]>[data-variant]:not([aria-label])]:hidden",
-            // The foot holds the main button; the page's other actions stay in their menu.
-            phoneLayout?.action ? "[&_[data-slot=page-header-actions]]:hidden" : phoneLayout?.footer && "[&_[data-slot=page-header-actions]>[data-slot=button]:not([aria-haspopup])]:hidden"
+            // The phone's own action or foot holds the main button, so that one is not
+            // here twice. Every other action stays: Save draft in the bar's tools as it
+            // is, a Page Header's in its menu.
+            (phoneLayout?.action || phoneLayout?.footer) &&
+              "[&_[data-slot=app-shell-tools]]:gap-2 [&_[data-slot=app-shell-tools]>[data-variant=default]:not([aria-label])]:hidden [&_[data-slot=page-header-actions]>[data-slot=button]:not([aria-haspopup])]:hidden"
           )}
         >
           {header}
-          {tools}
+          {phoneTools}
           {asideFull && asideButton}
           {staged && narrow && docked && aside?.closable && !asideShown && (
             <Button ref={asideToggleRef} variant="ghost" size="icon" aria-label={fill(labels.openPanel, { title: aside.title })} onClick={() => setAsideShown(true)}>
@@ -3036,7 +3078,7 @@ function AppShell({
             <div className={staged ? "relative flex h-full min-w-0 flex-1 overflow-hidden" : "contents"}>
             {mayBeStaged && <ListSky picture={stage?.picture} className={cn(at.phone, !kept && "@2xl/app-shell:hidden")} />}
             {/* A figure the size has no place for is not drawn, so a chart in it is not measured at nothing. */}
-            {mayBeStaged && figure && (width === null || width < 672 || (kept && narrow)) && (
+            {mayBeStaged && figure && (room === null || room < 672 || (kept && narrow)) && (
               <div
                 data-slot="app-shell-stage"
                 data-surface="sky"
@@ -3138,7 +3180,11 @@ function AppShell({
                         <div className="flex min-h-0 w-full flex-1 flex-col">{children}</div>
                       </div>
                     ) : (
-                      children
+                      <>
+                        {/* The page draws its own top, but not the bar's tools: they are nowhere else on a phone. */}
+                        {tools && phoneHead && mayBeNarrow && <div className={cn("flex shrink-0 justify-end px-4 pt-3 [&_[data-variant]]:min-h-9 [&_[data-variant][aria-label]]:size-11 [&_[data-variant][aria-label]_svg]:size-5", at.phone)}>{tools}</div>}
+                        {children}
+                      </>
                     )
                   ) : (
                     <div data-surface="panel" className={cn("flex w-full flex-1 flex-col px-4 pt-6 pb-16", at.page, staged && figure && "@max-2xl/app-shell:pt-0", kept && "@2xl/app-shell:mx-auto @2xl/app-shell:max-w-2xl @7xl/app-shell:max-w-none")}>
@@ -3215,7 +3261,7 @@ function AppShell({
               )
             )}
             <Sheet open={menuOpen && mayBeNarrow} onOpenChange={setMenuOpen}>
-              <SheetContent side="left" showCloseButton={false} className={cn("w-full gap-0 bg-background p-0 pt-[env(safe-area-inset-top)] data-[side=left]:w-full data-[side=left]:border-r-0", width !== null && width >= 672 && staged ? "data-[side=left]:max-w-80" : "data-[side=left]:max-w-none")}>
+              <SheetContent side="left" showCloseButton={false} className={cn("w-full gap-0 bg-background p-0 pt-[env(safe-area-inset-top)] data-[side=left]:w-full data-[side=left]:border-r-0", room !== null && room >= 672 && staged ? "data-[side=left]:max-w-80" : "data-[side=left]:max-w-none")}>
                 <SheetTitle className="sr-only">{labels.menu}</SheetTitle>
                 <SheetDescription className="sr-only">{navLabel}</SheetDescription>
                 <div className="flex h-16 shrink-0 items-center justify-between pr-3 pl-4">

@@ -333,7 +333,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 1928,
+   "size": 1999,
    "synonyms": [
     "confirm",
     "are you sure",
@@ -640,7 +640,7 @@
     "--text-nav-lead",
     "--text-nav-lead--line-height"
    ],
-   "size": 41140,
+   "size": 42087,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -2977,7 +2977,7 @@
    "requiresTokens": [
     "--size-control"
    ],
-   "size": 2384,
+   "size": 2781,
    "synonyms": [
     "date range",
     "calendar field"
@@ -3246,11 +3246,13 @@
     "site/system"
    ],
    "requiresTokens": [
+    "--box-gap",
+    "--box-pad",
     "--text-section",
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 1844,
+   "size": 2485,
    "synonyms": [
     "modal",
     "window"
@@ -3752,7 +3754,7 @@
     "--text-section",
     "--text-section--line-height"
    ],
-   "size": 2724,
+   "size": 2732,
    "synonyms": [],
    "intents": [
     "label input and error text together",
@@ -3806,7 +3808,7 @@
    "requiresTokens": [
     "--size-focus"
    ],
-   "size": 2809,
+   "size": 3336,
    "synonyms": [
     "dropzone",
     "upload"
@@ -3921,7 +3923,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 662,
+   "size": 667,
    "synonyms": [],
    "intents": [
     "build a form with sections",
@@ -6260,7 +6262,7 @@
     "--size-control",
     "--size-row"
    ],
-   "size": 3955,
+   "size": 4018,
    "synonyms": [
     "line items",
     "invoice editor",
@@ -7290,7 +7292,7 @@
     "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
-   "size": 858,
+   "size": 906,
    "synonyms": [
     "flyout",
     "bubble"
@@ -8568,12 +8570,14 @@
     "site/system"
    ],
    "requiresTokens": [
+    "--box-gap",
+    "--box-pad",
     "--panel-edge",
     "--text-section",
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 1702,
+   "size": 2409,
    "synonyms": [
     "side panel",
     "slide over",
@@ -10070,7 +10074,7 @@
     "--ease-drum",
     "--ease-even"
    ],
-   "size": 3582,
+   "size": 4276,
    "synonyms": [
     "snackbar",
     "notification",
@@ -11247,7 +11251,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 4737,
+   "size": 4800,
    "synonyms": [],
    "intents": [
     "read a lesson as scroll pages or grid"

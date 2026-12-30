@@ -55,10 +55,25 @@ function DialogOverlay({
 
 // On a phone it comes up from the bottom edge, as wide as the screen, where a
 // thumb reaches it: it travels 40 and fades (only fades with reduced motion),
-// and scrolls inside itself when it is taller than the window. The foot keeps
-// clear of the phone's own bar (--dialog-foot).
+// and scrolls inside itself when it is taller than the window, as the box on a
+// desktop does. The foot keeps clear of the phone's own bar (--dialog-foot).
 const bottom =
-  "max-sm:inset-x-0 max-sm:top-auto max-sm:bottom-0 max-sm:max-h-[calc(100dvh-(--spacing(10)))] max-sm:max-w-none! max-sm:translate-x-0 max-sm:translate-y-0 max-sm:overflow-y-auto max-sm:overscroll-contain max-sm:rounded-b-none max-sm:pb-(--dialog-foot) max-sm:[--dialog-foot:max(--spacing(4),env(safe-area-inset-bottom))] max-sm:transition max-sm:duration-move max-sm:ease-even max-sm:data-starting-style:translate-y-10 max-sm:data-ending-style:translate-y-10 max-sm:data-ending-style:duration-leave max-sm:motion-reduce:translate-y-0! max-sm:motion-reduce:transition-opacity"
+  "max-sm:inset-x-0 max-sm:top-auto max-sm:bottom-0 max-sm:max-h-[calc(100dvh-(--spacing(10)))] max-sm:max-w-none! max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-b-none max-sm:not-has-data-[slot=dialog-footer]:pb-(--dialog-foot) max-sm:[--dialog-foot:max(--spacing(4),env(safe-area-inset-bottom))] max-sm:transition max-sm:duration-move max-sm:ease-even max-sm:data-starting-style:translate-y-10 max-sm:data-ending-style:translate-y-10 max-sm:data-ending-style:duration-leave max-sm:motion-reduce:translate-y-0! max-sm:motion-reduce:transition-opacity"
+
+// The Close button's place: the top corner of what is on screen, however far
+// a long dialog has scrolled. It is the last thing in the box, so it is pulled
+// up from the end (a sticky top would let go after one screen), and drawn 48
+// higher than it stands so it adds nothing to scroll to. It takes no room:
+// the box's own gap and padding are given back. A box laid out as a grid
+// keeps it in the corner of the page, as a grid gives a sticky part one row
+// to move in.
+const corner =
+  "pointer-events-none sticky bottom-[calc(100%-(--spacing(12))+var(--box-pad))] z-10 mx-[calc(var(--box-pad)*-1)] mt-[calc(var(--box-gap)*-1)] h-0 shrink-0 -translate-y-12 [.grid>&]:absolute [.grid>&]:top-0 [.grid>&]:right-0 [.grid>&]:bottom-auto [.grid>&]:m-0 [.grid>&]:translate-y-0"
+
+function boxRoom(classes: string) {
+  const step = (name: RegExp) => classes.split(" ").findLast((each) => name.test(each))?.replace(/^\D+/, "") ?? "0"
+  return { "--box-gap": `calc(var(--spacing) * ${step(/^gap-[\d.]+$/)})`, "--box-pad": `calc(var(--spacing) * ${step(/^p-[\d.]+$/)})` } as React.CSSProperties
+}
 
 function DialogContent({
   className,
@@ -72,35 +87,38 @@ function DialogContent({
   phone?: "sheet" | "center"
   showCloseButton?: boolean
 }) {
+  const classes = cn(
+    "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-(--spacing(8)))] w-full max-w-[calc(100%-(--spacing(8)))] -translate-x-1/2 -translate-y-1/2 scroll-pt-12 scroll-pb-24 flex-col gap-4 overflow-y-auto overscroll-contain rounded-xl has-data-[slot=dialog-footer]:pb-0 bg-popover p-4 text-sm wrap-break-word text-popover-foreground shadow-paper transition-opacity duration-quick ease-drum *:shrink-0 data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-overlay data-ending-style:ease-even outline-none sm:max-w-sm",
+    phone === "sheet" && bottom,
+    typeof className === "string" && className
+  )
   return (
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         data-surface="overlay"
-        className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-(--spacing(8)))] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground shadow-paper transition-opacity duration-quick ease-drum data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-overlay data-ending-style:ease-even outline-none sm:max-w-sm",
-          phone === "sheet" && bottom,
-          className
-        )}
+        className={typeof className === "function" ? (state) => cn(classes, className(state)) : classes}
         {...props}
       >
         {children}
         {showCloseButton && (
-          <DialogPrimitive.Close
-            data-slot="dialog-close"
-            render={
-              <Button
-                variant="ghost"
-                className="absolute top-2 right-2"
-                size="icon-sm"
+          <div className={corner} style={boxRoom(classes)}>
+            <DialogPrimitive.Close
+              data-slot="dialog-close"
+              render={
+                <Button
+                  variant="ghost"
+                  className="pointer-events-auto absolute top-2 right-2 bg-popover"
+                  size="icon-sm"
+                />
+              }
+            >
+              <XIcon
               />
-            }
-          >
-            <XIcon
-            />
-            <span className="sr-only">Close</span>
-          </DialogPrimitive.Close>
+              <span className="sr-only">Close</span>
+            </DialogPrimitive.Close>
+          </div>
         )}
       </DialogPrimitive.Popup>
     </DialogPortal>
@@ -129,7 +147,7 @@ function DialogFooter({
     <div
       data-slot="dialog-footer"
       className={cn(
-        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 max-sm:-mb-[var(--dialog-foot,--spacing(4))] max-sm:pb-[var(--dialog-foot,--spacing(4))] sm:flex-row sm:justify-end",
+        "sticky bottom-0 -mx-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-popover bg-linear-to-b from-muted/50 to-muted/50 p-4 max-sm:pb-[var(--dialog-foot,--spacing(4))] sm:flex-row sm:justify-end",
         className
       )}
       {...props}

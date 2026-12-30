@@ -3768,6 +3768,12 @@
      "description": "The element's id."
     },
     {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "Sends the choice with a form, as yyyy-MM-dd."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
@@ -3778,6 +3784,12 @@
      "type": "string",
      "required": false,
      "description": "The name read out by screen readers when there is no visible label."
+    },
+    {
+     "name": "aria-describedby",
+     "type": "string",
+     "required": false,
+     "description": "What else describes it: a hint, or the error under it."
     },
     {
      "name": "value",
@@ -3853,6 +3865,12 @@
      "description": "The element's id."
     },
     {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "Sends the choice with a form, as yyyy-MM-dd."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
@@ -3863,6 +3881,12 @@
      "type": "string",
      "required": false,
      "description": "The name read out by screen readers when there is no visible label."
+    },
+    {
+     "name": "aria-describedby",
+     "type": "string",
+     "required": false,
+     "description": "What else describes it: a hint, or the error under it."
     },
     {
      "name": "value",
@@ -5127,6 +5151,19 @@
      "type": "(files: File[]) => void",
      "required": false,
      "description": ""
+    },
+    {
+     "name": "onRefused",
+     "type": "(files: File[]) => void",
+     "required": false,
+     "description": "Dropped files that accept does not take."
+    },
+    {
+     "name": "refusedText",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Can't take {names}\""
     },
     {
      "name": "onBrowse",

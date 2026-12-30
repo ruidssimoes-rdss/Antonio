@@ -1203,7 +1203,8 @@
         "@antonio/antonio-icons",
         "@antonio/button",
         "@antonio/calendar",
-        "@antonio/popover"
+        "@antonio/popover",
+        "@antonio/use-mobile"
       ],
       "files": [
         {

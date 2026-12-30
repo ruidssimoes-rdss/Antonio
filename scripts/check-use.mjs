@@ -1122,11 +1122,37 @@ async function measure() {
   }
 }
 await Promise.all(Array.from({ length: 6 }, measure))
+
+// With the browser's text on Large (20) or Very large (24) the frame stays: a
+// menu, its bar or its button shows at every width, also between the widths
+// where the layout turns.
+const framed = only.length ? [] : ["starter-list", "invoices", "settings"].flatMap((screen) => [20, 24].flatMap((text) => [900, 1100, 1280, 1440, 1600, 1920].map((width) => ({ screen, text, width }))))
+let kept = 0
+async function frame() {
+  while (kept < framed.length) {
+    const { screen, text, width } = framed[kept++]
+    const context = await browser.newContext({ viewport: { width, height: 900 } })
+    const page = await context.newPage()
+    try {
+      await page.goto(`${base}/blocks/${screen}/preview?theme=light`, { waitUntil: "networkidle", timeout: 60000 })
+      await page.addStyleTag({ content: `html { font-size: ${text}px !important; }` })
+      await page.waitForFunction(
+        () => [...document.querySelectorAll("[data-slot=app-shell] nav a, [data-slot=app-shell] nav button, [data-slot=app-shell] button[aria-haspopup=dialog]")].some((el) => el.checkVisibility() && el.getBoundingClientRect().width > 0),
+        null,
+        { timeout: 3000 }
+      )
+    } catch {
+      failed.push(`/blocks/${screen}, ${width} wide, ${text}px text: no menu shows`)
+    }
+    await context.close()
+  }
+}
+await Promise.all(Array.from({ length: 6 }, frame))
 await browser.close()
 
 const time = `${((Date.now() - started) / 1000).toFixed(1)}s`
 if (failed.length) {
-  console.error(`check:use: ${failed.length} of ${jobs.length + looks.length} fail (${time})\n  ${failed.join("\n  ")}`)
+  console.error(`check:use: ${failed.length} of ${jobs.length + looks.length + framed.length} fail (${time})\n  ${failed.join("\n  ")}`)
   process.exit(1)
 }
-console.log(`check:use: ${jobs.length} journeys and ${looks.length} widths, all as expected (${time})`)
+console.log(`check:use: ${jobs.length} journeys and ${looks.length + framed.length} widths, all as expected (${time})`)

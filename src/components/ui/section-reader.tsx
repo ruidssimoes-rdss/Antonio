@@ -120,7 +120,7 @@ function SectionReader({
   const [viewInner, setViewInner] = React.useState(defaultView)
   const [pageInner, setPageInner] = React.useState(defaultPage)
   const view = viewProp ?? viewInner
-  const page = Math.min(pageProp ?? pageInner, sections.length - 1)
+  const page = Math.max(0, Math.min(pageProp ?? pageInner, sections.length - 1))
   const headingRef = React.useRef<HTMLDivElement>(null)
   const turned = React.useRef(false)
 
@@ -142,7 +142,8 @@ function SectionReader({
   }, [page])
 
   const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ""))
-  const section = sections[page]
+  // None while a lesson loads, or before its first section is written.
+  const section = sections.length ? sections[page] : undefined
   const markFor = (s: SectionReaderSection) => {
     if (!onMarkedChange) return undefined
     const on = marked.includes(s.id)
@@ -170,7 +171,7 @@ function SectionReader({
       <div className="flex items-center gap-1">
         {view !== "scroll" && (
           <span className="me-1 text-sm text-muted-foreground tabular-nums">
-            {view === "pages" ? fill(labels.count, { n: page + 1, count: sections.length }) : fill(labels.pageCount, { count: sections.length })}
+            {view === "pages" ? fill(labels.count, { n: section ? page + 1 : 0, count: sections.length }) : fill(labels.pageCount, { count: sections.length })}
           </span>
         )}
         {tools}
@@ -212,9 +213,13 @@ function SectionReader({
           {switcher}
         </div>
         <div ref={headingRef} className="flex-1 pt-10 [&_[data-slot=section-heading]]:outline-none" aria-live="polite">
-          <SectionHeading n={page + 1} title={section.title} lang={section.lang} mark={markFor(section)} tabIndex={-1} />
-          <div className={body}>{section.content}</div>
-          {page === sections.length - 1 && end && <div className="mt-(--space-section)">{end}</div>}
+          {section && (
+            <>
+              <SectionHeading n={page + 1} title={section.title} lang={section.lang} mark={markFor(section)} tabIndex={-1} />
+              <div className={body}>{section.content}</div>
+            </>
+          )}
+          {page >= sections.length - 1 && end && <div className="mt-(--space-section)">{end}</div>}
         </div>
         <nav aria-label={labels.pages} className="mt-10 flex items-center justify-between gap-3 border-t py-5 [&_[data-slot=button]]:h-10 [&_[data-slot=button]]:px-4">
           <div className="flex-1">
