@@ -99,6 +99,7 @@ const allow = [
   { file: "src/app/get-started/page.tsx", text: "#111111", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
   { file: "src/app/llms.txt/llms.ts", text: "#efefef", rule: "colour", why: "Example text: the Night ceiling stated in the agent rules, not a colour in use." },
   { file: "src/app/library/demos/showpieces.tsx", text: "#", rule: "colour", why: "Example content: the cloth of a book, the card of a folder and the paint of a quote, handed over as the site's own colours." },
+  { file: "src/app/library/demos/narrator.tsx", text: "paints: [", rule: "colour", why: "Example content: the paints an app hands to the Narrator in chalk." },
   { file: "src/app/library/demos/at-work.tsx", text: "colours: [", rule: "colour", why: "Example content: the colours found on a website, shown as swatches." },
   { file: "src/app/library/pieces.tsx", text: 'cloth: "#', rule: "colour", why: "Example text: a site's own colour in a code sample, for the thing it is on." },
   { file: "src/app/library/pieces.tsx", text: 'colour: "#', rule: "colour", why: "Example text: a site's own colour in a code sample, for the thing it is on." },

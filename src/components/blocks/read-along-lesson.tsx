@@ -41,8 +41,8 @@ type Cue = {
 type Recording = { length: number; cues: Cue[] }
 
 const teachers = [
-  { id: "marta", name: "Marta", face: <Face name="Marta Silva" /> },
-  { id: "tomas", name: "Tomás", face: <Face name="Tomás Amaro" /> },
+  { id: "marta", name: "Marta", face: <Face name="Marta Silva" />, portrait: <Face name="Marta Silva" bare /> },
+  { id: "tomas", name: "Tomás", face: <Face name="Tomás Amaro" />, portrait: <Face name="Tomás Amaro" bare /> },
 ]
 
 const recordings: Record<string, Record<string, Recording>> = {
@@ -308,8 +308,6 @@ function Lesson({ state }: { state: string }) {
     teachers,
     teacher,
     speed: voice.speed,
-    sentences: recording?.cues.filter(({ turn }) => !turn),
-    turns: recording?.cues.filter(({ turn }) => turn),
     next: next && next.id in recordings ? next.title : undefined,
     onPlay: resume,
     onPause: voice.pause,

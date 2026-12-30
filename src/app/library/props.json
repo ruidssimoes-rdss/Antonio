@@ -7850,8 +7850,21 @@
      "name": "tone",
      "type": "NarratorTone",
      "required": false,
-     "description": "",
-     "default": "\"cobalt\""
+     "description": "cobalt by default.",
+     "default": "finish === \"soft\" ? \"cobalt\" : undefined"
+    },
+    {
+     "name": "finish",
+     "type": "NarratorFinish",
+     "required": false,
+     "description": "soft, or chalk: matte, in one paint.",
+     "default": "\"soft\""
+    },
+    {
+     "name": "drawing",
+     "type": "NarratorDrawing",
+     "required": false,
+     "description": "For chalk only."
     },
     {
      "name": "size",
@@ -10342,13 +10355,13 @@
      "name": "sentences",
      "type": "ReadAlongStretch[]",
      "required": false,
-     "description": "Where each sentence is said: the track is a line for each."
+     "description": "Still accepted, so nothing breaks; the bar is solid and draws neither."
     },
     {
      "name": "turns",
      "type": "ReadAlongStretch[]",
      "required": false,
-     "description": "The pauses to answer in, marked on the track."
+     "description": ""
     },
     {
      "name": "transcript",
@@ -10545,6 +10558,12 @@
      "type": "number | (() => number)",
      "required": false,
      "description": "How loud the voice is, 0 to 1, or a function that says so."
+    },
+    {
+     "name": "narrator",
+     "type": "Omit<NarratorProps, \"state\" | \"level\">",
+     "required": false,
+     "description": "How the Narrator looks: its finish, tone, size and drawing."
     },
     {
      "name": "container",

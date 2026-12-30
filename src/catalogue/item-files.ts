@@ -5,6 +5,7 @@
 const itemFiles: Record<string, string[]> = {
   sounds: ["sounds", "use-sounds", "sound-toggle"],
   invoice: ["invoice", "invoice-rules"],
+  narrator: ["narrator", "narrator-shaders"],
   "invoice-lines": ["invoice-lines", "amount-input"],
 }
 

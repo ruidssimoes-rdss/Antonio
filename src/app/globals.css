@@ -219,6 +219,16 @@
   box-shadow: var(--cloth-sheet-ring);
 }
 
+/* How far a recording has come: the app's own paint, --player-paint, or the ink
+   that Play is in. Its hue and strength stay; its lightness is held so a pale
+   paint reads by Day and a deep one at Night. */
+@utility player-fill {
+  background-color: oklch(from var(--player-paint, var(--nav-pill)) min(l, 0.79) c h);
+  @variant dark {
+    background-color: oklch(from var(--player-paint, var(--nav-pill)) max(l, 0.5) c h);
+  }
+}
+
 /* The lit edge of the nav's glass: bright along the top and the foot, gone at the
    sides, with a soft light inside from above. */
 @utility glass-lit {
@@ -395,6 +405,11 @@
   --size-row: 1.75rem;
   /* One place in Glass Nav, narrower where five have to fit a phone. */
   --size-nav-place: min(3rem, 11.4vw);
+  /* One control in the Read-along Player: six stand side by side on the
+     narrowest phone, and with the browser's text at 24px. Then the square the
+     teacher's portrait fills. */
+  --size-player-cell: min(2.75rem, calc((100cqi - 1.5rem) / 6));
+  --size-player-face: calc(var(--size-player-cell) + 0.5rem);
   --size-row-lg: 2rem;
   /* Controls: a button, a select or a field, and the roomier button (lg).
      Under a finger they and the rows above are 44 (the touch block, further
@@ -407,6 +422,8 @@
   --size-table-pinned: calc(100dvh - 9rem);
   /* A wide window (1680px), for container queries: App Shell's compact gutter is 24 below it and 40 from it (@wide/app-shell). */
   --container-wide: 105rem;
+  /* Under this the Read-along Player closes up its row of controls. */
+  --container-player: 20.5rem;
   /* Split Layout's cards share the row from a 1000px panel (@split/split-layout). */
   --container-split: 62.5rem;
   --size-row-label: 1.625rem;

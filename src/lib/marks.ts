@@ -240,6 +240,10 @@ const schoolDay = (kind: MarkKind, pages: string[]): Mark[] =>
 const readAloud = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-26", release: "6.7.0" }))
 
+// 6.17.0, 30 Dec 2026: the lesson's player in glass, and the Narrator in chalk.
+const chalked = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-30", release: "6.17.0" }))
+
 // 6.16.0, 29 Dec 2026: the glass pieces.
 const glassed = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-29", release: "6.16.0" }))
@@ -472,9 +476,10 @@ const marks: Mark[] = [
   ...readAloud("updated", ["library/word-list"]),
   // 6.8.0: short interface sounds.
   ...interfaceSounds("new", ["library/sounds"]),
-  // 6.9.0: the Narrator, in the view for just listening, and a calmer bar.
+  // 6.9.0: the Narrator, in the view for just listening.
   ...narrated("new", ["library/narrator"]),
-  ...narrated("updated", ["library/read-along-player", "blocks/read-along-lesson"]),
+  // 6.17.0: the player in separate pieces of glass, and the Narrator in chalk.
+  ...chalked("updated", ["library/read-along-player", "library/narrator", "blocks/read-along-lesson"]),
   // 6.16.0: the floating nav and the clear top.
   ...glassed("new", ["library/glass-nav", "library/glass-top"]),
   // 6.10.0: the invoicing pieces and screens, and a phone's foot and Back.
@@ -490,7 +495,7 @@ const marks: Mark[] = [
   ...marking("updated", ["library/listen-player", "library/answer-field", "library/word-tiles", "library/intro-card", "library/toolbar", "library/course-frame"]),
   // 6.14.0: thirty-eight new pieces, and one more example on the pages of their relatives.
   ...drawn("new", ["library/job-tree", "library/activity-strip", "library/spending-limit", "library/call-card", "library/site-fill", "library/setup-view", "library/picture-questions", "library/opening-bar", "library/page-lines", "library/quick-question", "library/drop-note", "library/slide-to-confirm", "library/discount-code", "library/price-builder", "library/share-drip", "library/hand-fan", "library/picture-row", "library/lamp-table", "library/bay-window", "library/picture-ball", "library/curved-wall", "library/hanging-cloth", "library/paper-swallow", "library/radio-dial", "library/book-shelf", "library/folder-stack", "library/soaked-quotes", "library/sand-words", "library/work-pile", "library/coast-walk", "library/five-suns", "library/dropped-prints", "library/falling-pictures", "library/sky-hero", "library/sticker-foot", "library/letter-name", "library/feature-shows", "library/drawn-squares"]),
-  ...drawn("updated", ["library/spinner", "library/prompt-box", "library/toast", "library/rating", "library/toggle", "library/copy-button", "library/kbd", "library/sounds", "library/narrator", "library/listen-player", "library/calendar", "library/timeline", "library/command", "library/stepper", "library/context-menu", "library/sidebar", "library/avatar", "library/chart", "library/empty", "library/media-slot", "library/navigation-menu", "library/lightbox", "library/image-compare", "library/corner-fold", "library/stat-row", "library/prose", "library/halftone-field", "library/glass-mark", "library/carousel", "library/reader", "library/tabs", "library/theme-toggle", "blocks/agent-approval", "blocks/pricing", "blocks/site-nav"]),
+  ...drawn("updated", ["library/spinner", "library/prompt-box", "library/toast", "library/rating", "library/toggle", "library/copy-button", "library/kbd", "library/sounds", "library/listen-player", "library/calendar", "library/timeline", "library/command", "library/stepper", "library/context-menu", "library/sidebar", "library/avatar", "library/chart", "library/empty", "library/media-slot", "library/navigation-menu", "library/lightbox", "library/image-compare", "library/corner-fold", "library/stat-row", "library/prose", "library/halftone-field", "library/glass-mark", "library/carousel", "library/reader", "library/tabs", "library/theme-toggle", "blocks/agent-approval", "blocks/pricing", "blocks/site-nav"]),
   ...pageColour("updated", ["get-started", "library/button", "library/bubble", "library/chart", "library/switch", "library/slider"]),
 ]
 

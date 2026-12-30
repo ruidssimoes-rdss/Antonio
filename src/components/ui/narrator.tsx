@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cn } from "cn"
 
+import { chalkSource, softSource, vertexSource } from "@/components/ui/narrator-shaders"
 import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 
 // Narrator: a voice that reads for a long time, as a plain round bubble. For
@@ -24,128 +25,52 @@ import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 // and when paused. States and colours ease into each other, never snap.
 // Reduced motion draws one still frame for each state.
 // It is hidden from a screen reader: the player beside it says what plays.
+// finish="chalk" is the same voice in matte chalk: one paint, --orb-1 as it is
+// given, with brush marks, paper tooth and dry patches that stay still while
+// slow tides of the same paint move under them. No light on it, no rim. An app
+// can hand it line art (drawing), printed in a tone of the paint while the
+// voice speaks: 40 seconds to draw, 4 whole, 4 to dust off, then the next.
+// Quiet holds it where it is.
 // Without WebGL, or while the browser has taken its graphics context away, a
 // still gradient of the same colours stands in.
 
 type NarratorState = "speaking" | "waiting" | "quiet"
 type NarratorTone = "cobalt" | "ink" | "sea" | "dusk"
 
+type NarratorFinish = "soft" | "chalk"
+// Draws one picture up to progress, 0 to 1, on a square canvas whose sides
+// touch the orb, and hands the canvas back. Only how solid each spot is counts,
+// not its colour. index counts the pictures from 0, so the app picks which one,
+// and size is the side in px that prints sharp. null while it still loads: the
+// orb stays plain and the clock waits.
+type NarratorDrawing = (frame: { progress: number; index: number; size: number }) => HTMLCanvasElement | null
+
 type NarratorProps = Omit<React.ComponentProps<"div">, "children"> & {
   // Reading, waiting for the listener to answer, or not playing.
   state?: NarratorState
   // How loud the voice is now, 0 to 1, or a function that says so.
   level?: number | (() => number)
+  // cobalt by default. Chalk without a tone takes --orb-1 from what it stands in.
   tone?: NarratorTone
+  // soft, or chalk: matte, in one paint.
+  finish?: NarratorFinish
+  // For chalk only.
+  drawing?: NarratorDrawing
   // In px.
   size?: number
   // Holds it still where it is.
   paused?: boolean
 }
 
-const vertexSource = `attribute vec2 p; varying vec2 v; void main(){ v = p; gl_Position = vec4(p, 0., 1.); }`
-const fragmentSource = `
-#ifdef GL_FRAGMENT_PRECISION_HIGH
-precision highp float;
-#else
-precision mediump float;
-#endif
-varying vec2 v;
-uniform float zoom, px, R, F, S, open, still, grain, day;
-uniform float H[32];
-const float REACH = 1.6;
-const float DEPTH = .55;
-uniform vec3 core, pale, sky, deep, floor_;
-vec3 hash(vec3 q){ q = fract(q*vec3(.1031,.11369,.13787)); q += dot(q,q.yxz+19.19); return -1.+2.*fract(vec3(q.x+q.y,q.x+q.z,q.y+q.z)*q.zyx); }
-float noise(vec3 p){
-  vec3 i=floor(p+(p.x+p.y+p.z)/3.); vec3 a=p-(i-(i.x+i.y+i.z)/6.);
-  vec3 e=step(vec3(0.),a-a.yzx); vec3 i1=e*(1.-e.zxy), i2=1.-e.zxy*(1.-e);
-  vec3 b=a-(i1-1./6.), c=a-(i2-1./3.), d=a-.5;
-  vec4 h=max(.6-vec4(dot(a,a),dot(b,b),dot(c,c),dot(d,d)),0.);
-  vec4 n=h*h*h*h*vec4(dot(a,hash(i)),dot(b,hash(i+i1)),dot(c,hash(i+i2)),dot(d,hash(i+1.)));
-  return dot(vec4(31.316),n);
-}
-// Fine grain with no pattern in it: two draws together bunch round the middle.
-float speck(vec2 q){ vec3 a=fract(vec3(q.xyx)*.1031); a+=dot(a,a.yzx+33.33); return fract((a.x+a.y)*a.z); }
-float dust(vec2 q){ return speck(q)+speck(q+137.7)-1.; }
-// The voice along the stream, x from 0 (being said now) to 1 (a moment ago).
-float heard(float x){
-  float s=0., w=0.; float at=clamp(x,0.,1.)*31.;
-  for (int i=0;i<32;i++){ float d=(float(i)-at)/3.4; float k=exp(-d*d); s+=H[i]*k; w+=k; }
-  return s/w;
-}
-// Colours are blended the way the eye does it, so no blend passes through grey.
-vec3 shown(vec3 c){
-  float l=c.x+.3963377774*c.y+.2158037573*c.z, m=c.x-.1055613458*c.y-.0638541728*c.z, s=c.x-.0894841775*c.y-1.291485548*c.z;
-  l=l*l*l; m=m*m*m; s=s*s*s;
-  vec3 r=clamp(vec3(4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s),0.,1.);
-  return mix(12.92*r, 1.055*pow(max(r,vec3(1e-5)),vec3(1./2.4))-.055, step(.0031308,r));
-}
-void main(){
-  vec2 uv=v*zoom; float len=length(uv);
-  float edge=1.-smoothstep(R-px*.75, R+px*.75, len);
-  if (edge<=0.) { gl_FragColor=vec4(0.); return; }
-  vec2 q=uv/R; float p=min(len/R,1.);
-  float dome=sqrt(max(1.-p*p,0.));
-  // Wrapped a little, so the stream bends round toward the rim.
-  vec2 g=q*(1.+DEPTH*.30*(1.-dome));
-
-  float t=F;
-  vec2 w1=vec2(noise(vec3(g*.40,t*.16)),noise(vec3(g*.40+7.3,t*.16+3.)));
-  vec2 w2=vec2(noise(vec3(g*.85+w1*.8+2.1,t*.21+9.)),noise(vec3(g*.85+w1*.8+11.7,t*.21+5.)));
-  vec2 z=g+w1*.62+w2*.16;
-  float tilt=-1.18+.34*sin(t*.09)+.16*sin(t*.057+1.);
-  vec2 down=vec2(cos(tilt),sin(tilt)), along=vec2(-down.y,down.x);
-  float a=dot(z,down);
-
-  // What was said, passing along the stream from left to right.
-  float way=clamp(dot(g,along)*.5+.5,0.,1.);
-  float said=heard(way)*(1.-.35*way);
-  float swellAt=said*REACH;
-  a+=.10*REACH*S+swellAt*.20-.10*still-.04*open;
-
-  const float k=1.06;
-  float wide=.05+.05*open+swellAt*.07;
-  float up=smoothstep(-wide*.6, -wide*.6-.62*k, a+.22*w1.x);
-  float mid=smoothstep(wide*.4-.05*k, wide*.4+.46*k, a);
-  float low=smoothstep(.22, .22+.80*k, a);
-  float bed=smoothstep(.62, .62+.85*k, a);
-
-  float heart=exp(-pow(a/(.17*k+wide),2.));
-  vec3 c=mix(pale,sky,.88*up);
-  c=mix(c,sky,mid);
-  c=mix(c,deep,low);
-  c=mix(c,floor_,bed);
-  c=mix(c,core,heart*(.30+.45*clamp(swellAt*1.3,0.,1.)+.22*open));
-  // The two pools are never one flat colour.
-  c.x+=.030*w2.x*(up+low);
-  c=mix(c,vec3(c.x,mix(sky.yz,deep.yz,.55)),.35*up*clamp(.5+w2.y,0.,1.));
-
-  // Roundness: light from above, a little less of it toward the foot, and a
-  // thin lift just inside the upper rim.
-  float light=q.y*.75-q.x*.25;
-  c.x+=DEPTH*(.045*light*(1.-.5*dome)-.030*(1.-dome)*(1.-light));
-  float rim=smoothstep(.90,1.,p)*smoothstep(-.15,.95,light);
-  c.x+=DEPTH*.075*rim; c.yz*=1.-DEPTH*.25*rim;
-  c.yz*=1.-.16*still;
-  // By Day the pale stream would melt into the page where it meets the rim, so
-  // the last stretch before the edge keeps enough colour to hold the circle.
-  float hold=smoothstep(.66,1.,p)*smoothstep(.80,.93,c.x)*day;
-  c=mix(c, vec3(.865, mix(pale.yz,sky.yz,.62)), hold*.8);
-
-  c.x+=dust(floor(gl_FragCoord.xy))*grain*(.65+.35*low);
-  vec3 o=shown(c);
-  // The Night ceiling.
-  o=min(o,vec3(mix(.937,1.,day)));
-  // Half a step of dust at the end, so slow blends never band.
-  o+=dust(gl_FragCoord.xy+51.)*.5/255.;
-  gl_FragColor=vec4(clamp(o,0.,1.)*edge,edge);
-}`
-
 // The canvas is a little larger than the box, so the bubble can swell.
 const zoom = 1.12
 // How long a word takes to cross the stream: 32 samples, one each 0.05s.
 const samples = 32
 const beat = 0.05
+// A drawing, in seconds: drawn, whole, and dusting off.
+const drawingTime = 40
+const wholeTime = 4
+const dustTime = 4
 
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value))
 // Eases by time, not by frame, so 60Hz and 120Hz screens look the same.
@@ -167,10 +92,11 @@ function toLab(rgb: number[]) {
 const shade = ([, a, b]: number[], lightness: number, strength: number) => [lightness, a * strength, b * strength]
 const between = (from: number[], to: number[], t: number) => from.map((x, i) => x + (to[i] - x) * t)
 
-const shades = ["core", "pale", "sky", "deep", "floor_"]
+const shades = { soft: ["core", "pale", "sky", "deep", "floor_"], chalk: ["paint", "print_"] }
 
-// The five shades, from the tone's two colours.
-function readShades(element: Element) {
+// Soft: five shades from the tone's two colours. Chalk: the paint, and the tone
+// the drawing is printed in, pale on a deep paint and deep on a light one.
+function readShades(element: Element, finish: NarratorFinish) {
   const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true })
   const style = getComputedStyle(element)
   const read = (name: string) => {
@@ -182,6 +108,10 @@ function readShades(element: Element) {
   const a = read("--orb-1")
   const b = read("--orb-2")
   const day = Number.parseFloat(style.getPropertyValue("--orb-mode")) > 0.5
+  if (finish === "chalk") {
+    const dim = day ? 1 : 0.94
+    return { day: day ? 1 : 0, colours: [shade(a, a[0] * dim, 1), a[0] < 0.62 ? shade(a, 0.87 * dim, 0.42) : shade(a, 0.37 * dim, 1.15)] }
+  }
   const foot = Math.min(a[0], 0.57)
   return {
     day: day ? 1 : 0,
@@ -207,7 +137,7 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
   return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null
 }
 
-function Narrator({ state = "speaking", level, tone = "cobalt", size = 256, paused = false, className, style, ...props }: NarratorProps) {
+function Narrator({ state = "speaking", level, finish = "soft", tone = finish === "soft" ? "cobalt" : undefined, drawing, size = 256, paused = false, className, style, ...props }: NarratorProps) {
   const rootRef = React.useRef<HTMLDivElement>(null)
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const reduced = useReducedMotion()
@@ -217,10 +147,20 @@ function Narrator({ state = "speaking", level, tone = "cobalt", size = 256, paus
   const [generation, setGeneration] = React.useState(0)
 
   // The latest props, read by the draw loop without restarting it.
-  const latest = { state, level, reduced, paused }
+  const latest = { state, level, drawing, reduced, paused }
   const settings = React.useRef(latest)
+  const hasDrawing = Boolean(drawing)
+  // How far the hand has come, kept when the drawing is built again.
+  const hand = React.useRef({ index: 0, drawn: 0, rest: 0 })
+  const paintRef = React.useRef<{ seen: string; reread: () => void }>({ seen: "", reread: () => {} })
   React.useEffect(() => {
     settings.current = latest
+    // A paint set higher up in the app is seen when the app renders.
+    const seen = rootRef.current ? getComputedStyle(rootRef.current).getPropertyValue("--orb-1") : ""
+    if (seen !== paintRef.current.seen) {
+      paintRef.current.seen = seen
+      paintRef.current.reread()
+    }
   })
 
   React.useEffect(() => {
@@ -229,7 +169,7 @@ function Narrator({ state = "speaking", level, tone = "cobalt", size = 256, paus
     if (!root || !canvas) return
     const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "low-power" })
     const vertex = gl && compile(gl, gl.VERTEX_SHADER, vertexSource)
-    const fragment = gl && compile(gl, gl.FRAGMENT_SHADER, fragmentSource)
+    const fragment = gl && compile(gl, gl.FRAGMENT_SHADER, finish === "chalk" ? chalkSource : softSource)
     const program = gl?.createProgram()
     const fail = () => {
       if (gl) {
@@ -255,6 +195,17 @@ function Narrator({ state = "speaking", level, tone = "cobalt", size = 256, paus
     gl.enableVertexAttribArray(position)
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0)
 
+    // The app's drawing. Empty until there is one.
+    const texture = finish === "chalk" ? gl.createTexture() : null
+    if (texture) {
+      gl.bindTexture(gl.TEXTURE_2D, texture)
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4))
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+    }
+
     const places = new Map<string, WebGLUniformLocation | null>()
     const place = (name: string) => {
       if (!places.has(name)) places.set(name, gl.getUniformLocation(program, name))
@@ -262,7 +213,7 @@ function Narrator({ state = "speaking", level, tone = "cobalt", size = 256, paus
     }
     const put = (name: string, value: number) => gl.uniform1f(place(name), value)
 
-    let target = readShades(root)
+    let target = readShades(root, finish)
     let colours = target.colours
     let day = target.day
     // Where the stream is, how fast it runs, and how the voice has been.
@@ -279,17 +230,64 @@ function Narrator({ state = "speaking", level, tone = "cobalt", size = 256, paus
     let last = 0
     let visible = true
     let lost = false
+    let ratio = 1
+    let odd = false
+    // What the graphics card holds, and whether the app had it ready.
+    let sentArt = ""
+    let ready = false
+    let retry = 0
     const said = new Float32Array(samples + 2)
     const sent = new Float32Array(samples)
 
     const resize = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2)
+      ratio = Math.min(window.devicePixelRatio || 1, 2)
       const side = Math.max(1, Math.round(canvas.clientWidth * ratio))
       if (canvas.width !== side) canvas.width = canvas.height = side
       gl.viewport(0, 0, side, side)
     }
 
+    // Hands the lines to the graphics card, only when they changed.
+    const print = (progress: number, index: number) => {
+      const { drawing } = settings.current
+      const size = Math.min(2048, Math.round(canvas.width / zoom))
+      const key = drawing ? `${progress} ${index} ${size}` : "none"
+      if (key === sentArt) return
+      const art = drawing?.({ progress, index, size }) ?? null
+      ready = Boolean(art)
+      if (art) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, art)
+      else if (sentArt) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4))
+      sentArt = art || !drawing ? key : ""
+    }
+
+    // Every second frame is enough for a line, and keeps a phone cool.
+    const moveHand = (dt: number, speaking: boolean) => {
+      const at = hand.current
+      if (ready && speaking) {
+        if (at.drawn < 1) at.drawn = Math.min(1, at.drawn + (dt / drawingTime) * (0.75 + 0.5 * phrase))
+        else at.rest += dt
+        if (at.rest >= wholeTime + dustTime) hand.current = { index: at.index + 1, drawn: 0, rest: 0 }
+      }
+      odd = !odd
+      if (odd || at !== hand.current) print(hand.current.drawn, hand.current.index)
+    }
+
+    const drawChalk = (breath: number, dusted: number) => {
+      put("zoom", zoom)
+      put("px", (2 * zoom) / canvas.width)
+      put("dpr", ratio)
+      put("R", 0.95 * (1 + 0.022 * phrase + (0.006 + 0.022 * waiting) * (breath - 0.5) - 0.018 * quiet))
+      put("F", flow)
+      put("S", phrase)
+      put("open", waiting * (0.75 + 0.25 * breath))
+      put("still", quiet)
+      put("day", day)
+      put("dusted", dusted)
+      shades.chalk.forEach((name, i) => gl.uniform3fv(place(name), colours[i]))
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
+    }
+
     const draw = (breath: number) => {
+      if (finish === "chalk") return drawChalk(breath, settings.current.reduced ? 0 : clamp((hand.current.rest - wholeTime) / dustTime, 0, 1))
       put("zoom", zoom)
       put("px", (2 * zoom) / canvas.width)
       put("R", 0.95 * (1 + 0.032 * swell + (0.006 + 0.022 * waiting) * (breath - 0.5) - 0.022 * quiet))
@@ -300,7 +298,7 @@ function Narrator({ state = "speaking", level, tone = "cobalt", size = 256, paus
       put("day", day)
       put("grain", (0.031 + 0.017 * day) * Math.min(1, canvas.clientWidth / 134))
       gl.uniform1fv(place("H[0]"), sent)
-      shades.forEach((name, i) => gl.uniform3fv(place(name), colours[i]))
+      shades.soft.forEach((name, i) => gl.uniform3fv(place(name), colours[i]))
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
 
@@ -330,6 +328,7 @@ function Narrator({ state = "speaking", level, tone = "cobalt", size = 256, paus
       for (let i = 0; i < samples; i++) sent[i] = said[i + 1] * (1 - slide) + said[i] * slide
       colours = colours.map((from, i) => from.map((x, j) => toward(x, target.colours[i][j], dt, 0.13)))
       day = toward(day, target.day, dt, 0.13)
+      if (finish === "chalk") moveHand(dt, state !== "quiet")
       const lap = time % 10
       draw(lap < 4 ? 0.5 - 0.5 * Math.cos((Math.PI * lap) / 4) : 0.5 + 0.5 * Math.cos((Math.PI * (lap - 4)) / 6))
       frame = requestAnimationFrame(tick)
@@ -341,16 +340,23 @@ function Narrator({ state = "speaking", level, tone = "cobalt", size = 256, paus
       if (reduced) {
         waiting = state === "waiting" ? 1 : 0
         quiet = state === "quiet" ? 1 : 0
-        swell = state === "speaking" ? 0.5 : 0
+        swell = phrase = state === "speaking" ? 0.5 : 0
         sent.fill(state === "speaking" ? 0.3 : 0)
       }
       colours = target.colours
       day = target.day
+      if (finish === "chalk") {
+        // With reduced motion the drawing is whole. One still loading is asked for again.
+        print(reduced ? 1 : hand.current.drawn, hand.current.index)
+        window.clearTimeout(retry)
+        if (settings.current.drawing && !ready) retry = window.setTimeout(start, 250)
+      }
       draw(0.5)
     }
 
-    const start = () => {
+    function start() {
       cancelAnimationFrame(frame)
+      window.clearTimeout(retry)
       last = 0
       if (lost) return
       if (settings.current.reduced || settings.current.paused) still()
@@ -358,9 +364,10 @@ function Narrator({ state = "speaking", level, tone = "cobalt", size = 256, paus
     }
 
     const refresh = () => {
-      target = readShades(root)
+      target = readShades(root, finish)
       if (settings.current.reduced || settings.current.paused) start()
     }
+    paintRef.current.reread = refresh
     refreshRef.current = () => {
       refresh()
       start()
@@ -402,6 +409,7 @@ function Narrator({ state = "speaking", level, tone = "cobalt", size = 256, paus
 
     return () => {
       cancelAnimationFrame(frame)
+      window.clearTimeout(retry)
       sizeWatch.disconnect()
       viewWatch.disconnect()
       themeWatch.disconnect()
@@ -411,16 +419,17 @@ function Narrator({ state = "speaking", level, tone = "cobalt", size = 256, paus
       canvas.removeEventListener("webglcontextrestored", onRestored)
       // The context itself is kept: a canvas hands back the same one.
       gl.deleteBuffer(buffer)
+      gl.deleteTexture(texture)
       gl.deleteProgram(program)
       gl.deleteShader(vertex)
       gl.deleteShader(fragment)
     }
-  }, [generation])
+  }, [generation, finish])
 
   // Another tone, or a still frame that has to follow its state.
   React.useEffect(() => {
     refreshRef.current()
-  }, [tone, reduced, paused])
+  }, [tone, reduced, paused, hasDrawing])
   React.useEffect(() => {
     if (reduced) refreshRef.current()
   }, [state, reduced])
@@ -431,13 +440,14 @@ function Narrator({ state = "speaking", level, tone = "cobalt", size = 256, paus
       data-slot="narrator"
       data-state={state}
       data-orb-tone={tone}
+      data-finish={finish}
       aria-hidden="true"
       className={cn("pointer-events-none relative shrink-0", className)}
       style={{ width: size, height: size, ...style }}
       {...props}
     >
       {fallback && (
-        <span className="absolute inset-[2.5%] rounded-full bg-[linear-gradient(160deg,color-mix(in_oklab,var(--orb-2)_60%,var(--background)),color-mix(in_oklab,var(--orb-2)_20%,var(--background))_42%,var(--orb-1)_88%)]" />
+        <span className={cn("absolute inset-[2.5%] rounded-full", finish === "chalk" ? "bg-(--orb-1)" : "bg-[linear-gradient(160deg,color-mix(in_oklab,var(--orb-2)_60%,var(--background)),color-mix(in_oklab,var(--orb-2)_20%,var(--background))_42%,var(--orb-1)_88%)]")} />
       )}
       <canvas ref={canvasRef} className={cn("absolute -inset-[6%] size-[112%]", fallback && "invisible")} />
     </div>
@@ -471,4 +481,4 @@ async function voiceLevels(src: string, signal?: AbortSignal): Promise<(seconds:
   }
 }
 
-export { Narrator, voiceLevels, type NarratorProps, type NarratorState, type NarratorTone }
+export { Narrator, voiceLevels, type NarratorDrawing, type NarratorFinish, type NarratorProps, type NarratorState, type NarratorTone }

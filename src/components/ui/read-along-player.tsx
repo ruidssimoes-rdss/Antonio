@@ -8,7 +8,8 @@ import { cn } from "cn"
 import { ArrowDownIcon, ArrowRightIcon, ArrowUpIcon, BackTenIcon, CheckIcon, ForwardTenIcon, HeadphonesIcon, PauseIcon, PlayIcon, RefreshCwIcon, RotateCwIcon, TranscriptIcon, XIcon } from "@/components/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
-import { Narrator } from "@/components/ui/narrator"
+import { GlassBar } from "@/components/ui/glass-nav"
+import { Narrator, type NarratorProps } from "@/components/ui/narrator"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
@@ -24,11 +25,13 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // and the voice starts. Once the bar is there it leaves, so the teacher is on
 // screen once. The face goes in teacher.face (an image, a drawing);
 // without one it is the first letter of the name.
-// Read Along Player is one floating object at the foot, shown once the voice
-// has been started. Pass sentences, and its track is a line for each one; pass
-// turns, and each pause to answer in is a dot on it.
+// Read Along Player floats at the foot in separate pieces of Glass Nav's glass,
+// shown once the voice has been started: the place, the teacher, the three
+// that play, and one or two more. The page blurs and fades under them.
+// The place is one solid bar in the app's paint, --player-paint; without one it
+// is the ink that Play is in.
 // The teacher's face opens the parts, who reads and, where another button has
-// its place, the speed. In the listening view it has no box of its own.
+// its place, the speed.
 // It follows its own width: two rows on a phone, one from 672. The listening
 // view keeps the two rows at every size, so play stands under the Narrator.
 // Space plays and pauses and the left and right arrows skip, unless a field or
@@ -48,10 +51,15 @@ type ReadAlongPart = {
 }
 // A stretch of the recording, in seconds from its start.
 type ReadAlongStretch = { at: number; to: number }
-type ReadAlongTeacher = { id: string; name: string; face?: React.ReactNode }
+// portrait is the same face with no ground of its own: it fills the player's
+// square of glass, corner to corner. Without one, the round face is used.
+type ReadAlongTeacher = { id: string; name: string; face?: React.ReactNode; portrait?: React.ReactNode }
 
 const time = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`
 const speeds = [0.85, 1, 1.15]
+
+// Each layer blurs a little more, nearer the foot.
+const veils = ["backdrop-blur-[1px] mask-t-from-60% mask-t-to-100%", "backdrop-blur-xs mask-t-from-45% mask-t-to-85%", "backdrop-blur-sm mask-t-from-30% mask-t-to-70%"]
 
 const readAlongLabels = {
   player: "Player",
@@ -125,30 +133,29 @@ function Parts({ parts, part, noVoice, onPartChange }: { parts: ReadAlongPart[];
   )
 }
 
-// The recording as a line: one stretch for each sentence, filled up to the
-// place in it, and a dot for each pause to answer in.
-function Track({ label, position, duration, sentences, turns, disabled, onSeek }: { label: string; position: number; duration: number; sentences?: ReadAlongStretch[]; turns?: ReadAlongStretch[]; disabled: boolean; onSeek?: (seconds: number) => void }) {
-  // Each line runs on to whatever comes next, so only a hair parts them.
-  const starts = [...(sentences ?? []), ...(turns ?? [])].map(({ at }) => at)
-  const lines = sentences?.length ? sentences.map(({ at }, i) => ({ at: i ? at : 0, to: Math.min(duration, ...starts.filter((start) => start > at)) })) : [{ at: 0, to: duration }]
-  const share = (seconds: number) => `${duration ? (Math.min(seconds, duration) / duration) * 100 : 0}%`
+// The recording as one solid bar, filled up to the place in it. There is no
+// dial: a press or a drag anywhere on the bar moves the place, and so do the
+// arrow keys. The fill is the app's own paint, --player-paint, held a step off
+// the bar's ground so a pale paint reads by Day and a deep one at Night. The
+// thumb is there for the keyboard and a screen reader, unseen, as wide as the
+// fill's round end, so that end stays under the finger.
+function Track({ label, position, duration, disabled, onSeek }: { label: string; position: number; duration: number; disabled: boolean; onSeek?: (seconds: number) => void }) {
+  // A drag is as fine as the bar allows; an arrow key is a second, so it shows.
+  const move = (to: number, { reason }: SliderPrimitive.Root.ChangeEventDetails) => {
+    const by = to - position
+    onSeek?.(reason === "keyboard" && Math.abs(by) < 0.5 ? Math.min(duration, Math.max(0, position + (by < 0 ? -1 : 1))) : to)
+  }
   return (
-    <SliderPrimitive.Root className="group/track min-w-0 flex-1 data-disabled:opacity-50" value={Math.min(position, duration)} max={duration || 1} step={0.1} largeStep={10} disabled={disabled} onValueChange={(value) => onSeek?.(value as number)} thumbAlignment="center">
-      <SliderPrimitive.Control className="relative flex h-11 w-full cursor-pointer touch-none items-center select-none data-disabled:cursor-default">
-        <SliderPrimitive.Track className="relative h-1 w-full">
-          {lines.map(({ at, to }) => (
-            <span key={at} aria-hidden="true" className="absolute inset-y-0 overflow-hidden rounded-full bg-foreground/15" style={{ insetInlineStart: share(at), width: `calc(${share(to - at)} - 2px)` }}>
-              <span className="absolute inset-y-0 start-0 bg-foreground" style={{ width: `${Math.min(1, Math.max(0, (position - at) / (to - at || 1))) * 100}%` }} />
-            </span>
-          ))}
-          {turns?.map(({ at, to }) => (
-            <span key={at} aria-hidden="true" className="absolute top-1/2 size-1.5 -translate-1/2 rounded-full bg-cobalt" style={{ insetInlineStart: share((at + to) / 2) }} />
-          ))}
-          <SliderPrimitive.Thumb
-            getAriaLabel={() => label}
-            getAriaValueText={(_, value) => time(value)}
-            className="size-3 rounded-full bg-foreground outline-none transition-[scale] duration-quick group-hover/track:scale-125 group-data-dragging/track:scale-125 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 motion-reduce:transition-none"
-          />
+    <SliderPrimitive.Root className="min-w-0 flex-1 data-disabled:opacity-50" value={Math.min(position, duration)} max={duration || 1} step={0.1} largeStep={10} disabled={disabled} onValueChange={move} thumbAlignment="edge">
+      <SliderPrimitive.Control className="flex h-11 w-full cursor-pointer touch-none items-center select-none data-disabled:cursor-default">
+        <SliderPrimitive.Track className="relative h-3.5 w-full rounded-full bg-nav-text/12 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 dark:bg-background/70">
+          <span aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-full">
+            <span
+              className="player-fill absolute inset-y-0 start-0 rounded-full transition-colors duration-move"
+              style={{ width: position && duration ? `calc(0.875rem + (100% - 0.875rem) * ${Math.min(1, position / duration)})` : 0 }}
+            />
+          </span>
+          <SliderPrimitive.Thumb getAriaLabel={() => label} getAriaValueText={(_, value) => time(value)} className="size-3.5 opacity-0" />
         </SliderPrimitive.Track>
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>
@@ -158,10 +165,10 @@ function Track({ label, position, duration, sentences, turns, disabled, onSeek }
 // The pill over the bar: back to the voice, or on to the next part.
 function Pill({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) {
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-full mb-1 flex justify-center px-5">
+    <div className="pointer-events-none absolute inset-x-0 bottom-full mb-2 flex justify-center px-5">
       <Button
         variant="outline"
-        className="pointer-events-auto h-11 max-w-full animate-in rounded-full border-transparent bg-popover px-4 text-[length:var(--text-touch)] shadow-paper duration-quick fade-in hover:bg-popover motion-reduce:animate-none dark:border-transparent dark:bg-popover dark:hover:bg-popover"
+        className="pointer-events-auto h-11 max-w-full animate-in rounded-nav border-transparent bg-nav px-4 text-[length:var(--text-touch)] text-nav-text shadow-nav backdrop-blur-xl backdrop-saturate-180 duration-quick fade-in hover:bg-nav-hover hover:text-nav-text motion-reduce:animate-none dark:border-transparent dark:bg-nav dark:hover:bg-nav-hover"
         onClick={onClick}
       >
         {children}
@@ -212,9 +219,8 @@ function ReadAlongPlayer({
   teachers: ReadAlongTeacher[]
   teacher: string
   speed?: number
-  // Where each sentence is said: the track is a line for each.
+  // Still accepted, so nothing breaks; the bar is solid and draws neither.
   sentences?: ReadAlongStretch[]
-  // The pauses to answer in, marked on the track.
   turns?: ReadAlongStretch[]
   transcript?: boolean
   // The reader has scrolled off: where the voice is from there (Read Along's onAwayChange).
@@ -238,6 +244,8 @@ function ReadAlongPlayer({
   onNext?: () => void
   labels?: ReadAlongLabels
 }) {
+  // Taken out of props, so neither reaches the page.
+  void [sentences, turns]
   const labels = { ...readAlongLabels, ...labelsProp }
   const root = React.useRef<HTMLDivElement>(null)
   const [open, setOpen] = React.useState<"sheet" | "parts">()
@@ -248,7 +256,9 @@ function ReadAlongPlayer({
   const playing = status === "playing"
   const message = status === "failed" ? labels.failed : status === "none" ? labels.none : null
   const partName = labels.part.replace("{n}", String(n))
-  const round = "size-11 [@media(pointer:fine)]:size-9 [&_svg]:size-6! [@media(pointer:fine)]:[&_svg]:size-5!"
+  const round = "h-11 w-(--size-player-cell) rounded-nav-place text-nav-text [&_svg]:size-5.5!"
+  const narrow = "@max-player/player:gap-0 @max-player/player:px-0.5"
+  const portrait = "h-13 items-end w-(--size-player-face) overflow-hidden rounded-nav p-0 @max-player/player:w-(--size-player-cell) [&_img]:size-full! [&_img]:object-cover [&_svg]:h-auto! [&_svg]:w-full!"
   const faceLabel = `${partName}, ${reader?.name}`
 
   const Play = { loading: Spinner, ready: PlayIcon, playing: PauseIcon, paused: PlayIcon, finished: RotateCwIcon, failed: RefreshCwIcon, none: PlayIcon }[status]
@@ -328,7 +338,7 @@ function ReadAlongPlayer({
       role="group"
       aria-label={labels.player}
       className={cn(
-        "@container/player pointer-events-none fixed inset-x-0 bottom-0 z-20 bg-linear-to-t from-background from-40% to-transparent px-2 pt-6 pb-[calc(var(--safe,env(safe-area-inset-bottom))+--spacing(2))] sm:px-6 sm:pb-[calc(var(--safe,env(safe-area-inset-bottom))+--spacing(6))] in-data-[slot=read-along-listen]:static in-data-[slot=read-along-listen]:mx-auto in-data-[slot=read-along-listen]:w-full in-data-[slot=read-along-listen]:max-w-120",
+        "@container/player pointer-events-none fixed inset-x-0 bottom-0 z-20 px-5 max-[22rem]:px-4 pb-[max(--spacing(4),var(--safe,env(safe-area-inset-bottom)))] sm:px-6 sm:pb-[calc(var(--safe,env(safe-area-inset-bottom))+--spacing(6))] in-data-[slot=read-along-listen]:static in-data-[slot=read-along-listen]:mx-auto in-data-[slot=read-along-listen]:w-full in-data-[slot=read-along-listen]:max-w-120",
         className
       )}
       {...props}
@@ -346,23 +356,28 @@ function ReadAlongPlayer({
       ) : null}
       <span role="status" className="sr-only">{touched ? [`${partName}, ${title}`, spoken].filter(Boolean).join(". ") : ""}</span>
 
-      <div className="pointer-events-auto mx-auto flex max-w-200 flex-wrap items-center rounded-3xl bg-popover px-4 pt-1 pb-3 text-popover-foreground shadow-paper @2xl/player:h-16 @2xl/player:flex-nowrap @2xl/player:gap-4 @2xl/player:rounded-full @2xl/player:px-3 @2xl/player:py-0 in-data-[slot=read-along-listen]:bg-transparent in-data-[slot=read-along-listen]:shadow-none">
-        <div className="flex min-h-11 w-full min-w-0 items-center gap-3 text-sm text-muted-foreground tabular-nums @2xl/player:order-2 @2xl/player:w-auto @2xl/player:flex-1">
+      {/* The page blurs and fades towards the foot, as it does under Glass Top. */}
+      <span aria-hidden="true" className="absolute inset-x-0 -top-10 bottom-0 -z-10 in-data-[slot=read-along-listen]:hidden">
+        {veils.map((veil) => <span key={veil} className={cn("absolute inset-0", veil)} />)}
+        <span className="absolute inset-0 bg-linear-to-t from-background/90 from-20% to-transparent" />
+      </span>
+      <div className="mx-auto flex max-w-200 flex-wrap items-center justify-between gap-2 *:pointer-events-auto @max-player/player:gap-x-1 @2xl/player:flex-nowrap">
+        <GlassBar className="h-11 w-full min-w-0 gap-3 px-4 py-0 text-sm text-nav-text/80 tabular-nums @2xl/player:order-2 @2xl/player:h-13 @2xl/player:w-auto @2xl/player:flex-1">
           {message ? (
-            <span className="w-full text-center text-foreground @2xl/player:text-start pointer-coarse:text-[length:var(--text-touch)]">{message}</span>
+            <span className="w-full text-center text-nav-text @2xl/player:text-start pointer-coarse:text-[length:var(--text-touch)]">{message}</span>
           ) : (
             <>
               <span className="min-w-8">{status === "loading" ? time(0) : time(position)}</span>
-              <Track label={labels.place} position={status === "loading" ? 0 : position} duration={duration} sentences={sentences} turns={turns} disabled={dead} onSeek={onSeek} />
+              <Track label={labels.place} position={status === "loading" ? 0 : position} duration={duration} disabled={dead} onSeek={onSeek} />
               <span className="min-w-8 text-end">{status === "loading" ? "" : time(duration)}</span>
             </>
           )}
-        </div>
+        </GlassBar>
 
         {/* The teacher's face: which part, and who reads it. */}
-        <div className="flex flex-1 justify-start @2xl/player:order-3 @2xl/player:flex-none">
+        <GlassBar className={cn("shrink-0 @2xl/player:order-3", narrow, reader?.portrait && "p-0 @max-player/player:px-0")}>
           <Sheet open={open === "sheet"} onOpenChange={(on) => setOpen(on ? "sheet" : undefined)}>
-            <SheetTrigger render={<Button variant="ghost" size="icon" className="-ms-2 size-11 rounded-full before:hidden hover:bg-popover-accent md:hidden" aria-label={faceLabel} />}><TeacherFace teacher={reader} className="size-7 text-xs" /></SheetTrigger>
+            <SheetTrigger render={<Button variant="ghost" size="icon" className={cn("h-11 w-(--size-player-cell) rounded-nav-place before:hidden hover:bg-nav-text/8 md:hidden", reader?.portrait && portrait)} aria-label={faceLabel} />}>{reader?.portrait ?? <TeacherFace teacher={reader} className="size-7 text-xs" />}</SheetTrigger>
             <SheetContent side="bottom" showCloseButton={false} className="max-h-4/5 gap-5 rounded-t-2xl px-4 pt-5 pb-[calc(var(--safe,env(safe-area-inset-bottom))+--spacing(2))]">
               <SheetTitle className="sr-only">{labels.partsAndTeacher}</SheetTitle>
               {teacherControl}
@@ -376,7 +391,7 @@ function ReadAlongPlayer({
             </SheetContent>
           </Sheet>
           <Popover open={open === "parts"} onOpenChange={(on) => setOpen(on ? "parts" : undefined)}>
-            <Tip label={faceLabel}><PopoverTrigger render={<Button variant="ghost" size="icon" className="hidden size-11 rounded-full hover:bg-popover-accent @max-2xl/player:-ms-2 md:inline-flex @2xl/player:[@media(pointer:fine)]:size-9" aria-label={faceLabel} />}><TeacherFace teacher={reader} className="size-7 text-xs" /></PopoverTrigger></Tip>
+            <Tip label={faceLabel}><PopoverTrigger render={<Button variant="ghost" size="icon" className={cn("hidden h-11 w-(--size-player-cell) rounded-nav-place before:hidden hover:bg-nav-text/8 md:inline-flex", reader?.portrait && portrait)} aria-label={faceLabel} />}>{reader?.portrait ?? <TeacherFace teacher={reader} className="size-7 text-xs" />}</PopoverTrigger></Tip>
             <PopoverContent side="top" align="end" sideOffset={20} className="flex w-80 flex-col gap-4 p-4">
               {teacherControl}
               {onListen && (
@@ -388,28 +403,28 @@ function ReadAlongPlayer({
               {partsControl}
             </PopoverContent>
           </Popover>
-        </div>
+        </GlassBar>
 
-        <div className="flex items-center @sm/player:gap-2 @2xl/player:order-1 @2xl/player:gap-1">
-          <Tip label={labels.backTen}><Button variant="ghost" size="icon" className={cn("rounded-full before:hidden hover:bg-popover-accent", round)} aria-label={labels.backTen} disabled={dead} onClick={() => onSkip?.(-10)}><BackTenIcon /></Button></Tip>
-          <Button data-slot="read-along-play" size="icon" className="size-14 rounded-full @2xl/player:size-11 [&_svg]:size-6! @2xl/player:[&_svg]:size-5!" aria-label={playLabel} disabled={status === "none"} aria-disabled={status === "loading" || undefined} onClick={status === "loading" ? undefined : playing ? onPause : onPlay}><Play {...(solid ? { fill: "currentColor" } : {})} /></Button>
-          <Tip label={labels.forwardTen}><Button variant="ghost" size="icon" className={cn("rounded-full before:hidden hover:bg-popover-accent", round)} aria-label={labels.forwardTen} disabled={dead} onClick={() => onSkip?.(10)}><ForwardTenIcon /></Button></Tip>
-        </div>
+        <GlassBar className={cn("shrink-0 @2xl/player:order-1", narrow)}>
+          <Tip label={labels.backTen}><Button variant="ghost" size="icon" className={cn("before:hidden hover:bg-nav-text/8 hover:text-nav-text", round)} aria-label={labels.backTen} disabled={dead} onClick={() => onSkip?.(-10)}><BackTenIcon /></Button></Tip>
+          <Button data-slot="read-along-play" size="icon" className="h-11 w-15 @max-player/player:w-(--size-player-cell) rounded-nav-place bg-nav-pill text-nav-ink shadow-thumb hover:bg-nav-pill/90 [&_svg]:size-5.5!" aria-label={playLabel} disabled={status === "none"} aria-disabled={status === "loading" || undefined} onClick={status === "loading" ? undefined : playing ? onPause : onPlay}><Play {...(solid ? { fill: "currentColor" } : {})} /></Button>
+          <Tip label={labels.forwardTen}><Button variant="ghost" size="icon" className={cn("before:hidden hover:bg-nav-text/8 hover:text-nav-text", round)} aria-label={labels.forwardTen} disabled={dead} onClick={() => onSkip?.(10)}><ForwardTenIcon /></Button></Tip>
+        </GlassBar>
 
         {/* One more: the transcript and the listening view, or the speed. */}
-        <div className="flex flex-1 justify-end @max-2xl/player:*:last:-me-2 @2xl/player:order-4 @2xl/player:-ms-3 @2xl/player:flex-none">
+        <GlassBar className={cn("shrink-0 @2xl/player:order-4", narrow)}>
           {onTranscriptChange && (
-            <Tip label={labels.transcript}><Toggle className={cn("rounded-full p-0 text-foreground before:hidden", round)} aria-label={labels.transcript} pressed={transcript} disabled={status === "none" || status === "failed"} onPressedChange={onTranscriptChange}><TranscriptIcon /></Toggle></Tip>
+            <Tip label={labels.transcript}><Toggle className={cn("p-0 before:hidden hover:bg-nav-text/8 hover:text-nav-text aria-pressed:bg-nav-text/12 aria-pressed:text-nav-text", round)} aria-label={labels.transcript} pressed={transcript} disabled={status === "none" || status === "failed"} onPressedChange={onTranscriptChange}><TranscriptIcon /></Toggle></Tip>
           )}
           {onListen ? (
-            <Tip label={labels.listen}><Button variant="ghost" size="icon" className={cn("rounded-full before:hidden hover:bg-popover-accent", round)} aria-label={labels.listen} disabled={status === "none" || status === "failed"} onClick={onListen}><HeadphonesIcon /></Button></Tip>
+            <Tip label={labels.listen}><Button variant="ghost" size="icon" className={cn("before:hidden hover:bg-nav-text/8 hover:text-nav-text", round)} aria-label={labels.listen} disabled={status === "none" || status === "failed"} onClick={onListen}><HeadphonesIcon /></Button></Tip>
           ) : (
             <Popover>
-              <PopoverTrigger render={<Button variant="ghost" className="h-11 min-w-11 rounded-full px-2 @max-2xl/player:justify-end text-[length:var(--text-touch)] tabular-nums before:hidden hover:bg-popover-accent [@media(pointer:fine)]:h-9 [@media(pointer:fine)]:text-sm" aria-label={`${labels.speed}, ${speed}×`} />}>{speed}×</PopoverTrigger>
+              <PopoverTrigger render={<Button variant="ghost" className="h-11 min-w-13 rounded-nav-place px-2 text-[length:var(--text-touch)] text-nav-text tabular-nums before:hidden hover:bg-nav-text/8 hover:text-nav-text" aria-label={`${labels.speed}, ${speed}×`} />}>{speed}×</PopoverTrigger>
               <PopoverContent side="top" align="end" sideOffset={20} className="p-2">{speedControl}</PopoverContent>
             </Popover>
           )}
-        </div>
+        </GlassBar>
       </div>
     </div>
   )
@@ -483,6 +498,7 @@ function ReadAlongListen({
   title,
   turn,
   level,
+  narrator,
   container,
   labels: labelsProp,
   className,
@@ -499,6 +515,9 @@ function ReadAlongListen({
   // How loud the voice is, 0 to 1, or a function that says so. Left out, the
   // Narrator keeps a cadence of its own.
   level?: number | (() => number)
+  // How the Narrator looks: its finish, tone, size and drawing. A paint goes in
+  // its style as --orb-1.
+  narrator?: Omit<NarratorProps, "state" | "level">
   // Where it mounts: a box with a transform keeps it inside.
   container?: DialogPrimitive.Portal.Props["container"]
   labels?: ReadAlongLabels
@@ -523,7 +542,7 @@ function ReadAlongListen({
             <DialogPrimitive.Close render={<Button variant="ghost" size="icon" className="size-11 rounded-full before:hidden [&_svg]:size-5!" aria-label={labels.close} />}><XIcon /></DialogPrimitive.Close>
           </div>
           <div className="flex min-h-0 flex-1 flex-col items-center gap-8 overflow-y-auto px-5 *:shrink-0 before:flex-1 before:basis-10 after:flex-1">
-            <Narrator state={state} level={level} />
+            <Narrator {...narrator} state={state} level={level} />
             <div className="text-center">
               <DialogPrimitive.Title className="text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-(--text-heading--letter-spacing) font-medium">{title}</DialogPrimitive.Title>
               <span className="sr-only">{teacher.name}</span>

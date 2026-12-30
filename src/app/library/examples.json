@@ -1903,6 +1903,10 @@
     "code": "import { Narrator, type NarratorTone } from \"@/components/ui/narrator\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\n\n<div className=\"flex flex-col items-center gap-6\">\n  <Narrator tone={tone} size={224} />\n  <SegmentedControl size=\"sm\" aria-label=\"Tone\" value={tone} onValueChange={(value) => value && setTone(value as NarratorTone)}>\n    {tones.map(([value, name]) => <SegmentedControlItem key={value} value={value}>{name}</SegmentedControlItem>)}\n  </SegmentedControl>\n</div>"
    },
    {
+    "name": "In chalk, with a drawing",
+    "code": "\n\n<InChalk />"
+   },
+   {
     "name": "A piece of sky to talk with",
     "code": "import { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\nimport { SkyOrb, type SkyOrbState } from \"@/components/ui/sky-orb\"\n\n<div className=\"flex w-full flex-col items-center gap-6 py-4\">\n  <SkyOrb state={state} level={state === \"listening\" || state === \"speaking\" ? level : 0} />\n  <SegmentedControl aria-label=\"What it is doing\" value={state} onValueChange={(next) => setState(next as SkyOrbState)}>\n    <SegmentedControlItem value=\"quiet\">Quiet</SegmentedControlItem>\n    <SegmentedControlItem value=\"listening\">Listens</SegmentedControlItem>\n    <SegmentedControlItem value=\"thinking\">Thinks</SegmentedControlItem>\n    <SegmentedControlItem value=\"speaking\">Speaks</SegmentedControlItem>\n  </SegmentedControl>\n</div>"
    }
@@ -2425,15 +2429,15 @@
   "examples": [
    {
     "name": "Press the face, and the bar comes in",
-    "code": "import { ReadAlongListen, ReadAlongPlayer, ReadAlongStart } from \"@/components/ui/read-along-player\"\nimport { Text } from \"@/components/ui/text\"\n\n<Brand className=\"flex h-60 max-w-224 flex-col overflow-hidden rounded-lg border bg-background\">\n  <div className=\"flex flex-1 items-center px-6\">\n    <ReadAlongStart teacher={who} note=\"5 parts · 6 min\" status={status === \"none\" ? \"ready\" : status} started={status !== \"ready\"} onPlay={play} onPause={pause} />\n    {status !== \"ready\" && <Text>The tide decides when you surf. It turns about every six hours.</Text>}\n  </div>\n  {status !== \"ready\" && <ReadAlongPlayer {...bar} className=\"static\" transcript={transcript} onTranscriptChange={setTranscript} onListen={() => setListening(true)} />}\n  <ReadAlongListen open={listening} onOpenChange={setListening} status={status} teacher={who} title={lessonParts[at].title}>\n    <ReadAlongPlayer {...bar} />\n  </ReadAlongListen>\n</Brand>"
+    "code": "import { ReadAlongListen, ReadAlongPlayer, ReadAlongStart } from \"@/components/ui/read-along-player\"\nimport { Text } from \"@/components/ui/text\"\n\n<Brand className=\"flex h-60 max-w-224 flex-col overflow-hidden rounded-lg border bg-background\">\n  <div className=\"flex flex-1 items-center px-6\">\n    <ReadAlongStart teacher={who} note=\"5 parts · 6 min\" status={status === \"none\" ? \"ready\" : status} started={status !== \"ready\"} onPlay={play} onPause={pause} />\n    {status !== \"ready\" && <Text>The tide decides when you surf. It turns about every six hours.</Text>}\n  </div>\n  {status !== \"ready\" && <ReadAlongPlayer {...bar} className=\"relative\" transcript={transcript} onTranscriptChange={setTranscript} onListen={() => setListening(true)} />}\n  <ReadAlongListen open={listening} onOpenChange={setListening} status={status} teacher={who} title={lessonParts[at].title}>\n    <ReadAlongPlayer {...bar} />\n  </ReadAlongListen>\n</Brand>"
    },
    {
     "name": "Loading, no voice yet, failed, one teacher",
-    "code": "import { ReadAlongPlayer } from \"@/components/ui/read-along-player\"\n\n<Brand className=\"flex max-w-224 flex-col gap-4\">\n  <ReadAlongPlayer {...still} status=\"loading\" part=\"waves\" duration={92} onTranscriptChange={() => {}} />\n  <ReadAlongPlayer {...still} status=\"none\" part=\"rips\" onTranscriptChange={() => {}} />\n  <ReadAlongPlayer {...still} status=\"failed\" part=\"waves\" onTranscriptChange={() => {}} />\n  <ReadAlongPlayer {...still} {...track(128)} status=\"paused\" part=\"peak\" position={48} duration={128} teachers={lessonTeachers.slice(0, 1)} onTranscriptChange={() => {}} />\n</Brand>"
+    "code": "import { ReadAlongPlayer } from \"@/components/ui/read-along-player\"\n\n<Brand className=\"flex max-w-224 flex-col gap-4\">\n  <ReadAlongPlayer {...still} status=\"loading\" part=\"waves\" duration={92} onTranscriptChange={() => {}} />\n  <ReadAlongPlayer {...still} status=\"none\" part=\"rips\" onTranscriptChange={() => {}} />\n  <ReadAlongPlayer {...still} status=\"failed\" part=\"waves\" onTranscriptChange={() => {}} />\n  <ReadAlongPlayer {...still} status=\"paused\" part=\"peak\" position={48} duration={128} teachers={lessonTeachers.slice(0, 1)} onTranscriptChange={() => {}} />\n</Brand>"
    },
    {
     "name": "On a phone",
-    "code": "import { ReadAlongPlayer } from \"@/components/ui/read-along-player\"\n\n<Brand className=\"max-w-98 overflow-hidden rounded-lg border\">\n  <ReadAlongPlayer {...still} {...track(92)} className=\"static\" status=\"paused\" part=\"waves\" position={34} duration={92} onTranscriptChange={() => {}} onListen={() => {}} />\n</Brand>"
+    "code": "import { ReadAlongPlayer } from \"@/components/ui/read-along-player\"\n\n<Brand className=\"max-w-98 overflow-hidden rounded-lg border\">\n  <ReadAlongPlayer {...still} className=\"relative py-4 sm:px-5\" status=\"paused\" part=\"waves\" position={34} duration={92} onTranscriptChange={() => {}} onListen={() => {}} />\n</Brand>"
    }
   ]
  },
