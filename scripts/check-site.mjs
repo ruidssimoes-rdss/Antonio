@@ -30,8 +30,8 @@
 //   9. A demo's stand-in link (href "#") does not move the page.
 //  10. The page says its name: a title in sight, or its place lit in the bar,
 //      never both, and the title and the list use the same words. Every control
-//      of the frame is at least 44px tall under a finger and 24px under a
-//      mouse. Nothing but the bar stays over the content, and nothing is
+//      of the frame answers over at least 44px under a finger and 24px under a
+//      mouse, the unseen area around it included. Nothing but the bar stays over the content, and nothing is
 //      open until it is asked for.
 // And, at 1440, what the site's frame does:
 //   - the list, the bar and the page start in the same place on every kind of
@@ -174,8 +174,8 @@ function probe() {
   const least = matchMedia("(pointer: coarse)").matches ? 44 : 24
   for (const el of document.querySelectorAll("a, button")) {
     if (!document.querySelector("[data-slot=app-shell-bar]:has(#site-tools)") || !shown(el) || !frame(el)) continue
-    const after = getComputedStyle(el, "::after")
-    const reach = after.content !== "none" && after.position === "absolute" ? Math.max(0, -parseFloat(after.top) || 0) * 2 : 0
+    // The unseen area that answers around a control counts with it.
+    const reach = Math.max(...["::before", "::after"].map((part) => getComputedStyle(el, part)).map((part) => (part.content !== "none" && part.position === "absolute" ? Math.max(0, -parseFloat(part.top) || 0) * 2 : 0)))
     const height = Math.round(el.getBoundingClientRect().height + reach)
     if (height < least) problems.push(`a control ${height}px tall, not ${least}: ${name(el)}`)
   }

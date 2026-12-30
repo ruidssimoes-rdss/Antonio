@@ -2951,7 +2951,7 @@ function AppShell({
         </div>
         <div
           className={cn(
-            "flex shrink-0 items-center gap-2 [&_[data-variant]:not([role=group]_*)]:min-h-11 [&_[data-variant][aria-label]]:size-11 [&_[data-variant][aria-label]_svg]:size-5",
+            "flex shrink-0 items-center gap-2 [&_[data-variant]:not([role=group]_*)]:min-h-9 [&_[data-variant][aria-label]]:size-11 [&_[data-variant][aria-label]_svg]:size-5",
             "[&_[data-slot=page-header]]:w-auto [&_[data-slot=page-header]]:[container-type:normal] [&_[data-slot=page-header-toprow]]:gap-x-0 [&_[data-slot=page-header-actions]_[aria-haspopup]]:border-transparent [&_[data-slot=page-header-actions]_[aria-haspopup]]:bg-transparent",
             (phoneLayout?.action || phoneLayout?.footer) && "[&_[data-slot=app-shell-tools]>[data-variant]:not([aria-label])]:hidden",
             // The foot holds the main button; the page's other actions stay in their menu.

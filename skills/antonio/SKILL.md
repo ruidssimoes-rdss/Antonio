@@ -31,7 +31,7 @@ Experimental pieces exist too: they install and work, but no real screen uses th
 Pieces are the small part. What makes a screen good is how they come together, and that shows only when you look at it. Work through these eight steps in order, every time. For a page of a small site, follow the site steps under Taste instead:
 
 1. Name the screen's job in one line, such as "chase what is unpaid today" (rule 1). Pick its mood below, and write one sentence that says what leads, without the name of a piece (rule 39).
-2. Find the picture first. Look through what the product owns, then find a photograph or a rich painting of its real subject, close up, with one light and a dark side (rules 41 and 49). Download it into `public`, note where it came from and its licence, and open it to see where its quiet areas are before you place a word. Never draw the subject from flat shapes instead. One subject: one photograph is the page. Several things with a photograph each: keep every photograph whole and stand them on a plain page, the ones that matter now large (rule 52). Never lay one on another.
+2. Find the idea, then its picture. Ask how the real thing is kept, used or counted, and let that be the layout (rule 41). Look through what the product owns, then find a photograph or a rich painting of its real subject, close up, with one light and a dark side (rules 41 and 49). Download it into `public`, note where it came from and its licence, and open it to see where its quiet areas are before you place a word. Never draw the subject from flat shapes instead. One subject: one photograph is the page. Several things with a photograph each: keep every photograph whole and stand them on a plain page, the ones that matter now large (rule 52). Never lay one on another.
 3. Choose the frame by the number of places, not by habit. One to five places: the picture is the page (or, with a photograph for each thing, a plain page of them), with Glass Nav and one Clear Panel or the subject's own strips over it, in the app's own layout. More places, or tables worked through all day: App Shell, from the closest pattern (https://www.antonio-ui.com/patterns.md lists them) and its starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`). App Shell fills its parent, so the parent needs a height (`<div className="h-svh">`): without one its scrolling breaks. An app's own look goes in the app's own files; the pieces keep their behaviour.
 4. In App Shell, keep one skeleton on every page: the top row, the page's name only in the breadcrumb, only buttons in the top row, one gutter, sections 40px apart (rule 13), thin rules between sections and never a box inside a box (rule 4). A picture that is the page has no top row and no breadcrumb. On a phone and a tablet it has Glass Top: Back or the app's mark at the start, one action or two at the end, and between them the page's name once its title has scrolled away.
 5. Stick to the limits in the rules: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows.
@@ -184,9 +184,9 @@ Check: The last picture was drawn after the last change, and all eleven answers 
 
 #### 41. One thing only this product has
 
-Cover the name and the screen still says whose it is. That comes from the subject: the paper of an exam, the tide at a surf school, the pages of a book, drawn or photographed, holding real data. It does not come from a colour, a gradient or an icon in a circle. Look first through what the product already owns: the best picture is often in there as a thumbnail. One picture leads one page: the same scene on the next page says nothing new.
+Cover the name and the screen still says whose it is. That comes from the subject: the paper of an exam, the tide at a surf school, the pages of a book, drawn or photographed, holding real data. It does not come from a colour, a gradient or an icon in a circle, and good pictures in a grid are not enough either: swap the bikes for plants, and if the layout still fits, the idea is missing. Find it in how the real thing is kept, used or counted, and let that be the layout: bikes stand along a wall, so a bike that is out is a gap in the rack, with its return time in the empty place. Look first through what the product already owns: the best picture is often in there as a thumbnail. One picture leads one page: the same scene on the next page says nothing new.
 
-Check: With the logo covered, someone names the subject from the first window.
+Check: With the logo covered, someone names the subject from the first window. Swap the subject for another trade: the layout no longer makes sense.
 
 #### 42. The picture is the page
 
@@ -202,9 +202,9 @@ Check: 6 or more boxes of one size never fill the first window with nothing larg
 
 #### 44. Every size is designed
 
-A phone, a tablet, a laptop and a large screen are four layouts of one idea. A narrow column in the middle of a wide window is a phone page left on a desk, unless it is a text to read or one task. What leads on a phone leads on a desktop too. From 1680 pixels the extra room goes to what leads.
+A phone, a tablet, a laptop and a large screen are four layouts of one idea. A narrow column in the middle of a wide window is a phone page left on a desk, unless it is a text to read or one task. What leads on a phone leads on a desktop too. From 1680 pixels the extra room goes to what leads. A button is drawn 32 to 36 pixels tall on all of them: under a finger it is the unseen area around it that is 44, never the button. Only the pieces of a floating bar are drawn 44.
 
-Check: At 1440 and 1920 pixels no empty area is larger than what leads; at 320 pixels the next step is in view above any bar.
+Check: At 1440 and 1920 pixels no empty area is larger than what leads; at 320 pixels the next step is in view above any bar. Outside a floating bar, 0 buttons with words are drawn taller than 36 pixels.
 
 #### 45. Say the shared fact once
 
@@ -244,7 +244,7 @@ Check: Follow each column down: one edge. Between two rows there is a line, and 
 
 #### 52. Never a photograph on a photograph
 
-A screen has one of two things. Either one photograph is the page, and only words, lines and glass lie on it. Or there are several photographs, and each stands whole, in its own light, on a plain page. Never both: a picture laid on a picture looks pasted on, cut out or framed, however good the two are. Do not cut a thing out of its photograph to put it somewhere else, since its own light and ground are what make it look real. With many things to show, those that matter now are large and the rest are small under them (Shelf). A photograph stays in full colour and full strength: never fade or grey one to say that something is away, finished or closed. That thing leaves the pictures and becomes a row in the list, with its reason and its button, so each thing is on the page once. A row's small picture lies on the page or on a panel, never straight on a scene.
+A screen has one of two things. Either one photograph is the page, and only words, lines and glass lie on it. Or there are several photographs, and each stands whole, in its own light, on a plain page. Never both: a picture laid on a picture looks pasted on, cut out or framed, however good the two are. Do not cut a thing out of its photograph to put it somewhere else, since its own light and ground are what make it look real. With many things to show, those that matter now are large and the rest are small under them (Shelf). A photograph stays in full colour and full strength: never fade or grey one to say that something is away, finished or closed. That thing leaves the pictures and becomes a row in the list, with its reason and its button, so each thing is on the page once. A row's small picture lies on the page or on a panel, never straight on a scene. Photographs from many places read as stock: when the things belong side by side, photograph or render them as one scene, in one light and on one ground.
 
 Check: 0 photographs with another photograph behind them, 0 things cut out of their own picture, 0 photographs faded or turned grey, and nothing shown both as a picture and as a row.
 

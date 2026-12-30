@@ -58,7 +58,7 @@ function SegmentedControl({
         }}
         className={cn(
           "grid auto-cols-fr grid-flow-col rounded-lg bg-muted p-0.5 data-disabled:opacity-50 dark:bg-input/40",
-          size === "sm" ? "h-6" : "h-7",
+          size === "sm" ? "h-6" : "h-7 pointer-coarse:h-8",
           fullWidth && "w-full",
           "min-w-max",
           className
@@ -80,7 +80,7 @@ function SegmentedControlItem({
       data-slot="segmented-control-item"
       className={cn(
         "rounded-md! border-0 px-2.5 text-muted-foreground transition-colors duration-quick hover:bg-transparent hover:text-foreground aria-pressed:text-foreground motion-reduce:transition-none",
-        size === "sm" ? "h-5 min-w-5 gap-1 px-2 text-xs [&_svg:not([class*='size-'])]:size-3.5" : "h-6 min-w-6",
+        size === "sm" ? "h-5 min-w-5 gap-1 px-2 text-xs [&_svg:not([class*='size-'])]:size-3.5" : "h-6 min-w-6 pointer-coarse:h-7",
         className
       )}
       {...props}

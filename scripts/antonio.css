@@ -1059,8 +1059,9 @@
   font-weight: var(--weight-display);
 }
 
-/* Touch: where the main pointer is a finger, controls and the rows of a
-   menu or a list are 44 tall. A picture of a screen (inert) is not there to
+/* Touch: where the main pointer is a finger, the rows of a menu or a list
+   are 44 tall. A button or a field is drawn 32, a main one 36, and a button
+   answers in an unseen area of 44 around it (touch-target). A picture of a screen (inert) is not there to
    be touched, so it keeps the sizes it was drawn at. */
 @media (pointer: coarse) {
   :root {
@@ -1084,8 +1085,8 @@
     --text-nav: 0.9375rem;
     --size-row: 2.75rem;
     --size-row-lg: 2.75rem;
-    --size-control: 2.75rem;
-    --size-control-lg: 2.75rem;
+    --size-control: 2rem;
+    --size-control-lg: 2.25rem;
     --size-control-text: 0.875rem;
   }
 

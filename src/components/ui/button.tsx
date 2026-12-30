@@ -36,12 +36,12 @@ const buttonVariants = cva(
       },
       size: {
         default:
-          "h-(--size-control) gap-1.5 pointer-coarse:text-(length:--size-control-text) px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+          "relative h-(--size-control) touch-target gap-1.5 pointer-coarse:text-(length:--size-control-text) px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         xs: "relative h-5 touch-target gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: "relative h-6 touch-target gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-(--size-control-lg) gap-1.5 pointer-coarse:text-(length:--size-control-text) px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        // Added: 44 tall for a task's main actions on a touch screen.
-        xl: "h-11 gap-2 px-5 text-[length:var(--text-touch)] leading-(--text-touch--line-height) has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
+        lg: "relative h-(--size-control-lg) touch-target gap-1.5 pointer-coarse:text-(length:--size-control-text) px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        // Added: a task's main action, 36 tall on every screen and 44 to a finger.
+        xl: "relative h-9 touch-target gap-2 px-4 text-[length:var(--text-touch)] leading-(--text-touch--line-height) has-data-[icon=inline-end]:pr-3.5 has-data-[icon=inline-start]:pl-3.5",
         // On its own an icon button keeps its size under a finger and answers
         // in the area around it; joined to others it stands as tall as they do.
         icon: "relative size-7 touch-target in-data-[slot=button-group]:h-(--size-control)",
@@ -50,7 +50,7 @@ const buttonVariants = cva(
         "icon-sm":
           "relative size-6 touch-target rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "relative size-8 touch-target in-data-[slot=button-group]:h-(--size-control-lg)",
-        "icon-xl": "size-11",
+        "icon-xl": "relative size-9 touch-target",
         // Round, 44 across, for a face that opens something.
         face: "size-11 rounded-full",
       },

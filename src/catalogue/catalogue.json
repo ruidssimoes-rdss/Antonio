@@ -640,7 +640,7 @@
     "--text-nav-lead",
     "--text-nav-lead--line-height"
    ],
-   "size": 41137,
+   "size": 41140,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -1737,7 +1737,7 @@
     "--text-touch",
     "--text-touch--line-height"
    ],
-   "size": 3156,
+   "size": 3174,
    "synonyms": [],
    "intents": [
     "start an action",
@@ -7050,7 +7050,7 @@
     "--text-story",
     "--text-story--line-height"
    ],
-   "size": 3808,
+   "size": 3806,
    "synonyms": [],
    "added": {
     "date": "2026-12-10",
@@ -8206,7 +8206,7 @@
     "site/library"
    ],
    "requiresTokens": [],
-   "size": 1238,
+   "size": 1255,
    "synonyms": [
     "toggle buttons",
     "view switch"
@@ -10070,7 +10070,7 @@
     "--ease-drum",
     "--ease-even"
    ],
-   "size": 3550,
+   "size": 3582,
    "synonyms": [
     "snackbar",
     "notification",
@@ -10158,7 +10158,7 @@
    "requiresTokens": [
     "--radius-md"
    ],
-   "size": 899,
+   "size": 904,
    "synonyms": [],
    "intents": [
     "a button that stays pressed",
@@ -10923,7 +10923,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 4865,
+   "size": 4862,
    "synonyms": [],
    "intents": [
     "open a lesson or chapter on its picture",
@@ -11159,7 +11159,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 2154,
+   "size": 2153,
    "synonyms": [],
    "intents": [
     "exam split into parts with a reading passage"
@@ -12831,7 +12831,7 @@
     "--raised-edge",
     "--weight-display"
    ],
-   "size": 1923,
+   "size": 1925,
    "synonyms": [
     "price calculator",
     "quote builder",
@@ -14070,7 +14070,7 @@
     "--text-lead",
     "--text-touch"
    ],
-   "size": 2105,
+   "size": 2106,
    "synonyms": [
     "countdown",
     "speaking exercise",
@@ -14133,7 +14133,7 @@
     "--text-copy",
     "--text-copy--line-height"
    ],
-   "size": 1968,
+   "size": 1964,
    "synonyms": [],
    "intents": [
     "build a sentence from word tiles"

@@ -183,7 +183,7 @@ function ReaderNext({
   if (look === "pictures")
     return (
       <footer data-slot="reader-next" data-look="pictures" className={cn("flex flex-col gap-8", className)}>
-        {actions && <div className="flex flex-wrap gap-2 [&>[data-slot=button]]:h-11 [&>[data-slot=button]]:px-5 [&>[data-slot=button]]:text-copy">{actions}</div>}
+        {actions && <div className="flex flex-wrap gap-2 [&>[data-slot=button]]:h-9 [&>[data-slot=button]]:px-4 [&>[data-slot=button]]:text-copy">{actions}</div>}
         <h2 className="sr-only">{title}</h2>
         <ul className="mx-(--opener-out,var(--prose-out,0px)) grid w-(--opener-wide,var(--prose-wide,100%)) gap-3 sm:grid-cols-2 md:gap-5">
           {items.map((each) => {
@@ -212,7 +212,7 @@ function ReaderNext({
     )
   return (
     <footer data-slot="reader-next" className={cn("mt-8 break-inside-avoid", className)}>
-      {actions && <div className="flex flex-wrap gap-2 [&>[data-slot=button]]:h-11 [&>[data-slot=button]]:px-5 [&>[data-slot=button]]:text-copy">{actions}</div>}
+      {actions && <div className="flex flex-wrap gap-2 [&>[data-slot=button]]:h-9 [&>[data-slot=button]]:px-4 [&>[data-slot=button]]:text-copy">{actions}</div>}
       <Separator className={actions ? "my-8" : "mb-8"} />
       <p className="text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing) font-medium text-foreground">
         {title}

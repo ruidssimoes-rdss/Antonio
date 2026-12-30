@@ -99,7 +99,7 @@ function PriceBuilder({
             }}
             className="flex items-center gap-2 animate-in fade-in-0 duration-move motion-reduce:animate-none"
           >
-            <Input autoFocus required type="email" name="email" autoComplete="email" aria-label={labels.email} placeholder={labels.email} className="h-11 flex-1" />
+            <Input autoFocus required type="email" name="email" autoComplete="email" aria-label={labels.email} placeholder={labels.email} className="h-9 flex-1" />
             <Button size="xl" type="submit">
               {labels.send}
             </Button>

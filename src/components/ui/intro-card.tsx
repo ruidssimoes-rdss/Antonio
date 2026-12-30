@@ -215,7 +215,7 @@ function IntroCard({
               </div>
               {description && <p className="mt-4 text-[length:var(--text-body)] leading-(--text-body--line-height) text-muted-foreground">{description}</p>}
               {actions && (
-                <div data-slot="intro-card-actions" className="mt-6 flex flex-wrap gap-2 [&>[data-slot=button]]:h-11 [&>[data-slot=button]]:rounded-xl [&>[data-slot=button]]:px-5 [&>[data-slot=button]]:text-copy">{actions}</div>
+                <div data-slot="intro-card-actions" className="mt-6 flex flex-wrap gap-2 [&>[data-slot=button]]:h-9 [&>[data-slot=button]]:rounded-xl [&>[data-slot=button]]:px-4 [&>[data-slot=button]]:text-copy">{actions}</div>
               )}
             </div>
             {beside && <div className={cn("w-full shrink-0 sm:w-44", bare)}>{aside}</div>}

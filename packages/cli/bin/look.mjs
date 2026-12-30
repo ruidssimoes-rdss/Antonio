@@ -26,7 +26,7 @@ export const sizes = [
 // one makes the later ones pointless.
 export const questions = [
   { ask: "One second", text: "Look at the squint row, where the words are blurred away. Does one thing stand out, and is it what the person came for?" },
-  { ask: "One idea", text: "Say what this screen looks like in one sentence, without naming a component. If the sentence is \"a sidebar with some cards\", it has no idea yet." },
+  { ask: "One idea", text: "Say what this screen looks like in one sentence, without naming a component. If the sentence is \"a sidebar with some cards\", it has no idea yet. Then swap the subject for another trade: if the layout still fits, the pictures do all the work." },
   { ask: "What it pushed out", text: "Name everything people come here to do or to choose from. At 1440 by 900, is all of it at least named in the first window? If what leads pushed it down, make what leads smaller. If the page existed before, open the old picture too: what could be reached then and not now?" },
   { ask: "The next step", text: "Can someone who has never seen it say what to do next, at every size, without scrolling to find it? Reading only the title and the buttons, can they say what pressing one will do?" },
   { ask: "Belongs together", text: "Do the parts share edges, gaps and corners, so it reads as one page and not as pieces put side by side? Follow the left edges down the page. In a list, do the rows share their columns, with a line between them and a block or a rule round each group?" },
@@ -274,15 +274,26 @@ function measure({ touch }) {
       const box = node.getBoundingClientRect()
       if (box.width < 2 || box.height < 2 || box.bottom < 0 || box.right < 0 || box.left > W) return false
       if (node.tagName === "A" && getComputedStyle(node).display === "inline") return false
-      const after = getComputedStyle(node, "::after")
-      const grow = (side) => (after.content !== "none" && after.position === "absolute" ? Math.max(0, -(parseFloat(after[side]) || 0)) : 0)
+      // The unseen area that answers around it, on either side of its content.
+      const around = ["::before", "::after"].map((part) => getComputedStyle(node, part)).filter((part) => part.content !== "none" && part.position === "absolute")
+      const grow = (side) => Math.max(0, ...around.map((part) => -(parseFloat(part[side]) || 0)))
       const label = node.closest("label")?.getBoundingClientRect()
       const tall = Math.max(box.height + grow("top") + grow("bottom"), label?.height ?? 0)
       const across = Math.max(box.width + grow("left") + grow("right"), label?.width ?? 0)
-      return tall < 40 || across < 32
+      // A field answers wherever it is tapped, and its label with it.
+      return tall < (/^(INPUT|TEXTAREA|SELECT)$/.test(node.tagName) ? 32 : 40) || across < 32
     })
     if (small.length) say("finger", small.length > 2 ? "break" : "look", `${small.length} ${small.length === 1 ? "control is" : "controls are"} smaller than a finger (44px).`, small.map((node) => `${short(node.getAttribute("aria-label") || node.textContent) || node.tagName.toLowerCase()} (${Math.round(node.getBoundingClientRect().height)}px)`))
   }
+
+  // Drawn slim, answered wide: a button with a fill or an edge is 36 tall at most.
+  const heavy = press.filter((node) => {
+    const box = node.getBoundingClientRect(), css = getComputedStyle(node), words = short(node.textContent)
+    if (!words || box.height <= 40 || box.height > 64 || node.closest("nav, [data-slot=clear-group], [data-slot=glass-top], [data-slot=app-shell-phone-footer]") || !/^(A|BUTTON)$/.test(node.tagName)) return false
+    if (node.querySelector("img, p, h2, h3, h4") || /row|item|choice|clear|glass/.test(node.dataset.slot ?? "")) return false
+    return (css.backgroundColor !== "rgba(0, 0, 0, 0)" && css.backgroundColor !== "transparent") || parseFloat(css.borderTopWidth) > 0
+  })
+  if (heavy.length) say("heavy", "look", `${heavy.length} ${heavy.length === 1 ? "button is" : "buttons are"} drawn taller than 36px. Draw it 32 to 36 and let the area around it answer to the finger.`, heavy.map((node) => `${short(node.textContent)} (${Math.round(node.getBoundingClientRect().height)}px)`))
 
   // The next step is in view: a filled button, or the first one in the page's own part.
   const filled = press.filter((node) => {

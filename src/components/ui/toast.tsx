@@ -35,9 +35,9 @@ function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
   return (
     <ToastPrimitive.Viewport
       data-slot="toast-viewport"
-      // Over App Shell's bar, or the page's button at the foot in its place.
+      // Over App Shell's bar or Glass Nav at the foot of a phone, or the page's button at the foot in its place.
       className={cn(
-        "pointer-events-none fixed inset-x-4 bottom-4 z-50 [body:has([data-slot=app-shell-phone-footer])_&]:max-[64rem]:bottom-22 [body:has(nav[data-slot=app-shell-dock])_&]:max-[42rem]:bottom-22 [body:has([data-slot=app-shell-dock-row])_&]:max-[80rem]:bottom-22 [body:has([data-slot=app-shell-dock-row]):has([data-slot=app-shell-phone-footer])_&]:max-[64rem]:bottom-38 print:hidden mx-auto w-auto max-w-sm outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-full",
+        "pointer-events-none fixed inset-x-4 bottom-4 z-50 [body:has([data-slot=app-shell-phone-footer])_&]:max-[64rem]:bottom-22 [body:has(nav[data-slot=glass-nav])_&]:max-md:bottom-24 [body:has(nav[data-slot=app-shell-dock])_&]:max-[42rem]:bottom-22 [body:has([data-slot=app-shell-dock-row])_&]:max-[80rem]:bottom-22 [body:has([data-slot=app-shell-dock-row]):has([data-slot=app-shell-phone-footer])_&]:max-[64rem]:bottom-38 print:hidden mx-auto w-auto max-w-sm outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-full",
         className
       )}
       {...props}
