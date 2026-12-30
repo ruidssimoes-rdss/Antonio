@@ -26,7 +26,7 @@ export const sizes = [
 // one makes the later ones pointless.
 export const questions = [
   { ask: "One second", text: "Look at the squint row, where the words are blurred away. Does one thing stand out, and is it what the person came for?" },
-  { ask: "One idea", text: "Say what this screen looks like in one sentence, without naming a component. If the sentence is \"a sidebar with some cards\", it has no idea yet." },
+  { ask: "One idea", text: "Say what this screen looks like in one sentence, without naming a component. If the sentence is \"a sidebar with some cards\", it has no idea yet. Then swap the subject for another trade: if the layout still fits, the pictures do all the work." },
   { ask: "What it pushed out", text: "Name everything people come here to do or to choose from. At 1440 by 900, is all of it at least named in the first window? If what leads pushed it down, make what leads smaller. If the page existed before, open the old picture too: what could be reached then and not now?" },
   { ask: "The next step", text: "Can someone who has never seen it say what to do next, at every size, without scrolling to find it? Reading only the title and the buttons, can they say what pressing one will do?" },
   { ask: "Belongs together", text: "Do the parts share edges, gaps and corners, so it reads as one page and not as pieces put side by side? Follow the left edges down the page. In a list, do the rows share their columns, with a line between them and a block or a rule round each group?" },

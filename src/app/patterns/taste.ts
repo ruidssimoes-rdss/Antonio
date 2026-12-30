@@ -61,8 +61,8 @@ const tasteRules: TasteRule[] = [
     number: 41,
     part: "Assembly",
     title: "One thing only this product has",
-    rule: "Cover the name and the screen still says whose it is. That comes from the subject: the paper of an exam, the tide at a surf school, the pages of a book, drawn or photographed, holding real data. It does not come from a colour, a gradient or an icon in a circle. Look first through what the product already owns: the best picture is often in there as a thumbnail. One picture leads one page: the same scene on the next page says nothing new.",
-    check: "With the logo covered, someone names the subject from the first window.",
+    rule: "Cover the name and the screen still says whose it is. That comes from the subject: the paper of an exam, the tide at a surf school, the pages of a book, drawn or photographed, holding real data. It does not come from a colour, a gradient or an icon in a circle, and good pictures in a grid are not enough either: swap the bikes for plants, and if the layout still fits, the idea is missing. Find it in how the real thing is kept, used or counted, and let that be the layout: bikes stand along a wall, so a bike that is out is a gap in the rack, with its return time in the empty place. Look first through what the product already owns: the best picture is often in there as a thumbnail. One picture leads one page: the same scene on the next page says nothing new.",
+    check: "With the logo covered, someone names the subject from the first window. Swap the subject for another trade: the layout no longer makes sense.",
   },
   {
     number: 42,
@@ -131,7 +131,7 @@ const tasteRules: TasteRule[] = [
     number: 52,
     part: "Assembly",
     title: "Never a photograph on a photograph",
-    rule: "A screen has one of two things. Either one photograph is the page, and only words, lines and glass lie on it. Or there are several photographs, and each stands whole, in its own light, on a plain page. Never both: a picture laid on a picture looks pasted on, cut out or framed, however good the two are. Do not cut a thing out of its photograph to put it somewhere else, since its own light and ground are what make it look real. With many things to show, those that matter now are large and the rest are small under them (Shelf). A photograph stays in full colour and full strength: never fade or grey one to say that something is away, finished or closed. That thing leaves the pictures and becomes a row in the list, with its reason and its button, so each thing is on the page once. A row's small picture lies on the page or on a panel, never straight on a scene.",
+    rule: "A screen has one of two things. Either one photograph is the page, and only words, lines and glass lie on it. Or there are several photographs, and each stands whole, in its own light, on a plain page. Never both: a picture laid on a picture looks pasted on, cut out or framed, however good the two are. Do not cut a thing out of its photograph to put it somewhere else, since its own light and ground are what make it look real. With many things to show, those that matter now are large and the rest are small under them (Shelf). A photograph stays in full colour and full strength: never fade or grey one to say that something is away, finished or closed. That thing leaves the pictures and becomes a row in the list, with its reason and its button, so each thing is on the page once. A row's small picture lies on the page or on a panel, never straight on a scene. Photographs from many places read as stock: when the things belong side by side, photograph or render them as one scene, in one light and on one ground.",
     check: "0 photographs with another photograph behind them, 0 things cut out of their own picture, 0 photographs faded or turned grey, and nothing shown both as a picture and as a row.",
   },
   {

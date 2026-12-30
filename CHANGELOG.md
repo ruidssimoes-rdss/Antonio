@@ -2,6 +2,16 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.17.1
+
+30 December 2026
+
+### Updated
+
+- **Rule 41, one thing only this product has**: good pictures in a grid are no longer enough. The idea comes from how the real thing is kept, used or counted, and becomes the layout. The check: swap the subject for another trade, and the layout no longer makes sense.
+- **Rule 52**: things that belong side by side are one scene, in one light and on one ground, not photographs from many places.
+- **`antonio-ui look`**: the question about one idea asks for the same swap.
+
 ## 6.17.0
 
 30 December 2026
