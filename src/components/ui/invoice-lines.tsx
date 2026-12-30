@@ -155,6 +155,8 @@ function InvoiceLines({
                   value={line.description}
                   itemToStringValue={(item: InvoiceSuggestion) => item.description}
                   onValueChange={(text, details) => {
+                    // Escape closes the suggestions and never clears what was written: it can't be undone.
+                    if (details.reason === "escape-key") return
                     const picked = details.reason === "item-press" ? suggestions.find((each) => each.description === text) : undefined
                     change(line.id, picked ? { description: picked.description, price: picked.price } : { description: text.replace(/\n/g, " ") })
                     if (picked) goTo(line.id, "quantity")

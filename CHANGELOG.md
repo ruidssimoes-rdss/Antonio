@@ -2,6 +2,23 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.17.2
+
+30 December 2026
+
+### Fixed
+
+- **App Shell**: with the browser's text on Large, a window between two layouts lost its menu, title and actions. The frame now turns from desktop to phone at the same moment as its styles. Sidebar and Data Table follow the same rule.
+- **App Shell, phone and tablet**: Save draft, Export and other second actions stay on screen. They used to vanish when a page had a main action in the bar or at the foot.
+- **Dialog, Alert Dialog, Sheet and Popover**: long content scrolls inside the box, and Close and the buttons at the foot stay in view. A long word breaks instead of running out of the box.
+- **Toast**: an error stays until it is closed, and a message with an action stays `10s`. Your own `timeout` still wins.
+- **Invoice Lines**: Escape closes the suggestions and never clears the description.
+- **Date Picker**: `name` sends the date with a form, as `yyyy-MM-dd`; a range sends `-from` and `-to`. It takes `aria-describedby`, and a range shows one month on a phone.
+- **File Upload**: a dropped file that `accept` does not take is named in the zone and never passed on. New `onRefused` and `refusedText`.
+- **Field Set**: never wider than its page on a phone.
+- **Form Actions**: buttons wrap instead of leaving the screen.
+- **Section Reader**: no longer fails with no sections.
+
 ## 6.17.1
 
 30 December 2026

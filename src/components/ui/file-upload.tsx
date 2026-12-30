@@ -21,8 +21,23 @@ function formatBytes(bytes: number) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
+// Whether a file is one that accept takes, as the browser's own picker reads
+// it: endings (.pdf), whole types (image/png) and families (image/*). A drop
+// passes no such check of its own.
+function takes(accept: string | undefined, file: File) {
+  const kinds = (accept ?? "").split(",").map((kind) => kind.trim().toLowerCase()).filter(Boolean)
+  if (!kinds.length) return true
+  const name = file.name.toLowerCase()
+  const type = file.type.toLowerCase()
+  return kinds.some((kind) =>
+    kind.startsWith(".") ? name.endsWith(kind) : kind === "*/*" || (kind.endsWith("/*") ? type.startsWith(kind.slice(0, -1)) : type === kind)
+  )
+}
+
 function FileDropZone({
   onFiles,
+  onRefused,
+  refusedText = "Can't take {names}",
   accept,
   multiple = true,
   disabled,
@@ -33,6 +48,10 @@ function FileDropZone({
   className,
 }: {
   onFiles?: (files: File[]) => void
+  // Dropped files that accept does not take (added). They never reach
+  // onFiles; the zone names them itself, in refusedText.
+  onRefused?: (files: File[]) => void
+  refusedText?: string
   onBrowse?: () => void
   accept?: string
   multiple?: boolean
@@ -43,6 +62,7 @@ function FileDropZone({
   className?: string
 }) {
   const [over, setOver] = React.useState(false)
+  const [refused, setRefused] = React.useState<string[]>([])
   const depth = React.useRef(0)
   const dragging = forceDragging ?? over
 
@@ -69,7 +89,11 @@ function FileDropZone({
         depth.current = 0
         setOver(false)
         if (disabled) return
-        const files = Array.from(event.dataTransfer.files)
+        const dropped = Array.from(event.dataTransfer.files)
+        const files = dropped.filter((file) => takes(accept, file))
+        const left = dropped.filter((file) => !files.includes(file))
+        setRefused(left.map((file) => file.name))
+        if (left.length) onRefused?.(left)
         if (files.length) onFiles?.(multiple ? files : files.slice(0, 1))
       }}
       className={cn(
@@ -82,6 +106,9 @@ function FileDropZone({
       </span>
       <span className="text-sm font-medium">{dragging ? "Drop to upload" : title}</span>
       {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
+      <span role="alert" className="max-w-full text-xs wrap-anywhere text-destructive empty:hidden">
+        {refused.length > 0 && refusedText.replace("{names}", refused.join(", "))}
+      </span>
       {!onBrowse && <input
         type="file"
         className="sr-only"
@@ -90,6 +117,7 @@ function FileDropZone({
         disabled={disabled}
         onChange={(event) => {
           const files = Array.from(event.target.files ?? [])
+          setRefused([])
           if (files.length) onFiles?.(files)
           event.target.value = ""
         }}

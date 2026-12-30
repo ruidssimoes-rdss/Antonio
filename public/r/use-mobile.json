@@ -6,12 +6,12 @@
   "files": [
     {
       "path": "src/hooks/use-mobile.ts",
-      "content": "import * as React from \"react\"\n\nconst MOBILE_BREAKPOINT = 768\n\nconst queryFor = (breakpoint: number) => `(max-width: ${breakpoint - 1}px)`\n\n// False on the server and while hydrating, then the window's own answer:\n// narrower than the breakpoint, 768 unless a caller asks for another.\nexport function useIsMobile(breakpoint = MOBILE_BREAKPOINT) {\n  const subscribe = React.useCallback(\n    (onChange: () => void) => {\n      const mql = window.matchMedia(queryFor(breakpoint))\n      mql.addEventListener(\"change\", onChange)\n      return () => mql.removeEventListener(\"change\", onChange)\n    },\n    [breakpoint]\n  )\n  return React.useSyncExternalStore(\n    subscribe,\n    () => window.innerWidth < breakpoint,\n    () => false\n  )\n}\n",
+      "content": "import * as React from \"react\"\n\nconst MOBILE_BREAKPOINT = 768\n\n// In rem, as the styles' own breakpoints are: with larger browser text both\n// come later, together. In px they part, and a window between the two gets\n// neither the phone's layout nor the desktop's.\nconst queryFor = (breakpoint: number) => `not all and (min-width: ${breakpoint / 16}rem)`\n\n// False on the server and while hydrating, then the window's own answer:\n// narrower than the breakpoint, 768 unless a caller asks for another.\nexport function useIsMobile(breakpoint = MOBILE_BREAKPOINT) {\n  const subscribe = React.useCallback(\n    (onChange: () => void) => {\n      const mql = window.matchMedia(queryFor(breakpoint))\n      mql.addEventListener(\"change\", onChange)\n      return () => mql.removeEventListener(\"change\", onChange)\n    },\n    [breakpoint]\n  )\n  return React.useSyncExternalStore(\n    subscribe,\n    () => window.matchMedia(queryFor(breakpoint)).matches,\n    () => false\n  )\n}\n",
       "type": "registry:hook"
     }
   ],
   "type": "registry:hook",
   "meta": {
-    "release": "6.17.1"
+    "release": "6.17.2"
   }
 }

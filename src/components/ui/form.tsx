@@ -38,7 +38,7 @@ function FieldsetLegend({ className, ...props }: FieldsetPrimitive.Legend.Props)
 }
 
 function FormActions({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="form-actions" className={cn("flex items-center justify-end gap-2", className)} {...props} />
+  return <div data-slot="form-actions" className={cn("flex flex-wrap items-center justify-end gap-2", className)} {...props} />
 }
 
 export { Form, Fieldset, FieldsetLegend, FormActions }

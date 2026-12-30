@@ -9,6 +9,7 @@ import { DatePickerIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { useIsMobile } from "@/hooks/use-mobile"
 
 // shadcn's Date Picker recipe: a Popover holding the Calendar, opened by a
 // field-shaped button. With a label, the label sits inside the field, as in
@@ -30,8 +31,19 @@ type PickerBaseProps = {
   invalid?: boolean
   disabledDays?: Matcher | Matcher[]
   id?: string
+  // Sends the choice with a form (added), as yyyy-MM-dd. A range sends two:
+  // the name with -from and with -to.
+  name?: string
   className?: string
   "aria-label"?: string
+  // What else describes it (added): a hint, or the error under it.
+  "aria-describedby"?: string
+}
+
+// The value a form sends: the picker's button is not a field, so without this
+// a form leaves the date out and says nothing.
+function DateValue({ name, date, disabled }: { name?: string; date: Date | undefined; disabled?: boolean }) {
+  return name ? <input type="hidden" name={name} value={date ? format(date, "yyyy-MM-dd") : ""} disabled={disabled} /> : null
 }
 
 const dayFormat = "EEE d MMM yyyy"
@@ -67,7 +79,8 @@ function DatePickerTrigger({
   id,
   className,
   "aria-label": ariaLabel,
-}: Omit<PickerBaseProps, "disabledDays"> & { text?: string }) {
+  "aria-describedby": describedBy,
+}: Omit<PickerBaseProps, "disabledDays" | "name"> & { text?: string }) {
   const shown = (
     <span className={cn("min-w-0 flex-1 truncate", !text && "text-muted-foreground")}>
       {text ?? placeholder}
@@ -79,6 +92,7 @@ function DatePickerTrigger({
       disabled={disabled}
       aria-label={ariaLabel && (text ? `${ariaLabel}, ${text}` : ariaLabel)}
       aria-invalid={invalid || undefined}
+      aria-describedby={describedBy}
       data-slot="date-picker-trigger"
       className={cn(
         "flex w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-transparent text-left text-sm max-md:pointer-coarse:text-base transition-colors outline-none disabled:pointer-events-none disabled:opacity-50 data-popup-open:border-field-focus data-popup-open:ring-3 data-popup-open:ring-halo aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:aria-invalid:ring-destructive/40 [&_svg]:shrink-0 [&_svg]:text-muted-foreground",
@@ -131,6 +145,7 @@ function DatePicker({
   presets,
   disabledDays,
   defaultMonth,
+  name,
   ...trigger
 }: PickerBaseProps & {
   value?: Date | null
@@ -160,6 +175,7 @@ function DatePicker({
       }}
     >
       <DatePickerTrigger {...trigger} placeholder={placeholder} text={date ? format(date, dayFormat) : undefined} />
+      <DateValue name={name} date={date} disabled={trigger.disabled} />
       <PopoverContent ref={popup} initialFocus={() => dayToFocus(popup.current)} align="start" className="w-auto flex-row gap-0 p-0">
         {presets && open && (
           <DatePickerPresets>
@@ -192,6 +208,7 @@ function DateRangePicker({
   presets,
   disabledDays,
   defaultMonth,
+  name,
   ...trigger
 }: PickerBaseProps & {
   value?: DateRange | null
@@ -202,6 +219,8 @@ function DateRangePicker({
 }) {
   const [inner, setInner] = React.useState<DateRange | undefined>(defaultValue)
   const range = value === undefined ? inner : (value ?? undefined)
+  // Two months stand one over the other on a phone and run off the screen.
+  const phone = useIsMobile(640)
   const [open, setOpen] = React.useState(false)
   const popup = React.useRef<HTMLDivElement>(null)
   const [month, setMonth] = React.useState<Date | undefined>(range?.from ?? defaultMonth)
@@ -220,6 +239,8 @@ function DateRangePicker({
       }}
     >
       <DatePickerTrigger {...trigger} placeholder={placeholder} text={formatRange(range)} />
+      <DateValue name={name && `${name}-from`} date={range?.from} disabled={trigger.disabled} />
+      <DateValue name={name && `${name}-to`} date={range?.to} disabled={trigger.disabled} />
       <PopoverContent ref={popup} initialFocus={() => dayToFocus(popup.current)} align="start" className="w-auto flex-row gap-0 p-0">
         {presets && open && (
           <DatePickerPresets>
@@ -239,7 +260,7 @@ function DateRangePicker({
         )}
         <Calendar
           mode="range"
-          numberOfMonths={2}
+          numberOfMonths={phone ? 1 : 2}
           month={month}
           onMonthChange={setMonth}
           selected={range}

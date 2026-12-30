@@ -46,7 +46,7 @@ function PopoverContent({
           data-slot="popover-content"
           data-surface="overlay"
           className={cn(
-            "z-50 flex w-72 flex-col gap-2.5 rounded-xl border border-popover-border bg-popover p-2.5 text-sm text-popover-foreground shadow-paper outline-hidden",
+            "z-50 flex max-h-(--available-height) w-72 max-w-(--available-width) flex-col gap-2.5 rounded-xl border border-popover-border bg-popover p-2.5 text-sm text-popover-foreground shadow-paper outline-hidden overflow-y-auto overscroll-contain",
             growFromTrigger,
             className
           )}

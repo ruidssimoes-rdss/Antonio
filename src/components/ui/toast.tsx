@@ -11,7 +11,49 @@ import { useStageTheme, withStageTheme } from "@/components/ui/stage-theme"
 import { useMergedRefs } from "@/components/ui/use-genie"
 import { prefersReducedMotion, useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 
-const toast = ToastPrimitive.createToastManager()
+// How long a toast stays when the app doesn't say: an error stays until it is
+// closed, since five seconds is too short to read what went wrong and act on
+// it, and one with an action (Undo) stays ten. The rest leave after five. An
+// app's own timeout always wins.
+type Timed = { type?: string; timeout?: number; actionProps?: unknown }
+const unsaid = (options: Timed) => options.timeout === undefined
+function lasting<T extends Timed>(options: T, type = options.type): T {
+  if (!unsaid(options)) return options
+  if (type === "error") return { ...options, timeout: 0 }
+  if (options.actionProps) return { ...options, timeout: 10000 }
+  return options
+}
+// An update that changes the kind sets the time again, so an error that turns
+// into a success leaves as one.
+function lastingUpdate<T extends Timed>(updates: T): T {
+  return updates.type !== undefined && unsaid(updates) ? { ...lasting(updates), timeout: lasting(updates).timeout } : updates
+}
+
+type ToastManager = ReturnType<typeof ToastPrimitive.createToastManager>
+
+function withLasting<T extends Pick<ToastManager, "add" | "update" | "promise">>(manager: T): T {
+  const add: ToastManager["add"] = (options) => manager.add(lasting(options))
+  const update: ToastManager["update"] = (id, updates) =>
+    manager.update(id, typeof updates === "function" ? (previous) => lastingUpdate(updates(previous as never)) : lastingUpdate(updates))
+  const promise: ToastManager["promise"] = (value, options) =>
+    manager.promise(value, {
+      ...options,
+      error: (reason) => {
+        const error = typeof options.error === "function" ? options.error(reason) : options.error
+        return lasting(typeof error === "string" ? { description: error } : error, "error")
+      },
+    })
+  return { ...manager, add, update, promise }
+}
+
+const createToastManager = ((...args) => withLasting(ToastPrimitive.createToastManager(...args))) as typeof ToastPrimitive.createToastManager
+
+const useToastManager = (() => {
+  const manager = ToastPrimitive.useToastManager()
+  return React.useMemo(() => withLasting(manager), [manager])
+}) as typeof ToastPrimitive.useToastManager
+
+const toast = createToastManager()
 
 function ToastProvider({ ...props }: ToastPrimitive.Provider.Props) {
   return <ToastPrimitive.Provider {...props} />
@@ -293,9 +335,6 @@ function Toaster({
     </ToastProvider>
   )
 }
-
-const createToastManager = ToastPrimitive.createToastManager
-const useToastManager = ToastPrimitive.useToastManager
 
 export {
   Toaster,
