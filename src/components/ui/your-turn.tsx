@@ -122,7 +122,7 @@ function YourTurn({
             <span className="text-[length:var(--text-lead)] leading-6 font-medium">{labels.title}</span>
             <span className={cn("text-[length:var(--text-copy)] leading-5", counting ? "opacity-75" : "text-muted-foreground")}>{counting ? labels.say : labels.wait.replace("{n}", String(seconds))}</span>
           </div>
-          <Button variant={counting ? "ghost" : "outline"} className={cn("h-11 shrink-0 px-3 text-[length:var(--text-touch)]", counting && "text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground")} onClick={() => {
+          <Button variant={counting ? "ghost" : "outline"} className={cn("h-9 shrink-0 px-3 text-[length:var(--text-touch)]", counting && "text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground")} onClick={() => {
               onShowAnswer?.()
               // The button goes away with the question: focus stays here.
               root.current?.focus()

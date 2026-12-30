@@ -390,7 +390,7 @@ function ChatTest({
   )
 }
 
-const big = "h-11 rounded-full px-5 text-[length:var(--text-copy)] leading-(--text-copy--line-height)"
+const big = "h-9 rounded-full px-4 text-[length:var(--text-copy)] leading-(--text-copy--line-height)"
 const key = "h-11 rounded-xl bg-secondary text-[length:var(--text-body)] leading-(--text-body--line-height) font-normal text-foreground"
 
 // What the answer is made with, and the way on.

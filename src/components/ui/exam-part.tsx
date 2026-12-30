@@ -93,7 +93,7 @@ function ExamPart({
         </div>
       )}
       {children}
-      {foot && <div data-slot="exam-part-foot" className="flex flex-wrap gap-2 [&>[data-slot=button]]:h-11 [&>[data-slot=button]]:px-5 [&>[data-slot=button]]:text-copy">{foot}</div>}
+      {foot && <div data-slot="exam-part-foot" className="flex flex-wrap gap-2 [&>[data-slot=button]]:h-9 [&>[data-slot=button]]:px-4 [&>[data-slot=button]]:text-copy">{foot}</div>}
     </section>
   )
 }

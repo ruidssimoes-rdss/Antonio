@@ -133,8 +133,8 @@ function WordTiles({
       </div>
       {!checked && (
         <div className="flex items-center gap-2">
-          <Button className="h-11 px-5 text-[length:var(--text-copy)] leading-(--text-copy--line-height)" disabled={!built.length} onClick={check}>{labels.check}</Button>
-          <Button variant="ghost" className="h-11 px-5 text-[length:var(--text-copy)] leading-(--text-copy--line-height)" disabled={!built.length} onClick={() => setBuilt([])}>{labels.clear}</Button>
+          <Button className="h-9 px-4 text-[length:var(--text-copy)] leading-(--text-copy--line-height)" disabled={!built.length} onClick={check}>{labels.check}</Button>
+          <Button variant="ghost" className="h-9 px-4 text-[length:var(--text-copy)] leading-(--text-copy--line-height)" disabled={!built.length} onClick={() => setBuilt([])}>{labels.clear}</Button>
         </div>
       )}
       {mark && (

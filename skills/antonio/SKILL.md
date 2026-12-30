@@ -202,9 +202,9 @@ Check: 6 or more boxes of one size never fill the first window with nothing larg
 
 #### 44. Every size is designed
 
-A phone, a tablet, a laptop and a large screen are four layouts of one idea. A narrow column in the middle of a wide window is a phone page left on a desk, unless it is a text to read or one task. What leads on a phone leads on a desktop too. From 1680 pixels the extra room goes to what leads.
+A phone, a tablet, a laptop and a large screen are four layouts of one idea. A narrow column in the middle of a wide window is a phone page left on a desk, unless it is a text to read or one task. What leads on a phone leads on a desktop too. From 1680 pixels the extra room goes to what leads. A button is drawn 32 to 36 pixels tall on all of them: under a finger it is the unseen area around it that is 44, never the button. Only the pieces of a floating bar are drawn 44.
 
-Check: At 1440 and 1920 pixels no empty area is larger than what leads; at 320 pixels the next step is in view above any bar.
+Check: At 1440 and 1920 pixels no empty area is larger than what leads; at 320 pixels the next step is in view above any bar. Outside a floating bar, 0 buttons with words are drawn taller than 36 pixels.
 
 #### 45. Say the shared fact once
 

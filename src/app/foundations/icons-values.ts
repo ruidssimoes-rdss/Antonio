@@ -139,7 +139,7 @@ function iconsValues() {
 
   // In a button: the base icon size, the default size's height, gap and
   // padding, and the padding on the icon's side.
-  const defaultSize = found(button, /default:\s*"(h-\(--size-control\)[^"]*)"/, "Button's default size")[1]
+  const defaultSize = found(button, /default:\s*"((?:relative )?h-\(--size-control\)[^"]*)"/, "Button's default size")[1]
   const inButton = {
     icon: step(found(button, /\[&_svg:not\(\[class\*='size-'\]\)\]:size-([\d.]+)/, "Button's icon size")[1]),
     height: theme().heights.default,

@@ -6,8 +6,17 @@ What changed in António, one entry per release, newest first. Small fixes and c
 
 30 December 2026
 
+### New
+
+- **Image icon**: a picture, for choosing or adding one.
+
 ### Updated
 
+- **Buttons on phone and tablet**: drawn `32px` tall, a main action `36px`, where they were `44px`. The area that answers to a finger is still `44px`. Fields follow, and so do Button `xl` and `icon-xl` and Toggle `touch`. Rows of a menu or a list stay `44px`.
+- **Segmented Control**: `32px` tall under a finger, where it was `28px`.
+- **Toast**: on a phone it stands above Glass Nav, not on it.
+- **`antonio-ui look`**: counts the unseen area around a small control, and points at buttons drawn taller than `36px`.
+- **Rule 44, every size is designed**: says how tall a button is drawn.
 - **Rule 41, one thing only this product has**: good pictures in a grid are no longer enough. The idea comes from how the real thing is kept, used or counted, and becomes the layout. The check: swap the subject for another trade, and the layout no longer makes sense.
 - **Rule 52**: things that belong side by side are one scene, in one light and on one ground, not photographs from many places.
 - **`antonio-ui look`**: the question about one idea asks for the same swap.

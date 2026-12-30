@@ -611,6 +611,16 @@ function HomeIcon(props: IconProps) {
   )
 }
 
+function ImageIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="11.5" height="11" x="2.25" y="2.5" rx="2.25" />
+      <circle cx="5.75" cy="6" r="1.1" />
+      <path d="m2.5 11.75 2.6-2.4a1.25 1.25 0 0 1 1.7 0L8 10.5l2.1-2.2a1.25 1.25 0 0 1 1.8 0l1.75 1.8" />
+    </Icon>
+  )
+}
+
 function InboxIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1353,6 +1363,7 @@ export {
   HeartIcon,
   HistoryIcon,
   HomeIcon,
+  ImageIcon,
   InboxIcon,
   InfoIcon,
   ItalicIcon,
