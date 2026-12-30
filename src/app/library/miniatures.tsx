@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useRef, useState, type ComponentType, type FocusEvent, type ReactNode } from "react"
 import { cn } from "cn"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
-import { AsteriskIcon, WavesIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, CalendarIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleUserIcon, CopyIcon, DownloadIcon, FileCodeIcon, FileTextIcon, HomeIcon, InfoIcon, ItalicIcon, LayersIcon, LibraryIcon, MoreHorizontalIcon, PaletteIcon, PencilIcon, PlayIcon, PlusIcon, RefreshCwIcon, SchoolIcon, SearchIcon, TagIcon, TrashIcon, TriangleAlertIcon, UserIcon, WalletIcon, XIcon } from "@/components/icons"
+import { AsteriskIcon, WavesIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, CalendarIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleUserIcon, CopyIcon, DownloadIcon, FileCodeIcon, FileTextIcon, HomeIcon, InfoIcon, ItalicIcon, LayersIcon, LibraryIcon, ListViewIcon, MoreHorizontalIcon, PaletteIcon, PencilIcon, PlayIcon, PlusIcon, RefreshCwIcon, SchoolIcon, SearchIcon, TagIcon, TrashIcon, TriangleAlertIcon, UserIcon, WalletIcon, XIcon } from "@/components/icons"
 import { BookmarkIcon } from "@/components/icons"
 import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon, BoxIcon, FileWarningIcon, UnderlineIcon } from "@/components/site-icons"
 import { Tile, TileIcon } from "@/components/tile"
@@ -28,6 +28,8 @@ import { Label } from "@/components/ui/label"
 import { Slider } from "@/components/ui/slider"
 import { Spinner } from "@/components/ui/spinner"
 import { Orb } from "@/components/ui/orb"
+import { GlassNav } from "@/components/ui/glass-nav"
+import { ClearButton, ClearGroup } from "@/components/ui/glass-top"
 import { Narrator } from "@/components/ui/narrator"
 import { Pulse } from "@/components/ui/pulse"
 import { Switch } from "@/components/ui/switch"
@@ -357,6 +359,30 @@ function OrbMini({ awake }: MiniatureProps) {
 // At rest it holds still, ready; awake, it thinks.
 function PulseMini({ awake }: MiniatureProps) {
   return <Pulse state={awake ? "thinking" : "idle"} size={112} paused={!awake} />
+}
+
+// Awake, the pill glides to the next place.
+const glassPlaces = [
+  { label: "Today", href: "#today", icon: HomeIcon },
+  { label: "Course", href: "#course", icon: BookOpenIcon },
+  { label: "Search", href: "#search", icon: SearchIcon },
+]
+function GlassTopMini({ awake }: MiniatureProps) {
+  return (
+    <div className="flex items-center gap-3">
+      <ClearButton label="Back">
+        <ChevronLeftIcon />
+      </ClearButton>
+      <ClearGroup className="px-5 text-copy font-medium">{awake ? "The harbour" : "A1.2"}</ClearGroup>
+      <ClearButton label="Contents">
+        <ListViewIcon />
+      </ClearButton>
+    </div>
+  )
+}
+
+function GlassNavMini({ awake }: MiniatureProps) {
+  return <GlassNav label="Glass Nav" items={glassPlaces.map((place, index) => ({ ...place, active: index === (awake ? 1 : 0) }))} />
 }
 
 // At rest it holds still; awake, it reads.
@@ -3343,6 +3369,8 @@ const miniatures: Record<string, Miniature> = {
   dialog: DialogMini,
   menu: MenuMini,
   slider: SliderMini,
+  "glass-nav": GlassNavMini,
+  "glass-top": GlassTopMini,
   narrator: NarratorMini,
   orb: OrbMini,
   pulse: PulseMini,

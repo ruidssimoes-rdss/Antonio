@@ -13,24 +13,40 @@ import { Separator } from "@/components/ui/separator"
 // line and a 6 corner, the rows touching with a hairline between them. Its
 // rows drop their own frame and corners; a row that is a link or a button
 // keeps its hover, clipped by the frame. Size sm makes the rows 32.
+// variant "block" (added): one group of a list that has several, held in a
+// quiet fill with its heading (ItemGroupHead) on its own rows and a hairline
+// over each. On a Clear Panel the fill is lighter than the glass, so grey
+// words read. Blocks stand 8 apart, 12 from the edge of the panel.
 function ItemGroup({
   className,
   variant = "default",
   ...props
-}: React.ComponentProps<"div"> & { variant?: "default" | "outline" }) {
+}: React.ComponentProps<"div"> & { variant?: "default" | "outline" | "block" }) {
   return (
     <div
       data-slot="item-group"
       data-variant={variant}
       className={cn(
         "group/item-group flex w-full flex-col",
+        variant === "block" &&
+          "gap-0 overflow-hidden rounded-2xl bg-foreground/3 in-data-[slot=clear-panel]:bg-background/60 in-data-[slot=clear-panel]:ring-1 in-data-[slot=clear-panel]:ring-foreground/6 dark:bg-foreground/3 dark:in-data-[slot=clear-panel]:bg-foreground/3 dark:in-data-[slot=clear-panel]:ring-0 *:data-[slot=item]:rounded-none *:data-[slot=item]:border-0 *:data-[slot=item]:not-first:border-t *:data-[slot=item]:border-foreground/10 dark:*:aria-pressed:bg-foreground/8",
         variant === "outline"
           ? "gap-0 overflow-hidden rounded-lg border *:data-[slot=item]:rounded-none *:data-[slot=item]:border-0 *:data-[slot=item]:border-border *:data-[slot=item]:not-last:border-b"
-          : "gap-4 has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2",
+          : variant === "default" && "gap-4 has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2",
         className
       )}
       {...props}
     />
+  )
+}
+
+// The heading of a block: what its rows share, and how many there are.
+function ItemGroupHead({ count, className, children, ...props }: React.ComponentProps<"h3"> & { count?: React.ReactNode }) {
+  return (
+    <h3 data-slot="item-group-head" className={cn("flex items-baseline justify-between gap-2 px-3 py-2 text-sm leading-5 font-medium has-[~[data-size=sm]]:px-2.5", className)} {...props}>
+      {children}
+      {count !== undefined && <span className="font-normal text-muted-foreground tabular-nums">{count}</span>}
+    </h3>
   )
 }
 
@@ -104,6 +120,9 @@ const itemMediaVariants = cva(
       variant: {
         default: "bg-transparent",
         icon: "[&_svg:not([class*='size-'])]:size-4",
+        // A number or a letter the row is known by, in a column of its own.
+        // Left empty, it is a dashed place: nothing has been given yet.
+        tile: "size-7 rounded-md bg-foreground/8 text-sm font-medium tabular-nums group-has-data-[slot=item-description]/item:translate-y-0 group-has-data-[slot=item-description]/item:self-center empty:border empty:border-dashed empty:border-warning-ink/60 empty:bg-transparent",
         image:
           "size-10 overflow-hidden rounded-sm group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover",
       },
@@ -217,6 +236,7 @@ function ItemFooter({ className, ...props }: React.ComponentProps<"div">) {
 
 export {
   Item,
+  ItemGroupHead,
   ItemMedia,
   ItemCount,
   ItemContent,

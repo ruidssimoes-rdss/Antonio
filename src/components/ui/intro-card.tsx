@@ -187,7 +187,7 @@ function IntroCard({
                       aria-label={back.label}
                       nativeButton={BackTag === "button"}
                       render={<BackTag href={back.href} onClick={back.onClick} />}
-                      className="rounded-full bg-on-scrim/92 text-picture-foot hover:bg-on-scrim active:bg-on-scrim [&_svg]:size-5"
+                      className="rounded-nav bg-on-scrim/92 text-picture-foot hover:bg-on-scrim active:bg-on-scrim [&_svg]:size-5"
                     >
                       <ArrowLeftIcon />
                     </Button>

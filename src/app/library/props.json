@@ -645,6 +645,41 @@
    "also": "ComponentProps<\"div\"> (without children)"
   },
   {
+   "name": "AppShellLead",
+   "props": [
+    {
+     "name": "more",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<p>"
+  },
+  {
+   "name": "AppShellColumns",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "AppShellColumn",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The visible label."
+    },
+    {
+     "name": "quiet",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"section\"> (without aria-label)"
+  },
+  {
    "name": "AppShell",
    "props": [
     {
@@ -5664,6 +5699,156 @@
    "also": "ComponentProps<\"div\"> (without children)"
   }
  ],
+ "glass-nav": [
+  {
+   "name": "GlassBar",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "GlassButton",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The visible label."
+    },
+    {
+     "name": "keys",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "tipSide",
+     "type": "\"top\" | \"bottom\"",
+     "required": false,
+     "description": "",
+     "default": "\"bottom\""
+    }
+   ],
+   "also": "ComponentProps<\"button\"> (without aria-label)"
+  },
+  {
+   "name": "GlassNav",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The visible label."
+    },
+    {
+     "name": "items",
+     "type": "GlassNavItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "link",
+     "type": "React.ElementType",
+     "required": false,
+     "description": "What draws a link: the router's own Link, or an anchor.",
+     "default": "\"a\""
+    },
+    {
+     "name": "tipSide",
+     "type": "\"top\" | \"bottom\"",
+     "required": false,
+     "description": "",
+     "default": "\"bottom\""
+    }
+   ],
+   "also": "ComponentProps<\"nav\"> (without children)"
+  }
+ ],
+ "glass-top": [
+  {
+   "name": "ClearButton",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The visible label."
+    },
+    {
+     "name": "render",
+     "type": "React.ReactElement<{ className?: string; children?: React.ReactNode }>",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"button\"> (without aria-label)"
+  },
+  {
+   "name": "ClearGroup",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "ClearPanel",
+   "props": [],
+   "also": "<section>"
+  },
+  {
+   "name": "GlassTop",
+   "props": [
+    {
+     "name": "start",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Back, or the app's mark."
+    },
+    {
+     "name": "end",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "One action, or a ClearGroup of two or three."
+    },
+    {
+     "name": "title",
+     "type": "boolean | string",
+     "required": false,
+     "description": "Where you are, once the page's title is out of view.",
+     "default": "false"
+    },
+    {
+     "name": "titleLang",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "tag",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "In the capsule while the page's title is still in view: a level, a kind."
+    },
+    {
+     "name": "media",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Before the name: a small picture of the thing, or an icon."
+    },
+    {
+     "name": "topLabel",
+     "type": "string",
+     "required": false,
+     "description": "What pressing the capsule does.",
+     "default": "\"Back to the top\""
+    },
+    {
+     "name": "scroller",
+     "type": "React.RefObject<HTMLElement | null>",
+     "required": false,
+     "description": "The box that scrolls, when it is not the window."
+    }
+   ],
+   "also": "ComponentProps<\"header\"> (without title)"
+  }
+ ],
  "halftone-field": [
   {
    "name": "HalftoneField",
@@ -6776,13 +6961,25 @@
    "props": [
     {
      "name": "variant",
-     "type": "\"default\" | \"outline\"",
+     "type": "\"default\" | \"outline\" | \"block\"",
      "required": false,
      "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     }
    ],
    "also": "<div>"
+  },
+  {
+   "name": "ItemGroupHead",
+   "props": [
+    {
+     "name": "count",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<h3>"
   },
   {
    "name": "ItemSeparator",
@@ -6820,7 +7017,7 @@
    "props": [
     {
      "name": "variant",
-     "type": "\"default\" | \"icon\" | \"image\"",
+     "type": "\"default\" | \"icon\" | \"tile\" | \"image\"",
      "required": false,
      "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
@@ -8215,7 +8412,15 @@
   },
   {
    "name": "FocusedColumn",
-   "props": [],
+   "props": [
+    {
+     "name": "wide",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
    "also": "<div>"
   },
   {

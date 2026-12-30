@@ -281,6 +281,11 @@
     "AppShellAsideStepper": null,
     "AppShellAsideWidth": null,
     "AppShellBrand": null,
+    "AppShellColumn": [
+      "label",
+      "quiet"
+    ],
+    "AppShellColumns": [],
     "AppShellFigure": [
       "children",
       "detail",
@@ -288,6 +293,9 @@
     ],
     "AppShellFootRow": null,
     "AppShellLabels": null,
+    "AppShellLead": [
+      "more"
+    ],
     "AppShellList": null,
     "appShellListRow": null,
     "AppShellNavItem": null,
@@ -3272,6 +3280,39 @@
     ],
     "markPath": null
   },
+  "glass-nav.tsx": {
+    "GlassBar": [],
+    "GlassButton": [
+      "keys",
+      "label",
+      "tipSide"
+    ],
+    "GlassNav": [
+      "items",
+      "label",
+      "link",
+      "tipSide"
+    ],
+    "GlassNavItem": null
+  },
+  "glass-top.tsx": {
+    "ClearButton": [
+      "label",
+      "render"
+    ],
+    "ClearGroup": [],
+    "ClearPanel": [],
+    "GlassTop": [
+      "end",
+      "media",
+      "scroller",
+      "start",
+      "tag",
+      "title",
+      "titleLang",
+      "topLabel"
+    ]
+  },
   "halftone-field.tsx": {
     "HalftoneField": [
       "seed",
@@ -3701,6 +3742,9 @@
     "ItemFooter": [],
     "ItemGroup": [
       "variant"
+    ],
+    "ItemGroupHead": [
+      "count"
     ],
     "ItemHeader": [],
     "ItemMedia": [
@@ -4327,7 +4371,9 @@
     "OrbTone": null
   },
   "page-column.tsx": {
-    "FocusedColumn": [],
+    "FocusedColumn": [
+      "wide"
+    ],
     "PageActions": [],
     "PageRow": [],
     "PageSection": [

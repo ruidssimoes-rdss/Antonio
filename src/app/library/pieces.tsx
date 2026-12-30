@@ -128,6 +128,8 @@ import {
   MediaSlotIcon,
   MegaphoneIcon,
   ModalIcon,
+  GlassNavIcon,
+  GlassTopIcon,
   NarratorIcon,
   NavigationMenuIcon,
   NumberFieldIcon,
@@ -343,6 +345,8 @@ import { SidebarDemo } from "./demos/sidebar"
 import { SkeletonDemo } from "./demos/skeleton"
 import { SliderDemo } from "./demos/slider"
 import { OrbDemo } from "./demos/orb"
+import { GlassNavDemo } from "./demos/glass-nav"
+import { GlassTopDemo } from "./demos/glass-top"
 import { NarratorDemo } from "./demos/narrator"
 import { ChatQuestionDemo, ChatTestDemo } from "./demos/chat-test"
 import { PulseDemo } from "./demos/pulse"
@@ -2999,6 +3003,7 @@ import {
       "ItemCount in the media's place says how long until it, or how many: a figure with its unit under it, `current` for now.",
       "Group items with ItemGroup. Render it as a link when the whole row should open something.",
       "For a short list of label and value rows in a side panel or a card, use ItemGroup with variant=\"outline\" and size sm items: one frame, 32px rows, a hairline between them.",
+      "For a list in groups, give each group an ItemGroup with variant=\"block\" and an ItemGroupHead. ItemMedia variant=\"tile\" holds the number each row is known by.",
       "Use Table when entries are compared column by column, and Card when one entry needs a panel of its own.",
     ],
   },
@@ -4948,6 +4953,79 @@ import { Label } from "@/components/ui/label"
       "For several totals, Table Total Row: subtotals first, the total last, an attention line only for a figure that does not add up.",
       "Table Group Row heads a group of rows and folds them. For groups that sort and filter too, use Data Table's groups.",
       "More columns than a phone has room for: `folds` on the Table, `fold` on the heads and cells that leave under 576px, and Table Fold inside another cell for what they held.",
+    ],
+  },
+  {
+    slug: "glass-top",
+    name: "Glass Top",
+    group: "Navigation",
+    icon: GlassTopIcon,
+    description: "The top of a page on a phone and a tablet: clear glass buttons over the page, and its name between them once the title has scrolled away.",
+    Demo: GlassTopDemo,
+    code: `import Link from "next/link"
+import { ChevronLeftIcon, ListViewIcon } from "@/components/icons"
+import { ClearButton, GlassTop } from "@/components/ui/glass-top"
+
+// The capsule takes its name from the page's own h1.
+<GlassTop
+  className="lg:hidden"
+  title
+  tag="A1.2"
+  media={<Image src={cover} alt="" />}
+  start={
+    <ClearButton label="Back to the course" render={<Link href="/course" />}>
+      <ChevronLeftIcon />
+    </ClearButton>
+  }
+  end={
+    <ClearButton label="Contents" onClick={openContents}>
+      <ListViewIcon />
+    </ClearButton>
+  }
+/>`,
+    use: [
+      "Made for a phone and a tablet. On a desktop it stands behind Glass Nav: the mark at one end, the actions at the other, no capsule.",
+      "On a main page: the app's mark at the start, two or three actions in a Clear Group at the end, and no capsule, since the title is in the page.",
+      "Inside something: Back at the start, one action at the end, and title, so the page says its name while you read.",
+      "A picture that leads runs under it to the top edge. The fade comes only once the page has scrolled.",
+      "A page with no picture leaves about 80px at its top, so the title starts clear of the buttons.",
+      "Clear Panel is the same glass for a list or a form over a picture. It follows Day and Night.",
+      "In a box that scrolls on its own, pass the box as scroller.",
+    ],
+  },
+  {
+    slug: "glass-nav",
+    name: "Glass Nav",
+    group: "Navigation",
+    icon: GlassNavIcon,
+    description: "An app's few main places on one bar of glass that floats over the page.",
+    Demo: GlassNavDemo,
+    code: `import Link from "next/link"
+import { HomeIcon, LibraryIcon, ListViewIcon, SearchIcon } from "@/components/icons"
+import { GlassButton, GlassNav } from "@/components/ui/glass-nav"
+
+// One bar in the layout: at the top on a desktop, at the foot on a phone.
+<div className="fixed inset-x-0 bottom-4 flex justify-center gap-2 lg:top-5 lg:bottom-auto">
+  <GlassNav
+    label="Main"
+    link={Link}
+    items={[
+      { label: "Today", href: "/", icon: HomeIcon, active: true },
+      { label: "Course", href: "/course", icon: ListViewIcon },
+      { label: "Library", href: "/library", icon: LibraryIcon },
+    ]}
+  />
+  <GlassButton label="Search" keys="/" onClick={openSearch}>
+    <SearchIcon />
+  </GlassButton>
+</div>`,
+    use: [
+      "3 to 5 places. More than that belongs in App Shell's list.",
+      "The place you are in shows its icon and its name. The rest are icons, with a tooltip under a pointer.",
+      "On a phone, a finger slid along the bar opens each name in turn and goes where it is lifted.",
+      "The glass is light by Day and smoked by Night, and solid enough to read over a white page, a painting or a photograph.",
+      "Leave room at the page's foot on a phone, so the last line clears the bar.",
+      "Glass Button is one round control in the same glass. Glass Bar is the bare material for controls of your own.",
     ],
   },
   {

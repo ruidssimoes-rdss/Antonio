@@ -2,6 +2,32 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.16.0
+
+29 December 2026
+
+### New
+
+- **Moods**: ten kinds of screen (Today, Scene, Shelf, Desk, Record, Task, Paper, Sitting, Talk, Welcome), each with what leads, how it uses a large screen and a phone, what stays quiet and what to leave out.
+- **Assembly rules, 39 to 47 and 49 to 52**: how pieces become one screen. Something leads, look before you show it, one thing only this product has, the picture is the page, three volumes, every size designed, a shared fact said once, the next step in sight, pages are family, made now and not only tidy, the subject does the work, rows are held together, never a photograph on a photograph.
+- **Item Group, `variant="block"`**: a group of rows in one quiet fill, with a hairline between rows. Item Group Head names the group and counts it. Item Media `tile` puts a number or a letter in a column of its own, and shows a dashed place when it is empty.
+- **Glass Nav**: three to five places on a bar of glass that floats over the page, light by Day and dark by Night. The open place shows its name on a pill that glides to the next one. On a phone, a finger slid along the bar opens each name. Glass Button and Glass Bar carry the same glass.
+- **`--float-corner`**: one corner for every control that floats (Glass Nav, Glass Top, a course's dock). `14px` by default; `999px` makes them round.
+- **Glass Top**: the top of a page on a phone and a tablet, with no bar across it. Clear glass buttons at `44px`, `20px` from the edge, float over the page, which blurs and fades under them. A capsule between them names the page once its title has scrolled out of view, and takes you back to the top. On a desktop it stands behind Glass Nav. Clear Button, Clear Group and Clear Panel carry the same glass.
+- **Rule 48, Say what will happen, exactly**: how much an action touches, who it reaches, when it ends, what is owed and whether it can be undone, checked against what the code does.
+- **`antonio-ui look`**: draws a running page at `320`, `390`, `820`, `1440` and `1920` pixels, in Day and Night, on one sheet with a blurred row that shows what leads. It measures what is cut, hidden, faint, too small or empty, and asks eleven questions about the rest.
+- **App Shell, the scene**: with `stage.keep`, the picture and its figure open the page on a desktop too, the width of the page.
+
+### Updated
+
+- **Overview starter**: on a desktop the day opens on its picture, with the days side by side under it. Each day's bookings are held in a block.
+- **List starter**: one large line says how many students there are and how many wait. Those who wait are the first group, so no row carries a status.
+- **Detail and Settings starters**: they use the width of a desktop. One line says how long there is and how much is left, with the record, its tasks and its history side by side. Every settings section is in the first window.
+- **App Shell**: `AppShellLead`, `AppShellColumns` and `AppShellColumn` put a page together on a desktop.
+- **Course Frame and Intro Card**: the course's dock and the card's back button take `--float-corner`, so they go from round to `14px` corners.
+- **Rule 10**: a checklist may repeat its ticks down a column, since ticking is the job there.
+- **Rules 13, 15 and 18**: one line or figure may lead a page in an app at the display size.
+
 ## 6.15.3
 
 29 December 2026
@@ -447,7 +473,7 @@ Every setting here is optional. Without them, a test looks and scores as it did 
 ### Updated
 
 - **List starter**: `state` shows the page under strain. `long` doubles the rows and makes names and owners two and a half times as long, `empty` is a workspace with no project yet, `error` is the list that did not load, `open` has a row open in the right panel.
-- **Overview starter**: `state` takes `long`, `empty` and `error` the same way: long labels and figures in the millions, a new workspace with nothing to chart, and the overview that did not load.
+- **Overview starter**: `state` takes `long`, `empty` and `error` the same way: long labels and figures in the millions, a new workspace with nothing to chart, and the overview that did not load. Each day's bookings are held in a block.
 - **Detail starter**: `state` takes `long`, `empty` and `error` too: three times the tasks with long names, a record with no tasks and no activity, and the record that did not load. Its parts are exported: `StarterDetailInspector` and `StarterDetailActivity`.
 - **Starters**: all four take `aside`, an App Shell aside docked beside the page; `null` leaves the page without one.
 
@@ -566,7 +592,7 @@ One type scale with two registers, surfaces you can see, and text that leads wit
 - **Page Header**: display titles are trimmed to their cap height and hang their first letter on the text edge below.
 - **Media Slot**: an empty slot shows a still halftone instead of a grey box.
 - **Peek Card**: its two halves sit side by side only when the card is `576px` wide or more, so it stays inside a `440px` column.
-- **Overview starter**: a visible page title with its action, figures on the page's edge and `40px` between parts.
+- **Overview starter**: a visible page title with its action, figures on the page's edge and `40px` between parts. Each day's bookings are held in a block.
 - **Editorial page**: no italic in headings; one word takes the brand colour. How it works stays in the column. A new footer with the brand, Contact and Find us, a still halftone band, the year and Back to top. The reassurance line under the hero's buttons is gone.
 
 ## 3.27.0
@@ -758,7 +784,6 @@ Reading and Learning now share one page: a book page with a real type scale, ink
 - **App Shell**: The panel is lifted off the frame by one soft shadow in Day instead of a hairline; in Night it is `#131313` with its edge and a 4% top light. The sidebar look's breadcrumb is plain text, with no fill or edge. New `navScroll="section"` keeps every section's row in place and scrolls the open section's pages between them; `"list"`, the default, scrolls the whole tree as before.
 - **Text**: `variant="quiet"` is 12px in the secondary grey.
 - **Button**: The demo opens on the Default size.
-
 
 12 December 2026
 

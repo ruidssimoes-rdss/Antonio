@@ -112,6 +112,16 @@ npx antonio-ui list reading --json
 
 Prints the catalogue by job (Frame, Forms, Data, Content, Overlays, Feedback, Conversation, Site), marking the core pieces and the experimental ones, which may still change. Name a job, a pack or a kind to narrow it. `--json` gives each with its line and add command, for agents.
 
+## Look at the finished page
+
+```bash
+npx antonio-ui look localhost:3000/bookings
+```
+
+Check reads code, so it can say the right pieces were used. Whether they make a good screen together only shows in the drawn page. Look draws a running page at 320, 390, 820, 1440 and 1920 pixels, in Day and Night, and puts the pictures on one sheet, with a blurred row that shows what leads. It measures what can be measured: what runs off the screen, words that are cut or hard to read, parts on top of each other, buttons too small for a finger, a next step that is out of view, and how much of a large screen is empty. Then it asks the eleven questions that need eyes.
+
+It opens the Chrome, Edge or Brave on the computer (`CHROME_PATH` names another) and needs Node 22. The pictures go to `.antonio/look/`, which git leaves alone. It exits with 1 when something measured is broken. `--quick` draws Day at two sizes, `--json` is for agents.
+
 ## Tell António what the app uses
 
 ```sh

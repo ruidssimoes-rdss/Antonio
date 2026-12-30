@@ -24,6 +24,10 @@
 //   antonio-ui list [job|pack]     prints the catalogue by job: core, stable,
 //                                  experimental. --json for agents.
 //   antonio-ui add pack <name>     adds every piece and block in a pack.
+//   antonio-ui look <address...>   draws a running page at five sizes, Day and
+//                                  Night, measures it, and puts the pictures
+//                                  on one sheet with the questions to answer.
+//                                  --quick is Day at two sizes; --json.
 //   antonio-ui check --usage       writes antonio-usage.json: the António
 //                                  pieces each screen uses, for the catalogue.
 //   antonio-ui check [path...]     reads the app's own files against António's
@@ -2301,6 +2305,8 @@ const help = `António
   antonio-ui update <name...>     The same for some pieces only.
   antonio-ui check                Read this app against António's rules: where it breaks them, and the fix.
   antonio-ui check <path...>      The same for some folders or files only.
+  antonio-ui look <address...>    Look at the finished page: drawn at five sizes, Day and Night, measured, on one sheet.
+                                  Like: look localhost:3000/bookings. --quick is faster. Needs Chrome.
   antonio-ui check --usage        Write antonio-usage.json: which António pieces each screen uses.
   antonio-ui resolve "<ask>"      Which piece answers what the screen has to do, and why. --json for agents.
   antonio-ui suggest              What António has for this app: replacements, what is new, what goes with it.
@@ -2346,6 +2352,7 @@ else if (command === "add") {
   if (names.length === 0) stop("Name the pieces to add, like: antonio-ui add button")
   await add(names, replace, look)
 } else if (command === "update") await update(names, { replace, yes, check })
+else if (command === "look") await (await import("./look.mjs")).lookCommand(names, { json: rest.includes("--json"), quick: rest.includes("--quick") })
 else if (command === "check" && rest.includes("--usage")) await usage()
 else if (command === "resolve") await resolveCommand(rest.filter((arg) => !arg.startsWith("--")).join(" "), { json: rest.includes("--json") })
 else if (command === "mcp") await mcp()

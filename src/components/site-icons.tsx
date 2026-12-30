@@ -712,6 +712,27 @@ function GitBranchIcon(props: IconProps) {
   )
 }
 
+function GlassNavIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="13" height="6.5" x="1.5" y="4.75" rx="3.25" />
+      <path fill="currentColor" d="M4.5 6.75h3.25a1.25 1.25 0 0 1 0 2.5H4.5a1.25 1.25 0 0 1 0-2.5" />
+      <path d="M11.5 8v.01" />
+    </Icon>
+  )
+}
+
+function GlassTopIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.25 8.5v3.25a2 2 0 0 0 2 2h7.5a2 2 0 0 0 2-2V8.5" />
+      <circle cx="3.5" cy="4" r="1.5" />
+      <rect width="4" height="3" x="6" y="2.5" fill="currentColor" rx="1.5" />
+      <circle cx="12.5" cy="4" r="1.5" />
+    </Icon>
+  )
+}
+
 function HalftoneIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2215,6 +2236,8 @@ export {
   ForwardIcon,
   GenieLampIcon,
   GitBranchIcon,
+  GlassNavIcon,
+  GlassTopIcon,
   HalftoneIcon,
   HandFanIcon,
   HangingClothIcon,

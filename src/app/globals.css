@@ -144,6 +144,16 @@
   --shadow-sheet: 0 -8px 40px rgb(0 0 0 / 12%);
   /* Data Table pinFirst: the thin rule at the pinned column's edge once the rest has scrolled under it. */
   --shadow-pinned-edge: inset -1px 0 0 var(--border);
+  --color-nav: var(--nav-glass);
+  --color-nav-hover: var(--nav-glass-hover);
+  --color-nav-pill: var(--nav-pill);
+  --color-nav-ink: var(--nav-ink);
+  --color-nav-text: var(--nav-text);
+  --color-clear: var(--clear-glass);
+  --color-clear-hover: var(--clear-glass-hover);
+  --color-clear-ink: var(--clear-ink);
+  --shadow-clear: var(--clear-shadow);
+  --shadow-nav: var(--nav-shadow);
   --shadow-glass-rim: inset 0 0 0 1px rgb(255 255 255 / 18%);
   /* Radius steps from --radius (6), as stock does, where a whole multiple
      keeps the step's value exactly. The rest are not whole multiples of 6
@@ -159,6 +169,10 @@
   --radius-3xl: 20px;
   /* The tile: an index card and a piece's stage. */
   --radius-tile: 20px;
+  /* Floating controls (Glass Nav, Glass Top, a course's dock): one corner for
+     all of them, and what lies 4px inside one. */
+  --radius-nav: var(--float-corner);
+  --radius-nav-place: calc(var(--float-corner) - 4px);
   --radius-4xl: calc(var(--radius) * 4);
   /* App Shell on its stage: the sheet and the panels over the sky. */
   --radius-sheet: 28px;
@@ -203,6 +217,28 @@
   border-radius: 0 12px 0 0;
   background: var(--cloth-sheet);
   box-shadow: var(--cloth-sheet-ring);
+}
+
+/* The lit edge of the nav's glass: bright along the top and the foot, gone at the
+   sides, with a soft light inside from above. */
+@utility glass-lit {
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -10;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  &::before {
+    padding: 1px;
+    background: linear-gradient(to bottom, rgb(255 255 255 / 50%), rgb(255 255 255 / 8%), rgb(255 255 255 / 32%));
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  &::after {
+    background: linear-gradient(to bottom, rgb(255 255 255 / 10%), transparent);
+  }
 }
 
 @utility weight-display {
@@ -357,6 +393,8 @@
      the roomier row: Item and Attachment at size sm. Item, Nav item and
      Attachment share these two heights. */
   --size-row: 1.75rem;
+  /* One place in Glass Nav, narrower where five have to fit a phone. */
+  --size-nav-place: min(3rem, 11.4vw);
   --size-row-lg: 2rem;
   /* Controls: a button, a select or a field, and the roomier button (lg).
      Under a finger they and the rows above are 44 (the touch block, further
@@ -433,6 +471,8 @@
   --size-sheet: max(100% - 13.5rem, min(100% - 1rem, 24rem));
   --size-sheet-tall: calc(100% - 1rem);
   --size-float: min(100% - 2rem, max(18rem, 100% - 22rem));
+  /* The scene a page opens on with room: two fifths of the window. */
+  --size-scene: clamp(20rem, 42svh, 34rem);
   /* App Shell's Strip aside: the docked panel beside the content. */
   --size-aside: 360px;
   /* Blurs: the tooltip's glass and labels over images; faded words in a
@@ -1173,6 +1213,21 @@
   --scrim: rgb(0 0 0 / 40%);
   /* Words over a picture on a shade (Media Slot's caption): white in both themes. */
   --on-scrim: #ffffff;
+  /* The corner of every control that floats. 999px makes them round. */
+  --float-corner: 14px;
+  /* Glass Nav: light glass by Day, smoked by Night, solid enough to read over
+     any picture. The place you are in is the opposite tone. */
+  --nav-glass: rgb(255 255 255 / 76%);
+  --nav-glass-hover: rgb(255 255 255 / 92%);
+  --nav-text: #1c1a19;
+  --nav-pill: #1c1a19;
+  --nav-ink: #ffffff;
+  --nav-shadow: 0 0 0 0.5px rgb(32 32 32 / 16%), 0 8px 24px -8px rgb(32 32 32 / 16%);
+  /* Glass Top: clear glass with a hairline edge, light by Day and dark by Night. */
+  --clear-glass: rgb(255 255 255 / 64%);
+  --clear-glass-hover: rgb(255 255 255 / 82%);
+  --clear-ink: #1c1a19;
+  --clear-shadow: inset 0 0 0 1px rgb(255 255 255 / 60%), 0 0 0 0.5px rgb(32 32 32 / 16%), 0 3px 12px -3px rgb(32 32 32 / 5%);
   /* A discount ticket: printed paper, the same in Day and Night. */
   --ticket: #1f4e79;
   --on-ticket: #fdf6e6;
@@ -1313,6 +1368,16 @@
   --range: #cccccc;
   --scrim: rgb(5 5 5 / 60%);
   --on-scrim: #ffffff;
+  --nav-glass: rgb(58 55 53 / 68%);
+  --nav-glass-hover: rgb(92 88 86 / 72%);
+  --nav-text: #ffffff;
+  --nav-pill: #f1efed;
+  --nav-ink: #2a2624;
+  --nav-shadow: 0 0 0 0.5px rgb(5 5 5 / 30%), 0 1px 2px rgb(5 5 5 / 14%), 0 10px 28px -6px rgb(5 5 5 / 28%);
+  --clear-glass: rgb(54 51 49 / 60%);
+  --clear-glass-hover: rgb(74 70 68 / 76%);
+  --clear-ink: #f4f2f0;
+  --clear-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 20%), 0 3px 12px -3px rgb(5 5 5 / 24%);
   /* The ground a picture fades into at its foot, under white words. */
   --picture-foot: #2d2827;
   --bubble-tint: oklch(from var(--primary) 0.3 calc(c * 0.4) h);

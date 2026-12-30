@@ -626,9 +626,13 @@
     "--size-list-start",
     "--size-list-start-wide",
     "--size-list-wide",
+    "--size-scene",
     "--size-sheet",
     "--size-sheet-low",
     "--size-sheet-tall",
+    "--text-display",
+    "--text-display--letter-spacing",
+    "--text-display--line-height",
     "--text-heading",
     "--text-heading--line-height",
     "--text-nav",
@@ -636,7 +640,7 @@
     "--text-nav-lead",
     "--text-nav-lead--line-height"
    ],
-   "size": 40271,
+   "size": 41137,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -5171,6 +5175,10 @@
     },
     {
      "kind": "block",
+     "slug": "starter-list"
+    },
+    {
+     "kind": "block",
      "slug": "starter-detail"
     },
     {
@@ -5224,7 +5232,7 @@
     "--size-row",
     "--size-row-lg"
    ],
-   "size": 1956,
+   "size": 2501,
    "synonyms": [],
    "intents": [
     "show a row with icon title and actions",
@@ -5264,6 +5272,10 @@
     {
      "kind": "piece",
      "slug": "shortcut-sheet"
+    },
+    {
+     "kind": "piece",
+     "slug": "glass-nav"
     },
     {
      "kind": "block",
@@ -6562,10 +6574,6 @@
     },
     {
      "kind": "block",
-     "slug": "starter-detail"
-    },
-    {
-     "kind": "block",
      "slug": "starter-settings"
     },
     {
@@ -6608,7 +6616,6 @@
    "usedBy": [
     "reading-app/aula/[id]",
     "site/library",
-    "site/patterns/record",
     "site/patterns/settings",
     "site/patterns/unsaved-changes"
    ],
@@ -6617,7 +6624,7 @@
     "--space-part",
     "--space-section"
    ],
-   "size": 1501,
+   "size": 1594,
    "synonyms": [
     "reading column",
     "form layout",
@@ -10376,6 +10383,14 @@
      "slug": "read-along-player"
     },
     {
+     "kind": "piece",
+     "slug": "glass-nav"
+    },
+    {
+     "kind": "piece",
+     "slug": "glass-top"
+    },
+    {
      "kind": "block",
      "slug": "messages"
     }
@@ -10907,7 +10922,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 4862,
+   "size": 4865,
    "synonyms": [],
    "intents": [
     "open a lesson or chapter on its picture",
@@ -11783,6 +11798,145 @@
    "notFor": [],
    "a11y": "A named group; every control is labelled and at least 44 under a finger. Space plays and pauses and left and right skip, unless a field or a control has the focus. Playing, paused and a new part are announced. Listen is a dialog: focus starts on play and Escape goes back.",
    "since": "6.7.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "glass-nav",
+   "name": "Glass Nav",
+   "line": "An app's few main places on one bar of glass that floats over the page.",
+   "short": "Main places on glass",
+   "path": "/library/glass-nav",
+   "status": "experimental",
+   "job": "Frame",
+   "tags": [],
+   "pack": "base",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/glass-nav.tsx"
+   ],
+   "alternativeTo": [
+    "app-shell",
+    "toolbar"
+   ],
+   "pairsWith": [
+    "command",
+    "media-slot"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "kbd"
+    },
+    {
+     "kind": "piece",
+     "slug": "tooltip"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [
+    "--size-nav-place"
+   ],
+   "size": 3028,
+   "synonyms": [
+    "floating nav",
+    "pill nav",
+    "bottom nav",
+    "tab bar",
+    "glass bar",
+    "icon nav",
+    "dock nav"
+   ],
+   "intents": [
+    "move between an app's few main places on a floating bar",
+    "glass navigation over a picture",
+    "icons in a pill where the open one shows its name",
+    "nav at the foot of a phone"
+   ],
+   "notFor": [
+    {
+     "when": "the app has more than five places",
+     "signals": [
+      "sidebar",
+      "many pages",
+      "groups"
+     ],
+     "use": "app-shell"
+    }
+   ],
+   "a11y": "A named nav of links; the open place has aria-current. Every link is named, also while only its icon shows, and is at least 44 tall. Tooltips open on focus too. Reduced motion places the pill without a glide.",
+   "since": "6.16.0",
+   "added": {
+    "date": "2026-12-29",
+    "release": "6.16.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "glass-top",
+   "name": "Glass Top",
+   "line": "The top of a page on a phone and a tablet: clear glass buttons over the page, and its name between them once the title has scrolled away.",
+   "short": "A phone's top with no bar",
+   "path": "/library/glass-top",
+   "status": "experimental",
+   "job": "Frame",
+   "tags": [],
+   "pack": "base",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/glass-top.tsx"
+   ],
+   "alternativeTo": [
+    "page-header",
+    "app-shell"
+   ],
+   "pairsWith": [
+    "glass-nav",
+    "media-slot"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "tooltip"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 3894,
+   "synonyms": [
+    "mobile header",
+    "phone header",
+    "back button",
+    "clear glass buttons",
+    "title on scroll",
+    "floating header"
+   ],
+   "intents": [
+    "the top of a page on a phone with a back button and one action",
+    "show the page's title once it has scrolled away",
+    "clear glass buttons over a picture",
+    "a phone header with no bar"
+   ],
+   "notFor": [
+    {
+     "when": "it is a desktop page",
+     "signals": [
+      "desktop",
+      "breadcrumb",
+      "wide"
+     ],
+     "use": "page-header"
+    }
+   ],
+   "a11y": "A header of named buttons, each at least 44 tall. The capsule can be focused only while it shows the page's name, and says that it goes back to the top. Reduced motion changes the name without a slide and jumps to the top.",
+   "since": "6.16.0",
+   "added": {
+    "date": "2026-12-29",
+    "release": "6.16.0"
+   }
   },
   {
    "kind": "piece",
@@ -14416,6 +14570,10 @@
     },
     {
      "kind": "piece",
+     "slug": "item"
+    },
+    {
+     "kind": "piece",
      "slug": "search-input"
     },
     {
@@ -14479,10 +14637,6 @@
     {
      "kind": "piece",
      "slug": "item"
-    },
-    {
-     "kind": "piece",
-     "slug": "page-column"
     },
     {
      "kind": "piece",
@@ -18948,6 +19102,30 @@
      ]
     },
     {
+     "use": "piece/glass-nav",
+     "when": "Three to five places on a bar that floats over the page or a picture.",
+     "signals": [
+      "floating",
+      "glass",
+      "pill",
+      "over a picture",
+      "icons",
+      "phone"
+     ]
+    },
+    {
+     "use": "piece/glass-top",
+     "when": "The top of a phone or tablet page: back, its name and one action, with no bar.",
+     "signals": [
+      "back button",
+      "phone",
+      "mobile",
+      "tablet",
+      "clear glass",
+      "title on scroll"
+     ]
+    },
+    {
      "use": "combination/top-bar",
      "when": "One bar with an app's links on the left and its tools on the right.",
      "signals": [
@@ -19041,6 +19219,15 @@
       "list",
       "filter",
       "search"
+     ]
+    },
+    {
+     "use": "piece/glass-nav",
+     "when": "The app's main places on a floating bar.",
+     "signals": [
+      "places",
+      "glass",
+      "phone"
      ]
     },
     {

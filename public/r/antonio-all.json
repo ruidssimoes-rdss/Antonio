@@ -76,6 +76,8 @@
     "@antonio/form",
     "@antonio/forms-table",
     "@antonio/glass-mark",
+    "@antonio/glass-nav",
+    "@antonio/glass-top",
     "@antonio/halftone-field",
     "@antonio/hand-fan",
     "@antonio/hanging-cloth",
@@ -200,6 +202,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.15.3"
+    "release": "6.16.0"
   }
 }

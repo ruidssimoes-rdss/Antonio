@@ -193,7 +193,7 @@ function CourseDock({ page, label, className, children }: { page: React.RefObjec
       inert={!shown}
       className={cn(
         "pointer-events-none inset-x-0 bottom-0 flex justify-center gap-2.5 bg-linear-to-t from-background from-40% to-transparent px-5 pt-11 pb-5 transition duration-quick motion-reduce:transition-none",
-        "*:data-[slot=button]:pointer-events-auto *:data-[slot=button]:h-12.5 *:data-[slot=button]:min-w-12.5 *:data-[slot=button]:rounded-full *:data-[slot=button]:text-copy *:data-[slot=button]:not-data-[size^=icon]:px-6 *:data-[variant=surface]:bg-popover *:data-[variant=surface]:shadow-paper",
+        "*:data-[slot=button]:pointer-events-auto *:data-[slot=button]:h-12.5 *:data-[slot=button]:min-w-12.5 *:data-[slot=button]:rounded-nav *:data-[slot=button]:text-copy *:data-[slot=button]:not-data-[size^=icon]:px-6 *:data-[variant=surface]:bg-popover *:data-[variant=surface]:shadow-paper",
         !shown && "invisible translate-y-3 opacity-0",
         className
       )}

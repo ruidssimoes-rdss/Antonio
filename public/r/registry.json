@@ -114,8 +114,7 @@
         "@antonio/text",
         "@antonio/textarea",
         "@antonio/toast",
-        "@antonio/toggle-group",
-        "@antonio/utils"
+        "@antonio/toggle-group"
       ],
       "files": [
         {
@@ -1798,6 +1797,46 @@
           "path": "src/components/ui/glass-mark.tsx",
           "type": "registry:ui",
           "target": "@ui/glass-mark.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-nav",
+      "type": "registry:ui",
+      "title": "Glass Nav",
+      "description": "An app's few main places on one bar of glass that floats over the page.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/kbd",
+        "@antonio/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/glass-nav.tsx",
+          "type": "registry:ui",
+          "target": "@ui/glass-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-top",
+      "type": "registry:ui",
+      "title": "Glass Top",
+      "description": "The top of a page on a phone and a tablet: clear glass buttons over the page, and its name between them once the title has scrolled away.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/glass-top.tsx",
+          "type": "registry:ui",
+          "target": "@ui/glass-top.tsx"
         }
       ]
     },
@@ -5004,6 +5043,7 @@
         "@antonio/field",
         "@antonio/filter-bar",
         "@antonio/input-group",
+        "@antonio/item",
         "@antonio/search-input",
         "@antonio/toast"
       ],
@@ -5028,7 +5068,6 @@
         "@antonio/error-state",
         "@antonio/inspector",
         "@antonio/item",
-        "@antonio/page-column",
         "@antonio/page-header",
         "@antonio/text",
         "@antonio/toast"
@@ -6288,6 +6327,8 @@
         "@antonio/form",
         "@antonio/forms-table",
         "@antonio/glass-mark",
+        "@antonio/glass-nav",
+        "@antonio/glass-top",
         "@antonio/halftone-field",
         "@antonio/hand-fan",
         "@antonio/hanging-cloth",

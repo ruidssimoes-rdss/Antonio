@@ -78,8 +78,8 @@ const rules: Rule[] = [
   {
     number: 10,
     title: "Edit in one place",
-    rule: "Do not put an edit control in every row. Row edits happen in the aside or on the focused row. A column shows its values as plain text, and a cell with no value is left blank.",
-    check: "0 edit controls repeated down a column, and 0 dashes or placeholders in cells with no value.",
+    rule: "Do not put an edit control in every row. Row edits happen in the aside or on the focused row. A column shows its values as plain text, and a cell with no value is left blank. A checklist is the exception: where ticking is the job, the tick is the value, and what is still open says why in a word or two beside it.",
+    check: "0 edit controls repeated down a column, except ticks in a checklist, and 0 dashes or placeholders in cells with no value.",
   },
   {
     number: 11,
@@ -96,7 +96,7 @@ const rules: Rule[] = [
   {
     number: 13,
     title: "One page skeleton",
-    rule: "Every screen in an app is laid out the same way, so nothing moves between pages. Every page has the Page Header top row, and content starts under it. No title in the panel: the breadcrumb names the page. The top row holds only the page's buttons, at its end: no line of text above the content. One gutter on every page, 5% of the window (24px to 96px), never extra padding of a page's own. Sections sit 40px apart, each headed 13px medium with its quiet line 4px under. Reading text sits in one 600px column, centred in the page. A preview or stage takes the content's full width with 12px corners; a piece page has one stage that fills the panel's height, showing one demo at a time, picked in the top row. Index pages use one card everywhere: a hairline frame 4px round a dashed well that holds the item itself (never an icon in a grey box), its name and one muted line under it. The one exception is a welcome screen, such as an app's first run: it may fill the panel with a Split Layout and no top row.",
+    rule: "Every screen in an app is laid out the same way, so nothing moves between pages. Every page has the Page Header top row, and content starts under it. The breadcrumb names the page, so the panel never repeats that name: a large line there says something the breadcrumb does not, such as \"11 students, 2 waiting for a day\" (rule 39). The top row holds only the page's buttons, at its end. One gutter on every page, 5% of the window (24px to 96px), never extra padding of a page's own. Sections sit 40px apart, each headed 13px medium with its quiet line 4px under. Reading text sits in one 600px column, centred in the page. A preview or stage takes the content's full width with 12px corners; a piece page has one stage that fills the panel's height, showing one demo at a time, picked in the top row. Index pages use one card everywhere: a hairline frame 4px round a dashed well that holds the item itself (never an icon in a grey box), its name and one muted line under it. The one exception is a welcome screen, such as an app's first run: it may fill the panel with a Split Layout and no top row.",
     check: "Opened one after another, any two pages keep the top row, the first line, the left edge and the gap between sections in the same place.",
   },
 ]
@@ -115,13 +115,14 @@ const buildTwice = 12
 
 // The checklist at the top of the Rules page and of the agent skill.
 const checklist: string[] = [
-  "Name the screen's job in one line (rule 1).",
-  "Start from the closest pattern and the block it names: a starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`) or a filled screen. If none fits, start from App Shell with a Page Header top row.",
-  "Say what kind of page it is once, with its container (App Shell, Reading Column, Site Column or Focused Column), then write plain pieces: no looks, sizes or gaps of your own. A Card in the panel is a section on a thin rule (rule 4).",
-  "Lay every page out on one skeleton: the top row on every page, no title in the panel, only buttons in the top row, one gutter, sections 40px apart (rule 13).",
+  "Name the screen's job in one line (rule 1), pick its mood, and say what leads (rule 39).",
+  "Choose the frame by the number of places. One to five: the picture is the page, with Glass Nav over it (rules 42 and 49). More, or tables worked through all day: App Shell, from the closest pattern and the starter it names (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`).",
+  "In App Shell or a column, say what kind of page it is once, with its container (App Shell, Reading Column, Site Column or Focused Column), then write plain pieces: no looks, sizes or gaps of your own. A Card in the panel is a section on a thin rule (rule 4).",
+  "Lay every page out on one skeleton: the top row on every page, the page's name only in the breadcrumb, only buttons in the top row, one gutter, sections 40px apart (rule 13).",
   "Stick to the limits: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows (rules 2 to 9).",
   "Build it twice: test with worst-case data, phone width, and Day and Night (rule 12), then check every rule on this page.",
   "Cut once more before showing it: take out every line, box and number nobody would miss (rules 5 and 29).",
+  "Look at it: draw the screen at five sizes in Day and Night (`npx antonio-ui look <address>`), answer the eleven questions from the picture, fix what you see and draw it again (rule 40).",
 ]
 
 type WorkedScreen = {

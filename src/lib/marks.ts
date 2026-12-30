@@ -240,6 +240,10 @@ const schoolDay = (kind: MarkKind, pages: string[]): Mark[] =>
 const readAloud = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-26", release: "6.7.0" }))
 
+// 6.16.0, 29 Dec 2026: the glass pieces.
+const glassed = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-29", release: "6.16.0" }))
+
 // 6.9.0, 26 Dec 2026: a voice for long listening.
 const narrated = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-26", release: "6.9.0" }))
@@ -471,6 +475,8 @@ const marks: Mark[] = [
   // 6.9.0: the Narrator, in the view for just listening, and a calmer bar.
   ...narrated("new", ["library/narrator"]),
   ...narrated("updated", ["library/read-along-player", "blocks/read-along-lesson"]),
+  // 6.16.0: the floating nav and the clear top.
+  ...glassed("new", ["library/glass-nav", "library/glass-top"]),
   // 6.10.0: the invoicing pieces and screens, and a phone's foot and Back.
   ...invoicing("new", ["library/invoice", "library/invoice-lines", "library/paper", "library/totals", "blocks/invoices", "blocks/invoice-page"]),
   // 6.15.0: a sheet over the sky, its bar of icons, and lines that fold.
